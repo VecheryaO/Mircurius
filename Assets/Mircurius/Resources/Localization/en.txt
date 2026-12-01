@@ -501,3 +501,14 @@ over.details2	Revenue {0} · costs {1} · best trip {2}
 over.undelivered	Undelivered cargo worth {0} — not counted
 over.recordRule	On equal points, the company with higher value ranks higher.
 toast.saveBroken	The save is damaged — please start a new game.
+# ── v1.2: port pass-through, AI difficulty, vibration, statistics ──
+opt.passPorts	Pass through ports (stop if you like)
+setup.aiLevel	AI difficulty
+setup.aiEasy	Easy
+setup.aiNormal	Normal
+turn.rollHint.pass	The ship moves exactly the rolled number of nodes; in a port you may stop or sail on.
+menu.vibrate	Vibration
+menu.stats	Statistics
+stats.line1	Games played: {0} · wins: {1}
+stats.line2	Best company value: {0} · total deliveries: {1}
+hud.newsTitle	News · {0}

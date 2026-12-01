@@ -501,4 +501,15 @@ over.details2	收入{0} · 支出{1} · 最佳航程{2}
 over.undelivered	未交付货物价值{0}——不计入
 over.recordRule	积分相同时，公司价值较高者排名靠前。
 toast.saveBroken	存档已损坏——请开始新对局。
+# ── v1.2：港口通过、AI难度、振动、统计 ──
+opt.passPorts	可驶过港口（停靠自选）
+setup.aiLevel	AI难度
+setup.aiEasy	简单
+setup.aiNormal	普通
+turn.rollHint.pass	船恰好前进骰子点数的格数；在港口可以停靠，也可以继续航行。
+menu.vibrate	振动
+menu.stats	统计
+stats.line1	已玩对局：{0} · 胜利：{1}
+stats.line2	最高公司价值：{0} · 累计交付：{1}
+hud.newsTitle	新闻 · {0}
 money.wan	{0}万美元

@@ -501,3 +501,14 @@ over.details2	Umsatz {0} · Kosten {1} · beste Fahrt {2}
 over.undelivered	Nicht gelieferte Fracht im Wert von {0} – nicht gewertet
 over.recordRule	Bei Punktgleichstand liegt die Firma mit dem höheren Wert vorn.
 toast.saveBroken	Der Spielstand ist beschädigt – bitte starte eine neue Partie.
+# ── v1.2: Hafendurchfahrt, KI-Schwierigkeit, Vibration, Statistik ──
+opt.passPorts	Durch Häfen fahren (Halt nach Wahl)
+setup.aiLevel	KI-Schwierigkeit
+setup.aiEasy	Leicht
+setup.aiNormal	Normal
+turn.rollHint.pass	Das Schiff fährt genau die gewürfelte Zahl an Knoten; im Hafen kannst du anhalten oder weiterfahren.
+menu.vibrate	Vibration
+menu.stats	Statistik
+stats.line1	Gespielte Partien: {0} · Siege: {1}
+stats.line2	Bester Firmenwert: {0} · Lieferungen gesamt: {1}
+hud.newsTitle	Nachrichten · {0}

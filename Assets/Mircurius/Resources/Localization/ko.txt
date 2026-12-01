@@ -501,4 +501,15 @@ over.details2	매출 {0} · 비용 {1} · 최고 항해 {2}
 over.undelivered	미배송 화물 {0} — 집계 제외
 over.recordRule	점수가 같으면 회사 가치가 높은 회사가 더 높은 순위예요.
 toast.saveBroken	저장 데이터가 손상됐어요 — 새 게임을 시작하세요.
+# ── v1.2: 항구 통과, AI 난이도, 진동, 통계 ──
+opt.passPorts	항구 통과 (정박은 선택)
+setup.aiLevel	AI 난이도
+setup.aiEasy	쉬움
+setup.aiNormal	보통
+turn.rollHint.pass	선박은 나온 눈만큼 정확히 이동해요. 항구에서 멈출 수도, 그대로 지나갈 수도 있어요.
+menu.vibrate	진동
+menu.stats	통계
+stats.line1	플레이한 게임: {0} · 승리: {1}
+stats.line2	최고 회사 가치: {0} · 총 배송: {1}
+hud.newsTitle	뉴스 · {0}
 money.wan	{0}만 달러

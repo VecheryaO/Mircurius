@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mircurius.Core;
@@ -14,7 +14,9 @@ namespace Mircurius.UI
     public sealed class MenuModel
     {
         public Action OnResume, OnRules, OnNewGame, OnQuit;
-        public bool Sound, AutoEnd;
+        public bool Sound, AutoEnd, Vibrate;
+        public string Stats;
+        public Action<bool> OnVibrate;
         public int AiSpeed = 1;
         public Action<bool> OnSound, OnAutoEnd;
         public Action<int> OnAiSpeed;
@@ -46,6 +48,37 @@ namespace Mircurius.UI
         readonly Dictionary<int, Label> _portLabels = new Dictionary<int, Label>();
         readonly Dictionary<Contract, VisualElement> _cards = new Dictionary<Contract, VisualElement>();
         Contract _preview;
+        Label _dice;
+
+        /// <summary>Анимация броска: грань кубика во время «качения».</summary>
+        public void SetDiceFace(int face, bool rolling)
+        {
+            if (_dice == null) return;
+            _dice.text = face.ToString(Loc.Culture);
+            _dice.EnableInClassList("dice-rolling", rolling);
+        }
+
+        /// <summary>Всплывающая надпись над точкой карты («+655 тыс $»): поднимается и гаснет.</summary>
+        public void FloatText(Vector2 world, Camera cam, string text, Color color, float seconds = 1.8f)
+        {
+            if (_root?.panel == null) return;
+            var lab = L(text, "float-text");
+            lab.pickingMode = PickingMode.Ignore;
+            lab.style.color = color;
+            _overlay.Add(lab);
+            long t0 = -1;
+            lab.schedule.Execute(ts =>
+            {
+                // Время берём у планировщика UI: Time.unscaledTime в момент вызова может быть устаревшим.
+                if (t0 < 0) t0 = ts.now;
+                float k = (ts.now - t0) / (seconds * 1000f);
+                var p = RuntimePanelUtils.CameraTransformWorldToPanel(_root.panel, MapView.NearCam(world), cam);
+                lab.style.left = p.x;
+                lab.style.top = p.y - 30 - 50 * k;
+                lab.style.opacity = Mathf.Clamp01(1.6f - 1.6f * k);
+                if (k >= 1f) lab.RemoveFromHierarchy();
+            }).Every(16).Until(() => lab.parent == null);
+        }
         Game _game;
         float _toastUntil, _tipUntil;
 
@@ -322,10 +355,21 @@ namespace Mircurius.UI
             var auto = new Toggle(T("menu.autoEnd")) { value = m.AutoEnd };
             auto.RegisterValueChangedCallback(e => m.OnAutoEnd?.Invoke(e.newValue));
             scroll.Add(auto);
+            if (Touch)
+            {
+                var vib = new Toggle(T("menu.vibrate")) { value = m.Vibrate };
+                vib.RegisterValueChangedCallback(e => m.OnVibrate?.Invoke(e.newValue));
+                scroll.Add(vib);
+            }
             var speeds = new List<string> { "×1", "×2", "×4" };
             var speed = new DropdownField(T("menu.aiSpeed"), speeds, m.AiSpeed >= 4 ? 2 : m.AiSpeed >= 2 ? 1 : 0);
             speed.RegisterValueChangedCallback(e => m.OnAiSpeed?.Invoke(speed.index == 2 ? 4 : speed.index == 1 ? 2 : 1));
             scroll.Add(speed);
+            if (m.Stats != null)
+            {
+                scroll.Add(L(T("menu.stats"), "h2"));
+                scroll.Add(L(m.Stats, "muted"));
+            }
             if (m.OnQuit != null) scroll.Add(B(T("menu.quit"), () => { back.RemoveFromHierarchy(); m.OnQuit(); }, "gap-top"));
             if (!m.InGame) scroll.Add(B(T("btn.close"), Close, "gap-top"));
             back = AddModal(box, Close);
@@ -369,22 +413,24 @@ namespace Mircurius.UI
         {
             public readonly List<(string name, bool ai, int cls)> Rows = new List<(string, bool, int)>();
             public int Mode, Rounds = 26;
-            public bool Events = true, Deadlines = true, Broker = true, Fees = true, Spec;
+            public bool Events = true, Deadlines = true, Broker = true, Fees = true, Spec, PassPorts;
+            public int AiLevel = 1;
 
-            const string Key = "mircurius.setup";
+            const string Key = "mircurius.setup2";
 
             public static SetupDraft Load()
             {
                 var d = new SetupDraft();
                 var s = PlayerPrefs.GetString(Key, "");
                 var parts = s.Split('|');
-                if (parts.Length >= 8)
+                if (parts.Length >= 10)
                 {
                     try
                     {
                         d.Mode = int.Parse(parts[0]); d.Rounds = Mathf.Clamp(int.Parse(parts[1]), 16, 52);
                         d.Events = parts[2] == "1"; d.Deadlines = parts[3] == "1"; d.Broker = parts[4] == "1"; d.Fees = parts[5] == "1"; d.Spec = parts[6] == "1";
-                        for (int i = 7; i < parts.Length && d.Rows.Count < 6; i++)
+                        d.PassPorts = parts[7] == "1"; d.AiLevel = Mathf.Clamp(int.Parse(parts[8]), 0, 1);
+                        for (int i = 9; i < parts.Length && d.Rows.Count < 6; i++)
                         {
                             var r = parts[i].Split(';');
                             if (r.Length == 3) d.Rows.Add((r[0].Length == 0 ? null : r[0], r[1] == "1", int.Parse(r[2])));
@@ -399,7 +445,7 @@ namespace Mircurius.UI
             public void Save()
             {
                 static string Clean(string n) => n == null ? "" : n.Replace("|", " ").Replace(";", " ");
-                var s = $"{Mode}|{Rounds}|{(Events ? 1 : 0)}|{(Deadlines ? 1 : 0)}|{(Broker ? 1 : 0)}|{(Fees ? 1 : 0)}|{(Spec ? 1 : 0)}";
+                var s = $"{Mode}|{Rounds}|{(Events ? 1 : 0)}|{(Deadlines ? 1 : 0)}|{(Broker ? 1 : 0)}|{(Fees ? 1 : 0)}|{(Spec ? 1 : 0)}|{(PassPorts ? 1 : 0)}|{AiLevel}";
                 foreach (var r in Rows) s += $"|{Clean(r.name)};{(r.ai ? 1 : 0)};{r.cls}";
                 PlayerPrefs.SetString(Key, s);
                 PlayerPrefs.Save();
@@ -435,7 +481,6 @@ namespace Mircurius.UI
             int langIndex = Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current);
             var lang = new DropdownField(langNames, Mathf.Max(0, langIndex));
             lang.AddToClassList("lang-picker");
-            topRow.Add(L("🌐", "lang-icon"));
             topRow.Add(lang);
             scroll.Add(topRow);
 
@@ -501,13 +546,16 @@ namespace Mircurius.UI
             var tBroker = new Toggle(T("opt.broker")) { value = draft.Broker };
             var tFees = new Toggle(T("opt.fees")) { value = draft.Fees };
             var tSpec = new Toggle(T("opt.spec")) { value = draft.Spec };
+            var tPass = new Toggle(T("opt.passPorts")) { value = draft.PassPorts };
             tSpec.RegisterValueChangedCallback(e =>
             {
                 spec = e.newValue;
                 foreach (var r in rows) r.cls.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
             });
-            opts.Add(tEvents); opts.Add(tDead); opts.Add(tBroker); opts.Add(tFees); opts.Add(tSpec);
+            opts.Add(tEvents); opts.Add(tDead); opts.Add(tBroker); opts.Add(tFees); opts.Add(tSpec); opts.Add(tPass);
             scroll.Add(opts);
+            var aiLevel = new DropdownField(T("setup.aiLevel"), new List<string> { T("setup.aiEasy"), T("setup.aiNormal") }, Mathf.Clamp(draft.AiLevel, 0, 1));
+            scroll.Add(aiLevel);
             scroll.Add(L(T(Touch ? "setup.hint.touch" : "setup.hint.desktop"), "hint"));
 
             void Capture()
@@ -522,6 +570,7 @@ namespace Mircurius.UI
                 }
                 draft.Mode = mode.index; draft.Rounds = rounds.value;
                 draft.Events = tEvents.value; draft.Deadlines = tDead.value; draft.Broker = tBroker.value; draft.Fees = tFees.value; draft.Spec = tSpec.value;
+                draft.PassPorts = tPass.value; draft.AiLevel = Mathf.Max(0, aiLevel.index);
             }
 
             lang.RegisterValueChangedCallback(e =>
@@ -542,7 +591,7 @@ namespace Mircurius.UI
                     Mode = mode.index == 1 ? VictoryMode.Record : VictoryMode.Capital,
                     Rounds = rounds.value,
                     Events = tEvents.value, Deadlines = tDead.value, Broker = tBroker.value, Fees = tFees.value,
-                    Specialization = tSpec.value,
+                    Specialization = tSpec.value, PassPorts = tPass.value, AiLevel = Mathf.Max(0, aiLevel.index),
                     Seed = Environment.TickCount
                 };
                 foreach (var r in rows)
@@ -636,6 +685,13 @@ namespace Mircurius.UI
             var l = new Label($"<color=#5F7785>{F("hud.roundShort", e.Round)}</color>  <color={color}>{e.Text}</color>");
             l.enableRichText = true;
             l.AddToClassList("log-line");
+            if (e.Kind == LogKind.News)
+            {
+                // Новости можно перечитать: нажатие открывает окно с текстом.
+                l.AddToClassList("log-news");
+                var entry = e;
+                l.RegisterCallback<ClickEvent>(_ => ShowMessage(F("hud.newsTitle", F("hud.roundShort", entry.Round)), entry.Text.ToString(), false, T("btn.ok"), null));
+            }
             _log.Add(l);
             while (_log.childCount > 120) _log.RemoveAt(0);
             _log.schedule.Execute(() => _log.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(30);
@@ -887,7 +943,8 @@ namespace Mircurius.UI
                 return;
             }
             var diceRow = Row("dice-row");
-            diceRow.Add(L(roll > 0 ? roll.ToString(Loc.Culture) : "?", "dice"));
+            _dice = L(roll > 0 ? roll.ToString(Loc.Culture) : "?", "dice");
+            diceRow.Add(_dice);
             var col = new VisualElement();
             col.AddToClassList("dice-col");
             if (phase == TurnPhase.PreRoll)
@@ -895,7 +952,7 @@ namespace Mircurius.UI
                 var b = B(T("turn.roll"), () => OnRoll?.Invoke(), "btn-primary");
                 if (Coach) b.AddToClassList("pulse");
                 col.Add(b);
-                col.Add(L(T("turn.rollHint"), "hint"));
+                col.Add(L(T(g.Settings.PassPorts ? "turn.rollHint.pass" : "turn.rollHint"), "hint"));
             }
             else if (phase == TurnPhase.Choose)
             {

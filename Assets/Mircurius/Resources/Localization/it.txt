@@ -501,3 +501,14 @@ over.details2	Ricavi {0} · costi {1} · viaggio migliore {2}
 over.undelivered	Carico non consegnato del valore di {0}: non conteggiato
 over.recordRule	A parità di punti, si classifica prima la compagnia di maggior valore.
 toast.saveBroken	Il salvataggio è danneggiato: inizia una nuova partita.
+# ── v1.2: transito nei porti, difficoltà dell'IA, vibrazione, statistiche ──
+opt.passPorts	Transito nei porti (sosta facoltativa)
+setup.aiLevel	Difficoltà dell'IA
+setup.aiEasy	Facile
+setup.aiNormal	Normale
+turn.rollHint.pass	La nave avanza esattamente del numero uscito; in porto puoi fermarti o proseguire.
+menu.vibrate	Vibrazione
+menu.stats	Statistiche
+stats.line1	Partite giocate: {0} · vittorie: {1}
+stats.line2	Miglior valore della compagnia: {0} · consegne totali: {1}
+hud.newsTitle	Notizie · {0}

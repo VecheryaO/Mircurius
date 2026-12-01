@@ -501,3 +501,14 @@ over.details2	Receita {0} · custos {1} · melhor viagem {2}
 over.undelivered	Carga não entregue no valor de {0} — não contabilizada
 over.recordRule	Com pontos iguais, fica à frente a empresa de maior valor.
 toast.saveBroken	O jogo salvo está corrompido — comece uma nova partida.
+# ── v1.2: passagem pelos portos, dificuldade da IA, vibração, estatísticas ──
+opt.passPorts	Passar pelos portos (parar é opcional)
+setup.aiLevel	Dificuldade da IA
+setup.aiEasy	Fácil
+setup.aiNormal	Normal
+turn.rollHint.pass	O navio anda exatamente o número de casas tirado; num porto, você pode parar ou seguir viagem.
+menu.vibrate	Vibração
+menu.stats	Estatísticas
+stats.line1	Partidas jogadas: {0} · vitórias: {1}
+stats.line2	Maior valor da empresa: {0} · total de entregas: {1}
+hud.newsTitle	Notícias · {0}

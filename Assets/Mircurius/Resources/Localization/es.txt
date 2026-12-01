@@ -501,3 +501,14 @@ over.details2	Ingresos {0} · gastos {1} · mejor viaje {2}
 over.undelivered	Carga sin entregar por valor de {0}: no cuenta
 over.recordRule	A igualdad de puntos, queda por delante la compañía de mayor valor.
 toast.saveBroken	La partida guardada está dañada: empieza una nueva partida.
+# ── v1.2: paso por puertos, dificultad de la IA, vibración, estadísticas ──
+opt.passPorts	Paso por puertos (parada opcional)
+setup.aiLevel	Dificultad de la IA
+setup.aiEasy	Fácil
+setup.aiNormal	Normal
+turn.rollHint.pass	El buque avanza exactamente las casillas que salgan; en un puerto puedes detenerte o seguir.
+menu.vibrate	Vibración
+menu.stats	Estadísticas
+stats.line1	Partidas jugadas: {0} · victorias: {1}
+stats.line2	Mejor valor de la compañía: {0} · entregas en total: {1}
+hud.newsTitle	Noticias · {0}

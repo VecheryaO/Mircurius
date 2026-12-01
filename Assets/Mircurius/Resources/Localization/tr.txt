@@ -501,3 +501,14 @@ over.details2	Gelir {0} · gider {1} · en iyi sefer {2}
 over.undelivered	Teslim edilmeyen {0} değerinde yük — sayılmadı
 over.recordRule	Puanlar eşitse değeri daha yüksek olan şirket üstte yer alır.
 toast.saveBroken	Kayıt bozuk — lütfen yeni bir oyun başlat.
+# ── v1.2: limanlardan geçiş, YZ zorluğu, titreşim, istatistikler ──
+opt.passPorts	Limanlardan geçiş (durmak isteğe bağlı)
+setup.aiLevel	YZ zorluğu
+setup.aiEasy	Kolay
+setup.aiNormal	Normal
+turn.rollHint.pass	Gemi, zarda çıkan sayı kadar düğüm ilerler; limanda durabilir ya da yola devam edebilirsin.
+menu.vibrate	Titreşim
+menu.stats	İstatistikler
+stats.line1	Oynanan oyun: {0} · galibiyet: {1}
+stats.line2	En yüksek şirket değeri: {0} · toplam teslimat: {1}
+hud.newsTitle	Haberler · {0}

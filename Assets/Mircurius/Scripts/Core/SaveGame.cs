@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -12,7 +12,7 @@ namespace Mircurius.Core
     public sealed partial class Game
     {
         const string SaveMagic = "MIRCURIUS-SAVE";
-        const int SaveVersion = 1;
+        const int SaveVersion = 2;
         const int SavedLogEntries = 150;
 
         public string Serialize()
@@ -23,7 +23,7 @@ namespace Mircurius.Core
             var s = Settings;
             w.I(s.Players.Count);
             foreach (var p in s.Players) { w.S(p.Name); w.B(p.IsAI); w.I((int)p.StartClass); }
-            w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed);
+            w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed); w.B(s.PassPorts); w.I(s.AiLevel);
 
             w.U(Rng.State);
             w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll);
@@ -62,13 +62,16 @@ namespace Mircurius.Core
             try
             {
                 var r = new SaveReader(text);
-                if (r.S() != SaveMagic || r.I() != SaveVersion) return null;
+                if (r.S() != SaveMagic) return null;
+                int version = r.I();
+                if (version < 1 || version > SaveVersion) return null;
 
                 var s = new GameSettings();
                 int players = r.I();
                 for (int i = 0; i < players; i++) s.Players.Add(new PlayerSetup { Name = r.S(), IsAI = r.B(), StartClass = (ShipClass)r.I() });
                 s.Mode = (VictoryMode)r.I(); s.Rounds = r.I(); s.Events = r.B(); s.Specialization = r.B(); s.Deadlines = r.B();
                 s.Broker = r.B(); s.Fees = r.B(); s.Seed = r.I();
+                if (version >= 2) { s.PassPorts = r.B(); s.AiLevel = r.I(); }
 
                 var g = new Game(s, false);
                 g.Rng.State = r.U();

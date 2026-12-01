@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -217,7 +217,7 @@ namespace Mircurius.Core
             if (path == null) { est.TooLate = true; return est; }
             est.Path = path;
             est.Distance = path.Path.Count - 1;
-            est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / AvgNodesPerTurn));
+            est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / (Settings.PassPorts ? 3.5f : AvgNodesPerTurn)));
             long cost = est.Distance * (long)Rules.FuelPerStep;
             foreach (int ei in path.PathEdges)
             {
@@ -391,8 +391,8 @@ namespace Mircurius.Core
         /// </summary>
         public List<MapGraph.Move> Destinations(Ship ship, int steps)
         {
-            var moves = Map.Destinations(ship.Node, steps, EdgeBlocked);
-            if (moves.Count == 0) moves = Map.Destinations(ship.Node, steps, null);
+            var moves = Map.Destinations(ship.Node, steps, EdgeBlocked, Settings.PassPorts);
+            if (moves.Count == 0) moves = Map.Destinations(ship.Node, steps, null, Settings.PassPorts);
             return moves;
         }
 

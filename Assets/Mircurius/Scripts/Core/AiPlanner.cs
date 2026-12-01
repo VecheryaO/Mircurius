@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,7 +14,8 @@ namespace Mircurius.Core
             if (port < 0 || g.PortClosed(port)) return;
             var comp = g.Companies[ship.Owner];
 
-            if (comp.Money > Rules.ShipPrice + 800_000 && g.CanBuyShip(comp, out _) && g.Round < g.Settings.Rounds - 6)
+            bool easy = g.Settings.AiLevel == 0;
+            if (!easy && comp.Money > Rules.ShipPrice + 800_000 && g.CanBuyShip(comp, out _) && g.Round < g.Settings.Rounds - 6)
                 g.BuyShip(comp, BestClassFor(g, port));
 
             for (int guard = 0; guard < 3 && ship.FreeHolds > 0; guard++)
@@ -25,6 +26,7 @@ namespace Mircurius.Core
                     int cost = g.TakeCost(ship, c, out _);
                     if (cost < 0) continue;
                     float s = Score(g, ship, c) - cost;
+                    if (easy) s *= 0.5f + (float)g.Rng.NextDouble();   // лёгкий ИИ выбирает «на глаз»
                     if (s > bestScore) { bestScore = s; best = c; }
                 }
                 if (best == null) break;
@@ -91,7 +93,7 @@ namespace Mircurius.Core
                 else if (n.Port >= 0 && ship.Holds.Any(h => h != null && h.To == n.Port)) s -= 50;
                 if (n.Kind == NodeKind.Event) s += 0.2f;             // чуть избегаем событий
                 if (m.PathEdges.Any(e => g.Map.Edges[e].Tag == "panama" || g.Map.Edges[e].Tag == "suez")) s += 0.3f;
-                s += (float)g.Rng.NextDouble() * 0.1f;
+                s += (float)g.Rng.NextDouble() * (g.Settings.AiLevel == 0 ? 2.5f : 0.1f);
                 if (s < bestScore) { bestScore = s; best = m; }
             }
             return best;

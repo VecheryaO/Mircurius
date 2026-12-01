@@ -305,3 +305,13 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 /* Длинные подписи кнопок (например «Плыть: …») переносятся, а не обрезаются */
 .btn { white-space: normal; }
 .dice-col .btn-primary { font-size: 15px; }
+/* ── v1.2: кубик в броске, всплывающие суммы, новости в журнале ── */
+.dice-rolling { rotate: 8deg; scale: 1.08 1.08; border-color: #FFE7C2; }
+.dice { transition-duration: 0.06s; transition-property: rotate, scale; }
+.float-text {
+    position: absolute; translate: -50% 0; font-size: 22px; -unity-font-style: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.95);
+}
+.mobile .float-text { font-size: 24px; }
+.log-news { cursor: link; }
+.log-news:hover { background-color: rgba(255, 181, 71, 0.08); }

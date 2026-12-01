@@ -501,3 +501,14 @@ over.details2	Recettes {0} · dépenses {1} · meilleur trajet {2}
 over.undelivered	Cargaison non livrée d'une valeur de {0} — non comptée
 over.recordRule	À points égaux, la compagnie la plus valorisée se classe devant.
 toast.saveBroken	La sauvegarde est endommagée — veuillez lancer une nouvelle partie.
+# ── v1.2 : passage par les ports, difficulté de l'IA, vibration, statistiques ──
+opt.passPorts	Traverser les ports (arrêt au choix)
+setup.aiLevel	Difficulté de l'IA
+setup.aiEasy	Facile
+setup.aiNormal	Normal
+turn.rollHint.pass	Le navire avance d'autant de cases que le dé indique ; au port, vous pouvez vous arrêter ou continuer.
+menu.vibrate	Vibration
+menu.stats	Statistiques
+stats.line1	Parties jouées : {0} · victoires : {1}
+stats.line2	Meilleure valeur de compagnie : {0} · livraisons au total : {1}
+hud.newsTitle	Actualités · {0}

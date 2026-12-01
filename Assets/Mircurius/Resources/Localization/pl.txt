@@ -501,3 +501,14 @@ over.details2	Przychody {0} · koszty {1} · najlepszy rejs {2}
 over.undelivered	Niedostarczony ładunek o wartości {0} — nie liczy się
 over.recordRule	Przy równej liczbie punktów wyżej jest firma o większej wartości.
 toast.saveBroken	Zapis jest uszkodzony — rozpocznij nową partię.
+# ── v1.2: przejście przez porty, poziom SI, wibracje, statystyki ──
+opt.passPorts	Przejście przez porty (postój opcjonalny)
+setup.aiLevel	Poziom SI
+setup.aiEasy	Łatwy
+setup.aiNormal	Normalny
+turn.rollHint.pass	Statek płynie dokładnie o tyle węzłów, ile wypadło; w porcie możesz stanąć albo płynąć dalej.
+menu.vibrate	Wibracje
+menu.stats	Statystyki
+stats.line1	Rozegrane partie: {0} · zwycięstwa: {1}
+stats.line2	Najwyższa wartość firmy: {0} · dostawy łącznie: {1}
+hud.newsTitle	Wiadomości · {0}

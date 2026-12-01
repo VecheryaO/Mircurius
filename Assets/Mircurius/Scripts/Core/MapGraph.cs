@@ -185,7 +185,7 @@ namespace Mircurius.Core
         /// Куда может прийти судно ровно за steps шагов (без разворота на месте).
         /// Заход в порт — обязательная остановка. Если ровно steps не выходит (тупик), берутся самые длинные пути.
         /// </summary>
-        public List<Move> Destinations(int start, int steps, Func<MapEdge, bool> blocked)
+        public List<Move> Destinations(int start, int steps, Func<MapEdge, bool> blocked, bool passPorts = false)
         {
             var best = new Dictionary<int, Move>();
             var path = new List<int> { start };
@@ -195,12 +195,14 @@ namespace Mircurius.Core
 
             void Dfs(int node, int prevEdge, int depth)
             {
-                bool terminal = depth == steps || (depth > 0 && Nodes[node].Port >= 0);
-                if (terminal)
+                bool atPort = depth > 0 && Nodes[node].Port >= 0;
+                bool terminal = depth == steps || (atPort && !passPorts);
+                // Модуль «проход портов»: в порту можно остановиться (вариант хода) или идти дальше.
+                if (terminal || atPort)
                 {
                     if (!best.ContainsKey(node))
                         best[node] = new Move { End = node, Path = new List<int>(path), PathEdges = new List<int>(pathEdges) };
-                    return;
+                    if (terminal) return;
                 }
                 bool moved = false;
                 foreach (int ei in Nodes[node].Edges)

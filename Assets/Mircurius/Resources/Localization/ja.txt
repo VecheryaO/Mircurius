@@ -501,4 +501,15 @@ over.details2	売上{0} · 費用{1} · 最高の航海{2}
 over.undelivered	未配達の貨物（{0}相当）——計上されません
 over.recordRule	同点の場合は、企業価値が高い会社が上位になります。
 toast.saveBroken	セーブデータが破損しています。新しいゲームを始めてください。
+# ── v1.2：港の通過、AIの難易度、振動、統計 ──
+opt.passPorts	港の通過（停泊は任意）
+setup.aiLevel	AIの難易度
+setup.aiEasy	かんたん
+setup.aiNormal	ふつう
+turn.rollHint.pass	船は出た目の数だけちょうど進みます。港では止まることも、そのまま進むこともできます。
+menu.vibrate	振動
+menu.stats	統計
+stats.line1	プレイ回数：{0} · 勝利数：{1}
+stats.line2	最高企業価値：{0} · 配達総数：{1}
+hud.newsTitle	ニュース · {0}
 money.wan	{0}万ドル

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -18,7 +18,11 @@ namespace Mircurius
         [SerializeField] float _secondsPerNode = 0.16f;
 
         const string PrefAiSpeed = "mircurius.aiSpeed", PrefAutoEnd = "mircurius.autoEnd",
-            PrefTutorial = "mircurius.tutorialSeen", PrefCoachDone = "mircurius.coachDone";
+            PrefTutorial = "mircurius.tutorialSeen", PrefCoachDone = "mircurius.coachDone",
+            PrefVibrate = "mircurius.vibrate";
+        // Статистика за всё время (только на этом устройстве).
+        const string StGames = "mircurius.stats.games", StWins = "mircurius.stats.wins",
+            StBest = "mircurius.stats.best", StDeliv = "mircurius.stats.deliveries";
 
         Game _game;
         GameSettings _lastSettings;
@@ -118,6 +122,9 @@ namespace Mircurius
                 InGame = _game != null,
                 Sound = Sfx.Enabled,
                 AutoEnd = AutoEnd,
+                Vibrate = PlayerPrefs.GetInt(PrefVibrate, 1) == 1,
+                OnVibrate = on => { PlayerPrefs.SetInt(PrefVibrate, on ? 1 : 0); PlayerPrefs.Save(); },
+                Stats = StatsText(),
                 AiSpeed = AiSpeed,
                 OnRules = ShowRules,
                 OnSound = on => Sfx.Enabled = on,
@@ -183,6 +190,7 @@ namespace Mircurius
             {
                 Mode = s.Mode, Rounds = s.Rounds, Events = s.Events, Specialization = s.Specialization,
                 Deadlines = s.Deadlines, Broker = s.Broker, Fees = s.Fees, Seed = Environment.TickCount,
+                PassPorts = s.PassPorts, AiLevel = s.AiLevel,
                 Players = s.Players.Select(p => new PlayerSetup { Name = p.Name, IsAI = p.IsAI, StartClass = p.StartClass }).ToList()
             };
             StopGame();
@@ -319,6 +327,7 @@ namespace Mircurius
             }
 
             DeleteSave();
+            RecordStats();
             _phase = TurnPhase.Over;
             _report.Clear();
             foreach (var v in _ships.Values) v.SetSelected(false);
@@ -351,8 +360,9 @@ namespace Mircurius
             while (!_rollRequested) yield return null;
 
             _ui.ClearPreview();
-            _roll = _game.RollDice();
             Sfx.Play(SfxKind.Dice);
+            yield return AnimateDice();
+            _roll = _game.RollDice();
             _moves = _game.Destinations(ship, _roll);
             if (_moves.Count == 0)
             {
@@ -492,8 +502,15 @@ namespace Mircurius
             SettleSlots();
             RefreshAll();
             bool human = HumanWatching();
-            if (rep.Lines.Any(l => l.Key == "rep.delivered")) Sfx.Play(SfxKind.Coins);
+            // Доставка (в том числе с опозданием — тогда строка склеена из частей): «+N $» над портом.
+            var delivered = rep.Lines.Select(l => l.Key == "rep.delivered" ? l : l.Parts?.FirstOrDefault(p => p?.Key == "rep.delivered"))
+                .Where(l => l != null).ToList();
+            foreach (var l in delivered)
+                if (l.Args != null && l.Args.Length > 2 && l.Args[2] is Cash pay)
+                    _ui.FloatText(_map.NodePos(ship.Node), _camera, "+" + pay, Palette.Accent);
+            if (delivered.Count > 0) Sfx.Play(SfxKind.Coins);
             else if (_game.Map.Nodes[ship.Node].Port >= 0 && human) Sfx.Play(SfxKind.Horn, 0.5f);
+            if (rep.EventIsBad && human) Vibrate();
 
             if (rep.Choice != null)
             {
@@ -534,6 +551,49 @@ namespace Mircurius
 
         bool HumanWatching() => !_game.Active.IsAI;
 
+        /// <summary>Кубик «катится» полсекунды: грани мелькают и замедляются.</summary>
+        IEnumerator AnimateDice()
+        {
+            float[] waits = { 0.05f, 0.05f, 0.06f, 0.07f, 0.08f, 0.1f, 0.12f };
+            int last = 0;
+            foreach (var w in waits)
+            {
+                int face; do { face = UnityEngine.Random.Range(1, 7); } while (face == last);
+                last = face;
+                _ui.SetDiceFace(face, true);
+                yield return new WaitForSeconds(w);
+            }
+        }
+
+        void Vibrate()
+        {
+#if UNITY_ANDROID || UNITY_IOS
+            if (Application.isMobilePlatform && PlayerPrefs.GetInt(PrefVibrate, 1) == 1) Handheld.Vibrate();
+#endif
+        }
+
+        /// <summary>Итоги партии в статистику за всё время (учитываются партии, где играл человек).</summary>
+        void RecordStats()
+        {
+            var humans = _game.Companies.Where(c => !c.IsAI).ToList();
+            if (humans.Count == 0) return;
+            PlayerPrefs.SetInt(StGames, PlayerPrefs.GetInt(StGames, 0) + 1);
+            if (!_game.Winner().IsAI) PlayerPrefs.SetInt(StWins, PlayerPrefs.GetInt(StWins, 0) + 1);
+            long best = long.TryParse(PlayerPrefs.GetString(StBest, "0"), out var b) ? b : 0;
+            best = Math.Max(best, humans.Max(c => c.NetWorth));
+            PlayerPrefs.SetString(StBest, best.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            PlayerPrefs.SetInt(StDeliv, PlayerPrefs.GetInt(StDeliv, 0) + humans.Sum(c => c.Delivered + c.DeliveredLate));
+            PlayerPrefs.Save();
+        }
+
+        static string StatsText()
+        {
+            int games = PlayerPrefs.GetInt(StGames, 0);
+            long best = long.TryParse(PlayerPrefs.GetString(StBest, "0"), out var b) ? b : 0;
+            return Loc.F("stats.line1", games, PlayerPrefs.GetInt(StWins, 0)) + "\n" +
+                   Loc.F("stats.line2", Money.Fmt(best), PlayerPrefs.GetInt(StDeliv, 0));
+        }
+
         /// <summary>Разводит фишки, стоящие в одном узле.</summary>
         void SettleSlots()
         {
@@ -560,6 +620,7 @@ namespace Mircurius
             RefreshAll();
             yield return new WaitForSeconds(d);
 
+            if (AiSpeed == 1 && _game.Companies.Any(c => !c.IsAI)) yield return AnimateDice();
             _roll = _game.RollDice();
             var moves = _game.Destinations(ship, _roll);
             RefreshAll();

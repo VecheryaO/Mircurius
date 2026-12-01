@@ -56,6 +56,8 @@ namespace Mircurius.Core
         public bool Deadlines = true;       // сроки доставки и штрафы
         public bool Broker = true;          // без брокера бесплатно берётся только первый контракт
         public bool Fees = true;            // портовые сборы и углеродный сбор ЕС
+        public bool PassPorts = false;      // можно проходить чужие порты насквозь (остановка по желанию)
+        public int AiLevel = 1;             // 0 — лёгкий ИИ, 1 — обычный
         public int Seed = Environment.TickCount;
     }
 
