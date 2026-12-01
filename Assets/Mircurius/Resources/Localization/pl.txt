@@ -1,0 +1,426 @@
+# Mircurius — polski. Format: klucz<TAB>wartość; \n — nowa linia.
+# {0}, {1}… — podstawienia, trzeba je zachować. „” — cudzysłów języka.
+# ── Data i pieniądze ──
+date.fmt	d MMMM yyyy
+money.m	{0} mln $
+money.k	{0} tys. $
+money.u	{0} $
+# ── Ładunki i statki ──
+cargo.Container	Kontenery
+cargo.Oil	Ropa i LNG
+cargo.Bulk	Ładunek masowy
+cargo.RoRo	Auta elektryczne (ro-ro)
+cargo.Reefer	Ładunek chłodzony
+cargo.short.Container	KONT
+cargo.short.Oil	ROPA
+cargo.short.Bulk	MASOWY
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	CHŁOD
+class.Universal	Uniwersalny
+class.Container	Kontenerowiec
+class.Tanker	Tankowiec
+class.Bulker	Masowiec
+class.RoRo	Ro-ro
+ship.0	Bajkał
+ship.1	Gwiazda Polarna
+ship.2	Albatros
+ship.3	Kapitan Grant
+ship.4	Ładoga
+ship.5	Onega
+ship.6	Jenisej
+ship.7	Północny Wiatr
+ship.8	Akwen
+ship.9	Pasat
+ship.10	Monsun
+ship.11	Bryza
+ship.12	Południk
+ship.13	Namiar
+ship.14	Tor Wodny
+ship.15	Locja
+ship.16	Nord
+ship.17	Sud
+ship.18	Hals
+ship.19	Kilwater
+ship.fallback	Statek {0}
+# ── Domyślne nazwy firm ──
+co.0	Linia Północna
+co.1	Atlantic Cargo
+co.2	Ekspres Wschód
+co.3	Meridian Shipping
+co.4	Pasat Line
+co.5	Bałtycki Lloyd
+# ── Błędy i podpowiedzi giełdy ──
+err.notInPort	Statek nie jest w tym porcie
+err.portClosed	Port zamknięty
+err.holdsFull	Ładownie zajęte
+err.wrongClass	{0}: ten ładunek nie pasuje
+err.fleetMax	Flota jest już maksymalna
+err.needMoney	Potrzeba {0}
+err.buyOnlyInPort	Zakup — tylko w porcie
+# ── Dziennik ── {0} firma, {1} statek, {2} ładunek, {3} skąd, {4} dokąd, {5} stawka
+log.start	{0}. Giełda frachtowa otwarta. Powodzenia i stopy wody pod kilem!
+log.take	{0}: „{1}” bierze ładunek ({2}) {3} → {4} za {5}
+log.take.broker	 (broker {0})
+log.buy	{0} kupuje statek „{1}” ({2}) za {3}
+log.reroll	{0}: broker znalazł nowe zlecenia w porcie {1}
+log.shipMsg	{0}: „{1}” — {2}
+log.over	Partia zakończona. Zwycięzca: {0}!
+# ── Raport z tury ──
+rep.skip	„{0}” stoi: pominięta tura
+rep.skipMore	 (jeszcze {0})
+rep.fuel	Paliwo: −{0}
+rep.suez	Kanał Sueski: −{0}
+rep.panama	Kanał Panamski: −{0}
+rep.redsea	Ubezpieczenie Bab al-Mandab: −{0}
+rep.portClosed	Port {0} zamknięty — rozładunek niemożliwy
+rep.portFee	Opłata portowa {0}: −{1}
+rep.ets	Opłata węglowa UE (ETS): −{0}
+rep.delivered	Dostarczono: {0} z portu {1} → +{2}
+rep.late	 (z opóźnieniem)
+rep.event	Zdarzenie: {0}
+rep.noMoves	Nie ma dokąd płynąć (lód lub zamknięty kanał) — statek stoi w miejscu.
+fx.skip	. Pominięte tury: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} do następnego rzutu
+# ── Zdarzenia na morzu ──
+ev.pirates.title	Atak piratów
+ev.pirates.text	Uzbrojone łodzie dogoniły statek. Ubezpieczyciel wynegocjował okup.
+ev.piratesGone.title	Piraci odpuścili
+ev.piratesGone.text	Pusty statek nie interesuje piratów — odpłynęli szukać bogatszego łupu.
+ev.ice.title	Sytuacja lodowa
+ev.ice.text	Statek utknął w lodach. Trzeba było wezwać lodołamacz.
+ev.storm.title	Sztorm
+ev.storm.text	Sztorm o sile 9 stopni. Uszkodzone relingi, potrzebna naprawa.
+ev.sos.title	Sygnał SOS
+ev.sos.text	Odebraliście sygnał alarmowy i uratowaliście załogę kutra rybackiego. Straż przybrzeżna wypłaciła nagrodę.
+ev.engine.title	Awaria silnika głównego
+ev.engine.text	Mechanicy przez dobę naprawiają pompę paliwa.
+ev.current.title	Sprzyjający prąd
+ev.current.text	Nawigator złapał silny sprzyjający prąd.
+ev.cyber.title	Cyberatak na nawigację
+ev.cyber.text	ECDIS i AIS szwankują — płyniemy na papierowych mapach, powoli.
+ev.inspection.title	Kontrola ładunku
+ev.inspection.text	Kuter celny przeprowadził niezapowiedzianą kontrolę kontenerów.
+ev.quiet.title	Spokojna wachta
+ev.quiet.text	Nic się nie wydarzyło. Załoga pije herbatę.
+ev.fog.title	Gęsta mgła
+ev.fog.text	Widoczność zero, kapitan zmniejszył prędkość.
+ev.medevac.title	Ewakuacja medyczna
+ev.medevac.text	Członek załogi ma zapalenie wyrostka, śmigłowiec zabrał go na ląd.
+ev.cargoShift.title	Przesunięcie ładunku
+ev.cargoShift.text	Ładunek źle zabezpieczono — część jest uszkodzona, kara od nadawcy.
+ev.drill.title	Alarm ćwiczebny
+ev.drill.text	Załoga świetnie przećwiczyła alarm.
+ev.eco.title	Ekonomiczny rejs
+ev.eco.text	Nowy system optymalizacji trasy zaoszczędził paliwo.
+ev.forecast.title	Prognoza satelitarna
+ev.forecast.text	Dokładna prognoza pogody pozwoliła skrócić drogę.
+ev.container.title	Zderzenie z kontenerem
+ev.container.text	Statek zahaczył o dryfujący kontener. Przegląd kadłuba w doku.
+ev.spot.title	Fracht spot
+ev.spot.text	Po drodze zabraliśmy pilną przesyłkę pocztową.
+ev.satcom.title	Awaria łączności satelitarnej
+ev.satcom.text	Brak łączności z biurem, czekamy na instrukcje.
+ev.navy.title	Ćwiczenia marynarki wojennej
+ev.navy.text	Akwen zamknięty dla żeglugi na czas ćwiczeń.
+ev.wind.title	Pomyślny wiatr
+ev.wind.text	Wiatr w rufę — dodatkowy węzeł prędkości.
+# ── Wiadomości rynkowe ──
+news.window	Wiadomości · {0}
+news.nsrOpen	Ruszyła letnia żegluga Północną Drogą Morską.
+news.nsrClosed	Północna Droga Morska zamknięta do lata.
+news.panama.title	Susza w Panamie
+news.panama	Susza w Panamie: jezioro Gatun się spłyciło, opłata za kanał ×2,5 przez 4 rundy.
+news.redsea.title	Ryzyko na Morzu Czerwonym
+news.redsea	Ryzyko wojenne przy Bab al-Mandab: ubezpieczenie {0} za przejście, 4 rundy.
+news.suez.title	Suez zablokowany
+news.suez	Kontenerowiec osiadł na mieliźnie w Kanale Sueskim — kanał zamknięty na 2 rundy.
+news.fuelUp.title	Drogie paliwo
+news.fuelUp	Ceny paliwa bunkrowego wzrosły o 60% na 3 rundy.
+news.fuelDown.title	Tanie paliwo
+news.fuelDown	Ceny paliwa spadły o 30% na 3 rundy.
+news.boomContainer.title	Boom stawek kontenerowych
+news.boomContainer	Popyt przedświąteczny: nowe kontrakty kontenerowe i chłodnicze droższe o 40%.
+news.boomOil.title	Rajd na ropie
+news.boomOil	OPEC+ obciął wydobycie: frachty naftowe droższe o 40%.
+news.boomBulk.title	Rekordowe żniwa
+news.boomBulk	Rekordowe zbiory zboża: frachty masowe droższe o 40%.
+news.strike.title	Strajk: {0}
+news.strike	Strajk dokerów w porcie {0}: port nie działa przez 2 rundy.
+news.cyber.title	Cyberatak: {0}
+news.cyber	Cyberatak na system terminala w porcie {0}: port zamknięty na rundę.
+news.calm	Spokojne wieści: rynek frachtowy stabilny.
+# ── Ekran ustawień ──
+setup.subtitle	2026 · fracht morski · strategia turowa
+setup.companies	Firmy
+setup.human	Człowiek
+setup.ai	SI
+setup.add	+ Firma
+setup.remove	− Usuń
+setup.match	Partia
+setup.victory	Zwycięstwo
+setup.modeCapital	Kapitał — kto ma więcej pieniędzy
+setup.modeRecord	Rekord — najwięcej dostaw na czas
+setup.rounds	Rundy (po 2 tygodnie)
+setup.modules	Moduły zasad
+setup.start	Rozpocznij partię
+setup.defaultName	Firma
+setup.hint.desktop	Mysz: przeciąganie i kółko — mapa · WASD — przewijanie · klik w podświetlony węzeł — ruch
+setup.hint.touch	Mapa: przesuwaj palcem, przybliżaj szczypnięciem · dotknij podświetlonego węzła, by wybrać trasę
+opt.events	Zdarzenia i wiadomości
+opt.deadlines	Terminy dostaw
+opt.broker	Broker (dowolne zlecenie — za opłatą)
+opt.fees	Opłaty i podatek węglowy UE
+opt.spec	Specjalizacja statków
+# ── Ekran gry ──
+hud.round	Runda {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Dziennik pokładowy
+hud.aiTag	  · SI
+hud.stats	Dostawy: {0}
+hud.statsLate	 (+{0} spóźn.)
+hud.ships	  ·  Statki: {0}
+chip.nsrOpen	Szlak Płn. otwarty
+chip.nsrClosed	Szlak Płn. zamknięty (lód)
+chip.until	{0} · do R{1}
+chip.goalCapital	Cel: kapitał
+chip.goalRecord	Cel: rekord dostaw
+turn.shipLine	„{0}” · {1}
+turn.shipIndex	 · statek {0}/{1}
+turn.inPort	W porcie: {0}
+turn.atSea	Na morzu: {0}
+turn.holds	Ładownie
+turn.free	Wolna
+turn.distance	do portu {0} węzł. · {1}
+turn.late	spóźnienie {0} tur.
+turn.left	pozostało tur: {0}
+turn.noDeadline	bez terminu
+turn.roll	Rzuć kostką
+turn.rollHint	Statek płynie dokładnie o tyle węzłów, ile wypadło; wejście do portu — postój.
+turn.choose	Wybierz podświetlony węzeł na mapie
+turn.chooseHint.desktop	Najedź — zobaczysz trasę. Tab — kolejne warianty, Enter — płyń, spacja — do statku.
+turn.chooseHint.touch	Dotknij pierścienia, by zobaczyć trasę; dotknij ponownie lub przycisku wyżej — płyń.
+turn.sail	Płyń: {0} ({1} węzł.)
+turn.moving	Statek w drodze…
+turn.next	Dalej
+turn.end	Zakończ turę
+turn.aiRoll	SI rzuca kostką: {0}
+turn.aiPlan	SI planuje rejs…
+turn.report	Raport
+market.title	Giełda frachtowa · {0}
+market.closed	Port zamknięty — załadunek niemożliwy
+market.line	{0} · {1} węzł.
+market.deadline	 · termin {0} tur.
+market.take	Weź
+market.broker	Broker\n{0}
+market.hint	Pierwsze zlecenie w kolejce — za darmo, pozostałe — przez brokera.
+market.reroll	Nowe zlecenia ({0})
+market.buy	Kup statek ({0})
+market.buySecond	Kup drugi statek ({0})
+market.secondShip	Drugi statek: {0}
+btn.ok	Rozumiem
+btn.accept	Przyjęto
+toast.turn	Tura firmy „{0}”
+toast.newShip	Nowy statek „{0}” w służbie
+over.title	Partia zakończona
+over.winner	Zwycięzca: {0}!
+over.capital	Tryb „Kapitał”: wartość firmy (pieniądze + flota)
+over.record	Tryb „Rekord”: dostawy na czas
+over.row	{0}  ·  dostaw: {1}
+over.again	Nowa partia
+over.map	Pokaż mapę
+tip.port	Port
+tip.event	Węzeł zdarzenia — postój tutaj to karta zdarzenia
+tip.strait	Cieśnina / przewężenie
+tip.sea	Morze
+tip.fee	Opłata {0}
+tip.ets	 + ETS
+tip.closed	PORT ZAMKNIĘTY
+tip.moveHere	Ruch tutaj: {0} węzł.
+tip.shipLine	• „{0}” ({1})
+# ── Porty (nazwy miast) ──
+port.SHA	Szanghaj
+port.SIN	Singapur
+port.PUS	Pusan
+port.YOK	Jokohama
+port.HKG	Hongkong
+port.VVO	Władywostok
+port.BOM	Mumbaj
+port.CMB	Kolombo
+port.DXB	Dubaj
+port.JED	Dżudda
+port.PSD	Port Said
+port.PIR	Pireus
+port.IST	Stambuł
+port.NVS	Noworosyjsk
+port.LED	Petersburg
+port.MMK	Murmańsk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	Nowy Jork
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Akweny, cieśniny i punkty orientacyjne (podpowiedzi na mapie) ──
+wp.MAL	Cieśnina Malakka
+wp.MALN	Morze Andamańskie
+wp.SCS	Morze Południowochińskie
+wp.SCS2	Morze Południowochińskie
+wp.TWS	Cieśnina Tajwańska
+wp.GDNG	Wybrzeże Guangdongu
+wp.ECS	Morze Wschodniochińskie
+wp.ECS2	Morze Wschodniochińskie
+wp.KYU	Na południe od Kiusiu
+wp.KOR	Cieśnina Koreańska
+wp.KII	Na południe od Honsiu
+wp.YOKA	Zatoka Sagami
+wp.SOJ	Morze Japońskie
+wp.SOJ2	Morze Japońskie
+wp.LUZ	Cieśnina Luzon
+wp.JPE	Na wschód od Japonii
+wp.WPAC	Morze Filipińskie
+wp.KARI	Cieśnina Karimata
+wp.JAVA	Morze Jawajskie
+wp.LOMB	Cieśnina Lombok
+wp.TIMR	Morze Timor
+wp.ARAF	Morze Arafura
+wp.TORR	Cieśnina Torresa
+wp.CORL	Morze Koralowe
+wp.CORL2	Morze Koralowe
+wp.SYDN	Podejście do Sydney
+wp.SUND	Cieśnina Sundajska
+wp.BENG	Zatoka Bengalska
+wp.LKA	Na południe od Sri Lanki
+wp.COM	Przylądek Komoryn
+wp.ARB2	Morze Arabskie
+wp.ARB	Morze Arabskie
+wp.OMAN	Zatoka Omańska
+wp.HRM	Cieśnina Ormuz
+wp.PGLF	Zatoka Perska
+wp.ADEN	Zatoka Adeńska
+wp.BAB	Bab al-Mandab
+wp.RED1	Morze Czerwone
+wp.RED2	Morze Czerwone
+wp.RED3	Morze Czerwone
+wp.GSUZ	Zatoka Sueska
+wp.SUEZ	Suez
+wp.HORN	Róg Afryki
+wp.SOMA	Basen Somalijski
+wp.MOZ1	Kanał Mozambicki
+wp.MOZ2	Kanał Mozambicki
+wp.NATL	Wybrzeże Natalu
+wp.SIO1	Południowy Ocean Indyjski
+wp.SIO2	Południowy Ocean Indyjski
+wp.SIO3	Wielka Zatoka Australijska
+wp.WAUS	Na zachód od Australii
+wp.SUM	Na południe od Sumatry
+wp.GAB	Wielka Zatoka Australijska
+wp.TAS	Na południe od Tasmanii
+wp.TASS	Morze Tasmana
+wp.AGUL	Przylądek Igielny
+wp.CAPE	Przylądek Dobrej Nadziei
+wp.NAMB	Wybrzeże Namibii
+wp.ANGL	Basen Angolski
+wp.GUIN	Zatoka Gwinejska
+wp.WAFR	Afryka Zachodnia
+wp.CVRD	Wyspy Zielonego Przylądka
+wp.CANR	Wyspy Kanaryjskie
+wp.MORC	Wybrzeże Maroka
+wp.GIBW	Gibraltar
+wp.ALBO	Morze Alborańskie
+wp.MEDW	Zachodnie Morze Śródziemne
+wp.SARD	Na południe od Sardynii
+wp.SICL	Cieśnina Sycylijska
+wp.MEDC	Morze Jońskie
+wp.CRET	Na południe od Peloponezu
+wp.SARO	Zatoka Sarońska
+wp.AEGS	Morze Egejskie
+wp.AEGN	Morze Egejskie
+wp.DARD	Dardanele
+wp.MARM	Morze Marmara
+wp.BOSP	Bosfor
+wp.BLK1	Morze Czarne
+wp.BLK2	Morze Czarne
+wp.MEDE	Morze Lewantyńskie
+wp.CSV	Przylądek św. Wincentego
+wp.PORT	Wybrzeże Portugalii
+wp.FIN	Przylądek Finisterre
+wp.BISC	Zatoka Biskajska
+wp.USHT	Ouessant
+wp.CHAN	Kanał La Manche
+wp.DOVR	Cieśnina Kaletańska
+wp.NSEA	Morze Północne
+wp.GBGT	Zatoka Helgolandzka
+wp.NSEN	Morze Północne
+wp.SKAG	Skagerrak
+wp.SKGN	Przylądek Skagen
+wp.KATT	Kattegat
+wp.ORES	Cieśniny Duńskie
+wp.BAL1	Morze Bałtyckie
+wp.BAL2	Morze Bałtyckie
+wp.GOF	Zatoka Fińska
+wp.GOF2	Zatoka Fińska
+wp.NORW	Morze Norweskie
+wp.NORW2	Morze Norweskie
+wp.LOFO	Północna Norwegia
+wp.NCAP	Nordkapp
+wp.KOLA	Zatoka Kolska
+wp.ATL1	Północny Atlantyk
+wp.ATL2	Północny Atlantyk
+wp.ATL3	Ławica Nowofundlandzka
+wp.NYA	Podejście do Nowego Jorku
+wp.AZOR	Azory
+wp.BERM	Trójkąt Bermudzki
+wp.SARG	Morze Sargassowe
+wp.MONA	Cieśnina Mona
+wp.CARB	Morze Karaibskie
+wp.ANTL	Małe Antyle
+wp.GUYA	Wybrzeże Gujany
+wp.SROQ	Przylądek São Roque
+wp.BAHI	Wybrzeże Bahii
+wp.ABRO	Ławica Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Środkowy Atlantyk
+wp.PLAT	La Plata
+wp.PATG	Patagonia
+wp.HORC	Przylądek Horn
+wp.CHL1	Wybrzeże Chile
+wp.CHL2	Wybrzeże Chile
+wp.PERU	Wybrzeże Peru
+wp.ECUA	Wybrzeże Ekwadoru
+wp.BALA	Zatoka Panamska
+wp.BALB	Balboa
+wp.CRIC	Wybrzeże Kostaryki
+wp.EPAC	Wybrzeże Gwatemali
+wp.MEXP	Wybrzeże Meksyku
+wp.BAJA	Kalifornia Dolna
+wp.LAXA	Podejście do Los Angeles
+wp.CALN	Wybrzeże Kalifornii
+wp.YVRA	Cieśnina Juan de Fuca
+wp.NPC4	Północny Pacyfik
+wp.NPC3	Północny Pacyfik
+wp.NPC2	Północny Pacyfik
+wp.NPC1	Północny Pacyfik
+wp.HAW	Hawaje
+wp.CPAC	Środkowy Pacyfik
+wp.EQP	Pacyfik Równikowy
+wp.SPAC	Południowy Pacyfik
+wp.SPAC2	Południowy Pacyfik
+wp.WPC2	Zachodni Pacyfik
+wp.BRNT	Morze Barentsa
+wp.KGAT	Karska Brama
+wp.KARA	Morze Karskie
+wp.VILK	Cieśnina Wilkickiego
+wp.LAPT	Morze Łaptiewów
+wp.SANN	Cieśnina Sannikowa
+wp.ESIB	Morze Wschodniosyberyjskie
+wp.CHUK	Morze Czukockie
+wp.CHK2	Morze Czukockie
+wp.BERG	Cieśnina Beringa
+wp.BERS	Morze Beringa

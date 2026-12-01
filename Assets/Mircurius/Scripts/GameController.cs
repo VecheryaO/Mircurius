@@ -26,14 +26,22 @@ namespace Mircurius
         TurnPhase _phase;
         int _roll;
         List<MapGraph.Move> _moves;
-        MapGraph.Move _hover;
-        readonly List<string> _report = new List<string>();
+        MapGraph.Move _hover, _selected;
+        readonly List<LocText> _report = new List<LocText>();
         Coroutine _loop;
-        bool _endRequested;
+        bool _endRequested, _confirmRequested, _rollRequested;
+        int _keyChoice = -1, _forcedChoice = -1;
+
+        // PlayerPrefs "mircurius.touchUi" = 1 включает мобильный интерфейс на ПК (для проверки раскладки).
+        static bool IsTouchDevice => Application.isMobilePlatform || PlayerPrefs.GetInt("mircurius.touchUi", 0) == 1
+            || (Touchscreen.current != null && Mouse.current == null);
 
         void Awake()
         {
             Application.targetFrameRate = 60;
+            Screen.sleepTimeout = SleepTimeout.SystemSetting;
+            LocBootstrap.Init();
+
             _camera = Camera.main;
             _cam = _camera.GetComponent<MapCamera>() ?? _camera.gameObject.AddComponent<MapCamera>();
 
@@ -42,17 +50,23 @@ namespace Mircurius
 
             var uiGo = new GameObject("UI");
             _ui = uiGo.AddComponent<GameUI>();
-            _ui.Init();
-            _cam.PointerOverUI = () => Mouse.current != null && (_ui.IsPointerOverUI(Mouse.current.position.ReadValue()) || _ui.ModalOpen);
+            _ui.Init(IsTouchDevice);
+            _cam.PointerOverUI = () => Pointer.current != null && (_ui.IsPointerOverUI(Pointer.current.position.ReadValue()) || _ui.ModalOpen);
 
             _ui.OnRoll += HumanRoll;
             _ui.OnEndTurn += () => _endRequested = true;
+            _ui.OnConfirmMove += () => _confirmRequested = true;
             _ui.OnTake += c => { if (_game.TakeContract(_game.ActiveShip, c)) RefreshAll(); };
             _ui.OnReroll += () => { _game.BrokerReroll(_game.ActiveShip); RefreshAll(); };
             _ui.OnBuyShip += cls =>
             {
                 var s = _game.BuyShip(_game.Active, cls);
-                if (s != null) { SpawnShipView(s); RefreshAll(); _ui.Toast($"Новое судно «{s.Name}» в строю"); }
+                if (s != null) { SpawnShipView(s); RefreshAll(); _ui.Toast(Loc.F("toast.newShip", s.Name)); }
+            };
+            _ui.OnLanguageChanged += code =>
+            {
+                LocBootstrap.SetLanguage(code);
+                _ui.ShowSetup(StartGame);
             };
         }
 
@@ -61,7 +75,7 @@ namespace Mircurius
             // Фон-превью карты за экраном настройки.
             var preview = new Game(new GameSettings { Players = { new PlayerSetup { Name = "-", IsAI = true } } });
             _map.Build(preview);
-            _camera.orthographicSize = 8.5f;
+            _camera.orthographicSize = IsTouchDevice ? 7f : 8.5f;
             _camera.transform.position = new Vector3(4f, 1.5f, -10f);
             _ui.ShowSetup(StartGame);
         }
@@ -80,7 +94,7 @@ namespace Mircurius
             foreach (var c in _game.Companies) foreach (var s in c.Ships) SpawnShipView(s);
 
             _ui.BindGame(_game);
-            Debug.Log($"[Mircurius] Новая партия: {settings.Players.Count} компаний, узлов {_game.Map.Nodes.Count}, рёбер {_game.Map.Edges.Count}");
+            Debug.Log($"[Mircurius] New game: {settings.Players.Count} companies, {_game.Map.Nodes.Count} nodes, lang={Loc.Current}, touch={IsTouchDevice}");
             _loop = StartCoroutine(GameLoop());
         }
 
@@ -97,7 +111,7 @@ namespace Mircurius
             if (_game == null) return;
             _ui.RefreshTop();
             _ui.RefreshCompanies();
-            _ui.RenderTurn(_phase, _roll, _report, true);
+            _ui.RenderTurn(_phase, _roll, _report, _selected);
             _map.RefreshPortState();
         }
 
@@ -114,25 +128,27 @@ namespace Mircurius
                 foreach (var kv in _ships) kv.Value.SetSelected(kv.Key == ship);
                 _report.Clear();
                 _roll = 0;
-                _moves = null; _hover = null;
+                _moves = null; _hover = null; _selected = null;
                 _map.ClearMoves();
 
                 // Новости раунда — показываем людям окном.
                 if (_game.Round != lastRound)
                 {
                     lastRound = _game.Round;
-                    var news = _game.Log.Skip(newsSeen).Where(e => e.Company == -1).Select(e => e.Text).ToList();
+                    var news = _game.Log.Skip(newsSeen).Where(e => e.Company == -1).Select(e => e.Text.ToString()).ToList();
                     if (news.Count > 0 && _game.Companies.Any(c => !c.IsAI))
                     {
                         bool closed = false;
-                        _ui.ShowMessage($"Новости · {_game.DateLabel}", string.Join("\n\n", news), false, "Понятно", () => closed = true);
+                        _ui.ShowMessage(Loc.F("news.window", _game.DateLabel), string.Join("\n\n", news), false, Loc.T("btn.ok"), () => closed = true);
                         while (!closed) yield return null;
                     }
                 }
                 newsSeen = _game.Log.Count;
 
                 _cam.FlyTo(_map.NodePos(ship.Node));
-                bool canAct = _game.BeginShipTurn(_report_ForBegin());
+                var begin = new StepReport();
+                bool canAct = _game.BeginShipTurn(begin);
+                _report.AddRange(begin.Lines);
                 RefreshPhase(comp.IsAI ? TurnPhase.Ai : TurnPhase.PreRoll);
 
                 if (!canAct)
@@ -155,17 +171,9 @@ namespace Mircurius
             _ui.ShowGameOver(() => _ui.ShowSetup(StartGame));
         }
 
-        StepReport _beginReport;
-        StepReport _report_ForBegin()
-        {
-            _beginReport = new StepReport();
-            return _beginReport;
-        }
-
         void RefreshPhase(TurnPhase p)
         {
             _phase = p;
-            if (_beginReport != null) { _report.AddRange(_beginReport.Lines); _beginReport = null; }
             RefreshAll();
         }
 
@@ -180,17 +188,16 @@ namespace Mircurius
         IEnumerator HumanTurn(Company comp, Ship ship)
         {
             if (_game.Companies.Count(c => !c.IsAI) > 1)
-                _ui.Toast($"Ход компании «{comp.Name}»");
+                _ui.Toast(Loc.F("toast.turn", comp.Name));
 
             _rollRequested = false;
             while (!_rollRequested) yield return null;
 
             _roll = _game.RollDice();
             _moves = _game.Destinations(ship, _roll);
-            Debug.Log($"[Mircurius] {comp.Name}: бросок {_roll}, вариантов хода {_moves.Count}");
             if (_moves.Count == 0)
             {
-                _report.Add("Ходить некуда (льды или закрытый канал) — судно стоит на месте.");
+                _report.Add(new LocText("rep.noMoves"));
                 RefreshPhase(TurnPhase.PostMove);
                 yield return WaitEnd();
                 yield break;
@@ -200,53 +207,87 @@ namespace Mircurius
             MapGraph.Move chosen = null;
             _keyChoice = -1;
             _forcedChoice = -1;
-            Vector2 lastMouse = Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
+            _confirmRequested = false;
+            _selected = null;
+            var pointer = Pointer.current;
+            Vector2 lastPos = pointer != null ? pointer.position.ReadValue() : Vector2.zero;
             while (chosen == null)
             {
-                var mouse = Mouse.current;
+                pointer = Pointer.current;
                 var kb = Keyboard.current;
+                bool isMouse = pointer is Mouse;
+                Vector2 pos = pointer != null ? pointer.position.ReadValue() : lastPos;
+
                 // Клавиатура: Tab — перебор вариантов, Enter — плыть.
                 if (kb != null && kb.tabKey.wasPressedThisFrame)
                 {
                     _keyChoice = (_keyChoice + 1) % _moves.Count;
-                    _cam.FlyTo(_map.NodePos(_moves[_keyChoice].End));
+                    Select(_moves[_keyChoice]);
+                    _cam.FlyTo(_map.NodePos(_selected.End));
                 }
-                Vector2 mp = mouse != null ? mouse.position.ReadValue() : lastMouse;
-                if ((mp - lastMouse).sqrMagnitude > 4f) _keyChoice = -1;
-                lastMouse = mp;
-                _hover = _keyChoice >= 0 ? _moves[_keyChoice] : HoverMove();
+                if (isMouse && (pos - lastPos).sqrMagnitude > 4f) _keyChoice = -1;
+                lastPos = pos;
 
-                _map.ShowMoves(_moves, _hover, Palette.Company(comp.Index), Mathf.Sin(Time.time * 5f) * 0.5f + 0.5f);
-                if (mouse != null && mouse.leftButton.wasReleasedThisFrame && !_cam.DraggedThisPress && _hover != null && !_ui.ModalOpen
-                    && !_ui.IsPointerOverUI(mp))
-                    chosen = _hover;
+                // Мышь — подсветка под курсором; касание — только выбор.
+                _hover = isMouse && _keyChoice < 0 ? PickAt(pos) : null;
+
+                bool released = pointer != null && pointer.press.wasReleasedThisFrame;
+                if (released && !_cam.DraggedThisPress && !_ui.ModalOpen && !_ui.IsPointerOverUI(pos))
+                {
+                    var tapped = PickAt(pos);
+                    if (tapped != null)
+                    {
+                        // Мышь: клик сразу отправляет судно. Касание: первый тап выбирает, второй — подтверждает.
+                        if (isMouse || (_selected != null && _selected.End == tapped.End)) chosen = tapped;
+                        else Select(tapped);
+                    }
+                }
                 if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
-                    chosen = _hover ?? (_moves.Count == 1 ? _moves[0] : null);
+                    chosen = _selected ?? _hover ?? (_moves.Count == 1 ? _moves[0] : null);
+                if (_confirmRequested && _selected != null) chosen = _selected;
+                _confirmRequested = false;
                 if (_forcedChoice >= 0 && _forcedChoice < _moves.Count) chosen = _moves[_forcedChoice];
+
+                _map.ShowMoves(_moves, _hover ?? _selected, Palette.Company(comp.Index), Mathf.Sin(Time.time * 5f) * 0.5f + 0.5f);
                 yield return null;
             }
+            _selected = null;
             _map.ClearMoves();
             yield return DoMove(ship, chosen);
             RefreshPhase(TurnPhase.PostMove);
             yield return WaitEnd();
         }
 
-        bool _rollRequested;
-        int _keyChoice = -1, _forcedChoice = -1;
+        void Select(MapGraph.Move m)
+        {
+            if (_selected == m) return;
+            _selected = m;
+            RefreshAll();
+        }
+
         void HumanRoll() { if (_phase == TurnPhase.PreRoll) _rollRequested = true; }
 
         /// <summary>Выбрать вариант хода по номеру (для автотестов и отладки).</summary>
         public int MoveOptions => _phase == TurnPhase.Choose && _moves != null ? _moves.Count : 0;
         public void ChooseMove(int index) => _forcedChoice = index;
+
+        /// <summary>Показать (без подтверждения) самый длинный вариант хода — для скриншотов и отладки.</summary>
+        public string PreviewLongestMove()
+        {
+            if (_phase != TurnPhase.Choose || _moves == null || _moves.Count == 0) return "not choosing";
+            var m = _moves.OrderByDescending(x => x.Path.Count).First();
+            Select(m);
+            return "previewing " + _game.Map.Nodes[m.End].Name;
+        }
         public TurnPhase Phase => _phase;
         public Game CurrentGame => _game;
 
-        MapGraph.Move HoverMove()
+        MapGraph.Move PickAt(Vector2 screen)
         {
-            var mouse = Mouse.current;
-            if (mouse == null || _moves == null) return null;
-            var w = _cam.ScreenToWorld(mouse.position.ReadValue());
-            return _map.PickMove(w, _moves, 0.45f * Mathf.Max(1f, _camera.orthographicSize / 4f));
+            if (_moves == null) return null;
+            var w = _cam.ScreenToWorld(screen);
+            float radius = (_ui.Touch ? 0.8f : 0.45f) * Mathf.Max(1f, _camera.orthographicSize / 4f);
+            return _map.PickMove(w, _moves, radius);
         }
 
         IEnumerator DoMove(Ship ship, MapGraph.Move move)
@@ -262,8 +303,8 @@ namespace Mircurius
             {
                 bool closed = !HumanWatching();
                 if (!closed)
-                    _ui.ShowMessage(rep.EventTitle, $"{rep.EventText}\n\n<color=#8FA6B2>{rep.Lines.LastOrDefault()}</color>",
-                        rep.EventIsBad, "Принято", () => closed = true);
+                    _ui.ShowMessage(rep.EventTitle.ToString(), $"{rep.EventText}\n\n<color=#8FA6B2>{rep.Lines.LastOrDefault()}</color>",
+                        rep.EventIsBad, Loc.T("btn.accept"), () => closed = true);
                 while (!closed) yield return null;
             }
             RefreshAll();
@@ -322,21 +363,22 @@ namespace Mircurius
 
         void Update()
         {
-            if (_game == null || _phase == TurnPhase.Over && _game == null) { _ui.UpdateMapOverlay(_camera, null, default); return; }
+            if (_game == null) { _ui.UpdateMapOverlay(_camera, null, default); return; }
 
             var kb = Keyboard.current;
             if (kb != null && kb.spaceKey.wasPressedThisFrame && !_game.IsOver)
                 _cam.FlyTo(_map.NodePos(_game.ActiveShip.Node));
             if (kb != null && kb.rKey.wasPressedThisFrame && _phase == TurnPhase.PreRoll && !_game.Active.IsAI) HumanRoll();
 
+            // Подсказки — только для мыши (у касания нет «наведения»).
             string tip = null;
-            var mouse = Mouse.current;
+            var mouse = Pointer.current as Mouse;
             Vector2 mp = mouse != null ? mouse.position.ReadValue() : Vector2.zero;
             if (mouse != null && !_ui.IsPointerOverUI(mp) && !_ui.ModalOpen)
             {
                 var w = _cam.ScreenToWorld(mp);
                 if (_phase == TurnPhase.Choose && _hover != null)
-                    tip = $"{NodeTip(_hover.End)}\nХод сюда: {_hover.Path.Count - 1} узл.";
+                    tip = NodeTip(_hover.End) + "\n" + Loc.F("tip.moveHere", _hover.Path.Count - 1);
                 else
                 {
                     int n = _map.PickNode(w, 0.2f * Mathf.Max(1f, _camera.orthographicSize / 4f));
@@ -351,20 +393,20 @@ namespace Mircurius
             var n = _game.Map.Nodes[id];
             string kind = n.Kind switch
             {
-                NodeKind.Port => "Порт",
-                NodeKind.Event => "Узел события — остановка здесь вытягивает карту события",
-                NodeKind.Strait => "Пролив / узкость",
-                _ => "Море"
+                NodeKind.Port => Loc.T("tip.port"),
+                NodeKind.Event => Loc.T("tip.event"),
+                NodeKind.Strait => Loc.T("tip.strait"),
+                _ => Loc.T("tip.sea")
             };
             string s = $"{n.Name}\n{kind}";
             if (n.Port >= 0)
             {
                 var pd = WorldData.Ports[n.Port];
-                s += $"\nСбор {Money.Fmt(pd.Fee)}" + (pd.Eu ? " + ETS" : "");
-                if (_game.PortClosed(n.Port)) s += "\nПОРТ ЗАКРЫТ";
+                s += "\n" + Loc.F("tip.fee", Money.Fmt(pd.Fee)) + (pd.Eu ? Loc.T("tip.ets") : "");
+                if (_game.PortClosed(n.Port)) s += "\n" + Loc.T("tip.closed");
             }
-            var here = _ships.Keys.Where(sh => sh.Node == id && !sh.Sunk).ToList();
-            foreach (var sh in here) s += $"\n• «{sh.Name}» ({_game.Companies[sh.Owner].Name})";
+            foreach (var sh in _ships.Keys.Where(sh => sh.Node == id && !sh.Sunk))
+                s += "\n" + Loc.F("tip.shipLine", sh.Name, _game.Companies[sh.Owner].Name);
             return s;
         }
     }

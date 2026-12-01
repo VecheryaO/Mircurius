@@ -1,0 +1,426 @@
+# Mircurius — 한국어. 형식: 키<TAB>값. \n 은 줄바꿈.
+# {0}, {1}… 는 치환 자리. 반드시 유지할 것. 따옴표는 ‘…’ 사용.
+# ── 날짜와 금액 ──
+date.fmt	yyyy년 M월 d일
+money.m	{0}백만 달러
+money.k	{0}천 달러
+money.u	{0}달러
+# ── 화물과 선박 ──
+cargo.Container	컨테이너
+cargo.Oil	석유·LNG
+cargo.Bulk	벌크 화물
+cargo.RoRo	전기차(로로)
+cargo.Reefer	냉동 화물
+cargo.short.Container	컨테이너
+cargo.short.Oil	석유
+cargo.short.Bulk	벌크
+cargo.short.RoRo	로로
+cargo.short.Reefer	냉동
+class.Universal	다목적선
+class.Container	컨테이너선
+class.Tanker	유조선
+class.Bulker	벌크선
+class.RoRo	로로선
+ship.0	바이칼
+ship.1	북극성
+ship.2	알바트로스
+ship.3	그랜트 선장
+ship.4	라도가
+ship.5	오네가
+ship.6	예니세이
+ship.7	북풍
+ship.8	창해
+ship.9	무역풍
+ship.10	몬순
+ship.11	산들바람
+ship.12	자오선
+ship.13	방위
+ship.14	항로
+ship.15	수로지
+ship.16	노스
+ship.17	사우스
+ship.18	택
+ship.19	항적
+ship.fallback	{0}호선
+# ── 기본 회사 이름 ──
+co.0	북방해운
+co.1	아틀란틱 카고
+co.2	동방 익스프레스
+co.3	메리디안 해운
+co.4	파사트 라인
+co.5	발틱 로이드
+# ── 거래소 오류와 안내 ──
+err.notInPort	선박이 이 항구에 없어요
+err.portClosed	항구가 폐쇄됐어요
+err.holdsFull	화물창이 가득 찼어요
+err.wrongClass	{0}: 이 화물은 실을 수 없어요
+err.fleetMax	선단이 이미 최대예요
+err.needMoney	필요 금액: {0}
+err.buyOnlyInPort	구매는 항구에서만 가능해요
+# ── 항해 일지 ── {0} 회사, {1} 선박, {2} 화물, {3} 출발지, {4} 도착지, {5} 운임
+log.start	{0}. 해운 거래소가 열렸어요. 행운과 순항을 빌어요!
+log.take	{0}: ‘{1}’ 화물 적재({2}) {3} → {4}, 운임 {5}
+log.take.broker	 (중개료 {0})
+log.buy	{0}: 선박 ‘{1}’({2}) 구매, {3}
+log.reroll	{0}: 중개인이 {1} 항구에서 새 계약을 찾았어요
+log.shipMsg	{0}: ‘{1}’ — {2}
+log.over	게임 종료. 승자: {0}!
+# ── 턴 보고서 ──
+rep.skip	‘{0}’ 정박 중: 이번 턴 휴식
+rep.skipMore	 (남은 휴식 {0}턴)
+rep.fuel	연료비: −{0}
+rep.suez	수에즈 운하: −{0}
+rep.panama	파나마 운하: −{0}
+rep.redsea	바브엘만데브 보험료: −{0}
+rep.portClosed	{0} 항구 폐쇄 — 하역할 수 없어요
+rep.portFee	{0} 항만 사용료: −{1}
+rep.ets	EU 탄소 배출 비용(ETS): −{0}
+rep.delivered	배송 완료: {1}에서 온 {0} → +{2}
+rep.late	 (지연)
+rep.event	이벤트: {0}
+rep.noMoves	갈 곳이 없어요(결빙 또는 운하 폐쇄). 선박은 제자리에 머물러요.
+fx.skip	. {0}턴 휴식
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. 다음 주사위 +{0}
+# ── 해상 이벤트 ──
+ev.pirates.title	해적 습격
+ev.pirates.text	무장 보트가 선박을 따라잡았어요. 보험사가 몸값 협상을 마쳤어요.
+ev.piratesGone.title	해적 퇴각
+ev.piratesGone.text	빈 배에는 해적도 관심이 없어요. 더 큰 먹잇감을 찾아 떠났어요.
+ev.ice.title	결빙 상황
+ev.ice.text	선박이 얼음에 갇혀 쇄빙선을 불러야 했어요.
+ev.storm.title	폭풍
+ev.storm.text	풍력 9의 거센 폭풍. 난간이 부서져 수리가 필요해요.
+ev.sos.title	SOS 신호
+ev.sos.text	조난 신호를 받고 어선 선원들을 구조했어요. 해안경비대가 포상금을 줬어요.
+ev.engine.title	주기관 고장
+ev.engine.text	기관사들이 하루 종일 연료 펌프를 고치고 있어요.
+ev.current.title	순조류
+ev.current.text	항해사가 강한 순조류를 탔어요.
+ev.cyber.title	항법 시스템 사이버 공격
+ev.cyber.text	ECDIS와 AIS가 먹통이에요. 종이 해도로 천천히 가요.
+ev.inspection.title	화물 검사
+ev.inspection.text	세관 단속정이 컨테이너를 불시 검사했어요.
+ev.quiet.title	조용한 당직
+ev.quiet.text	아무 일도 없었어요. 선원들은 차를 마시고 있어요.
+ev.fog.title	짙은 안개
+ev.fog.text	시야 제로. 선장이 속도를 줄였어요.
+ev.medevac.title	응급 후송
+ev.medevac.text	선원이 맹장염에 걸려 헬기로 육지에 이송됐어요.
+ev.cargoShift.title	화물 쏠림
+ev.cargoShift.text	화물 고정이 부실해 일부가 파손됐어요. 화주에게 배상금을 물었어요.
+ev.drill.title	비상 훈련
+ev.drill.text	선원들이 비상 훈련을 훌륭히 해냈어요.
+ev.eco.title	경제 운항
+ev.eco.text	새 항로 최적화 시스템으로 연료를 아꼈어요.
+ev.forecast.title	위성 기상 예보
+ev.forecast.text	정확한 일기 예보 덕분에 지름길로 갈 수 있었어요.
+ev.container.title	표류 컨테이너 충돌
+ev.container.text	떠다니는 컨테이너에 부딪혔어요. 도크에서 선체를 점검해요.
+ev.spot.title	스팟 계약
+ev.spot.text	가는 길에 급한 우편 화물을 맡았어요.
+ev.satcom.title	위성 통신 장애
+ev.satcom.text	본사와 연락이 끊겨 지시를 기다리고 있어요.
+ev.navy.title	해군 훈련
+ev.navy.text	훈련 기간 동안 이 해역은 항행 금지예요.
+ev.wind.title	순풍
+ev.wind.text	선미에서 부는 바람 덕분에 1노트 더 빨라졌어요.
+# ── 시장 뉴스 ──
+news.window	뉴스 · {0}
+news.nsrOpen	북극항로 여름 운항이 시작됐어요.
+news.nsrClosed	북극항로는 여름까지 닫혀요.
+news.panama.title	파나마 가뭄
+news.panama	파나마 가뭄: 가툰 호수 수위가 낮아져 4라운드 동안 운하 통행료 ×2.5.
+news.redsea.title	홍해 위험
+news.redsea	바브엘만데브 해협 군사적 위험: 통과할 때마다 보험료 {0}, 4라운드 동안.
+news.suez.title	수에즈 운하 봉쇄
+news.suez	컨테이너선이 수에즈 운하에서 좌초 — 운하가 2라운드 동안 막혀요.
+news.fuelUp.title	연료비 급등
+news.fuelUp	선박 연료 가격이 3라운드 동안 60% 올라요.
+news.fuelDown.title	연료비 하락
+news.fuelDown	연료 가격이 3라운드 동안 30% 내려요.
+news.boomContainer.title	컨테이너 운임 호황
+news.boomContainer	연말 성수기 수요: 새 컨테이너·냉동 화물 계약이 40% 비싸져요.
+news.boomOil.title	유가 랠리
+news.boomOil	OPEC+ 감산: 석유 운임이 40% 올라요.
+news.boomBulk.title	기록적인 풍작
+news.boomBulk	기록적인 곡물 풍작: 벌크 운임이 40% 올라요.
+news.strike.title	파업: {0}
+news.strike	{0} 항구 하역 노동자 파업: 2라운드 동안 항구가 멈춰요.
+news.cyber.title	사이버 공격: {0}
+news.cyber	{0} 항구 터미널 시스템에 사이버 공격: 1라운드 동안 항구가 닫혀요.
+news.calm	조용한 소식: 해운 시장은 안정적이에요.
+# ── 설정 화면 ──
+setup.subtitle	2026 · 해상 운송 · 턴제 전략
+setup.companies	회사
+setup.human	플레이어
+setup.ai	AI
+setup.add	+ 회사
+setup.remove	− 삭제
+setup.match	게임
+setup.victory	승리 조건
+setup.modeCapital	자본 — 돈이 가장 많은 회사가 승리
+setup.modeRecord	기록 — 기한 내 배송이 가장 많은 회사가 승리
+setup.rounds	라운드 수 (라운드당 2주)
+setup.modules	규칙 모듈
+setup.start	게임 시작
+setup.defaultName	회사
+setup.hint.desktop	마우스: 드래그·휠로 지도 이동 · WASD: 스크롤 · 강조된 칸 클릭: 이동
+setup.hint.touch	지도: 손가락으로 끌기, 핀치로 확대·축소 · 강조된 칸을 탭해 경로 선택
+opt.events	이벤트와 뉴스
+opt.deadlines	배송 기한
+opt.broker	중개인 (수수료를 내면 아무 계약이나)
+opt.fees	각종 요금과 EU 탄소세
+opt.spec	선박 전문화
+# ── 게임 화면 ──
+hud.round	라운드 {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	항해 일지
+hud.aiTag	  · AI
+hud.stats	배송: {0}
+hud.statsLate	 (+지연 {0})
+hud.ships	  ·  선박: {0}척
+chip.nsrOpen	북극항로 개방
+chip.nsrClosed	북극항로 폐쇄 (결빙)
+chip.until	{0} · R{1}까지
+chip.goalCapital	목표: 자본
+chip.goalRecord	목표: 배송 기록
+turn.shipLine	‘{0}’ · {1}
+turn.shipIndex	 · 선박 {0}/{1}
+turn.inPort	정박 중: {0}
+turn.atSea	항해 중: {0}
+turn.holds	화물창
+turn.free	비어 있음
+turn.distance	항구까지 {0}칸 · {1}
+turn.late	{0}턴 지연
+turn.left	남은 턴: {0}
+turn.noDeadline	기한 없음
+turn.roll	주사위 굴리기
+turn.rollHint	선박은 나온 눈만큼 정확히 이동해요. 항구에 들어가면 멈춰요.
+turn.choose	지도에서 강조된 칸을 선택하세요
+turn.chooseHint.desktop	마우스를 올리면 경로가 보여요. Tab: 후보 전환, Enter: 출항, 스페이스: 선박으로 이동.
+turn.chooseHint.touch	고리를 탭하면 경로가 보여요. 한 번 더 탭하거나 위 버튼을 누르면 출항해요.
+turn.sail	출항: {0} ({1}칸)
+turn.moving	항해 중…
+turn.next	다음
+turn.end	턴 종료
+turn.aiRoll	AI 주사위: {0}
+turn.aiPlan	AI가 항로를 계획 중…
+turn.report	항해 보고
+market.title	해운 거래소 · {0}
+market.closed	항구 폐쇄 — 선적할 수 없어요
+market.line	{0} · {1}칸
+market.deadline	 · 기한 {0}턴
+market.take	수주
+market.broker	중개\n{0}
+market.hint	대기열 첫 번째 계약은 무료, 나머지는 중개인을 통해요.
+market.reroll	새 계약 ({0})
+market.buy	선박 구매 ({0})
+market.buySecond	두 번째 선박 구매 ({0})
+market.secondShip	두 번째 선박: {0}
+btn.ok	확인
+btn.accept	알겠어요
+toast.turn	‘{0}’ 차례
+toast.newShip	새 선박 ‘{0}’ 취항
+over.title	게임 종료
+over.winner	승자: {0}!
+over.capital	‘자본’ 모드: 회사 가치 (자금 + 선단)
+over.record	‘기록’ 모드: 기한 내 배송 수
+over.row	{0}  ·  배송 {1}건
+over.again	새 게임
+over.map	지도 보기
+tip.port	항구
+tip.event	이벤트 칸 — 여기서 멈추면 이벤트 카드를 뽑아요
+tip.strait	해협·협수로
+tip.sea	바다
+tip.fee	항만료 {0}
+tip.ets	 + ETS
+tip.closed	항구 폐쇄
+tip.moveHere	여기로 이동: {0}칸
+tip.shipLine	• ‘{0}’ ({1})
+# ── 항구 (도시 이름) ──
+port.SHA	상하이
+port.SIN	싱가포르
+port.PUS	부산
+port.YOK	요코하마
+port.HKG	홍콩
+port.VVO	블라디보스토크
+port.BOM	뭄바이
+port.CMB	콜롬보
+port.DXB	두바이
+port.JED	제다
+port.PSD	포트사이드
+port.PIR	피레우스
+port.IST	이스탄불
+port.NVS	노보로시스크
+port.LED	상트페테르부르크
+port.MMK	무르만스크
+port.RTM	로테르담
+port.HAM	함부르크
+port.TNG	탕헤르
+port.LOS	라고스
+port.DUR	더반
+port.SSZ	산투스
+port.ONX	콜론
+port.NYC	뉴욕
+port.LAX	로스앤젤레스
+port.YVR	밴쿠버
+port.SYD	시드니
+# ── 해역, 해협, 지형 (지도 툴팁) ──
+wp.MAL	말라카 해협
+wp.MALN	안다만해
+wp.SCS	남중국해
+wp.SCS2	남중국해
+wp.TWS	대만 해협
+wp.GDNG	광둥 연안
+wp.ECS	동중국해
+wp.ECS2	동중국해
+wp.KYU	규슈 남쪽
+wp.KOR	대한해협
+wp.KII	혼슈 남쪽
+wp.YOKA	사가미만
+wp.SOJ	동해
+wp.SOJ2	동해
+wp.LUZ	루손 해협
+wp.JPE	일본 동쪽 바다
+wp.WPAC	필리핀해
+wp.KARI	카리마타 해협
+wp.JAVA	자바해
+wp.LOMB	롬복 해협
+wp.TIMR	티모르해
+wp.ARAF	아라푸라해
+wp.TORR	토러스 해협
+wp.CORL	산호해
+wp.CORL2	산호해
+wp.SYDN	시드니 앞바다
+wp.SUND	순다 해협
+wp.BENG	벵골만
+wp.LKA	스리랑카 남쪽
+wp.COM	코모린곶
+wp.ARB2	아라비아해
+wp.ARB	아라비아해
+wp.OMAN	오만만
+wp.HRM	호르무즈 해협
+wp.PGLF	페르시아만
+wp.ADEN	아덴만
+wp.BAB	바브엘만데브 해협
+wp.RED1	홍해
+wp.RED2	홍해
+wp.RED3	홍해
+wp.GSUZ	수에즈만
+wp.SUEZ	수에즈
+wp.HORN	아프리카의 뿔
+wp.SOMA	소말리 해분
+wp.MOZ1	모잠비크 해협
+wp.MOZ2	모잠비크 해협
+wp.NATL	나탈 연안
+wp.SIO1	남인도양
+wp.SIO2	남인도양
+wp.SIO3	그레이트오스트레일리아만
+wp.WAUS	호주 서쪽
+wp.SUM	수마트라 남쪽
+wp.GAB	그레이트오스트레일리아만
+wp.TAS	태즈메이니아 남쪽
+wp.TASS	태즈먼해
+wp.AGUL	아굴라스곶
+wp.CAPE	희망봉
+wp.NAMB	나미비아 연안
+wp.ANGL	앙골라 해분
+wp.GUIN	기니만
+wp.WAFR	서아프리카
+wp.CVRD	카보베르데
+wp.CANR	카나리아 제도
+wp.MORC	모로코 연안
+wp.GIBW	지브롤터
+wp.ALBO	알보란해
+wp.MEDW	서지중해
+wp.SARD	사르데냐 남쪽
+wp.SICL	시칠리아 해협
+wp.MEDC	이오니아해
+wp.CRET	펠로폰네소스 남쪽
+wp.SARO	사로니코스만
+wp.AEGS	에게해
+wp.AEGN	에게해
+wp.DARD	다르다넬스 해협
+wp.MARM	마르마라해
+wp.BOSP	보스포루스 해협
+wp.BLK1	흑해
+wp.BLK2	흑해
+wp.MEDE	레반트해
+wp.CSV	상비센트곶
+wp.PORT	포르투갈 연안
+wp.FIN	피니스테레곶
+wp.BISC	비스케이만
+wp.USHT	웨상섬
+wp.CHAN	영국 해협
+wp.DOVR	도버 해협
+wp.NSEA	북해
+wp.GBGT	헬골란트만
+wp.NSEN	북해
+wp.SKAG	스카게라크 해협
+wp.SKGN	스카겐곶
+wp.KATT	카테가트 해협
+wp.ORES	외레순 해협
+wp.BAL1	발트해
+wp.BAL2	발트해
+wp.GOF	핀란드만
+wp.GOF2	핀란드만
+wp.NORW	노르웨이해
+wp.NORW2	노르웨이해
+wp.LOFO	노르웨이 북부
+wp.NCAP	노르카프
+wp.KOLA	콜라만
+wp.ATL1	북대서양
+wp.ATL2	북대서양
+wp.ATL3	그랜드뱅크스
+wp.NYA	뉴욕 앞바다
+wp.AZOR	아조레스 제도
+wp.BERM	버뮤다 삼각지대
+wp.SARG	사르가소해
+wp.MONA	모나 해협
+wp.CARB	카리브해
+wp.ANTL	소앤틸리스 제도
+wp.GUYA	기아나 연안
+wp.SROQ	상호키곶
+wp.BAHI	바이아 연안
+wp.ABRO	아브롤류스 퇴
+wp.CFRI	카부프리우
+wp.MATL	중부 대서양
+wp.PLAT	라플라타
+wp.PATG	파타고니아
+wp.HORC	혼곶
+wp.CHL1	칠레 연안
+wp.CHL2	칠레 연안
+wp.PERU	페루 연안
+wp.ECUA	에콰도르 연안
+wp.BALA	파나마만
+wp.BALB	발보아
+wp.CRIC	코스타리카 연안
+wp.EPAC	과테말라 연안
+wp.MEXP	멕시코 연안
+wp.BAJA	바하칼리포르니아
+wp.LAXA	로스앤젤레스 앞바다
+wp.CALN	캘리포니아 연안
+wp.YVRA	후안데푸카 해협
+wp.NPC4	북태평양
+wp.NPC3	북태평양
+wp.NPC2	북태평양
+wp.NPC1	북태평양
+wp.HAW	하와이
+wp.CPAC	중부 태평양
+wp.EQP	적도 태평양
+wp.SPAC	남태평양
+wp.SPAC2	남태평양
+wp.WPC2	서태평양
+wp.BRNT	바렌츠해
+wp.KGAT	카라 해협
+wp.KARA	카라해
+wp.VILK	빌키츠키 해협
+wp.LAPT	랍테프해
+wp.SANN	산니코프 해협
+wp.ESIB	동시베리아해
+wp.CHUK	추코트해
+wp.CHK2	추코트해
+wp.BERG	베링 해협
+wp.BERS	베링해

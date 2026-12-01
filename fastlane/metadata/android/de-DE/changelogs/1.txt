@@ -1,0 +1,1 @@
+Erste Version: Weltkarte mit 27 Häfen, Frachtbörse, Ereignisse und Marktnachrichten, KI-Gegner und Spiel zu zweit an einem Gerät. 15 Sprachen.

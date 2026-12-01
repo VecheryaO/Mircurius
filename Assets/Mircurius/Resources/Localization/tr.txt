@@ -1,0 +1,426 @@
+# Mircurius — Türkçe. Biçim: anahtar<TAB>değer; \n — satır sonu.
+# {0}, {1}… — yer tutucular, korunmalıdır. “” — dilin tırnak işaretleri. {0}'a ek getirmeyin.
+# ── Tarih ve para ──
+date.fmt	d MMMM yyyy
+money.m	{0} milyon $
+money.k	{0} bin $
+money.u	{0} $
+# ── Yükler ve gemiler ──
+cargo.Container	Konteyner
+cargo.Oil	Petrol ve LNG
+cargo.Bulk	Dökme yük
+cargo.RoRo	Elektrikli araç (ro-ro)
+cargo.Reefer	Soğuk zincir yükü
+cargo.short.Container	KONT
+cargo.short.Oil	PETROL
+cargo.short.Bulk	DÖKME
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	SOĞUK
+class.Universal	Çok amaçlı
+class.Container	Konteyner gemisi
+class.Tanker	Tanker
+class.Bulker	Dökme yük gemisi
+class.RoRo	Ro-Ro
+ship.0	Baykal
+ship.1	Kutup Yıldızı
+ship.2	Albatros
+ship.3	Kaptan Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisey
+ship.7	Poyraz
+ship.8	Engin
+ship.9	Alize
+ship.10	Muson
+ship.11	Meltem
+ship.12	Meridyen
+ship.13	Kerteriz
+ship.14	Seyir Yolu
+ship.15	Kılavuz
+ship.16	Kuzey
+ship.17	Güney
+ship.18	Orsa
+ship.19	Dümen Suyu
+ship.fallback	Gemi-{0}
+# ── Varsayılan şirket adları ──
+co.0	Kuzey Hattı
+co.1	Atlantik Kargo
+co.2	Doğu Ekspres
+co.3	Meridyen Denizcilik
+co.4	Alize Lines
+co.5	Baltık Lloyd
+# ── Borsa hataları ve ipuçları ──
+err.notInPort	Gemi bu limanda değil
+err.portClosed	Liman kapalı
+err.holdsFull	Ambarlar dolu
+err.wrongClass	{0} bu yükü taşıyamaz
+err.fleetMax	Filo zaten en büyük boyutta
+err.needMoney	Gereken: {0}
+err.buyOnlyInPort	Satın alma yalnızca limanda
+# ── Jurnal ── {0} şirket, {1} gemi, {2} yük, {3} nereden, {4} nereye, {5} ücret
+log.start	{0}. Navlun borsası açıldı. Bol şans, pruvanız neta olsun!
+log.take	{0}: “{1}” yük aldı ({2}) {3} → {4}, ücret {5}
+log.take.broker	 (broker: {0})
+log.buy	{0} yeni gemi aldı: “{1}” ({2}), fiyat {3}
+log.reroll	{0}: broker yeni siparişler buldu (liman: {1})
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Oyun bitti. Kazanan: {0}!
+# ── Hamle raporu ──
+rep.skip	“{0}” bekliyor: sıra pas geçildi
+rep.skipMore	 (kalan {0})
+rep.fuel	Yakıt: −{0}
+rep.suez	Süveyş Kanalı: −{0}
+rep.panama	Panama Kanalı: −{0}
+rep.redsea	Babülmendep sigortası: −{0}
+rep.portClosed	Liman kapalı: {0} — boşaltma yapılamaz
+rep.portFee	Liman ücreti ({0}): −{1}
+rep.ets	AB karbon ücreti (ETS): −{0}
+rep.delivered	Teslim edildi: {0} ({1} çıkışlı) → +{2}
+rep.late	 (gecikmeli)
+rep.event	Olay: {0}
+rep.noMoves	Gidecek yer yok (buz ya da kapalı kanal) — gemi yerinde bekliyor.
+fx.skip	. Kaybedilen hamle: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. Sonraki zara +{0}
+# ── Denizde olaylar ──
+ev.pirates.title	Korsan saldırısı
+ev.pirates.text	Silahlı tekneler gemiye yetişti. Sigorta şirketi fidye için anlaştı.
+ev.piratesGone.title	Korsanlar geri çekildi
+ev.piratesGone.text	Boş gemi korsanların ilgisini çekmedi — daha zengin bir av aramaya gittiler.
+ev.ice.title	Buz durumu
+ev.ice.text	Gemi buzlara sıkıştı. Buzkıran çağırmak gerekti.
+ev.storm.title	Fırtına
+ev.storm.text	Dokuz kuvvetinde fırtına. Vardavelalar hasar gördü, onarım gerekiyor.
+ev.sos.title	SOS sinyali
+ev.sos.text	Bir tehlike sinyali aldınız ve bir balıkçı teknesinin mürettebatını kurtardınız. Sahil Güvenlik ödül verdi.
+ev.engine.title	Ana makine arızası
+ev.engine.text	Makinistler bütün gün yakıt pompasını onarıyor.
+ev.current.title	Uygun akıntı
+ev.current.text	Seyir zabiti güçlü bir uygun akıntı yakaladı.
+ev.cyber.title	Navigasyona siber saldırı
+ev.cyber.text	ECDIS ve AIS arızalı — kâğıt haritalarla, yavaşça ilerliyoruz.
+ev.inspection.title	Yük denetimi
+ev.inspection.text	Gümrük teknesi konteynerlerde plansız bir denetim yaptı.
+ev.quiet.title	Sakin vardiya
+ev.quiet.text	Hiçbir şey olmadı. Mürettebat çay içiyor.
+ev.fog.title	Yoğun sis
+ev.fog.text	Görüş sıfır, kaptan yol kesti.
+ev.medevac.title	Tıbbi tahliye
+ev.medevac.text	Bir tayfanın apandisiti tuttu, helikopter onu karaya götürdü.
+ev.cargoShift.title	Yük kayması
+ev.cargoShift.text	Yük iyi bağlanmamış — bir kısmı hasar gördü, yükleten ceza kesti.
+ev.drill.title	Tatbikat alarmı
+ev.drill.text	Mürettebat tatbikatı kusursuz tamamladı.
+ev.eco.title	Ekonomik seyir
+ev.eco.text	Yeni rota optimizasyon sistemi yakıt tasarrufu sağladı.
+ev.forecast.title	Uydu tahmini
+ev.forecast.text	İsabetli hava tahmini sayesinde yol kısaldı.
+ev.container.title	Konteynere çarpma
+ev.container.text	Gemi yüzen bir konteynere sürtündü. Gövde havuzda kontrol ediliyor.
+ev.spot.title	Spot navlun
+ev.spot.text	Yol üstünde acil bir posta yükü aldık.
+ev.satcom.title	Uydu bağlantısı kesildi
+ev.satcom.text	Ofisle bağlantı yok, talimat bekliyoruz.
+ev.navy.title	Donanma tatbikatı
+ev.navy.text	Bölge, tatbikat süresince gemi trafiğine kapalı.
+ev.wind.title	Pupa rüzgâr
+ev.wind.text	Rüzgâr kıçtan — fazladan bir knot hız.
+# ── Piyasa haberleri ──
+news.window	Haberler · {0}
+news.nsrOpen	Kuzey Deniz Yolu'nda yaz seferleri başladı.
+news.nsrClosed	Kuzey Deniz Yolu yaza kadar kapalı.
+news.panama.title	Panama'da kuraklık
+news.panama	Panama'da kuraklık: Gatun Gölü sığlaştı, kanal ücreti 4 tur boyunca ×2,5.
+news.redsea.title	Kızıldeniz'de riskler
+news.redsea	Babülmendep'te savaş riski: geçiş başına {0} sigorta, 4 tur.
+news.suez.title	Süveyş kapandı
+news.suez	Bir konteyner gemisi Süveyş Kanalı'nda karaya oturdu — kanal 2 tur kapalı.
+news.fuelUp.title	Pahalı yakıt
+news.fuelUp	Gemi yakıtı fiyatları 3 tur boyunca %60 arttı.
+news.fuelDown.title	Ucuz yakıt
+news.fuelDown	Yakıt fiyatları 3 tur boyunca %30 düştü.
+news.boomContainer.title	Konteyner navlunlarında patlama
+news.boomContainer	Yılbaşı öncesi talep: yeni konteyner ve soğuk zincir sözleşmeleri %40 daha pahalı.
+news.boomOil.title	Petrol rallisi
+news.boomOil	OPEC+ üretimi kıstı: petrol navlunları %40 daha pahalı.
+news.boomBulk.title	Rekor hasat
+news.boomBulk	Rekor tahıl hasadı: dökme yük navlunları %40 daha pahalı.
+news.strike.title	Grev: {0}
+news.strike	Liman işçileri grevde ({0}): liman 2 tur çalışmayacak.
+news.cyber.title	Siber saldırı: {0}
+news.cyber	Liman terminal sistemine siber saldırı ({0}): liman bir tur kapalı.
+news.calm	Sakin haberler: navlun piyasası istikrarlı.
+# ── Kurulum ekranı ──
+setup.subtitle	2026 · deniz taşımacılığı · sıra tabanlı strateji
+setup.companies	Şirketler
+setup.human	İnsan
+setup.ai	YZ
+setup.add	+ Şirket
+setup.remove	− Çıkar
+setup.match	Oyun
+setup.victory	Zafer
+setup.modeCapital	Sermaye — en çok parası olan
+setup.modeRecord	Rekor — en çok zamanında teslimat
+setup.rounds	Tur sayısı (her biri 2 hafta)
+setup.modules	Kural modülleri
+setup.start	Oyunu başlat
+setup.defaultName	Şirket
+setup.hint.desktop	Fare: sürükle ve tekerlek — harita · WASD — kaydırma · vurgulu düğüme tıkla — hamle
+setup.hint.touch	Harita: parmakla kaydır, iki parmakla yakınlaştır · rota seçmek için vurgulu düğüme dokun
+opt.events	Olaylar ve haberler
+opt.deadlines	Teslim süreleri
+opt.broker	Broker (her sipariş — ücretli)
+opt.fees	Ücretler ve AB karbon vergisi
+opt.spec	Gemi uzmanlığı
+# ── Oyun ekranı ──
+hud.round	Tur {0}/{1}  ·  {2}
+hud.roundShort	T{0}
+hud.log	Gemi jurnali
+hud.aiTag	  · YZ
+hud.stats	Teslimat: {0}
+hud.statsLate	 (+{0} gecikmeli)
+hud.ships	  ·  Gemi: {0}
+chip.nsrOpen	Kuzey Yolu açık
+chip.nsrClosed	Kuzey Yolu kapalı (buz)
+chip.until	{0} · son: T{1}
+chip.goalCapital	Hedef: sermaye
+chip.goalRecord	Hedef: teslimat rekoru
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · gemi {0}/{1}
+turn.inPort	Limanda: {0}
+turn.atSea	Denizde: {0}
+turn.holds	Ambarlar
+turn.free	Boş
+turn.distance	limana {0} düğüm · {1}
+turn.late	gecikme: {0} hamle
+turn.left	kalan hamle: {0}
+turn.noDeadline	süresiz
+turn.roll	Zar at
+turn.rollHint	Gemi, zarda çıkan sayı kadar düğüm ilerler; limana girince durur.
+turn.choose	Haritada vurgulu bir düğüm seç
+turn.chooseHint.desktop	Üzerine gel — rotayı gör. Tab — seçenekler, Enter — yola çık, boşluk — gemiye dön.
+turn.chooseHint.touch	Rotayı görmek için halkaya dokun; yola çıkmak için tekrar dokun ya da yukarıdaki düğmeye bas.
+turn.sail	Yola çık: {0} ({1} düğüm)
+turn.moving	Gemi yolda…
+turn.next	İleri
+turn.end	Sırayı bitir
+turn.aiRoll	YZ zar attı: {0}
+turn.aiPlan	YZ sefer planlıyor…
+turn.report	Rapor
+market.title	Navlun borsası · {0}
+market.closed	Liman kapalı — yükleme yapılamaz
+market.line	{0} · {1} düğüm
+market.deadline	 · süre {0} hamle
+market.take	Al
+market.broker	Broker\n{0}
+market.hint	Sıradaki ilk sipariş ücretsiz, diğerleri broker üzerinden.
+market.reroll	Yeni siparişler ({0})
+market.buy	Gemi al ({0})
+market.buySecond	İkinci gemiyi al ({0})
+market.secondShip	İkinci gemi: {0}
+btn.ok	Anladım
+btn.accept	Tamam
+toast.turn	Sıra: “{0}”
+toast.newShip	Yeni gemi hizmette: “{0}”
+over.title	Oyun bitti
+over.winner	Kazanan: {0}!
+over.capital	“Sermaye” modu: şirket değeri (para + filo)
+over.record	“Rekor” modu: zamanında teslimat
+over.row	{0}  ·  teslimat: {1}
+over.again	Yeni oyun
+over.map	Haritaya bak
+tip.port	Liman
+tip.event	Olay düğümü — burada durursan olay kartı çekilir
+tip.strait	Boğaz / dar geçit
+tip.sea	Deniz
+tip.fee	Ücret {0}
+tip.ets	 + ETS
+tip.closed	LİMAN KAPALI
+tip.moveHere	Buraya hamle: {0} düğüm
+tip.shipLine	• “{0}” ({1})
+# ── Limanlar (şehir adları) ──
+port.SHA	Şanghay
+port.SIN	Singapur
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Kolombo
+port.DXB	Dubai
+port.JED	Cidde
+port.PSD	Port Said
+port.PIR	Pire
+port.IST	İstanbul
+port.NVS	Novorossiysk
+port.LED	St. Petersburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanca
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sidney
+# ── Deniz bölgeleri, boğazlar ve önemli noktalar (harita ipuçları) ──
+wp.MAL	Malakka Boğazı
+wp.MALN	Andaman Denizi
+wp.SCS	Güney Çin Denizi
+wp.SCS2	Güney Çin Denizi
+wp.TWS	Tayvan Boğazı
+wp.GDNG	Guangdong Kıyısı
+wp.ECS	Doğu Çin Denizi
+wp.ECS2	Doğu Çin Denizi
+wp.KYU	Kyuşu'nun güneyi
+wp.KOR	Kore Boğazı
+wp.KII	Honşu'nun güneyi
+wp.YOKA	Sagami Körfezi
+wp.SOJ	Japon Denizi
+wp.SOJ2	Japon Denizi
+wp.LUZ	Luzon Boğazı
+wp.JPE	Japonya'nın doğusu
+wp.WPAC	Filipin Denizi
+wp.KARI	Karimata Boğazı
+wp.JAVA	Cava Denizi
+wp.LOMB	Lombok Boğazı
+wp.TIMR	Timor Denizi
+wp.ARAF	Arafura Denizi
+wp.TORR	Torres Boğazı
+wp.CORL	Mercan Denizi
+wp.CORL2	Mercan Denizi
+wp.SYDN	Sidney yaklaşımı
+wp.SUND	Sunda Boğazı
+wp.BENG	Bengal Körfezi
+wp.LKA	Sri Lanka'nın güneyi
+wp.COM	Komorin Burnu
+wp.ARB2	Arap Denizi
+wp.ARB	Arap Denizi
+wp.OMAN	Umman Körfezi
+wp.HRM	Hürmüz Boğazı
+wp.PGLF	Basra Körfezi
+wp.ADEN	Aden Körfezi
+wp.BAB	Babülmendep
+wp.RED1	Kızıldeniz
+wp.RED2	Kızıldeniz
+wp.RED3	Kızıldeniz
+wp.GSUZ	Süveyş Körfezi
+wp.SUEZ	Süveyş
+wp.HORN	Afrika Boynuzu
+wp.SOMA	Somali Havzası
+wp.MOZ1	Mozambik Kanalı
+wp.MOZ2	Mozambik Kanalı
+wp.NATL	Natal Kıyısı
+wp.SIO1	Güney Hint Okyanusu
+wp.SIO2	Güney Hint Okyanusu
+wp.SIO3	Büyük Avustralya Körfezi
+wp.WAUS	Avustralya'nın batısı
+wp.SUM	Sumatra'nın güneyi
+wp.GAB	Büyük Avustralya Körfezi
+wp.TAS	Tazmanya'nın güneyi
+wp.TASS	Tasman Denizi
+wp.AGUL	Agulhas Burnu
+wp.CAPE	Ümit Burnu
+wp.NAMB	Namibya Kıyısı
+wp.ANGL	Angola Havzası
+wp.GUIN	Gine Körfezi
+wp.WAFR	Batı Afrika
+wp.CVRD	Yeşil Burun
+wp.CANR	Kanarya Adaları
+wp.MORC	Fas Kıyısı
+wp.GIBW	Cebelitarık
+wp.ALBO	Alboran Denizi
+wp.MEDW	Batı Akdeniz
+wp.SARD	Sardinya'nın güneyi
+wp.SICL	Sicilya Boğazı
+wp.MEDC	İyon Denizi
+wp.CRET	Mora'nın güneyi
+wp.SARO	Saronik Körfezi
+wp.AEGS	Ege Denizi
+wp.AEGN	Ege Denizi
+wp.DARD	Çanakkale Boğazı
+wp.MARM	Marmara Denizi
+wp.BOSP	İstanbul Boğazı
+wp.BLK1	Karadeniz
+wp.BLK2	Karadeniz
+wp.MEDE	Levant Denizi
+wp.CSV	São Vicente Burnu
+wp.PORT	Portekiz Kıyısı
+wp.FIN	Finisterre Burnu
+wp.BISC	Biskay Körfezi
+wp.USHT	Ouessant
+wp.CHAN	Manş Denizi
+wp.DOVR	Dover Boğazı
+wp.NSEA	Kuzey Denizi
+wp.GBGT	Helgoland Körfezi
+wp.NSEN	Kuzey Denizi
+wp.SKAG	Skagerrak
+wp.SKGN	Skagen Burnu
+wp.KATT	Kattegat
+wp.ORES	Danimarka Boğazları
+wp.BAL1	Baltık Denizi
+wp.BAL2	Baltık Denizi
+wp.GOF	Finlandiya Körfezi
+wp.GOF2	Finlandiya Körfezi
+wp.NORW	Norveç Denizi
+wp.NORW2	Norveç Denizi
+wp.LOFO	Kuzey Norveç
+wp.NCAP	Nordkapp
+wp.KOLA	Kola Körfezi
+wp.ATL1	Kuzey Atlantik
+wp.ATL2	Kuzey Atlantik
+wp.ATL3	Newfoundland Sığlıkları
+wp.NYA	New York yaklaşımı
+wp.AZOR	Azor Adaları
+wp.BERM	Bermuda Şeytan Üçgeni
+wp.SARG	Sargasso Denizi
+wp.MONA	Mona Geçidi
+wp.CARB	Karayip Denizi
+wp.ANTL	Küçük Antiller
+wp.GUYA	Guyana Kıyısı
+wp.SROQ	São Roque Burnu
+wp.BAHI	Bahia Kıyısı
+wp.ABRO	Abrolhos Sığlığı
+wp.CFRI	Cabo Frio
+wp.MATL	Orta Atlantik
+wp.PLAT	La Plata
+wp.PATG	Patagonya
+wp.HORC	Horn Burnu
+wp.CHL1	Şili Kıyısı
+wp.CHL2	Şili Kıyısı
+wp.PERU	Peru Kıyısı
+wp.ECUA	Ekvador Kıyısı
+wp.BALA	Panama Körfezi
+wp.BALB	Balboa
+wp.CRIC	Kosta Rika Kıyısı
+wp.EPAC	Guatemala Kıyısı
+wp.MEXP	Meksika Kıyısı
+wp.BAJA	Aşağı Kaliforniya
+wp.LAXA	Los Angeles yaklaşımı
+wp.CALN	Kaliforniya Kıyısı
+wp.YVRA	Juan de Fuca Boğazı
+wp.NPC4	Kuzey Pasifik
+wp.NPC3	Kuzey Pasifik
+wp.NPC2	Kuzey Pasifik
+wp.NPC1	Kuzey Pasifik
+wp.HAW	Hawaii
+wp.CPAC	Orta Pasifik
+wp.EQP	Ekvatoral Pasifik
+wp.SPAC	Güney Pasifik
+wp.SPAC2	Güney Pasifik
+wp.WPC2	Batı Pasifik
+wp.BRNT	Barents Denizi
+wp.KGAT	Kara Kapıları
+wp.KARA	Kara Denizi
+wp.VILK	Vilkitski Boğazı
+wp.LAPT	Laptev Denizi
+wp.SANN	Sannikov Boğazı
+wp.ESIB	Doğu Sibirya Denizi
+wp.CHUK	Çukçi Denizi
+wp.CHK2	Çukçi Denizi
+wp.BERG	Bering Boğazı
+wp.BERS	Bering Denizi

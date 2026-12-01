@@ -1,0 +1,1 @@
+Première version : carte du monde avec 27 ports, bourse de fret, événements et actualités du marché, adversaires IA et jeu à deux sur un même appareil. 15 langues.

@@ -30,15 +30,16 @@ namespace Mircurius.Core
         public int UntilRound;      // включительно
         public CargoType Cargo;     // для CargoBoom
         public int Port = -1;       // для PortClosed
-        public string Title;
+        public LocText Title;
     }
 
     public sealed class StepReport
     {
-        public readonly List<string> Lines = new List<string>();
-        public string EventTitle, EventText;
+        public readonly List<LocText> Lines = new List<LocText>();
+        public LocText EventTitle, EventText;
         public bool EventIsBad;
-        public void Add(string s) => Lines.Add(s);
+        public void Add(LocText s) => Lines.Add(s);
+        public void Add(string key, params object[] args) => Lines.Add(new LocText(key, args));
     }
 
     /// <summary>Состояние партии и все правила. Чистый C#, без Unity.</summary>
@@ -65,12 +66,8 @@ namespace Mircurius.Core
         int _portDistRound = -1;
         int[][] _baseDist;          // [порт][узел] — круглогодичные линии, для расчёта ставок
 
-        static readonly string[] ShipNames =
-        {
-            "Байкал", "Полярная звезда", "Альбатрос", "Капитан Грант", "Ладога", "Онега", "Енисей",
-            "Северный ветер", "Акватория", "Пассат", "Муссон", "Бриз", "Меридиан", "Пеленг",
-            "Фарватер", "Лоция", "Норд", "Зюйд", "Галс", "Кильватер"
-        };
+        /// <summary>Число имён судов в таблицах локализации (ship.0 … ship.N-1).</summary>
+        public const int ShipNameCount = 20;
 
         public Game(GameSettings settings)
         {
@@ -80,7 +77,7 @@ namespace Mircurius.Core
             Market = new List<Contract>[WorldData.Ports.Length];
             for (int i = 0; i < Market.Length; i++) Market[i] = new List<Contract>();
 
-            var names = ShipNames.OrderBy(_ => Rng.Next()).ToList();
+            var names = Enumerable.Range(0, ShipNameCount).OrderBy(_ => Rng.Next()).ToList();
             var startPorts = Enumerable.Range(0, WorldData.Ports.Length)
                 .Where(p => WorldData.Ports[p].Size >= 2).OrderBy(_ => Rng.Next()).ToList();
 
@@ -90,7 +87,7 @@ namespace Mircurius.Core
                 var c = new Company { Index = i, Name = ps.Name, IsAI = ps.IsAI, Money = Rules.StartMoney };
                 var ship = new Ship
                 {
-                    Id = _nextShipId++, Name = names[i % names.Count], Owner = i,
+                    Id = _nextShipId++, NameIndex = names[i % names.Count], Owner = i,
                     Class = settings.Specialization ? ps.StartClass : ShipClass.Universal,
                     Node = Map.PortNode[startPorts[i % startPorts.Count]]
                 };
@@ -99,19 +96,22 @@ namespace Mircurius.Core
             }
 
             for (int p = 0; p < Market.Length; p++) RefillMarket(p);
-            AddLog(-1, LogKind.News, $"{DateLabel}. Биржа фрахта открыта. Удачи и семь футов под килем!");
+            AddLog(-1, LogKind.News, new LocText("log.start", new DateArg(Date)));
         }
 
         // ───────────────────────── время и сезоны ─────────────────────────
 
         public DateTime Date => Rules.StartDate.AddDays((Round - 1) * Rules.DaysPerRound);
 
-        static readonly string[] Months =
-            { "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь" };
+        public string DateLabel => Loc.Date(Date);
 
-        public string DateLabel => $"{Date.Day} {MonthGen(Date.Month)} {Date.Year}";
-        static string MonthGen(int m) => new[] { "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря" }[m - 1];
-        public string MonthName => Months[Date.Month - 1];
+        /// <summary>Дата-аргумент для LocText: форматируется на языке момента показа.</summary>
+        public readonly struct DateArg
+        {
+            readonly DateTime _d;
+            public DateArg(DateTime d) { _d = d; }
+            public override string ToString() => Loc.Date(_d);
+        }
 
         public bool NsrOpen => Date.Month >= 7 && Date.Month <= 10;
 
@@ -214,11 +214,11 @@ namespace Mircurius.Core
         {
             reason = null;
             int port = Map.Nodes[ship.Node].Port;
-            if (port < 0 || port != c.From) { reason = "Судно не в этом порту"; return -1; }
-            if (PortClosed(port)) { reason = "Порт закрыт"; return -1; }
-            if (ship.FreeHolds == 0) { reason = "Трюмы заняты"; return -1; }
+            if (port < 0 || port != c.From) { reason = Loc.T("err.notInPort"); return -1; }
+            if (PortClosed(port)) { reason = Loc.T("err.portClosed"); return -1; }
+            if (ship.FreeHolds == 0) { reason = Loc.T("err.holdsFull"); return -1; }
             if (Settings.Specialization && !CargoInfo.CanCarry(ship.Class, c.Cargo))
-            { reason = $"{CargoInfo.ClassName(ship.Class)} не берёт этот груз"; return -1; }
+            { reason = Loc.F("err.wrongClass", CargoInfo.ClassName(ship.Class)); return -1; }
             if (!Settings.Broker) return 0;
             return Market[port].IndexOf(c) == 0 ? 0 : Rules.BrokerFee;
         }
@@ -234,19 +234,18 @@ namespace Mircurius.Core
             c.TurnsElapsed = 0;
             Market[c.From].Remove(c);
             RefillMarket(c.From);
-            AddLog(comp.Index, LogKind.Info,
-                $"{comp.Name}: «{ship.Name}» принял груз ({CargoInfo.Name(c.Cargo)}) {PortName(c.From)} → {PortName(c.To)} за {Money.Fmt(c.Pay)}" +
-                (cost > 0 ? $" (брокер {Money.Fmt(cost)})" : ""));
+            var line = new LocText("log.take", comp.Name, ship.NameL, CargoL(c.Cargo), PortL(c.From), PortL(c.To), new Cash(c.Pay));
+            AddLog(comp.Index, LogKind.Info, cost > 0 ? LocText.Concat(line, new LocText("log.take.broker", new Cash(cost))) : line);
             return true;
         }
 
         public bool CanBuyShip(Company c, out string reason)
         {
             reason = null;
-            if (c.Ships.Count(s => !s.Sunk) >= Rules.MaxShips) { reason = "Флот уже максимальный"; return false; }
-            if (c.Money < Rules.ShipPrice) { reason = $"Нужно {Money.Fmt(Rules.ShipPrice)}"; return false; }
+            if (c.Ships.Count(s => !s.Sunk) >= Rules.MaxShips) { reason = Loc.T("err.fleetMax"); return false; }
+            if (c.Money < Rules.ShipPrice) { reason = Loc.F("err.needMoney", new Cash(Rules.ShipPrice)); return false; }
             var at = Map.Nodes[ActiveShip.Node];
-            if (at.Port < 0 || CurrentCompanyIs(c) == false) { reason = "Покупка — только в порту"; return false; }
+            if (at.Port < 0 || CurrentCompanyIs(c) == false) { reason = Loc.T("err.buyOnlyInPort"); return false; }
             return true;
         }
 
@@ -256,15 +255,15 @@ namespace Mircurius.Core
         {
             if (!CanBuyShip(c, out _)) return null;
             Spend(c, Rules.ShipPrice);
-            var used = new HashSet<string>(Companies.SelectMany(x => x.Ships).Select(s => s.Name));
-            string name = ShipNames.FirstOrDefault(n => !used.Contains(n)) ?? $"Судно-{_nextShipId}";
+            var used = new HashSet<int>(Companies.SelectMany(x => x.Ships).Select(s => s.NameIndex));
+            int name = Enumerable.Range(0, ShipNameCount).Where(n => !used.Contains(n)).DefaultIfEmpty(-1).First();
             var ship = new Ship
             {
-                Id = _nextShipId++, Name = name, Owner = c.Index, Node = ActiveShip.Node,
+                Id = _nextShipId++, NameIndex = name, Owner = c.Index, Node = ActiveShip.Node,
                 Class = Settings.Specialization ? cls : ShipClass.Universal
             };
             c.Ships.Add(ship);
-            AddLog(c.Index, LogKind.Money, $"{c.Name} купила судно «{name}» ({CargoInfo.ClassName(ship.Class)}) за {Money.Fmt(Rules.ShipPrice)}");
+            AddLog(c.Index, LogKind.Money, new LocText("log.buy", c.Name, ship.NameL, new LocText("class." + ship.Class), new Cash(Rules.ShipPrice)));
             return ship;
         }
 
@@ -279,7 +278,7 @@ namespace Mircurius.Core
             Spend(comp, Rules.BrokerFee);
             Market[port].Clear();
             RefillMarket(port);
-            AddLog(comp.Index, LogKind.Info, $"{comp.Name}: брокер нашёл новые заказы в порту {PortName(port)}");
+            AddLog(comp.Index, LogKind.Info, new LocText("log.reroll", comp.Name, PortL(port)));
         }
 
         // ───────────────────────── ход ─────────────────────────
@@ -293,7 +292,8 @@ namespace Mircurius.Core
             if (ship.SkipTurns > 0)
             {
                 ship.SkipTurns--;
-                rep.Add($"«{ship.Name}» стоит: пропуск хода" + (ship.SkipTurns > 0 ? $" (ещё {ship.SkipTurns})" : ""));
+                var skip = new LocText("rep.skip", ship.NameL);
+                rep.Add(ship.SkipTurns > 0 ? LocText.Concat(skip, new LocText("rep.skipMore", ship.SkipTurns)) : skip);
                 return false;
             }
             return true;
@@ -320,22 +320,22 @@ namespace Mircurius.Core
             if (Has(GlobalEffect.FuelSpike)) fuelMult *= 1.6f;
             if (Has(GlobalEffect.FuelDrop)) fuelMult *= 0.7f;
             long fuel = (long)(steps * Rules.FuelPerStep * fuelMult);
-            if (fuel > 0) { Spend(comp, fuel); rep.Add($"Топливо: −{Money.Fmt(fuel)}"); }
+            if (fuel > 0) { Spend(comp, fuel); rep.Add("rep.fuel", new Cash(fuel)); }
 
             foreach (int ei in move.PathEdges)
             {
                 var e = Map.Edges[ei];
-                if (e.Tag == "suez") { Spend(comp, Rules.SuezFee); rep.Add($"Суэцкий канал: −{Money.Fmt(Rules.SuezFee)}"); }
+                if (e.Tag == "suez") { Spend(comp, Rules.SuezFee); rep.Add("rep.suez", new Cash(Rules.SuezFee)); }
                 if (e.Tag == "panama")
                 {
                     long fee = Has(GlobalEffect.PanamaDrought) ? (long)(Rules.PanamaFee * 2.5f) : Rules.PanamaFee;
-                    Spend(comp, fee); rep.Add($"Панамский канал: −{Money.Fmt(fee)}");
+                    Spend(comp, fee); rep.Add("rep.panama", new Cash(fee));
                 }
             }
             if (Has(GlobalEffect.RedSeaRisk) && move.Path.Skip(1).Any(n => Map.Nodes[n].Key == "BAB"))
             {
                 Spend(comp, Rules.RedSeaInsurance);
-                rep.Add($"Страховка за Баб-эль-Мандеб: −{Money.Fmt(Rules.RedSeaInsurance)}");
+                rep.Add("rep.redsea", new Cash(Rules.RedSeaInsurance));
             }
 
             ship.Node = move.End;
@@ -352,13 +352,13 @@ namespace Mircurius.Core
             var pd = WorldData.Ports[port];
             if (PortClosed(port))
             {
-                rep.Add($"Порт {pd.Name} закрыт — разгрузка невозможна");
+                rep.Add("rep.portClosed", PortL(port));
                 return;
             }
             if (Settings.Fees)
             {
-                Spend(comp, pd.Fee); rep.Add($"Портовый сбор {pd.Name}: −{Money.Fmt(pd.Fee)}");
-                if (pd.Eu) { Spend(comp, Rules.EuEtsFee); rep.Add($"Углеродный сбор ЕС (ETS): −{Money.Fmt(Rules.EuEtsFee)}"); }
+                Spend(comp, pd.Fee); rep.Add("rep.portFee", PortL(port), new Cash(pd.Fee));
+                if (pd.Eu) { Spend(comp, Rules.EuEtsFee); rep.Add("rep.ets", new Cash(Rules.EuEtsFee)); }
             }
             for (int i = 0; i < ship.Holds.Length; i++)
             {
@@ -372,9 +372,10 @@ namespace Mircurius.Core
                 long pay = (long)(c.Pay * k);
                 Earn(comp, pay);
                 if (late) comp.DeliveredLate++; else comp.Delivered++;
-                string msg = $"Доставлено: {CargoInfo.Name(c.Cargo)} из {PortName(c.From)} → +{Money.Fmt(pay)}" + (late ? " (с опозданием)" : "");
+                var msg = new LocText("rep.delivered", CargoL(c.Cargo), PortL(c.From), new Cash(pay));
+                if (late) msg = LocText.Concat(msg, new LocText("rep.late"));
                 rep.Add(msg);
-                AddLog(comp.Index, late ? LogKind.Money : LogKind.Good, $"{comp.Name}: «{ship.Name}» — {msg}");
+                AddLog(comp.Index, late ? LogKind.Money : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, msg));
             }
         }
 
@@ -388,52 +389,58 @@ namespace Mircurius.Core
             bool pirateZone = (n.Lat > -5 && n.Lat < 15) && ((n.Lon > -12 && n.Lon < 12) || (n.Lon > 40 && n.Lon < 62));
             int roll = Rng.Next(16);
 
-            void Ev(string title, string text, bool bad, int skip = 0, long money = 0, int bonus = 0)
+            void Ev(string id, bool bad, int skip = 0, long money = 0, int bonus = 0)
             {
-                rep.EventTitle = title; rep.EventText = text; rep.EventIsBad = bad;
+                var title = new LocText($"ev.{id}.title");
+                rep.EventTitle = title; rep.EventText = new LocText($"ev.{id}.text"); rep.EventIsBad = bad;
                 if (skip > 0) ship.SkipTurns += skip;
                 if (money < 0) Spend(comp, -money); else if (money > 0) Earn(comp, money);
                 ship.RollBonus += bonus;
-                string fx = (skip > 0 ? $" Пропуск хода: {skip}." : "") + (money != 0 ? $" {(money > 0 ? "+" : "−")}{Money.Fmt(Math.Abs(money))}." : "") + (bonus > 0 ? $" +{bonus} к следующему броску." : "");
-                rep.Add($"Событие: {title}.{fx}");
-                AddLog(comp.Index, bad ? LogKind.Bad : LogKind.Good, $"{comp.Name}: «{ship.Name}» — {title}.{fx}");
+                var parts = new List<LocText> { title };
+                if (skip > 0) parts.Add(new LocText("fx.skip", skip));
+                if (money > 0) parts.Add(new LocText("fx.plus", new Cash(money)));
+                if (money < 0) parts.Add(new LocText("fx.minus", new Cash(-money)));
+                if (bonus > 0) parts.Add(new LocText("fx.bonus", bonus));
+                var summary = LocText.Concat(parts.ToArray());
+                rep.Add("rep.event", summary);
+                AddLog(comp.Index, bad ? LogKind.Bad : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, summary));
             }
 
             if (pirateZone && roll < 4)
             {
-                if (ship.HasCargo) Ev("Нападение пиратов", "Вооружённые лодки догнали судно. Страховая компания договорилась о выкупе.", true, 1, -90_000);
-                else Ev("Пираты отступили", "Пустое судно пиратам неинтересно — они ушли искать добычу побогаче.", false);
+                if (ship.HasCargo) Ev("pirates", true, 1, -90_000);
+                else Ev("piratesGone", false);
                 return;
             }
             if (cold && roll < 5)
             {
-                Ev("Ледовая обстановка", "Судно затёрло льдами. Пришлось вызывать ледокол.", true, 1, -25_000);
+                Ev("ice", true, 1, -25_000);
                 return;
             }
             switch (roll)
             {
-                case 0: Ev("Шторм", "Девятибалльный шторм. Повреждены леерные ограждения, нужен ремонт.", true, 1, -30_000); break;
-                case 1: Ev("Сигнал SOS", "Вы приняли сигнал бедствия и спасли экипаж рыболовецкого судна. Береговая охрана выплатила премию.", false, 1, 20_000); break;
-                case 2: Ev("Поломка главного двигателя", "Механики сутки чинят топливный насос.", true, 1, -40_000); break;
-                case 3: Ev("Попутное течение", "Штурман поймал сильное попутное течение.", false, 0, 0, 2); break;
-                case 4: Ev("Кибератака на навигацию", "ECDIS и AIS сбоят — идём по бумажным картам, медленно.", true, 1); break;
+                case 0: Ev("storm", true, 1, -30_000); break;
+                case 1: Ev("sos", false, 1, 20_000); break;
+                case 2: Ev("engine", true, 1, -40_000); break;
+                case 3: Ev("current", false, 0, 0, 2); break;
+                case 4: Ev("cyber", true, 1); break;
                 case 5:
-                    if (ship.HasCargo) Ev("Досмотр груза", "Таможенный катер провёл внеплановый досмотр контейнеров.", true, 1);
-                    else Ev("Тихая вахта", "Ничего не произошло. Экипаж пьёт чай.", false);
+                    if (ship.HasCargo) Ev("inspection", true, 1);
+                    else Ev("quiet", false);
                     break;
-                case 6: Ev("Густой туман", "Видимость ноль, капитан снизил ход.", true, 1); break;
-                case 7: Ev("Медицинская эвакуация", "У члена экипажа аппендицит, вертолёт забрал его на берег.", true, 1); break;
+                case 6: Ev("fog", true, 1); break;
+                case 7: Ev("medevac", true, 1); break;
                 case 8:
-                    if (ship.HasCargo) Ev("Смещение груза", "Плохо закрепили груз — часть повреждена, штраф грузоотправителя.", true, 0, -35_000);
-                    else Ev("Учебная тревога", "Экипаж отлично отработал учебную тревогу.", false);
+                    if (ship.HasCargo) Ev("cargoShift", true, 0, -35_000);
+                    else Ev("drill", false);
                     break;
-                case 9: Ev("Экономичный ход", "Новая система оптимизации маршрута сэкономила топливо.", false, 0, 30_000); break;
-                case 10: Ev("Спутниковый прогноз", "Точный прогноз погоды позволил срезать путь.", false, 0, 0, 1); break;
-                case 11: Ev("Столкновение с контейнером", "Судно задело плавающий контейнер. Осмотр корпуса в доке.", true, 1, -50_000); break;
-                case 12: Ev("Спот-фрахт", "Попутно взяли срочную почтовую партию.", false, 0, 45_000); break;
-                case 13: Ev("Сбой спутниковой связи", "Нет связи с офисом, ждём инструкций.", true, 1); break;
-                case 14: Ev("Учения ВМФ", "Район закрыт для судоходства на время учений.", true, 1); break;
-                default: Ev("Попутный ветер", "Ветер в корму — лишний узел скорости.", false, 0, 0, 1); break;
+                case 9: Ev("eco", false, 0, 30_000); break;
+                case 10: Ev("forecast", false, 0, 0, 1); break;
+                case 11: Ev("container", true, 1, -50_000); break;
+                case 12: Ev("spot", false, 0, 45_000); break;
+                case 13: Ev("satcom", true, 1); break;
+                case 14: Ev("navy", true, 1); break;
+                default: Ev("wind", false, 0, 0, 1); break;
             }
         }
 
@@ -459,44 +466,44 @@ namespace Mircurius.Core
         {
             Effects.RemoveAll(e => e.UntilRound < Round);
             if (Date.Month == 7 && (Round == 1 || Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 6))
-                AddLog(-1, LogKind.News, "Открыта летняя навигация по Северному морскому пути.");
+                AddLog(-1, LogKind.News, new LocText("news.nsrOpen"));
             if (Date.Month == 11 && Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 10)
-                AddLog(-1, LogKind.News, "Северный морской путь закрыт до лета.");
+                AddLog(-1, LogKind.News, new LocText("news.nsrClosed"));
             if (Settings.Events && Round % 3 == 0) DrawNews();
         }
 
         void DrawNews()
         {
             int r = Rng.Next(11);
-            ActiveEffect E(GlobalEffect t, int rounds, string title) =>
+            ActiveEffect E(GlobalEffect t, int rounds, LocText title) =>
                 new ActiveEffect { Type = t, UntilRound = Round + rounds - 1, Title = title };
             ActiveEffect fx = null;
-            string text;
+            LocText text;
             switch (r)
             {
-                case 0: fx = E(GlobalEffect.PanamaDrought, 4, "Засуха в Панаме"); text = "Засуха в Панаме: озеро Гатун обмелело, плата за канал ×2,5 на 4 раунда."; break;
-                case 1: fx = E(GlobalEffect.RedSeaRisk, 4, "Риски в Красном море"); text = $"Военные риски у Баб-эль-Мандеба: страховка {Money.Fmt(Rules.RedSeaInsurance)} за проход, 4 раунда."; break;
-                case 2: fx = E(GlobalEffect.SuezBlocked, 2, "Суэц перекрыт"); text = "Контейнеровоз сел на мель в Суэцком канале — канал закрыт на 2 раунда."; break;
-                case 3: fx = E(GlobalEffect.FuelSpike, 3, "Дорогое топливо"); text = "Цены на бункерное топливо выросли на 60% на 3 раунда."; break;
-                case 4: fx = E(GlobalEffect.FuelDrop, 3, "Дешёвое топливо"); text = "Цены на топливо упали на 30% на 3 раунда."; break;
-                case 5: fx = E(GlobalEffect.CargoBoom, 4, "Бум контейнерных ставок"); fx.Cargo = CargoType.Container; text = "Предпраздничный спрос: новые контейнерные и рефрижераторные контракты дороже на 40%."; break;
-                case 6: fx = E(GlobalEffect.CargoBoom, 4, "Нефтяной ралли"); fx.Cargo = CargoType.Oil; text = "ОПЕК+ сократила добычу: нефтяные фрахты дороже на 40%."; break;
-                case 7: fx = E(GlobalEffect.CargoBoom, 4, "Рекордный урожай"); fx.Cargo = CargoType.Bulk; text = "Рекордный урожай зерна: навалочные фрахты дороже на 40%."; break;
+                case 0: fx = E(GlobalEffect.PanamaDrought, 4, new LocText("news.panama.title")); text = new LocText("news.panama"); break;
+                case 1: fx = E(GlobalEffect.RedSeaRisk, 4, new LocText("news.redsea.title")); text = new LocText("news.redsea", new Cash(Rules.RedSeaInsurance)); break;
+                case 2: fx = E(GlobalEffect.SuezBlocked, 2, new LocText("news.suez.title")); text = new LocText("news.suez"); break;
+                case 3: fx = E(GlobalEffect.FuelSpike, 3, new LocText("news.fuelUp.title")); text = new LocText("news.fuelUp"); break;
+                case 4: fx = E(GlobalEffect.FuelDrop, 3, new LocText("news.fuelDown.title")); text = new LocText("news.fuelDown"); break;
+                case 5: fx = E(GlobalEffect.CargoBoom, 4, new LocText("news.boomContainer.title")); fx.Cargo = CargoType.Container; text = new LocText("news.boomContainer"); break;
+                case 6: fx = E(GlobalEffect.CargoBoom, 4, new LocText("news.boomOil.title")); fx.Cargo = CargoType.Oil; text = new LocText("news.boomOil"); break;
+                case 7: fx = E(GlobalEffect.CargoBoom, 4, new LocText("news.boomBulk.title")); fx.Cargo = CargoType.Bulk; text = new LocText("news.boomBulk"); break;
                 case 8:
                     {
                         int p = Rng.Next(WorldData.Ports.Length);
-                        fx = E(GlobalEffect.PortClosed, 2, $"Забастовка: {PortName(p)}"); fx.Port = p;
-                        text = $"Забастовка докеров в порту {PortName(p)}: порт не работает 2 раунда.";
+                        fx = E(GlobalEffect.PortClosed, 2, new LocText("news.strike.title", PortL(p))); fx.Port = p;
+                        text = new LocText("news.strike", PortL(p));
                         break;
                     }
                 case 9:
                     {
                         int p = Rng.Next(WorldData.Ports.Length);
-                        fx = E(GlobalEffect.PortClosed, 1, $"Кибератака: {PortName(p)}"); fx.Port = p;
-                        text = $"Кибератака на терминальную систему порта {PortName(p)}: порт закрыт на раунд.";
+                        fx = E(GlobalEffect.PortClosed, 1, new LocText("news.cyber.title", PortL(p))); fx.Port = p;
+                        text = new LocText("news.cyber", PortL(p));
                         break;
                     }
-                default: text = "Спокойные новости: рынок фрахта стабилен."; break;
+                default: text = new LocText("news.calm"); break;
             }
             if (fx != null) Effects.Add(fx);
             if (fx != null && fx.Type == GlobalEffect.CargoBoom)
@@ -508,7 +515,7 @@ namespace Mircurius.Core
         {
             IsOver = true;
             var w = Winner();
-            AddLog(-1, LogKind.News, $"Партия окончена. Победитель — {w.Name}!");
+            AddLog(-1, LogKind.News, new LocText("log.over", w.Name));
         }
 
         public void ForceFinish() { if (!IsOver) FinishGame(); }
@@ -521,12 +528,14 @@ namespace Mircurius.Core
 
         // ───────────────────────── утилиты ─────────────────────────
 
-        public static string PortName(int p) => WorldData.Ports[p].Name;
+        public static string PortName(int p) => Loc.T("port." + WorldData.Ports[p].Id);
+        public static LocText PortL(int p) => new LocText("port." + WorldData.Ports[p].Id);
+        public static LocText CargoL(CargoType t) => new LocText("cargo." + t);
 
         void Spend(Company c, long v) { c.Money -= v; c.Expenses += v; }
         void Earn(Company c, long v) { c.Money += v; c.Revenue += v; }
 
-        public void AddLog(int company, LogKind kind, string text)
+        public void AddLog(int company, LogKind kind, LocText text)
         {
             var e = new LogEntry(Round, company, kind, text);
             Log.Add(e);

@@ -10,37 +10,47 @@ namespace Mircurius.UI
 {
     public enum TurnPhase { PreRoll, Choose, Moving, PostMove, Skipped, Ai, Over }
 
-    /// <summary>Весь интерфейс игры на UI Toolkit, собранный из кода.</summary>
+    /// <summary>Весь интерфейс игры на UI Toolkit, собранный из кода. Все тексты — через Loc.</summary>
     public sealed class GameUI : MonoBehaviour
     {
-        public event Action OnRoll, OnEndTurn, OnReroll;
+        public event Action OnRoll, OnEndTurn, OnReroll, OnConfirmMove;
         public event Action<Contract> OnTake;
         public event Action<ShipClass> OnBuyShip;
+        public event Action<string> OnLanguageChanged;
+
+        /// <summary>Сенсорный экран: другие подсказки и крупный интерфейс.</summary>
+        public bool Touch { get; private set; }
 
         UIDocument _doc;
-        VisualElement _root, _overlay, _hud, _modals, _companies, _turnBody, _chips;
+        PanelSettings _panel;
+        VisualElement _root, _overlay, _hud, _modals, _companies, _turnBody, _chips, _logPanel;
         Label _date, _toast, _tooltip;
         ScrollView _log;
         readonly Dictionary<int, Label> _portLabels = new Dictionary<int, Label>();
         Game _game;
         float _toastUntil;
 
-        public void Init()
+        public void Init(bool touch)
         {
+            Touch = touch;
             _doc = gameObject.AddComponent<UIDocument>();
-            var ps = ScriptableObject.CreateInstance<PanelSettings>();
-            ps.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/MircuriusTheme");
-            ps.scaleMode = PanelScaleMode.ScaleWithScreenSize;
-            ps.referenceResolution = new Vector2Int(1920, 1080);
-            ps.match = 0.5f;
-            ps.sortingOrder = 10;
-            _doc.panelSettings = ps;
+            _panel = ScriptableObject.CreateInstance<PanelSettings>();
+            _panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/MircuriusTheme");
+            _panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            // На телефоне делаем интерфейс заметно крупнее: опорная высота 600 вместо 1080.
+            _panel.referenceResolution = touch ? new Vector2Int(1280, 600) : new Vector2Int(1920, 1080);
+            _panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            _panel.match = touch ? 1f : 0.5f;
+            _panel.sortingOrder = 10;
+            _doc.panelSettings = _panel;
 
             _root = _doc.rootVisualElement;
             var uss = Resources.Load<StyleSheet>("UI/Mircurius");
-            if (uss != null) _root.styleSheets.Add(uss); else Debug.LogError("[Mircurius] Нет стиля UI/Mircurius.uss");
+            if (uss != null) _root.styleSheets.Add(uss); else Debug.LogError("[Mircurius] UI/Mircurius.uss not found");
             _root.AddToClassList("root");
+            if (touch) _root.AddToClassList("mobile");
             _root.pickingMode = PickingMode.Ignore;
+            UiFonts.Apply(_root);
 
             _overlay = Layer("overlay");
             _hud = Layer("hud");
@@ -57,6 +67,14 @@ namespace Mircurius.UI
             _toast.AddToClassList("hidden");
             _toast.pickingMode = PickingMode.Ignore;
             _root.Add(_toast);
+            ApplyDirection();
+        }
+
+        /// <summary>Направление письма: арабский — справа налево.</summary>
+        void ApplyDirection()
+        {
+            _root.EnableInClassList("rtl", Loc.Rtl);
+            UiFonts.SetDirection(_root, Loc.Rtl);
         }
 
         VisualElement Layer(string name)
@@ -70,6 +88,11 @@ namespace Mircurius.UI
         }
 
         // ───────────────────────── общие утилиты ─────────────────────────
+
+        static string T(string key) => Loc.T(key);
+        /// <summary>Стрелка «куда» с учётом направления письма.</summary>
+        static string Arrow => Loc.Rtl ? "← " : "→ ";
+        static string F(string key, params object[] a) => Loc.F(key, a);
 
         static Label L(string text, params string[] cls)
         {
@@ -94,6 +117,21 @@ namespace Mircurius.UI
             return v;
         }
 
+        static VisualElement Row(params string[] cls)
+        {
+            var v = new VisualElement();
+            v.AddToClassList("row");
+            foreach (var c in cls) v.AddToClassList(c);
+            return v;
+        }
+
+        static VisualElement Spacer()
+        {
+            var v = new VisualElement();
+            v.AddToClassList("spacer");
+            return v;
+        }
+
         public bool IsPointerOverUI(Vector2 screenPos)
         {
             if (_root?.panel == null) return false;
@@ -111,9 +149,31 @@ namespace Mircurius.UI
             _toastUntil = Time.unscaledTime + seconds;
         }
 
+        Rect _lastSafe;
+
         void Update()
         {
             if (_toast != null && Time.unscaledTime > _toastUntil) _toast.AddToClassList("hidden");
+            ApplySafeArea();
+        }
+
+        /// <summary>На телефонах с вырезом/скруглениями держим интерфейс внутри безопасной зоны.</summary>
+        void ApplySafeArea()
+        {
+            if (_root?.panel == null) return;
+            var safe = Screen.safeArea;
+            if (safe == _lastSafe) return;
+            _lastSafe = safe;
+            var tl = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(safe.xMin, Screen.height - safe.yMax));
+            var br = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(safe.xMax, Screen.height - safe.yMin));
+            var full = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(Screen.width, Screen.height));
+            foreach (var layer in new[] { _hud, _modals })
+            {
+                layer.style.left = Mathf.Max(0, tl.x);
+                layer.style.top = Mathf.Max(0, tl.y);
+                layer.style.right = Mathf.Max(0, full.x - br.x);
+                layer.style.bottom = Mathf.Max(0, full.y - br.y);
+            }
         }
 
         // ───────────────────────── экран настройки ─────────────────────────
@@ -124,22 +184,41 @@ namespace Mircurius.UI
             _modals.Clear();
             foreach (var l in _portLabels.Values) l.RemoveFromHierarchy();
             _portLabels.Clear();
+            ApplyDirection();
 
             var back = new VisualElement();
             back.AddToClassList("modal-back");
             var box = Panel("setup");
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("setup-scroll");
+            box.Add(scroll);
             back.Add(box);
             _modals.Add(back);
 
-            box.Add(L("MIRCURIUS", "setup-title"));
-            box.Add(L("2026 · морские грузоперевозки · пошаговая стратегия", "setup-sub"));
+            // Язык — первым делом, сверху справа.
+            var langRow = Row("lang-row");
+            langRow.Add(Spacer());
+            var langNames = Loc.Languages.Select(l => l.NativeName).ToList();
+            int langIndex = Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current);
+            var lang = new DropdownField(langNames, Mathf.Max(0, langIndex));
+            lang.AddToClassList("lang-picker");
+            lang.RegisterValueChangedCallback(e =>
+            {
+                int i = langNames.IndexOf(e.newValue);
+                if (i >= 0) OnLanguageChanged?.Invoke(Loc.Languages[i].Code);
+            });
+            langRow.Add(L("🌐", "lang-icon"));
+            langRow.Add(lang);
+            scroll.Add(langRow);
+
+            scroll.Add(L("MIRCURIUS", "setup-title"));
+            scroll.Add(L(T("setup.subtitle"), "setup-sub"));
 
             var playersBox = new VisualElement();
-            box.Add(L("Компании", "h2"));
-            box.Add(playersBox);
+            scroll.Add(L(T("setup.companies"), "h2"));
+            scroll.Add(playersBox);
 
-            var names = new[] { "Северная линия", "Атлантик Карго", "Восток-Экспресс", "Меридиан Шиппинг", "Пассат Лайн", "Балтийский Ллойд" };
-            var classes = new List<string> { "Универсал", "Контейнеровоз", "Танкер", "Балкер", "Ро-ро" };
+            var classes = ((ShipClass[])Enum.GetValues(typeof(ShipClass))).Select(CargoInfo.ClassName).ToList();
             var rows = new List<(TextField name, DropdownField who, DropdownField cls)>();
             bool spec = false;
 
@@ -152,8 +231,8 @@ namespace Mircurius.UI
                 var sw = new VisualElement();
                 sw.AddToClassList("swatch");
                 sw.style.backgroundColor = Palette.Company(i);
-                var name = new TextField { value = names[i] };
-                var who = new DropdownField(new List<string> { "Человек", "ИИ" }, ai ? 1 : 0);
+                var name = new TextField { value = T("co." + i), maxLength = 24 };
+                var who = new DropdownField(new List<string> { T("setup.human"), T("setup.ai") }, ai ? 1 : 0);
                 var cls = new DropdownField(classes, i % classes.Count == 0 ? 1 : i % classes.Count);
                 cls.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
                 row.Add(sw); row.Add(name); row.Add(who); row.Add(cls);
@@ -162,42 +241,40 @@ namespace Mircurius.UI
             }
             AddRow(false); AddRow(true); AddRow(true);
 
-            var rowBtns = new VisualElement();
-            rowBtns.AddToClassList("row");
-            rowBtns.Add(B("+ Компания", () => AddRow(true), "btn-small"));
-            var rm = B("− Убрать", () =>
+            var rowBtns = Row();
+            rowBtns.Add(B(T("setup.add"), () => AddRow(true), "btn-small"));
+            var rm = B(T("setup.remove"), () =>
             {
                 if (rows.Count <= 2) return;
                 playersBox.RemoveAt(playersBox.childCount - 1);
                 rows.RemoveAt(rows.Count - 1);
-            }, "btn-small");
-            rm.style.marginLeft = 8;
+            }, "btn-small", "gap-left");
             rowBtns.Add(rm);
-            box.Add(rowBtns);
+            scroll.Add(rowBtns);
 
-            box.Add(L("Партия", "h2"));
-            var mode = new DropdownField("Победа", new List<string> { "Капитал — у кого больше денег", "Рекорд — больше доставок в срок" }, 0);
-            box.Add(mode);
-            var rounds = new SliderInt("Раундов (по 2 недели)", 10, 52) { value = 26, showInputField = true };
-            box.Add(rounds);
+            scroll.Add(L(T("setup.match"), "h2"));
+            var mode = new DropdownField(T("setup.victory"), new List<string> { T("setup.modeCapital"), T("setup.modeRecord") }, 0);
+            scroll.Add(mode);
+            var rounds = new SliderInt(T("setup.rounds"), 10, 52) { value = 26, showInputField = true };
+            scroll.Add(rounds);
 
-            box.Add(L("Модули правил", "h2"));
+            scroll.Add(L(T("setup.modules"), "h2"));
             var opts = new VisualElement();
             opts.AddToClassList("opts");
-            var tEvents = new Toggle("События и новости") { value = true };
-            var tDead = new Toggle("Сроки доставки") { value = true };
-            var tBroker = new Toggle("Брокер (любой заказ — за плату)") { value = true };
-            var tFees = new Toggle("Сборы и углеродный налог ЕС") { value = true };
-            var tSpec = new Toggle("Специализация судов") { value = false };
+            var tEvents = new Toggle(T("opt.events")) { value = true };
+            var tDead = new Toggle(T("opt.deadlines")) { value = true };
+            var tBroker = new Toggle(T("opt.broker")) { value = true };
+            var tFees = new Toggle(T("opt.fees")) { value = true };
+            var tSpec = new Toggle(T("opt.spec")) { value = false };
             tSpec.RegisterValueChangedCallback(e =>
             {
                 spec = e.newValue;
                 foreach (var r in rows) r.cls.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
             });
             opts.Add(tEvents); opts.Add(tDead); opts.Add(tBroker); opts.Add(tFees); opts.Add(tSpec);
-            box.Add(opts);
+            scroll.Add(opts);
 
-            var start = B("Начать партию", () =>
+            var start = B(T("setup.start"), () =>
             {
                 var s = new GameSettings
                 {
@@ -210,16 +287,15 @@ namespace Mircurius.UI
                 foreach (var r in rows)
                     s.Players.Add(new PlayerSetup
                     {
-                        Name = string.IsNullOrWhiteSpace(r.name.value) ? "Компания" : r.name.value.Trim(),
+                        Name = string.IsNullOrWhiteSpace(r.name.value) ? T("setup.defaultName") : r.name.value.Trim(),
                         IsAI = r.who.index == 1,
                         StartClass = (ShipClass)Mathf.Max(0, r.cls.index)
                     });
                 _modals.Clear();
                 onStart(s);
-            }, "btn-primary");
-            start.style.marginTop = 14;
-            box.Add(start);
-            box.Add(L("Мышь: перетаскивание и колесо — карта · WASD — прокрутка · клик по подсвеченному узлу — ход", "hint"));
+            }, "btn-primary", "gap-top");
+            scroll.Add(start);
+            scroll.Add(L(T(Touch ? "setup.hint.touch" : "setup.hint.desktop"), "hint"));
         }
 
         // ───────────────────────── игровой HUD ─────────────────────────
@@ -229,6 +305,9 @@ namespace Mircurius.UI
             _game = g;
             _hud.Clear();
             _modals.Clear();
+            foreach (var l in _portLabels.Values) l.RemoveFromHierarchy();
+            _portLabels.Clear();
+            ApplyDirection();
 
             var top = new VisualElement();
             top.AddToClassList("topbar");
@@ -238,19 +317,20 @@ namespace Mircurius.UI
             _date = L("", "label");
             left.Add(_date);
             top.Add(left);
-            _chips = new VisualElement();
-            _chips.AddToClassList("row");
+            _chips = Row("chips");
             top.Add(_chips);
+            var logBtn = B(T("hud.log"), () => _logPanel.ToggleInClassList("open"), "btn-small", "log-toggle");
+            top.Add(logBtn);
             _hud.Add(top);
 
             _companies = Panel("companies");
             _hud.Add(_companies);
 
-            var logPanel = Panel("log");
-            logPanel.Add(L("Судовой журнал", "h2"));
+            _logPanel = Panel("log");
+            _logPanel.Add(L(T("hud.log"), "h2"));
             _log = new ScrollView(ScrollViewMode.Vertical);
-            logPanel.Add(_log);
-            _hud.Add(logPanel);
+            _logPanel.Add(_log);
+            _hud.Add(_logPanel);
 
             var turn = Panel("turn");
             _turnBody = new ScrollView(ScrollViewMode.Vertical);
@@ -262,7 +342,7 @@ namespace Mircurius.UI
 
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
-                var lab = L(WorldData.Ports[p].Name, "port-label");
+                var lab = L(Game.PortName(p), "port-label");
                 lab.pickingMode = PickingMode.Ignore;
                 _overlay.Add(lab);
                 _portLabels[p] = lab;
@@ -286,7 +366,7 @@ namespace Mircurius.UI
                 LogKind.Money => "#C9D6DD",
                 _ => "#9FB3BE"
             };
-            var l = new Label($"<color=#5F7785>Р{e.Round}</color>  <color={color}>{e.Text}</color>");
+            var l = new Label($"<color=#5F7785>{F("hud.roundShort", e.Round)}</color>  <color={color}>{e.Text}</color>");
             l.enableRichText = true;
             l.AddToClassList("log-line");
             _log.Add(l);
@@ -297,23 +377,22 @@ namespace Mircurius.UI
         public void RefreshTop()
         {
             var g = _game;
-            _date.text = $"Раунд {g.Round}/{g.Settings.Rounds}  ·  {g.DateLabel}";
+            _date.text = F("hud.round", g.Round, g.Settings.Rounds, g.DateLabel);
             _chips.Clear();
-            var nsr = L(g.NsrOpen ? "СМП открыт" : "СМП закрыт (лёд)", "chip", g.NsrOpen ? "chip-good" : "chip");
-            _chips.Add(nsr);
+            _chips.Add(L(T(g.NsrOpen ? "chip.nsrOpen" : "chip.nsrClosed"), "chip", g.NsrOpen ? "chip-good" : "chip"));
             foreach (var e in g.Effects)
             {
                 bool good = e.Type == GlobalEffect.FuelDrop || e.Type == GlobalEffect.CargoBoom;
-                _chips.Add(L($"{e.Title} · до Р{e.UntilRound}", "chip", good ? "chip-good" : "chip-bad"));
+                _chips.Add(L(F("chip.until", e.Title, e.UntilRound), "chip", good ? "chip-good" : "chip-bad"));
             }
-            _chips.Add(L(g.Settings.Mode == VictoryMode.Capital ? "Цель: капитал" : "Цель: рекорд доставок", "chip"));
+            _chips.Add(L(T(g.Settings.Mode == VictoryMode.Capital ? "chip.goalCapital" : "chip.goalRecord"), "chip"));
         }
 
         public void RefreshCompanies()
         {
             var g = _game;
             _companies.Clear();
-            _companies.Add(L("Компании", "h2"));
+            _companies.Add(L(T("setup.companies"), "h2"));
             foreach (var c in g.Companies)
             {
                 var row = new VisualElement();
@@ -325,12 +404,12 @@ namespace Mircurius.UI
                 row.Add(sw);
                 var info = new VisualElement();
                 info.AddToClassList("company-info");
-                info.Add(L(c.Name + (c.IsAI ? "  · ИИ" : ""), "company-name"));
-                var money = L($"{Money.Fmt(c.Money)}", c.Money < 0 ? "danger" : "accent");
-                money.style.fontSize = 14;
-                info.Add(money);
-                info.Add(L($"Доставок: {c.Delivered}" + (c.DeliveredLate > 0 ? $" (+{c.DeliveredLate} с опозд.)" : "") +
-                           $"  ·  Судов: {c.Ships.Count(s => !s.Sunk)}", "company-stats"));
+                info.Add(L(c.Name + (c.IsAI ? T("hud.aiTag") : ""), "company-name"));
+                info.Add(L(Money.Fmt(c.Money), "company-money", c.Money < 0 ? "danger" : "accent"));
+                string stats = F("hud.stats", c.Delivered);
+                if (c.DeliveredLate > 0) stats += F("hud.statsLate", c.DeliveredLate);
+                stats += F("hud.ships", c.Ships.Count(s => !s.Sunk));
+                info.Add(L(stats, "company-stats"));
                 row.Add(info);
                 _companies.Add(row);
             }
@@ -338,7 +417,7 @@ namespace Mircurius.UI
 
         // ───────────────────────── панель хода ─────────────────────────
 
-        public void RenderTurn(TurnPhase phase, int roll, IList<string> report, bool canRoll)
+        public void RenderTurn(TurnPhase phase, int roll, IList<LocText> report, MapGraph.Move selected)
         {
             var g = _game;
             var comp = g.Active;
@@ -354,36 +433,35 @@ namespace Mircurius.UI
             head.Add(sw);
             var headText = new VisualElement();
             headText.Add(L(comp.Name, "title"));
-            headText.Add(L($"«{ship.Name}» · {CargoInfo.ClassName(ship.Class)}" +
-                           (comp.Ships.Count > 1 ? $" · судно {g.CurrentShip + 1}/{comp.Ships.Count}" : ""), "muted"));
+            string shipLine = F("turn.shipLine", ship.Name, CargoInfo.ClassName(ship.Class));
+            if (comp.Ships.Count > 1) shipLine += F("turn.shipIndex", g.CurrentShip + 1, comp.Ships.Count);
+            headText.Add(L(shipLine, "muted"));
             head.Add(headText);
             _turnBody.Add(head);
 
-            string where = node.Port >= 0 ? $"В порту: {node.Name}" : $"В море: {node.Name}";
-            _turnBody.Add(L(where, "label"));
+            _turnBody.Add(L(F(node.Port >= 0 ? "turn.inPort" : "turn.atSea", node.Name), "label"));
 
             // Трюмы
-            _turnBody.Add(L("Трюмы", "h2"));
+            _turnBody.Add(L(T("turn.holds"), "h2"));
             for (int i = 0; i < ship.Holds.Length; i++)
             {
                 var h = ship.Holds[i];
                 var box = new VisualElement();
                 box.AddToClassList("hold");
-                if (h == null) { box.AddToClassList("hold-empty"); box.Add(L("Свободен", "muted")); }
+                if (h == null) { box.AddToClassList("hold-empty"); box.Add(L(T("turn.free"), "muted")); }
                 else
                 {
-                    var r1 = new VisualElement(); r1.AddToClassList("row");
+                    var r1 = Row();
                     r1.Add(L(CargoInfo.Short(h.Cargo), "cargo-tag"));
-                    r1.Add(L($"→ {Game.PortName(h.To)}", "label"));
-                    r1.Add(new VisualElement { name = "sp" });
-                    r1.Q("sp").AddToClassList("spacer");
+                    r1.Add(L(Arrow + Game.PortName(h.To), "label"));
+                    r1.Add(Spacer());
                     r1.Add(L(Money.Fmt(h.Pay), "contract-pay"));
                     box.Add(r1);
                     int dist = g.PortDistance(h.To, ship.Node);
                     string dl = g.Settings.Deadlines
-                        ? (h.IsLate ? $"<color=#E5484D>опоздание {h.TurnsElapsed - h.DeadlineTurns} х.</color>" : $"осталось ходов: {h.TurnsLeft}")
-                        : "без срока";
-                    var info = L($"до порта {(dist == int.MaxValue ? "—" : dist.ToString())} узл. · {dl}", "muted");
+                        ? (h.IsLate ? $"<color=#E5484D>{F("turn.late", h.TurnsElapsed - h.DeadlineTurns)}</color>" : F("turn.left", h.TurnsLeft))
+                        : T("turn.noDeadline");
+                    var info = L(F("turn.distance", dist == int.MaxValue ? "—" : dist.ToString(Loc.Culture), dl), "muted");
                     info.enableRichText = true;
                     box.Add(info);
                 }
@@ -393,43 +471,49 @@ namespace Mircurius.UI
             // Бросок
             if (phase != TurnPhase.Ai)
             {
-                var diceRow = new VisualElement();
-                diceRow.AddToClassList("row");
-                diceRow.style.marginTop = 10;
-                var dice = L(roll > 0 ? roll.ToString() : "?", "dice");
+                var diceRow = Row("dice-row");
+                var dice = L(roll > 0 ? roll.ToString(Loc.Culture) : "?", "dice");
                 diceRow.Add(dice);
                 var col = new VisualElement();
-                col.style.flexGrow = 1;
+                col.AddToClassList("dice-col");
                 if (phase == TurnPhase.PreRoll)
                 {
-                    var rb = B("Бросить кубик", () => OnRoll?.Invoke(), "btn-primary");
-                    rb.SetEnabled(canRoll);
-                    col.Add(rb);
-                    col.Add(L("Судно идёт ровно на выпавшее число узлов; заход в порт — остановка.", "hint"));
+                    col.Add(B(T("turn.roll"), () => OnRoll?.Invoke(), "btn-primary"));
+                    col.Add(L(T("turn.rollHint"), "hint"));
                 }
                 else if (phase == TurnPhase.Choose)
                 {
-                    col.Add(L("Выберите подсвеченный узел на карте", "label"));
-                    col.Add(L("Наведите — увидите путь. Tab — перебор вариантов, Enter — плыть, пробел — к судну.", "hint"));
+                    if (selected != null)
+                    {
+                        var target = g.Map.Nodes[selected.End];
+                        col.Add(B(F("turn.sail", target.Name, selected.Path.Count - 1), () => OnConfirmMove?.Invoke(), "btn-primary"));
+                        col.Add(L(T(Touch ? "turn.chooseHint.touch" : "turn.chooseHint.desktop"), "hint"));
+                    }
+                    else
+                    {
+                        col.Add(L(T("turn.choose"), "label"));
+                        col.Add(L(T(Touch ? "turn.chooseHint.touch" : "turn.chooseHint.desktop"), "hint"));
+                    }
                 }
-                else if (phase == TurnPhase.Moving) col.Add(L("Судно в пути…", "label"));
+                else if (phase == TurnPhase.Moving) col.Add(L(T("turn.moving"), "label"));
                 else if (phase == TurnPhase.PostMove || phase == TurnPhase.Skipped)
-                    col.Add(B(phase == TurnPhase.Skipped ? "Далее" : "Завершить ход", () => OnEndTurn?.Invoke(), "btn-primary"));
+                    col.Add(B(T(phase == TurnPhase.Skipped ? "turn.next" : "turn.end"), () => OnEndTurn?.Invoke(), "btn-primary"));
                 diceRow.Add(col);
                 _turnBody.Add(diceRow);
             }
             else
             {
-                _turnBody.Add(L(roll > 0 ? $"ИИ бросил кубик: {roll}" : "ИИ планирует рейс…", "h2"));
+                _turnBody.Add(L(roll > 0 ? F("turn.aiRoll", roll) : T("turn.aiPlan"), "h2"));
             }
 
             if (report != null && report.Count > 0)
             {
-                _turnBody.Add(L("Отчёт", "h2"));
+                _turnBody.Add(L(T("turn.report"), "h2"));
                 foreach (var line in report)
                 {
-                    bool minus = line.Contains("−");
-                    _turnBody.Add(L(line, "report-line", minus ? "muted" : "good"));
+                    string s = line.ToString();
+                    bool minus = s.Contains("−");
+                    _turnBody.Add(L(s, "report-line", minus ? "muted" : "good"));
                 }
             }
 
@@ -442,8 +526,8 @@ namespace Mircurius.UI
         {
             var g = _game;
             var comp = g.Companies[ship.Owner];
-            _turnBody.Add(L($"Биржа фрахта · {Game.PortName(port)}", "h2"));
-            if (g.PortClosed(port)) { _turnBody.Add(L("Порт закрыт — погрузка невозможна", "danger")); return; }
+            _turnBody.Add(L(F("market.title", Game.PortName(port)), "h2"));
+            if (g.PortClosed(port)) { _turnBody.Add(L(T("market.closed"), "danger")); return; }
 
             foreach (var c in g.Market[port])
             {
@@ -451,51 +535,47 @@ namespace Mircurius.UI
                 card.AddToClassList("contract");
                 var body = new VisualElement();
                 body.AddToClassList("contract-body");
-                var r1 = new VisualElement(); r1.AddToClassList("row");
+                var r1 = Row();
                 r1.Add(L(CargoInfo.Short(c.Cargo), "cargo-tag"));
-                r1.Add(L($"→ {Game.PortName(c.To)}", "label"));
+                r1.Add(L(Arrow + Game.PortName(c.To), "label"));
                 body.Add(r1);
-                body.Add(L($"{Money.Fmt(c.Pay)} · {c.Distance} узл." + (g.Settings.Deadlines ? $" · срок {c.DeadlineTurns} х." : ""), "muted"));
+                string line = F("market.line", Money.Fmt(c.Pay), c.Distance);
+                if (g.Settings.Deadlines) line += F("market.deadline", c.DeadlineTurns);
+                body.Add(L(line, "muted"));
                 card.Add(body);
                 int cost = g.TakeCost(ship, c, out string reason);
-                var take = B(cost < 0 ? "—" : cost == 0 ? "Взять" : $"Брокер\n{Money.Fmt(cost)}", () => OnTake?.Invoke(c), "btn-small");
+                var take = B(cost < 0 ? "—" : cost == 0 ? T("market.take") : F("market.broker", Money.Fmt(cost)), () => OnTake?.Invoke(c), "btn-small", "take-btn");
                 take.SetEnabled(cost >= 0);
                 if (reason != null) take.tooltip = reason;
                 card.Add(take);
                 _turnBody.Add(card);
             }
             if (g.Settings.Broker)
-                _turnBody.Add(L("Первый заказ в очереди — бесплатно, остальные — через брокера.", "hint"));
+                _turnBody.Add(L(T("market.hint"), "hint"));
 
-            var row = new VisualElement();
-            row.AddToClassList("row");
             if (g.CanReroll(ship))
             {
-                var rr = B($"Новые заказы ({Money.Fmt(Rules.BrokerFee)})", () => OnReroll?.Invoke(), "btn-small");
-                rr.style.flexGrow = 1;
-                row.Add(rr);
+                var rr = B(F("market.reroll", Money.Fmt(Rules.BrokerFee)), () => OnReroll?.Invoke(), "btn-small");
+                _turnBody.Add(rr);
             }
-            _turnBody.Add(row);
 
             if (g.CanBuyShip(comp, out string why))
             {
                 if (g.Settings.Specialization)
                 {
-                    _turnBody.Add(L($"Купить судно ({Money.Fmt(Rules.ShipPrice)})", "h2"));
+                    _turnBody.Add(L(F("market.buy", Money.Fmt(Rules.ShipPrice)), "h2"));
                     var buyRow = new VisualElement(); buyRow.AddToClassList("opts");
                     foreach (ShipClass sc in Enum.GetValues(typeof(ShipClass)))
                     {
-                        var b = B(CargoInfo.ClassName(sc), () => OnBuyShip?.Invoke(sc), "btn-small");
-                        b.style.width = new Length(48, LengthUnit.Percent);
-                        b.style.marginRight = 4;
+                        var b = B(CargoInfo.ClassName(sc), () => OnBuyShip?.Invoke(sc), "btn-small", "half");
                         buyRow.Add(b);
                     }
                     _turnBody.Add(buyRow);
                 }
-                else _turnBody.Add(B($"Купить второе судно ({Money.Fmt(Rules.ShipPrice)})", () => OnBuyShip?.Invoke(ShipClass.Universal), "btn-small"));
+                else _turnBody.Add(B(F("market.buySecond", Money.Fmt(Rules.ShipPrice)), () => OnBuyShip?.Invoke(ShipClass.Universal), "btn-small"));
             }
             else if (comp.Ships.Count < Rules.MaxShips)
-                _turnBody.Add(L($"Второе судно: {why}", "hint"));
+                _turnBody.Add(L(F("market.secondShip", why), "hint"));
         }
 
         // ───────────────────────── модальные окна ─────────────────────────
@@ -505,8 +585,7 @@ namespace Mircurius.UI
             var back = new VisualElement();
             back.AddToClassList("modal-back");
             var box = Panel("modal");
-            var t = L(title, "event-title", bad ? "danger" : "accent");
-            box.Add(t);
+            box.Add(L(title, "event-title", bad ? "danger" : "accent"));
             var body = L(text, "event-text");
             body.enableRichText = true;
             box.Add(body);
@@ -520,30 +599,26 @@ namespace Mircurius.UI
             var g = _game;
             var back = new VisualElement();
             back.AddToClassList("modal-back");
-            var box = Panel("modal");
-            box.style.width = 620;
-            box.Add(L("Партия окончена", "event-title", "accent"));
+            var box = Panel("modal", "modal-wide");
+            box.Add(L(T("over.title"), "event-title", "accent"));
             var w = g.Winner();
-            box.Add(L($"Победитель — {w.Name}!", "title"));
-            box.Add(L(g.Settings.Mode == VictoryMode.Capital ? "Режим «Капитал»: стоимость компании (деньги + флот)" : "Режим «Рекорд»: доставок в срок", "muted"));
+            box.Add(L(F("over.winner", w.Name), "title"));
+            box.Add(L(T(g.Settings.Mode == VictoryMode.Capital ? "over.capital" : "over.record"), "muted"));
             int place = 1;
             foreach (var c in g.Standings())
             {
                 var row = new VisualElement();
                 row.AddToClassList("standing");
-                row.Add(L(place++.ToString(), "standing-place"));
+                row.Add(L((place++).ToString(Loc.Culture), "standing-place"));
                 var sw = new VisualElement(); sw.AddToClassList("swatch"); sw.style.backgroundColor = Palette.Company(c.Index);
                 row.Add(sw);
-                var name = L(c.Name, "label"); name.style.flexGrow = 1;
+                var name = L(c.Name, "label", "grow");
                 row.Add(name);
-                row.Add(L($"{Money.Fmt(c.NetWorth)}  ·  доставок {c.Delivered}", "accent"));
+                row.Add(L(F("over.row", Money.Fmt(c.NetWorth), c.Delivered), "accent"));
                 box.Add(row);
             }
-            var again = B("Новая партия", () => { back.RemoveFromHierarchy(); onRestart?.Invoke(); }, "btn-primary");
-            again.style.marginTop = 14;
-            box.Add(again);
-            var stay = B("Посмотреть карту", () => back.RemoveFromHierarchy());
-            box.Add(stay);
+            box.Add(B(T("over.again"), () => { back.RemoveFromHierarchy(); onRestart?.Invoke(); }, "btn-primary", "gap-top"));
+            box.Add(B(T("over.map"), () => back.RemoveFromHierarchy()));
             back.Add(box);
             _modals.Add(back);
         }
@@ -552,11 +627,11 @@ namespace Mircurius.UI
 
         public void UpdateMapOverlay(Camera cam, string tooltip, Vector2 tooltipScreen)
         {
-            if (_game == null || _root.panel == null) return;
+            if (_game == null || _root.panel == null) { if (_tooltip != null) _tooltip.style.display = DisplayStyle.None; return; }
             float size = cam.orthographicSize;
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
-                var lab = _portLabels[p];
+                if (!_portLabels.TryGetValue(p, out var lab)) continue;
                 var n = _game.Map.Nodes[_game.Map.PortNode[p]];
                 Vector3 world = MapView.ToWorld(n.Lon, n.Lat) + new Vector2(0, -0.22f);
                 var pos = RuntimePanelUtils.CameraTransformWorldToPanel(_root.panel, world, cam);

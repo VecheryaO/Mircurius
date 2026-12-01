@@ -1,0 +1,426 @@
+# Mircurius — العربية الفصحى. التنسيق: مفتاح<TAB>قيمة؛ \n — سطر جديد.
+# {0}، {1}… — قيم بديلة يجب الحفاظ عليها. «» — علامات التنصيص.
+# ── التاريخ والمال ──
+date.fmt	d MMMM yyyy
+money.m	{0} مليون $
+money.k	{0} ألف $
+money.u	{0} $
+# ── البضائع والسفن ──
+cargo.Container	حاويات
+cargo.Oil	نفط وغاز مسال
+cargo.Bulk	بضائع سائبة
+cargo.RoRo	سيارات كهربائية (رورو)
+cargo.Reefer	بضائع مبردة
+cargo.short.Container	حاويات
+cargo.short.Oil	نفط
+cargo.short.Bulk	سائبة
+cargo.short.RoRo	رورو
+cargo.short.Reefer	مبردة
+class.Universal	متعددة الأغراض
+class.Container	سفينة حاويات
+class.Tanker	ناقلة نفط
+class.Bulker	ناقلة سائبة
+class.RoRo	رورو
+ship.0	بايكال
+ship.1	نجم القطب
+ship.2	القطرس
+ship.3	القبطان غرانت
+ship.4	لادوغا
+ship.5	أونيغا
+ship.6	ينيسي
+ship.7	الريح الشمالية
+ship.8	أكواتوريا
+ship.9	الريح التجارية
+ship.10	المونسون
+ship.11	النسيم
+ship.12	خط الزوال
+ship.13	السمت
+ship.14	الممر الملاحي
+ship.15	دليل الملاحة
+ship.16	الشمال
+ship.17	الجنوب
+ship.18	المسار
+ship.19	الأثر
+ship.fallback	سفينة {0}
+# ── أسماء الشركات الافتراضية ──
+co.0	الخط الشمالي
+co.1	أتلانتيك كارغو
+co.2	الشرق إكسبريس
+co.3	ميريديان للشحن
+co.4	باسات لاين
+co.5	لويد البلطيق
+# ── أخطاء وتلميحات البورصة ──
+err.notInPort	السفينة ليست في هذا الميناء
+err.portClosed	الميناء مغلق
+err.holdsFull	العنابر ممتلئة
+err.wrongClass	{0} لا تنقل هذه الشحنة
+err.fleetMax	الأسطول بلغ الحد الأقصى
+err.needMoney	تحتاج إلى {0}
+err.buyOnlyInPort	الشراء في الميناء فقط
+# ── السجل ── {0} الشركة، {1} السفينة، {2} الشحنة، {3} من، {4} إلى، {5} الأجرة
+log.start	{0}. بورصة الشحن مفتوحة. حظًا سعيدًا وبحرًا هادئًا!
+log.take	{0}: «{1}» حمّلت شحنة ({2}) {3} ← {4} مقابل {5}
+log.take.broker	 (عبر الوسيط {0})
+log.buy	{0} اشترت السفينة «{1}» ({2}) مقابل {3}
+log.reroll	{0}: وجد الوسيط طلبات جديدة في ميناء {1}
+log.shipMsg	{0}: «{1}» — {2}
+log.over	انتهت المباراة. الفائز: {0}!
+# ── تقرير الدور ──
+rep.skip	«{0}» متوقفة: تفوّت الدور
+rep.skipMore	 (متبقٍ {0})
+rep.fuel	الوقود: −{0}
+rep.suez	قناة السويس: −{0}
+rep.panama	قناة بنما: −{0}
+rep.redsea	تأمين عبور باب المندب: −{0}
+rep.portClosed	ميناء {0} مغلق — التفريغ غير ممكن
+rep.portFee	رسوم ميناء {0}: −{1}
+rep.ets	ضريبة الكربون الأوروبية (ETS): −{0}
+rep.delivered	تم التسليم: {0} من {1} ← +{2}
+rep.late	 (متأخرًا)
+rep.event	حدث: {0}
+rep.noMoves	لا مكان للتحرك (جليد أو قناة مغلقة) — السفينة باقية في مكانها.
+fx.skip	. تفويت دور: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} للرمية التالية
+# ── أحداث في البحر ──
+ev.pirates.title	هجوم قراصنة
+ev.pirates.text	لحقت قوارب مسلحة بالسفينة. تفاوضت شركة التأمين على الفدية.
+ev.piratesGone.title	انسحب القراصنة
+ev.piratesGone.text	السفينة الفارغة لا تهم القراصنة — ذهبوا يبحثون عن غنيمة أثمن.
+ev.ice.title	ظروف جليدية
+ev.ice.text	حاصر الجليد السفينة. اضطررنا لطلب كاسحة جليد.
+ev.storm.title	عاصفة
+ev.storm.text	عاصفة بقوة 9 درجات. تضررت حواجز السطح، والإصلاح ضروري.
+ev.sos.title	إشارة استغاثة SOS
+ev.sos.text	التقطتم إشارة استغاثة وأنقذتم طاقم سفينة صيد. دفع خفر السواحل مكافأة.
+ev.engine.title	عطل في المحرك الرئيسي
+ev.engine.text	الميكانيكيون يصلحون مضخة الوقود طوال يوم كامل.
+ev.current.title	تيار مواتٍ
+ev.current.text	التقط الملاح تيارًا مواتيًا قويًا.
+ev.cyber.title	هجوم سيبراني على الملاحة
+ev.cyber.text	أعطال في ECDIS وAIS — نبحر ببطء بالخرائط الورقية.
+ev.inspection.title	تفتيش الشحنة
+ev.inspection.text	أجرى زورق الجمارك تفتيشًا مفاجئًا للحاويات.
+ev.quiet.title	مناوبة هادئة
+ev.quiet.text	لم يحدث شيء. الطاقم يشرب الشاي.
+ev.fog.title	ضباب كثيف
+ev.fog.text	الرؤية معدومة، والقبطان خفّض السرعة.
+ev.medevac.title	إخلاء طبي
+ev.medevac.text	أحد أفراد الطاقم مصاب بالتهاب الزائدة، ونقلته مروحية إلى البر.
+ev.cargoShift.title	انزياح الشحنة
+ev.cargoShift.text	لم تُثبَّت الشحنة جيدًا — تضرر جزء منها، وفرض الشاحن غرامة.
+ev.drill.title	تدريب طوارئ
+ev.drill.text	أدى الطاقم تدريب الطوارئ بامتياز.
+ev.eco.title	إبحار اقتصادي
+ev.eco.text	وفّر نظام جديد لتحسين المسار الوقود.
+ev.forecast.title	توقعات الأقمار الصناعية
+ev.forecast.text	سمحت توقعات الطقس الدقيقة باختصار الطريق.
+ev.container.title	اصطدام بحاوية
+ev.container.text	اصطدمت السفينة بحاوية طافية. فحص الهيكل في الحوض.
+ev.spot.title	شحن فوري
+ev.spot.text	حملنا في الطريق شحنة بريد عاجلة.
+ev.satcom.title	انقطاع الاتصال الفضائي
+ev.satcom.text	لا اتصال بالمكتب، ننتظر التعليمات.
+ev.navy.title	مناورات بحرية
+ev.navy.text	المنطقة مغلقة أمام الملاحة طوال المناورات.
+ev.wind.title	ريح مواتية
+ev.wind.text	الريح من الخلف — عقدة سرعة إضافية.
+# ── أخبار السوق ──
+news.window	أخبار · {0}
+news.nsrOpen	بدأ موسم الملاحة الصيفي في طريق البحر الشمالي.
+news.nsrClosed	طريق البحر الشمالي مغلق حتى الصيف.
+news.panama.title	جفاف في بنما
+news.panama	جفاف في بنما: انخفض منسوب بحيرة غاتون، ورسوم القناة ×2.5 لمدة 4 جولات.
+news.redsea.title	مخاطر في البحر الأحمر
+news.redsea	مخاطر عسكرية قرب باب المندب: تأمين {0} لكل عبور، لمدة 4 جولات.
+news.suez.title	إغلاق السويس
+news.suez	جنحت سفينة حاويات في قناة السويس — القناة مغلقة لمدة جولتين.
+news.fuelUp.title	وقود باهظ
+news.fuelUp	ارتفعت أسعار وقود السفن بنسبة 60% لمدة 3 جولات.
+news.fuelDown.title	وقود رخيص
+news.fuelDown	انخفضت أسعار الوقود بنسبة 30% لمدة 3 جولات.
+news.boomContainer.title	طفرة في أسعار الحاويات
+news.boomContainer	طلب ما قبل الأعياد: عقود الحاويات والبضائع المبردة الجديدة أغلى بنسبة 40%.
+news.boomOil.title	انتعاش النفط
+news.boomOil	خفّضت أوبك+ الإنتاج: عقود شحن النفط أغلى بنسبة 40%.
+news.boomBulk.title	محصول قياسي
+news.boomBulk	محصول حبوب قياسي: عقود الشحن السائب أغلى بنسبة 40%.
+news.strike.title	إضراب: {0}
+news.strike	إضراب عمال الرصيف في ميناء {0}: الميناء متوقف لمدة جولتين.
+news.cyber.title	هجوم سيبراني: {0}
+news.cyber	هجوم سيبراني على نظام محطة ميناء {0}: الميناء مغلق لجولة واحدة.
+news.calm	أخبار هادئة: سوق الشحن مستقر.
+# ── شاشة الإعداد ──
+setup.subtitle	2026 · الشحن البحري · استراتيجية بالأدوار
+setup.companies	الشركات
+setup.human	لاعب
+setup.ai	الكمبيوتر
+setup.add	+ شركة
+setup.remove	− إزالة
+setup.match	المباراة
+setup.victory	الفوز
+setup.modeCapital	رأس المال — الأغنى يفوز
+setup.modeRecord	الرقم القياسي — أكثر تسليمات في الموعد
+setup.rounds	الجولات (كل جولة أسبوعان)
+setup.modules	وحدات القواعد
+setup.start	ابدأ المباراة
+setup.defaultName	شركة
+setup.hint.desktop	الفأرة: السحب والعجلة — الخريطة · WASD — التمرير · انقر عقدة مضيئة — للتحرك
+setup.hint.touch	الخريطة: اسحب بإصبعك وكبّر بإصبعين · انقر عقدة مضيئة لاختيار المسار
+opt.events	أحداث وأخبار
+opt.deadlines	مواعيد التسليم
+opt.broker	الوسيط (أي طلب — مقابل رسوم)
+opt.fees	الرسوم وضريبة الكربون الأوروبية
+opt.spec	تخصص السفن
+# ── شاشة اللعب ──
+hud.round	الجولة {0}/{1}  ·  {2}
+hud.roundShort	ج{0}
+hud.log	سجل السفينة
+hud.aiTag	  · كمبيوتر
+hud.stats	التسليمات: {0}
+hud.statsLate	 (+{0} متأخرة)
+hud.ships	  ·  السفن: {0}
+chip.nsrOpen	طريق الشمال مفتوح
+chip.nsrClosed	طريق الشمال مغلق (جليد)
+chip.until	{0} · حتى ج{1}
+chip.goalCapital	الهدف: رأس المال
+chip.goalRecord	الهدف: رقم قياسي في التسليم
+turn.shipLine	«{0}» · {1}
+turn.shipIndex	 · السفينة {0}/{1}
+turn.inPort	في الميناء: {0}
+turn.atSea	في البحر: {0}
+turn.holds	العنابر
+turn.free	فارغ
+turn.distance	إلى الميناء: {0} عقدة · {1}
+turn.late	التأخير: {0} دور
+turn.left	الأدوار المتبقية: {0}
+turn.noDeadline	بلا مهلة
+turn.roll	ارمِ النرد
+turn.rollHint	تتحرك السفينة بعدد العقد الظاهر على النرد تمامًا؛ دخول الميناء يعني التوقف.
+turn.choose	اختر عقدة مضيئة على الخريطة
+turn.chooseHint.desktop	مرّر المؤشر لترى المسار. Tab — تبديل الخيارات، Enter — إبحار، المسافة — إلى السفينة.
+turn.chooseHint.touch	انقر على الحلقة لترى المسار؛ انقر مرة أخرى أو الزر أعلاه — للإبحار.
+turn.sail	أبحر: {0} ({1} عقدة)
+turn.moving	السفينة في الطريق…
+turn.next	التالي
+turn.end	إنهاء الدور
+turn.aiRoll	رمى الكمبيوتر النرد: {0}
+turn.aiPlan	الكمبيوتر يخطط للرحلة…
+turn.report	التقرير
+market.title	بورصة الشحن · {0}
+market.closed	الميناء مغلق — التحميل غير ممكن
+market.line	{0} · {1} عقدة
+market.deadline	 · المهلة: {0} دور
+market.take	قبول
+market.broker	الوسيط\n{0}
+market.hint	أول طلب في القائمة مجاني، والباقي عبر الوسيط.
+market.reroll	طلبات جديدة ({0})
+market.buy	شراء سفينة ({0})
+market.buySecond	شراء سفينة ثانية ({0})
+market.secondShip	السفينة الثانية: {0}
+btn.ok	فهمت
+btn.accept	تم
+toast.turn	دور شركة «{0}»
+toast.newShip	السفينة الجديدة «{0}» في الخدمة
+over.title	انتهت المباراة
+over.winner	الفائز: {0}!
+over.capital	وضع «رأس المال»: قيمة الشركة (المال + الأسطول)
+over.record	وضع «الرقم القياسي»: التسليمات في الموعد
+over.row	{0}  ·  التسليمات: {1}
+over.again	مباراة جديدة
+over.map	عرض الخريطة
+tip.port	ميناء
+tip.event	عقدة حدث — التوقف هنا يسحب بطاقة حدث
+tip.strait	مضيق / ممر ضيق
+tip.sea	بحر
+tip.fee	رسوم {0}
+tip.ets	 + ETS
+tip.closed	الميناء مغلق
+tip.moveHere	التحرك إلى هنا: {0} عقدة
+tip.shipLine	• «{0}» ({1})
+# ── الموانئ (أسماء المدن) ──
+port.SHA	شنغهاي
+port.SIN	سنغافورة
+port.PUS	بوسان
+port.YOK	يوكوهاما
+port.HKG	هونغ كونغ
+port.VVO	فلاديفوستوك
+port.BOM	مومباي
+port.CMB	كولومبو
+port.DXB	دبي
+port.JED	جدة
+port.PSD	بورسعيد
+port.PIR	بيرايوس
+port.IST	إسطنبول
+port.NVS	نوفوروسيسك
+port.LED	سانت بطرسبرغ
+port.MMK	مورمانسك
+port.RTM	روتردام
+port.HAM	هامبورغ
+port.TNG	طنجة
+port.LOS	لاغوس
+port.DUR	ديربان
+port.SSZ	سانتوس
+port.ONX	كولون
+port.NYC	نيويورك
+port.LAX	لوس أنجلوس
+port.YVR	فانكوفر
+port.SYD	سيدني
+# ── المناطق البحرية والمضائق والمعالم (تلميحات الخريطة) ──
+wp.MAL	مضيق ملقا
+wp.MALN	بحر أندامان
+wp.SCS	بحر الصين الجنوبي
+wp.SCS2	بحر الصين الجنوبي
+wp.TWS	مضيق تايوان
+wp.GDNG	ساحل قوانغدونغ
+wp.ECS	بحر الصين الشرقي
+wp.ECS2	بحر الصين الشرقي
+wp.KYU	جنوب كيوشو
+wp.KOR	مضيق كوريا
+wp.KII	جنوب هونشو
+wp.YOKA	خليج ساغامي
+wp.SOJ	بحر اليابان
+wp.SOJ2	بحر اليابان
+wp.LUZ	مضيق لوزون
+wp.JPE	شرق اليابان
+wp.WPAC	بحر الفلبين
+wp.KARI	مضيق كاريماتا
+wp.JAVA	بحر جاوة
+wp.LOMB	مضيق لومبوك
+wp.TIMR	بحر تيمور
+wp.ARAF	بحر أرافورا
+wp.TORR	مضيق توريس
+wp.CORL	بحر المرجان
+wp.CORL2	بحر المرجان
+wp.SYDN	مدخل سيدني
+wp.SUND	مضيق سوندا
+wp.BENG	خليج البنغال
+wp.LKA	جنوب سريلانكا
+wp.COM	رأس كومورين
+wp.ARB2	بحر العرب
+wp.ARB	بحر العرب
+wp.OMAN	خليج عُمان
+wp.HRM	مضيق هرمز
+wp.PGLF	الخليج العربي
+wp.ADEN	خليج عدن
+wp.BAB	باب المندب
+wp.RED1	البحر الأحمر
+wp.RED2	البحر الأحمر
+wp.RED3	البحر الأحمر
+wp.GSUZ	خليج السويس
+wp.SUEZ	السويس
+wp.HORN	القرن الأفريقي
+wp.SOMA	الحوض الصومالي
+wp.MOZ1	قناة موزمبيق
+wp.MOZ2	قناة موزمبيق
+wp.NATL	ساحل ناتال
+wp.SIO1	جنوب المحيط الهندي
+wp.SIO2	جنوب المحيط الهندي
+wp.SIO3	الخليج الأسترالي الكبير
+wp.WAUS	غرب أستراليا
+wp.SUM	جنوب سومطرة
+wp.GAB	الخليج الأسترالي الكبير
+wp.TAS	جنوب تسمانيا
+wp.TASS	بحر تسمان
+wp.AGUL	رأس أغولهاس
+wp.CAPE	رأس الرجاء الصالح
+wp.NAMB	ساحل ناميبيا
+wp.ANGL	حوض أنغولا
+wp.GUIN	خليج غينيا
+wp.WAFR	غرب أفريقيا
+wp.CVRD	الرأس الأخضر
+wp.CANR	جزر الكناري
+wp.MORC	ساحل المغرب
+wp.GIBW	جبل طارق
+wp.ALBO	بحر البوران
+wp.MEDW	غرب البحر المتوسط
+wp.SARD	جنوب سردينيا
+wp.SICL	مضيق صقلية
+wp.MEDC	البحر الأيوني
+wp.CRET	جنوب البيلوبونيز
+wp.SARO	خليج سارونيك
+wp.AEGS	بحر إيجه
+wp.AEGN	بحر إيجه
+wp.DARD	الدردنيل
+wp.MARM	بحر مرمرة
+wp.BOSP	البوسفور
+wp.BLK1	البحر الأسود
+wp.BLK2	البحر الأسود
+wp.MEDE	بحر الشام
+wp.CSV	رأس سان فيسنتي
+wp.PORT	ساحل البرتغال
+wp.FIN	رأس فينيستيري
+wp.BISC	خليج بسكاي
+wp.USHT	أويسان
+wp.CHAN	بحر المانش
+wp.DOVR	مضيق دوفر
+wp.NSEA	بحر الشمال
+wp.GBGT	خليج هيلغولاند
+wp.NSEN	بحر الشمال
+wp.SKAG	سكاغيراك
+wp.SKGN	رأس سكاغن
+wp.KATT	كاتيغات
+wp.ORES	المضائق الدنماركية
+wp.BAL1	بحر البلطيق
+wp.BAL2	بحر البلطيق
+wp.GOF	خليج فنلندا
+wp.GOF2	خليج فنلندا
+wp.NORW	البحر النرويجي
+wp.NORW2	البحر النرويجي
+wp.LOFO	شمال النرويج
+wp.NCAP	نوردكاب
+wp.KOLA	خليج كولا
+wp.ATL1	شمال الأطلسي
+wp.ATL2	شمال الأطلسي
+wp.ATL3	ضفة نيوفاوندلاند
+wp.NYA	مدخل نيويورك
+wp.AZOR	جزر الأزور
+wp.BERM	مثلث برمودا
+wp.SARG	بحر سارغاسو
+wp.MONA	ممر مونا
+wp.CARB	البحر الكاريبي
+wp.ANTL	جزر الأنتيل الصغرى
+wp.GUYA	ساحل غيانا
+wp.SROQ	رأس ساو روكي
+wp.BAHI	ساحل باهيا
+wp.ABRO	ضفة أبرولوس
+wp.CFRI	كابو فريو
+wp.MATL	وسط الأطلسي
+wp.PLAT	ريو دي لا بلاتا
+wp.PATG	باتاغونيا
+wp.HORC	رأس هورن
+wp.CHL1	ساحل تشيلي
+wp.CHL2	ساحل تشيلي
+wp.PERU	ساحل بيرو
+wp.ECUA	ساحل الإكوادور
+wp.BALA	خليج بنما
+wp.BALB	بالبوا
+wp.CRIC	ساحل كوستاريكا
+wp.EPAC	ساحل غواتيمالا
+wp.MEXP	ساحل المكسيك
+wp.BAJA	باخا كاليفورنيا
+wp.LAXA	مدخل لوس أنجلوس
+wp.CALN	ساحل كاليفورنيا
+wp.YVRA	مضيق خوان دي فوكا
+wp.NPC4	شمال المحيط الهادئ
+wp.NPC3	شمال المحيط الهادئ
+wp.NPC2	شمال المحيط الهادئ
+wp.NPC1	شمال المحيط الهادئ
+wp.HAW	هاواي
+wp.CPAC	وسط المحيط الهادئ
+wp.EQP	المحيط الهادئ الاستوائي
+wp.SPAC	جنوب المحيط الهادئ
+wp.SPAC2	جنوب المحيط الهادئ
+wp.WPC2	غرب المحيط الهادئ
+wp.BRNT	بحر بارنتس
+wp.KGAT	بوابة كارا
+wp.KARA	بحر كارا
+wp.VILK	مضيق فيلكيتسكي
+wp.LAPT	بحر لابتيف
+wp.SANN	مضيق سانيكوف
+wp.ESIB	بحر سيبيريا الشرقي
+wp.CHUK	بحر تشوكتشي
+wp.CHK2	بحر تشوكتشي
+wp.BERG	مضيق بيرينغ
+wp.BERS	بحر بيرينغ

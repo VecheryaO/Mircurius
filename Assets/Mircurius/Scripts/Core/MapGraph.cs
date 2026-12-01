@@ -9,7 +9,8 @@ namespace Mircurius.Core
         public float Lon, Lat;
         public NodeKind Kind;
         public int Port = -1;           // индекс порта, если это порт
-        public string Name;             // имя ориентира/порта (у промежуточных — имя ближайшего)
+        public string NameKey;          // ключ локализации: port.XXX / wp.XXX (у промежуточных — ближайшего ориентира)
+        public string Name => Loc.T(NameKey);
         public string Key;              // id из WorldData (у промежуточных — null)
         public readonly List<int> Edges = new List<int>();
     }
@@ -43,10 +44,10 @@ namespace Mircurius.Core
             for (int i = 0; i < WorldData.Ports.Length; i++)
             {
                 var p = WorldData.Ports[i];
-                PortNode[i] = AddNode(p.Lon, p.Lat, NodeKind.Port, p.Name, p.Id, i);
+                PortNode[i] = AddNode(p.Lon, p.Lat, NodeKind.Port, "port." + p.Id, p.Id, i);
             }
             foreach (var w in WorldData.Waypoints)
-                AddNode(w.Lon, w.Lat, Straits.Contains(w.Id) ? NodeKind.Strait : NodeKind.Sea, w.Name, w.Id, -1);
+                AddNode(w.Lon, w.Lat, Straits.Contains(w.Id) ? NodeKind.Strait : NodeKind.Sea, "wp." + w.Id, w.Id, -1);
 
             int generated = 0;
             var seen = new HashSet<(int, int)>();
@@ -62,9 +63,9 @@ namespace Mircurius.Core
             }
         }
 
-        int AddNode(float lon, float lat, NodeKind kind, string name, string key, int port)
+        int AddNode(float lon, float lat, NodeKind kind, string nameKey, string key, int port)
         {
-            var n = new MapNode { Id = Nodes.Count, Lon = lon, Lat = lat, Kind = kind, Name = name, Key = key, Port = port };
+            var n = new MapNode { Id = Nodes.Count, Lon = lon, Lat = lat, Kind = kind, NameKey = nameKey, Key = key, Port = port };
             Nodes.Add(n);
             if (key != null) ByKey[key] = n.Id;
             return n.Id;
@@ -87,7 +88,7 @@ namespace Mircurius.Core
                 float lat = na.Lat + dLat * t;
                 // Детерминированно ~каждый четвёртый промежуточный узел — «событие».
                 var kind = generated % 4 == 1 ? NodeKind.Event : NodeKind.Sea;
-                string name = t < 0.5f ? na.Name : nb.Name;
+                string name = t < 0.5f ? na.NameKey : nb.NameKey;
                 int id = AddNode(lon, lat, kind, name, null, -1);
                 generated++;
                 Link(prev, id, tag);

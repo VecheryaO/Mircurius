@@ -1,0 +1,426 @@
+# Mircurius — English. Format: key<TAB>value; \n is a line break.
+# {0}, {1}… are placeholders and must be kept. Use the language's own quotes (“…”).
+# ── Date and money ──
+date.fmt	MMMM d, yyyy
+money.m	${0}M
+money.k	${0}K
+money.u	${0}
+# ── Cargo and ships ──
+cargo.Container	Containers
+cargo.Oil	Oil & LNG
+cargo.Bulk	Dry bulk
+cargo.RoRo	EVs (ro-ro)
+cargo.Reefer	Reefer cargo
+cargo.short.Container	CONT
+cargo.short.Oil	OIL
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	REEF
+class.Universal	Multipurpose
+class.Container	Container ship
+class.Tanker	Tanker
+class.Bulker	Bulk carrier
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Polar Star
+ship.2	Albatross
+ship.3	Captain Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisei
+ship.7	North Wind
+ship.8	Open Water
+ship.9	Trade Wind
+ship.10	Monsoon
+ship.11	Breeze
+ship.12	Meridian
+ship.13	Bearing
+ship.14	Fairway
+ship.15	Pilot Chart
+ship.16	Northerly
+ship.17	Southerly
+ship.18	Tack
+ship.19	Wake
+ship.fallback	Vessel-{0}
+# ── Default company names ──
+co.0	Northern Line
+co.1	Atlantic Cargo
+co.2	Eastern Express
+co.3	Meridian Shipping
+co.4	Tradewind Lines
+co.5	Baltic Lloyd
+# ── Exchange errors and hints ──
+err.notInPort	Ship isn't in this port
+err.portClosed	Port closed
+err.holdsFull	Holds are full
+err.wrongClass	{0} can't carry this cargo
+err.fleetMax	Fleet is at maximum
+err.needMoney	Need {0}
+err.buyOnlyInPort	Buy only in port
+# ── Log ── {0} company, {1} ship, {2} cargo, {3} from, {4} to, {5} rate
+log.start	{0}. The freight exchange is open. Good luck and fair winds!
+log.take	{0}: “{1}” took cargo ({2}) {3} → {4} for {5}
+log.take.broker	 (broker {0})
+log.buy	{0} bought the ship “{1}” ({2}) for {3}
+log.reroll	{0}: the broker found new orders in {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Game over. The winner is {0}!
+# ── Turn report ──
+rep.skip	“{0}” is idle: turn skipped
+rep.skipMore	 ({0} more)
+rep.fuel	Fuel: −{0}
+rep.suez	Suez Canal: −{0}
+rep.panama	Panama Canal: −{0}
+rep.redsea	Bab el-Mandeb insurance: −{0}
+rep.portClosed	Port {0} is closed — can't unload
+rep.portFee	Port fee {0}: −{1}
+rep.ets	EU carbon levy (ETS): −{0}
+rep.delivered	Delivered: {0} from {1} → +{2}
+rep.late	 (late)
+rep.event	Event: {0}
+rep.noMoves	Nowhere to go (ice or a closed canal) — the ship stays put.
+fx.skip	. Turns lost: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} to the next roll
+# ── Sea events ──
+ev.pirates.title	Pirate attack
+ev.pirates.text	Armed skiffs caught up with the ship. The insurer negotiated a ransom.
+ev.piratesGone.title	Pirates back off
+ev.piratesGone.text	An empty ship is no prize — the pirates left in search of richer pickings.
+ev.ice.title	Ice conditions
+ev.ice.text	The ship got beset in the ice. An icebreaker had to be called.
+ev.storm.title	Storm
+ev.storm.text	A force 9 gale. The railings are damaged and need repairs.
+ev.sos.title	SOS signal
+ev.sos.text	You answered a distress call and rescued a fishing boat's crew. The coast guard paid a reward.
+ev.engine.title	Main engine failure
+ev.engine.text	The engineers spend a whole day fixing the fuel pump.
+ev.current.title	Favorable current
+ev.current.text	The navigator caught a strong following current.
+ev.cyber.title	Cyberattack on navigation
+ev.cyber.text	ECDIS and AIS are glitching — slow going on paper charts.
+ev.inspection.title	Cargo inspection
+ev.inspection.text	A customs boat ran a surprise inspection of the containers.
+ev.quiet.title	Quiet watch
+ev.quiet.text	Nothing happened. The crew is having tea.
+ev.fog.title	Thick fog
+ev.fog.text	Zero visibility, the captain reduced speed.
+ev.medevac.title	Medical evacuation
+ev.medevac.text	A crew member has appendicitis; a helicopter took him ashore.
+ev.cargoShift.title	Cargo shift
+ev.cargoShift.text	Poorly lashed cargo — some of it is damaged, and the shipper charges a penalty.
+ev.drill.title	Emergency drill
+ev.drill.text	The crew aced the emergency drill.
+ev.eco.title	Eco speed
+ev.eco.text	A new route optimization system saved fuel.
+ev.forecast.title	Satellite forecast
+ev.forecast.text	An accurate weather forecast let you cut the route short.
+ev.container.title	Container collision
+ev.container.text	The ship struck a floating container. Hull inspection in dry dock.
+ev.spot.title	Spot charter
+ev.spot.text	Picked up an urgent mail consignment along the way.
+ev.satcom.title	Satcom outage
+ev.satcom.text	No link to the office — waiting for instructions.
+ev.navy.title	Naval exercise
+ev.navy.text	The area is closed to shipping during the exercise.
+ev.wind.title	Tailwind
+ev.wind.text	Wind astern — an extra knot of speed.
+# ── Market news ──
+news.window	News · {0}
+news.nsrOpen	Summer navigation on the Northern Sea Route is open.
+news.nsrClosed	The Northern Sea Route is closed until summer.
+news.panama.title	Drought in Panama
+news.panama	Drought in Panama: Gatun Lake is running low, canal fees ×2.5 for 4 rounds.
+news.redsea.title	Red Sea risks
+news.redsea	War risks off Bab el-Mandeb: {0} insurance per transit, 4 rounds.
+news.suez.title	Suez blocked
+news.suez	A container ship ran aground in the Suez Canal — the canal is closed for 2 rounds.
+news.fuelUp.title	Pricey fuel
+news.fuelUp	Bunker fuel prices are up 60% for 3 rounds.
+news.fuelDown.title	Cheap fuel
+news.fuelDown	Fuel prices are down 30% for 3 rounds.
+news.boomContainer.title	Container rate boom
+news.boomContainer	Holiday rush: new container and reefer contracts pay 40% more.
+news.boomOil.title	Oil rally
+news.boomOil	OPEC+ cut output: oil freight pays 40% more.
+news.boomBulk.title	Record harvest
+news.boomBulk	Record grain harvest: bulk freight pays 40% more.
+news.strike.title	Strike: {0}
+news.strike	Dockworkers strike in {0}: the port is shut for 2 rounds.
+news.cyber.title	Cyberattack: {0}
+news.cyber	Cyberattack on the terminal system in {0}: the port is closed for a round.
+news.calm	Quiet news: the freight market is stable.
+# ── Setup screen ──
+setup.subtitle	2026 · sea freight · turn-based strategy
+setup.companies	Companies
+setup.human	Human
+setup.ai	AI
+setup.add	+ Company
+setup.remove	− Remove
+setup.match	Game
+setup.victory	Victory
+setup.modeCapital	Capital — most money wins
+setup.modeRecord	Record — most on-time deliveries
+setup.rounds	Rounds (2 weeks each)
+setup.modules	Rule modules
+setup.start	Start game
+setup.defaultName	Company
+setup.hint.desktop	Mouse: drag and wheel — map · WASD — scroll · click a highlighted node — move
+setup.hint.touch	Map: drag with a finger, pinch to zoom · tap a highlighted node to pick a route
+opt.events	Events and news
+opt.deadlines	Delivery deadlines
+opt.broker	Broker (any order, for a fee)
+opt.fees	Fees and EU carbon tax
+opt.spec	Ship specialization
+# ── Game screen ──
+hud.round	Round {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Ship's log
+hud.aiTag	  · AI
+hud.stats	Deliveries: {0}
+hud.statsLate	 (+{0} late)
+hud.ships	  ·  Ships: {0}
+chip.nsrOpen	NSR open
+chip.nsrClosed	NSR closed (ice)
+chip.until	{0} · until R{1}
+chip.goalCapital	Goal: capital
+chip.goalRecord	Goal: delivery record
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · ship {0}/{1}
+turn.inPort	In port: {0}
+turn.atSea	At sea: {0}
+turn.holds	Holds
+turn.free	Empty
+turn.distance	{0} nodes to port · {1}
+turn.late	{0} turns late
+turn.left	turns left: {0}
+turn.noDeadline	no deadline
+turn.roll	Roll the die
+turn.rollHint	The ship moves exactly the number of nodes rolled; entering a port ends the move.
+turn.choose	Pick a highlighted node on the map
+turn.chooseHint.desktop	Hover to see the route. Tab — cycle options, Enter — sail, Space — go to ship.
+turn.chooseHint.touch	Tap a ring to see the route; tap it again or the button above to sail.
+turn.sail	Sail: {0} ({1} nodes)
+turn.moving	Ship underway…
+turn.next	Next
+turn.end	End turn
+turn.aiRoll	AI rolled: {0}
+turn.aiPlan	AI is planning a voyage…
+turn.report	Report
+market.title	Freight exchange · {0}
+market.closed	Port closed — no loading possible
+market.line	{0} · {1} nodes
+market.deadline	 · due in {0} turns
+market.take	Take
+market.broker	Broker\n{0}
+market.hint	The first order in the queue is free; the rest go through the broker.
+market.reroll	New orders ({0})
+market.buy	Buy ship ({0})
+market.buySecond	Buy second ship ({0})
+market.secondShip	Second ship: {0}
+btn.ok	Got it
+btn.accept	Aye
+toast.turn	“{0}” to move
+toast.newShip	New ship “{0}” enters service
+over.title	Game over
+over.winner	The winner is {0}!
+over.capital	“Capital” mode: company value (cash + fleet)
+over.record	“Record” mode: on-time deliveries
+over.row	{0}  ·  {1} deliveries
+over.again	New game
+over.map	View map
+tip.port	Port
+tip.event	Event node — stopping here draws an event card
+tip.strait	Strait / narrows
+tip.sea	Sea
+tip.fee	Fee {0}
+tip.ets	 + ETS
+tip.closed	PORT CLOSED
+tip.moveHere	Move here: {0} nodes
+tip.shipLine	• “{0}” ({1})
+# ── Ports (city names) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanbul
+port.NVS	Novorossiysk
+port.LED	St. Petersburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tangier
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Sea areas, straits and landmarks (map tooltips) ──
+wp.MAL	Strait of Malacca
+wp.MALN	Andaman Sea
+wp.SCS	South China Sea
+wp.SCS2	South China Sea
+wp.TWS	Taiwan Strait
+wp.GDNG	Guangdong coast
+wp.ECS	East China Sea
+wp.ECS2	East China Sea
+wp.KYU	South of Kyushu
+wp.KOR	Korea Strait
+wp.KII	South of Honshu
+wp.YOKA	Sagami Bay
+wp.SOJ	Sea of Japan
+wp.SOJ2	Sea of Japan
+wp.LUZ	Luzon Strait
+wp.JPE	East of Japan
+wp.WPAC	Philippine Sea
+wp.KARI	Karimata Strait
+wp.JAVA	Java Sea
+wp.LOMB	Lombok Strait
+wp.TIMR	Timor Sea
+wp.ARAF	Arafura Sea
+wp.TORR	Torres Strait
+wp.CORL	Coral Sea
+wp.CORL2	Coral Sea
+wp.SYDN	Sydney approach
+wp.SUND	Sunda Strait
+wp.BENG	Bay of Bengal
+wp.LKA	South of Sri Lanka
+wp.COM	Cape Comorin
+wp.ARB2	Arabian Sea
+wp.ARB	Arabian Sea
+wp.OMAN	Gulf of Oman
+wp.HRM	Strait of Hormuz
+wp.PGLF	Persian Gulf
+wp.ADEN	Gulf of Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Red Sea
+wp.RED2	Red Sea
+wp.RED3	Red Sea
+wp.GSUZ	Gulf of Suez
+wp.SUEZ	Suez
+wp.HORN	Horn of Africa
+wp.SOMA	Somali Basin
+wp.MOZ1	Mozambique Channel
+wp.MOZ2	Mozambique Channel
+wp.NATL	Natal coast
+wp.SIO1	Southern Indian Ocean
+wp.SIO2	Southern Indian Ocean
+wp.SIO3	Great Australian Bight
+wp.WAUS	West of Australia
+wp.SUM	South of Sumatra
+wp.GAB	Great Australian Bight
+wp.TAS	South of Tasmania
+wp.TASS	Tasman Sea
+wp.AGUL	Cape Agulhas
+wp.CAPE	Cape of Good Hope
+wp.NAMB	Namibian coast
+wp.ANGL	Angola Basin
+wp.GUIN	Gulf of Guinea
+wp.WAFR	West Africa
+wp.CVRD	Cape Verde
+wp.CANR	Canary Islands
+wp.MORC	Moroccan coast
+wp.GIBW	Gibraltar
+wp.ALBO	Alboran Sea
+wp.MEDW	Western Mediterranean
+wp.SARD	South of Sardinia
+wp.SICL	Strait of Sicily
+wp.MEDC	Ionian Sea
+wp.CRET	South of the Peloponnese
+wp.SARO	Saronic Gulf
+wp.AEGS	Aegean Sea
+wp.AEGN	Aegean Sea
+wp.DARD	Dardanelles
+wp.MARM	Sea of Marmara
+wp.BOSP	Bosphorus
+wp.BLK1	Black Sea
+wp.BLK2	Black Sea
+wp.MEDE	Levantine Sea
+wp.CSV	Cape St. Vincent
+wp.PORT	Portuguese coast
+wp.FIN	Cape Finisterre
+wp.BISC	Bay of Biscay
+wp.USHT	Ushant
+wp.CHAN	English Channel
+wp.DOVR	Strait of Dover
+wp.NSEA	North Sea
+wp.GBGT	Heligoland Bight
+wp.NSEN	North Sea
+wp.SKAG	Skagerrak
+wp.SKGN	Cape Skagen
+wp.KATT	Kattegat
+wp.ORES	Danish straits
+wp.BAL1	Baltic Sea
+wp.BAL2	Baltic Sea
+wp.GOF	Gulf of Finland
+wp.GOF2	Gulf of Finland
+wp.NORW	Norwegian Sea
+wp.NORW2	Norwegian Sea
+wp.LOFO	Northern Norway
+wp.NCAP	North Cape
+wp.KOLA	Kola Bay
+wp.ATL1	North Atlantic
+wp.ATL2	North Atlantic
+wp.ATL3	Grand Banks of Newfoundland
+wp.NYA	New York approach
+wp.AZOR	Azores
+wp.BERM	Bermuda Triangle
+wp.SARG	Sargasso Sea
+wp.MONA	Mona Passage
+wp.CARB	Caribbean Sea
+wp.ANTL	Lesser Antilles
+wp.GUYA	Guiana coast
+wp.SROQ	Cape São Roque
+wp.BAHI	Bahia coast
+wp.ABRO	Abrolhos Bank
+wp.CFRI	Cabo Frio
+wp.MATL	Central Atlantic
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Cape Horn
+wp.CHL1	Chilean coast
+wp.CHL2	Chilean coast
+wp.PERU	Peruvian coast
+wp.ECUA	Ecuadorian coast
+wp.BALA	Gulf of Panama
+wp.BALB	Balboa
+wp.CRIC	Costa Rican coast
+wp.EPAC	Guatemalan coast
+wp.MEXP	Mexican coast
+wp.BAJA	Baja California
+wp.LAXA	Los Angeles approach
+wp.CALN	California coast
+wp.YVRA	Strait of Juan de Fuca
+wp.NPC4	North Pacific
+wp.NPC3	North Pacific
+wp.NPC2	North Pacific
+wp.NPC1	North Pacific
+wp.HAW	Hawaii
+wp.CPAC	Central Pacific
+wp.EQP	Equatorial Pacific
+wp.SPAC	South Pacific
+wp.SPAC2	South Pacific
+wp.WPC2	Western Pacific
+wp.BRNT	Barents Sea
+wp.KGAT	Kara Gate
+wp.KARA	Kara Sea
+wp.VILK	Vilkitsky Strait
+wp.LAPT	Laptev Sea
+wp.SANN	Sannikov Strait
+wp.ESIB	East Siberian Sea
+wp.CHUK	Chukchi Sea
+wp.CHK2	Chukchi Sea
+wp.BERG	Bering Strait
+wp.BERS	Bering Sea

@@ -34,11 +34,83 @@ namespace Mircurius.View
 
         public Vector2 ScreenToWorld(Vector2 screen) => _cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_cam.transform.position.z));
 
+        bool _pinching;
+        float _pinchDist;
+        Vector3 _pinchWorld;
+
+        /// <summary>Касания: один палец — перетаскивание, два — щипок (масштаб) и сдвиг.</summary>
+        bool HandleTouch(bool overUI)
+        {
+            var ts = Touchscreen.current;
+            if (ts == null) return false;
+            int active = 0;
+            Vector2 p0 = default, p1 = default;
+            foreach (var t in ts.touches)
+            {
+                if (!t.press.isPressed) continue;
+                if (active == 0) p0 = t.position.ReadValue(); else if (active == 1) p1 = t.position.ReadValue();
+                active++;
+            }
+            if (active >= 2)
+            {
+                Vector2 mid = (p0 + p1) * 0.5f;
+                float dist = Mathf.Max(1f, Vector2.Distance(p0, p1));
+                if (!_pinching)
+                {
+                    _pinching = true;
+                    _pinchDist = dist;
+                    _pinchWorld = ScreenToWorld(mid);
+                    _dragging = false;
+                    DraggedThisPress = true;
+                }
+                else
+                {
+                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (_pinchDist / dist), MinSize, MaxSize);
+                    _pinchDist = dist;
+                    // Точка под пальцами остаётся на месте.
+                    transform.position += _pinchWorld - (Vector3)ScreenToWorld(mid);
+                    _flyTarget = null; _flySize = null;
+                }
+                return true;
+            }
+            _pinching = false;
+            if (active == 0) return Mouse.current == null; // касаний нет; если мыши нет — дальше обрабатывать нечего
+            // Один палец — обычное перетаскивание через Pointer (ниже).
+            return false;
+        }
+
         void LateUpdate()
         {
-            var mouse = Mouse.current;
             var kb = Keyboard.current;
             bool overUI = PointerOverUI != null && PointerOverUI();
+
+            if (HandleTouch(overUI)) { Clamp(); return; }
+
+            var pointer = Pointer.current;
+            var mouse = pointer as Mouse;
+            if (pointer != null && !(pointer is Mouse))
+            {
+                // Один палец (или перо): перетаскивание карты.
+                Vector2 tp = pointer.position.ReadValue();
+                if (pointer.press.wasPressedThisFrame && !overUI)
+                {
+                    _dragging = true;
+                    DraggedThisPress = false;
+                    _pressScreen = tp;
+                    _dragOriginWorld = ScreenToWorld(tp);
+                }
+                if (!pointer.press.isPressed) _dragging = false;
+                if (_dragging)
+                {
+                    // Порог побольше: палец дрожит сильнее мыши.
+                    if ((tp - _pressScreen).sqrMagnitude > 400f) DraggedThisPress = true;
+                    if (DraggedThisPress)
+                    {
+                        transform.position += _dragOriginWorld - (Vector3)ScreenToWorld(tp);
+                        _flyTarget = null;
+                    }
+                }
+            }
 
             if (mouse != null)
             {

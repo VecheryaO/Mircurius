@@ -1,0 +1,426 @@
+# Mircurius — हिन्दी। प्रारूप: कुंजी<TAB>मान; \n — नई पंक्ति।
+# {0}, {1}… — प्रतिस्थापन, इन्हें बनाए रखें। “” — उद्धरण चिह्न।
+# ── तारीख़ और पैसा ──
+date.fmt	d MMMM yyyy
+money.m	${0} मिलियन
+money.k	${0} हज़ार
+money.u	${0}
+# ── माल और जहाज़ ──
+cargo.Container	कंटेनर
+cargo.Oil	तेल और LNG
+cargo.Bulk	थोक माल
+cargo.RoRo	इलेक्ट्रिक कारें (रो-रो)
+cargo.Reefer	रेफ्रिजरेटेड माल
+cargo.short.Container	कंटेनर
+cargo.short.Oil	तेल
+cargo.short.Bulk	थोक
+cargo.short.RoRo	रो-रो
+cargo.short.Reefer	रीफ़र
+class.Universal	बहुउद्देशीय
+class.Container	कंटेनर जहाज़
+class.Tanker	टैंकर
+class.Bulker	बल्क कैरियर
+class.RoRo	रो-रो
+ship.0	बैकाल
+ship.1	ध्रुव तारा
+ship.2	अल्बाट्रॉस
+ship.3	कप्तान ग्रांट
+ship.4	लादोगा
+ship.5	ओनेगा
+ship.6	येनिसेई
+ship.7	उत्तरी हवा
+ship.8	जलक्षेत्र
+ship.9	व्यापारिक पवन
+ship.10	मानसून
+ship.11	समीर
+ship.12	मेरिडियन
+ship.13	दिशा
+ship.14	जलमार्ग
+ship.15	मार्गदर्शक
+ship.16	उत्तर
+ship.17	दक्षिण
+ship.18	मोड़
+ship.19	जल-लकीर
+ship.fallback	जहाज़-{0}
+# ── डिफ़ॉल्ट कंपनी नाम ──
+co.0	नॉर्दर्न लाइन
+co.1	अटलांटिक कार्गो
+co.2	ईस्ट एक्सप्रेस
+co.3	मेरिडियन शिपिंग
+co.4	ट्रेडविंड लाइन
+co.5	बाल्टिक लॉयड
+# ── एक्सचेंज की त्रुटियाँ और संकेत ──
+err.notInPort	जहाज़ इस बंदरगाह में नहीं है
+err.portClosed	बंदरगाह बंद है
+err.holdsFull	होल्ड भरे हुए हैं
+err.wrongClass	{0} यह माल नहीं ले जा सकता
+err.fleetMax	बेड़ा पहले से अधिकतम है
+err.needMoney	{0} चाहिए
+err.buyOnlyInPort	ख़रीद केवल बंदरगाह में
+# ── लॉग ── {0} कंपनी, {1} जहाज़, {2} माल, {3} कहाँ से, {4} कहाँ तक, {5} भाड़ा
+log.start	{0}। फ्रेट एक्सचेंज खुल गया। शुभकामनाएँ, समुद्र शांत रहे!
+log.take	{0}: “{1}” ने माल ({2}) लिया {3} → {4}, {5} में
+log.take.broker	 (ब्रोकर {0})
+log.buy	{0} ने जहाज़ “{1}” ({2}) {3} में ख़रीदा
+log.reroll	{0}: ब्रोकर को {1} बंदरगाह में नए ऑर्डर मिले
+log.shipMsg	{0}: “{1}” — {2}
+log.over	मैच ख़त्म। विजेता — {0}!
+# ── चाल की रिपोर्ट ──
+rep.skip	“{0}” रुका है: चाल छूटी
+rep.skipMore	 (और {0})
+rep.fuel	ईंधन: −{0}
+rep.suez	स्वेज़ नहर: −{0}
+rep.panama	पनामा नहर: −{0}
+rep.redsea	बाब-अल-मंदेब बीमा: −{0}
+rep.portClosed	बंदरगाह {0} बंद है — माल उतारना संभव नहीं
+rep.portFee	बंदरगाह शुल्क {0}: −{1}
+rep.ets	EU कार्बन शुल्क (ETS): −{0}
+rep.delivered	पहुँचाया: {0}, {1} से → +{2}
+rep.late	 (देरी से)
+rep.event	घटना: {0}
+rep.noMoves	जाने का कोई रास्ता नहीं (बर्फ़ या बंद नहर) — जहाज़ अपनी जगह पर है।
+fx.skip	। चाल छूटी: {0}
+fx.plus	। +{0}
+fx.minus	। −{0}
+fx.bonus	। अगले पासे पर +{0}
+# ── समुद्र की घटनाएँ ──
+ev.pirates.title	समुद्री डाकुओं का हमला
+ev.pirates.text	हथियारबंद नावों ने जहाज़ को घेर लिया। बीमा कंपनी ने फिरौती तय की।
+ev.piratesGone.title	डाकू पीछे हटे
+ev.piratesGone.text	ख़ाली जहाज़ में डाकुओं की दिलचस्पी नहीं — वे बेहतर शिकार ढूँढने चले गए।
+ev.ice.title	बर्फ़ की स्थिति
+ev.ice.text	जहाज़ बर्फ़ में फँस गया। आइसब्रेकर बुलाना पड़ा।
+ev.storm.title	तूफ़ान
+ev.storm.text	9 बल का तूफ़ान। रेलिंग टूट गई, मरम्मत ज़रूरी है।
+ev.sos.title	SOS संकेत
+ev.sos.text	आपने संकट संकेत पकड़ा और मछली पकड़ने वाली नाव के चालक दल को बचाया। तटरक्षक ने इनाम दिया।
+ev.engine.title	मुख्य इंजन ख़राब
+ev.engine.text	मैकेनिक पूरे दिन ईंधन पंप ठीक कर रहे हैं।
+ev.current.title	अनुकूल धारा
+ev.current.text	नाविक ने तेज़ अनुकूल धारा पकड़ ली।
+ev.cyber.title	नेविगेशन पर साइबर हमला
+ev.cyber.text	ECDIS और AIS ठप — काग़ज़ी नक्शों से धीरे-धीरे चल रहे हैं।
+ev.inspection.title	माल की जाँच
+ev.inspection.text	सीमा शुल्क की नौका ने कंटेनरों की अचानक जाँच की।
+ev.quiet.title	शांत पहरा
+ev.quiet.text	कुछ नहीं हुआ। चालक दल चाय पी रहा है।
+ev.fog.title	घना कोहरा
+ev.fog.text	दृश्यता शून्य, कप्तान ने रफ़्तार घटाई।
+ev.medevac.title	चिकित्सा निकासी
+ev.medevac.text	चालक दल के एक सदस्य को अपेंडिसाइटिस है, हेलीकॉप्टर उसे किनारे ले गया।
+ev.cargoShift.title	माल खिसका
+ev.cargoShift.text	माल ठीक से नहीं बँधा था — कुछ ख़राब हुआ, शिपर ने जुर्माना लगाया।
+ev.drill.title	अभ्यास अलार्म
+ev.drill.text	चालक दल ने अभ्यास अलार्म बढ़िया ढंग से निभाया।
+ev.eco.title	किफ़ायती रफ़्तार
+ev.eco.text	नई रूट-ऑप्टिमाइज़ेशन प्रणाली ने ईंधन बचाया।
+ev.forecast.title	उपग्रह पूर्वानुमान
+ev.forecast.text	सटीक मौसम पूर्वानुमान से रास्ता छोटा हुआ।
+ev.container.title	कंटेनर से टक्कर
+ev.container.text	जहाज़ एक तैरते कंटेनर से टकराया। डॉक में पतवार की जाँच।
+ev.spot.title	स्पॉट फ्रेट
+ev.spot.text	रास्ते में एक ज़रूरी डाक खेप ले ली।
+ev.satcom.title	उपग्रह संचार ठप
+ev.satcom.text	दफ़्तर से संपर्क नहीं, निर्देशों का इंतज़ार।
+ev.navy.title	नौसेना अभ्यास
+ev.navy.text	अभ्यास के दौरान क्षेत्र जहाज़ों के लिए बंद है।
+ev.wind.title	अनुकूल हवा
+ev.wind.text	हवा पीछे से — एक नॉट ज़्यादा रफ़्तार।
+# ── बाज़ार समाचार ──
+news.window	समाचार · {0}
+news.nsrOpen	उत्तरी समुद्री मार्ग पर गर्मियों का नौवहन शुरू।
+news.nsrClosed	उत्तरी समुद्री मार्ग गर्मियों तक बंद।
+news.panama.title	पनामा में सूखा
+news.panama	पनामा में सूखा: गाटुन झील उथली हुई, नहर शुल्क 4 राउंड तक ×2.5।
+news.redsea.title	लाल सागर में ख़तरा
+news.redsea	बाब-अल-मंदेब के पास युद्ध का जोखिम: हर पार पर {0} बीमा, 4 राउंड तक।
+news.suez.title	स्वेज़ बंद
+news.suez	स्वेज़ नहर में कंटेनर जहाज़ फँसा — नहर 2 राउंड के लिए बंद।
+news.fuelUp.title	महँगा ईंधन
+news.fuelUp	बंकर ईंधन की कीमतें 3 राउंड के लिए 60% बढ़ीं।
+news.fuelDown.title	सस्ता ईंधन
+news.fuelDown	ईंधन की कीमतें 3 राउंड के लिए 30% गिरीं।
+news.boomContainer.title	कंटेनर दरों में उछाल
+news.boomContainer	त्योहारी माँग: नए कंटेनर और रेफ्रिजरेटेड अनुबंध 40% महँगे।
+news.boomOil.title	तेल में तेज़ी
+news.boomOil	OPEC+ ने उत्पादन घटाया: तेल भाड़ा 40% महँगा।
+news.boomBulk.title	रिकॉर्ड फ़सल
+news.boomBulk	अनाज की रिकॉर्ड फ़सल: थोक भाड़ा 40% महँगा।
+news.strike.title	हड़ताल: {0}
+news.strike	{0} बंदरगाह में डॉक मज़दूरों की हड़ताल: बंदरगाह 2 राउंड बंद।
+news.cyber.title	साइबर हमला: {0}
+news.cyber	{0} बंदरगाह के टर्मिनल सिस्टम पर साइबर हमला: बंदरगाह एक राउंड के लिए बंद।
+news.calm	शांत ख़बरें: फ्रेट बाज़ार स्थिर है।
+# ── सेटअप स्क्रीन ──
+setup.subtitle	2026 · समुद्री माल ढुलाई · टर्न-आधारित रणनीति
+setup.companies	कंपनियाँ
+setup.human	इंसान
+setup.ai	AI
+setup.add	+ कंपनी
+setup.remove	− हटाएँ
+setup.match	मैच
+setup.victory	जीत
+setup.modeCapital	पूँजी — जिसके पास ज़्यादा पैसा
+setup.modeRecord	रिकॉर्ड — समय पर ज़्यादा डिलीवरी
+setup.rounds	राउंड (हर एक 2 हफ़्ते)
+setup.modules	नियम मॉड्यूल
+setup.start	मैच शुरू करें
+setup.defaultName	कंपनी
+setup.hint.desktop	माउस: खींचें और व्हील — नक्शा · WASD — स्क्रॉल · चमकते नोड पर क्लिक — चाल
+setup.hint.touch	नक्शा: उँगली से खींचें, पिंच से ज़ूम · रास्ता चुनने के लिए चमकते नोड पर टैप करें
+opt.events	घटनाएँ और समाचार
+opt.deadlines	डिलीवरी की समय-सीमा
+opt.broker	ब्रोकर (कोई भी ऑर्डर — शुल्क पर)
+opt.fees	शुल्क और EU कार्बन टैक्स
+opt.spec	जहाज़ों की विशेषज्ञता
+# ── खेल स्क्रीन ──
+hud.round	राउंड {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	जहाज़ का लॉग
+hud.aiTag	  · AI
+hud.stats	डिलीवरी: {0}
+hud.statsLate	 (+{0} देरी से)
+hud.ships	  ·  जहाज़: {0}
+chip.nsrOpen	उत्तरी मार्ग खुला
+chip.nsrClosed	उत्तरी मार्ग बंद (बर्फ़)
+chip.until	{0} · R{1} तक
+chip.goalCapital	लक्ष्य: पूँजी
+chip.goalRecord	लक्ष्य: डिलीवरी रिकॉर्ड
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · जहाज़ {0}/{1}
+turn.inPort	बंदरगाह में: {0}
+turn.atSea	समुद्र में: {0}
+turn.holds	होल्ड
+turn.free	ख़ाली
+turn.distance	बंदरगाह तक {0} नोड · {1}
+turn.late	{0} चाल की देरी
+turn.left	बची चालें: {0}
+turn.noDeadline	कोई समय-सीमा नहीं
+turn.roll	पासा फेंकें
+turn.rollHint	जहाज़ ठीक उतने नोड चलता है जितने पासे पर आए; बंदरगाह में प्रवेश = रुकना।
+turn.choose	नक्शे पर चमकता नोड चुनें
+turn.chooseHint.desktop	कर्सर ले जाएँ — रास्ता दिखेगा। Tab — विकल्प बदलें, Enter — चलें, Space — जहाज़ पर जाएँ।
+turn.chooseHint.touch	रास्ता देखने के लिए रिंग पर टैप करें; दोबारा टैप करें या ऊपर का बटन दबाएँ — चलें।
+turn.sail	चलें: {0} ({1} नोड)
+turn.moving	जहाज़ रास्ते में…
+turn.next	आगे
+turn.end	चाल ख़त्म करें
+turn.aiRoll	AI ने पासा फेंका: {0}
+turn.aiPlan	AI यात्रा की योजना बना रहा है…
+turn.report	रिपोर्ट
+market.title	फ्रेट एक्सचेंज · {0}
+market.closed	बंदरगाह बंद — लदान संभव नहीं
+market.line	{0} · {1} नोड
+market.deadline	 · समय-सीमा {0} चाल
+market.take	लें
+market.broker	ब्रोकर\n{0}
+market.hint	कतार का पहला ऑर्डर मुफ़्त, बाक़ी ब्रोकर के ज़रिए।
+market.reroll	नए ऑर्डर ({0})
+market.buy	जहाज़ ख़रीदें ({0})
+market.buySecond	दूसरा जहाज़ ख़रीदें ({0})
+market.secondShip	दूसरा जहाज़: {0}
+btn.ok	समझ गया
+btn.accept	ठीक है
+toast.turn	“{0}” की चाल
+toast.newShip	नया जहाज़ “{0}” सेवा में
+over.title	मैच ख़त्म
+over.winner	विजेता — {0}!
+over.capital	“पूँजी” मोड: कंपनी का मूल्य (पैसा + बेड़ा)
+over.record	“रिकॉर्ड” मोड: समय पर डिलीवरी
+over.row	{0}  ·  डिलीवरी {1}
+over.again	नया मैच
+over.map	नक्शा देखें
+tip.port	बंदरगाह
+tip.event	घटना नोड — यहाँ रुकने पर घटना कार्ड निकलता है
+tip.strait	जलडमरूमध्य / संकरा मार्ग
+tip.sea	समुद्र
+tip.fee	शुल्क {0}
+tip.ets	 + ETS
+tip.closed	बंदरगाह बंद
+tip.moveHere	यहाँ जाएँ: {0} नोड
+tip.shipLine	• “{0}” ({1})
+# ── बंदरगाह (शहरों के नाम) ──
+port.SHA	शंघाई
+port.SIN	सिंगापुर
+port.PUS	बुसान
+port.YOK	योकोहामा
+port.HKG	हांगकांग
+port.VVO	व्लादिवोस्तोक
+port.BOM	मुंबई
+port.CMB	कोलंबो
+port.DXB	दुबई
+port.JED	जेद्दा
+port.PSD	पोर्ट सईद
+port.PIR	पिरेयस
+port.IST	इस्तांबुल
+port.NVS	नोवोरोस्सिस्क
+port.LED	सेंट पीटर्सबर्ग
+port.MMK	मरमांस्क
+port.RTM	रॉटरडैम
+port.HAM	हैम्बर्ग
+port.TNG	टैंजियर
+port.LOS	लागोस
+port.DUR	डरबन
+port.SSZ	सैंटोस
+port.ONX	कोलोन
+port.NYC	न्यूयॉर्क
+port.LAX	लॉस एंजेलिस
+port.YVR	वैंकूवर
+port.SYD	सिडनी
+# ── समुद्री क्षेत्र, जलडमरूमध्य और स्थल-चिह्न (नक्शे के संकेत) ──
+wp.MAL	मलक्का जलडमरूमध्य
+wp.MALN	अंडमान सागर
+wp.SCS	दक्षिण चीन सागर
+wp.SCS2	दक्षिण चीन सागर
+wp.TWS	ताइवान जलडमरूमध्य
+wp.GDNG	ग्वांगदोंग तट
+wp.ECS	पूर्वी चीन सागर
+wp.ECS2	पूर्वी चीन सागर
+wp.KYU	क्यूशू के दक्षिण
+wp.KOR	कोरिया जलडमरूमध्य
+wp.KII	होन्शू के दक्षिण
+wp.YOKA	सागामी खाड़ी
+wp.SOJ	जापान सागर
+wp.SOJ2	जापान सागर
+wp.LUZ	लूज़ोन जलडमरूमध्य
+wp.JPE	जापान के पूर्व
+wp.WPAC	फ़िलीपीन सागर
+wp.KARI	करिमाता जलडमरूमध्य
+wp.JAVA	जावा सागर
+wp.LOMB	लोम्बोक जलडमरूमध्य
+wp.TIMR	तिमोर सागर
+wp.ARAF	अराफ़ुरा सागर
+wp.TORR	टॉरेस जलडमरूमध्य
+wp.CORL	कोरल सागर
+wp.CORL2	कोरल सागर
+wp.SYDN	सिडनी का प्रवेश मार्ग
+wp.SUND	सुंडा जलडमरूमध्य
+wp.BENG	बंगाल की खाड़ी
+wp.LKA	श्रीलंका के दक्षिण
+wp.COM	कन्याकुमारी अंतरीप
+wp.ARB2	अरब सागर
+wp.ARB	अरब सागर
+wp.OMAN	ओमान की खाड़ी
+wp.HRM	होर्मुज़ जलडमरूमध्य
+wp.PGLF	फ़ारस की खाड़ी
+wp.ADEN	अदन की खाड़ी
+wp.BAB	बाब-अल-मंदेब
+wp.RED1	लाल सागर
+wp.RED2	लाल सागर
+wp.RED3	लाल सागर
+wp.GSUZ	स्वेज़ की खाड़ी
+wp.SUEZ	स्वेज़
+wp.HORN	हॉर्न ऑफ़ अफ़्रीका
+wp.SOMA	सोमाली बेसिन
+wp.MOZ1	मोज़ाम्बिक चैनल
+wp.MOZ2	मोज़ाम्बिक चैनल
+wp.NATL	नटाल तट
+wp.SIO1	दक्षिणी हिंद महासागर
+wp.SIO2	दक्षिणी हिंद महासागर
+wp.SIO3	ग्रेट ऑस्ट्रेलियन बाइट
+wp.WAUS	ऑस्ट्रेलिया के पश्चिम
+wp.SUM	सुमात्रा के दक्षिण
+wp.GAB	ग्रेट ऑस्ट्रेलियन बाइट
+wp.TAS	तस्मानिया के दक्षिण
+wp.TASS	तस्मान सागर
+wp.AGUL	अगुलहास अंतरीप
+wp.CAPE	केप ऑफ़ गुड होप
+wp.NAMB	नामीबिया तट
+wp.ANGL	अंगोला बेसिन
+wp.GUIN	गिनी की खाड़ी
+wp.WAFR	पश्चिम अफ़्रीका
+wp.CVRD	केप वर्डे
+wp.CANR	कैनरी द्वीप
+wp.MORC	मोरक्को तट
+wp.GIBW	जिब्राल्टर
+wp.ALBO	अल्बोरान सागर
+wp.MEDW	पश्चिमी भूमध्य सागर
+wp.SARD	सार्डिनिया के दक्षिण
+wp.SICL	सिसिली जलडमरूमध्य
+wp.MEDC	आयोनियन सागर
+wp.CRET	पेलोपोनीज़ के दक्षिण
+wp.SARO	सारोनिक खाड़ी
+wp.AEGS	ईजियन सागर
+wp.AEGN	ईजियन सागर
+wp.DARD	डार्डेनेल्स
+wp.MARM	मरमरा सागर
+wp.BOSP	बॉस्पोरस
+wp.BLK1	काला सागर
+wp.BLK2	काला सागर
+wp.MEDE	लेवेंटाइन सागर
+wp.CSV	केप सेंट विंसेंट
+wp.PORT	पुर्तगाल तट
+wp.FIN	केप फ़िनिस्टेरे
+wp.BISC	बिस्के की खाड़ी
+wp.USHT	उशांत
+wp.CHAN	इंग्लिश चैनल
+wp.DOVR	डोवर जलडमरूमध्य
+wp.NSEA	उत्तरी सागर
+wp.GBGT	हेलिगोलैंड खाड़ी
+wp.NSEN	उत्तरी सागर
+wp.SKAG	स्कागेराक
+wp.SKGN	स्कागेन अंतरीप
+wp.KATT	कैटेगाट
+wp.ORES	डेनिश जलडमरूमध्य
+wp.BAL1	बाल्टिक सागर
+wp.BAL2	बाल्टिक सागर
+wp.GOF	फ़िनलैंड की खाड़ी
+wp.GOF2	फ़िनलैंड की खाड़ी
+wp.NORW	नॉर्वेजियन सागर
+wp.NORW2	नॉर्वेजियन सागर
+wp.LOFO	उत्तरी नॉर्वे
+wp.NCAP	नॉर्थ केप
+wp.KOLA	कोला खाड़ी
+wp.ATL1	उत्तरी अटलांटिक
+wp.ATL2	उत्तरी अटलांटिक
+wp.ATL3	न्यूफ़ाउंडलैंड बैंक
+wp.NYA	न्यूयॉर्क का प्रवेश मार्ग
+wp.AZOR	अज़ोरेस द्वीप
+wp.BERM	बरमूडा त्रिभुज
+wp.SARG	सारगासो सागर
+wp.MONA	मोना जलडमरूमध्य
+wp.CARB	कैरिबियन सागर
+wp.ANTL	लघु एंटीलीज़
+wp.GUYA	गयाना तट
+wp.SROQ	केप साओ रोके
+wp.BAHI	बाहिया तट
+wp.ABRO	अब्रोल्होस बैंक
+wp.CFRI	काबो फ़्रियो
+wp.MATL	मध्य अटलांटिक
+wp.PLAT	रियो दे ला प्लाटा
+wp.PATG	पैटागोनिया
+wp.HORC	केप हॉर्न
+wp.CHL1	चिली तट
+wp.CHL2	चिली तट
+wp.PERU	पेरू तट
+wp.ECUA	इक्वाडोर तट
+wp.BALA	पनामा की खाड़ी
+wp.BALB	बाल्बोआ
+wp.CRIC	कोस्टा रिका तट
+wp.EPAC	ग्वाटेमाला तट
+wp.MEXP	मेक्सिको तट
+wp.BAJA	बाहा कैलिफ़ोर्निया
+wp.LAXA	लॉस एंजेलिस का प्रवेश मार्ग
+wp.CALN	कैलिफ़ोर्निया तट
+wp.YVRA	हुआन दे फ़ूका जलडमरूमध्य
+wp.NPC4	उत्तरी प्रशांत
+wp.NPC3	उत्तरी प्रशांत
+wp.NPC2	उत्तरी प्रशांत
+wp.NPC1	उत्तरी प्रशांत
+wp.HAW	हवाई
+wp.CPAC	मध्य प्रशांत
+wp.EQP	भूमध्यरेखीय प्रशांत
+wp.SPAC	दक्षिणी प्रशांत
+wp.SPAC2	दक्षिणी प्रशांत
+wp.WPC2	पश्चिमी प्रशांत
+wp.BRNT	बैरेंट्स सागर
+wp.KGAT	कारा द्वार
+wp.KARA	कारा सागर
+wp.VILK	विलकित्स्की जलडमरूमध्य
+wp.LAPT	लाप्तेव सागर
+wp.SANN	सन्निकोव जलडमरूमध्य
+wp.ESIB	पूर्वी साइबेरियाई सागर
+wp.CHUK	चुकची सागर
+wp.CHK2	चुकची सागर
+wp.BERG	बेरिंग जलडमरूमध्य
+wp.BERS	बेरिंग सागर

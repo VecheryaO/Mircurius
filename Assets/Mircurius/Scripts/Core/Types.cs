@@ -13,25 +13,8 @@ namespace Mircurius.Core
         public static readonly CargoType[] All =
             { CargoType.Container, CargoType.Oil, CargoType.Bulk, CargoType.RoRo, CargoType.Reefer };
 
-        public static string Name(CargoType t) => t switch
-        {
-            CargoType.Container => "Контейнеры",
-            CargoType.Oil => "Нефть и СПГ",
-            CargoType.Bulk => "Навалочный груз",
-            CargoType.RoRo => "Электромобили (ро-ро)",
-            CargoType.Reefer => "Рефрижераторный груз",
-            _ => t.ToString()
-        };
-
-        public static string Short(CargoType t) => t switch
-        {
-            CargoType.Container => "КОНТ",
-            CargoType.Oil => "НЕФТЬ",
-            CargoType.Bulk => "НАВАЛ",
-            CargoType.RoRo => "РО-РО",
-            CargoType.Reefer => "РЕФ",
-            _ => "?"
-        };
+        public static string Name(CargoType t) => Loc.T("cargo." + t);
+        public static string Short(CargoType t) => Loc.T("cargo.short." + t);
 
         public static float RateMult(CargoType t) => t switch
         {
@@ -43,15 +26,7 @@ namespace Mircurius.Core
             _ => 1f
         };
 
-        public static string ClassName(ShipClass c) => c switch
-        {
-            ShipClass.Universal => "Универсал",
-            ShipClass.Container => "Контейнеровоз",
-            ShipClass.Tanker => "Танкер",
-            ShipClass.Bulker => "Балкер",
-            ShipClass.RoRo => "Ро-ро",
-            _ => c.ToString()
-        };
+        public static string ClassName(ShipClass c) => Loc.T("class." + c);
 
         public static bool CanCarry(ShipClass c, CargoType t) => c switch
         {
@@ -101,7 +76,9 @@ namespace Mircurius.Core
     public sealed class Ship
     {
         public int Id;
-        public string Name;
+        public int NameIndex;         // индекс имени в ship.N (−1 — запасное имя по номеру)
+        public string Name => NameIndex >= 0 ? Loc.T("ship." + NameIndex) : Loc.F("ship.fallback", Id);
+        public LocText NameL => NameIndex >= 0 ? new LocText("ship." + NameIndex) : new LocText("ship.fallback", Id);
         public ShipClass Class;
         public int Owner;
         public int Node;
@@ -134,8 +111,8 @@ namespace Mircurius.Core
         public readonly int Round;
         public readonly int Company;   // -1 — общая новость
         public readonly LogKind Kind;
-        public readonly string Text;
-        public LogEntry(int round, int company, LogKind kind, string text)
+        public readonly LocText Text;
+        public LogEntry(int round, int company, LogKind kind, LocText text)
         { Round = round; Company = company; Kind = kind; Text = text; }
     }
 
@@ -145,9 +122,9 @@ namespace Mircurius.Core
         {
             string sign = v < 0 ? "−" : "";
             long a = Math.Abs(v);
-            if (a >= 1_000_000) return $"{sign}{a / 1_000_000.0:0.00} млн $";
-            if (a >= 1_000) return $"{sign}{a / 1000} тыс $";
-            return $"{sign}{a} $";
+            if (a >= 1_000_000) return sign + Loc.F("money.m", Loc.Num(a / 1_000_000.0, "0.00"));
+            if (a >= 1_000) return sign + Loc.F("money.k", Loc.Num(a / 1000, "0"));
+            return sign + Loc.F("money.u", Loc.Num(a, "0"));
         }
     }
 }

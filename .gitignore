@@ -50,3 +50,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 *.slnx
+
+# Временные файлы сборки Android (CMake/Gradle)
+/.utmp/

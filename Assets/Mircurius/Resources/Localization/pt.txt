@@ -1,0 +1,426 @@
+# Mircurius — português (Brasil). Formato: chave<TAB>valor; \n — quebra de linha.
+# {0}, {1}… — substituições, devem ser mantidas. “” — aspas do idioma.
+# ── Data e dinheiro ──
+date.fmt	d 'de' MMMM 'de' yyyy
+money.m	US$ {0} mi
+money.k	US$ {0} mil
+money.u	US$ {0}
+# ── Cargas e navios ──
+cargo.Container	Contêineres
+cargo.Oil	Petróleo e GNL
+cargo.Bulk	Granel sólido
+cargo.RoRo	Carros elétricos (ro-ro)
+cargo.Reefer	Carga refrigerada
+cargo.short.Container	CONT
+cargo.short.Oil	ÓLEO
+cargo.short.Bulk	GRANEL
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	REFRIG
+class.Universal	Multiuso
+class.Container	Porta-contêiner
+class.Tanker	Petroleiro
+class.Bulker	Graneleiro
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Estrela Polar
+ship.2	Albatroz
+ship.3	Capitão Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Ienissei
+ship.7	Vento Norte
+ship.8	Mar Aberto
+ship.9	Alísio
+ship.10	Monção
+ship.11	Brisa
+ship.12	Meridiano
+ship.13	Marcação
+ship.14	Rota Segura
+ship.15	Roteiro
+ship.16	Norte
+ship.17	Sul
+ship.18	Bordejo
+ship.19	Esteira
+ship.fallback	Navio-{0}
+# ── Nomes padrão das empresas ──
+co.0	Linha Norte
+co.1	Atlântico Cargas
+co.2	Oriente Expresso
+co.3	Meridiano Navegação
+co.4	Alísio Lines
+co.5	Lloyd Báltico
+# ── Erros e dicas da bolsa ──
+err.notInPort	O navio não está neste porto
+err.portClosed	Porto fechado
+err.holdsFull	Porões ocupados
+err.wrongClass	{0} não leva esta carga
+err.fleetMax	A frota já está no máximo
+err.needMoney	Precisa de {0}
+err.buyOnlyInPort	Compra só no porto
+# ── Diário ── {0} empresa, {1} navio, {2} carga, {3} origem, {4} destino, {5} valor
+log.start	{0}. A bolsa de fretes está aberta. Boa sorte e bons ventos!
+log.take	{0}: “{1}” pegou carga ({2}) {3} → {4} por {5}
+log.take.broker	 (corretor {0})
+log.buy	{0} comprou o navio “{1}” ({2}) por {3}
+log.reroll	{0}: o corretor achou novos pedidos no porto de {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Partida encerrada. Vencedor: {0}!
+# ── Relatório do turno ──
+rep.skip	“{0}” parado: perde a vez
+rep.skipMore	 (mais {0})
+rep.fuel	Combustível: −{0}
+rep.suez	Canal de Suez: −{0}
+rep.panama	Canal do Panamá: −{0}
+rep.redsea	Seguro de Bab el-Mandeb: −{0}
+rep.portClosed	Porto de {0} fechado — descarga impossível
+rep.portFee	Taxa portuária de {0}: −{1}
+rep.ets	Taxa de carbono da UE (ETS): −{0}
+rep.delivered	Entregue: {0} de {1} → +{2}
+rep.late	 (com atraso)
+rep.event	Evento: {0}
+rep.noMoves	Sem para onde ir (gelo ou canal fechado) — o navio fica parado.
+fx.skip	. Turnos perdidos: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} no próximo lançamento
+# ── Eventos no mar ──
+ev.pirates.title	Ataque pirata
+ev.pirates.text	Lanchas armadas alcançaram o navio. A seguradora negociou o resgate.
+ev.piratesGone.title	Os piratas recuaram
+ev.piratesGone.text	Navio vazio não interessa aos piratas — foram atrás de presa melhor.
+ev.ice.title	Gelo no caminho
+ev.ice.text	O navio ficou preso no gelo. Foi preciso chamar um quebra-gelo.
+ev.storm.title	Tempestade
+ev.storm.text	Tempestade de força 9. Balaustradas danificadas, precisa de reparo.
+ev.sos.title	Sinal de SOS
+ev.sos.text	Vocês captaram um pedido de socorro e salvaram a tripulação de um pesqueiro. A Guarda Costeira pagou um prêmio.
+ev.engine.title	Pane no motor principal
+ev.engine.text	Os mecânicos passam um dia inteiro consertando a bomba de combustível.
+ev.current.title	Corrente favorável
+ev.current.text	O navegador pegou uma forte corrente a favor.
+ev.cyber.title	Ciberataque à navegação
+ev.cyber.text	ECDIS e AIS falhando — seguimos com cartas de papel, devagar.
+ev.inspection.title	Inspeção da carga
+ev.inspection.text	Uma lancha da alfândega fez uma inspeção surpresa nos contêineres.
+ev.quiet.title	Calmaria a bordo
+ev.quiet.text	Nada aconteceu. A tripulação toma um chá.
+ev.fog.title	Neblina densa
+ev.fog.text	Visibilidade zero, o capitão reduziu a velocidade.
+ev.medevac.title	Evacuação médica
+ev.medevac.text	Um tripulante teve apendicite; um helicóptero o levou para terra.
+ev.cargoShift.title	Carga deslocada
+ev.cargoShift.text	A carga foi mal peada — parte se danificou, multa do embarcador.
+ev.drill.title	Simulado de emergência
+ev.drill.text	A tripulação mandou muito bem no simulado.
+ev.eco.title	Marcha econômica
+ev.eco.text	O novo sistema de otimização de rota economizou combustível.
+ev.forecast.title	Previsão por satélite
+ev.forecast.text	Uma previsão do tempo precisa permitiu cortar caminho.
+ev.container.title	Colisão com contêiner
+ev.container.text	O navio bateu num contêiner à deriva. Inspeção do casco em doca.
+ev.spot.title	Frete spot
+ev.spot.text	De passagem, pegamos um lote urgente de correio.
+ev.satcom.title	Falha no satélite
+ev.satcom.text	Sem contato com o escritório, aguardando instruções.
+ev.navy.title	Exercícios da Marinha
+ev.navy.text	Área fechada à navegação durante os exercícios.
+ev.wind.title	Vento de popa
+ev.wind.text	Vento pela popa — um nó extra de velocidade.
+# ── Notícias do mercado ──
+news.window	Notícias · {0}
+news.nsrOpen	Aberta a navegação de verão pela Rota do Mar do Norte.
+news.nsrClosed	A Rota do Mar do Norte está fechada até o verão.
+news.panama.title	Seca no Panamá
+news.panama	Seca no Panamá: o lago Gatún baixou, tarifa do canal ×2,5 por 4 rodadas.
+news.redsea.title	Riscos no mar Vermelho
+news.redsea	Riscos militares em Bab el-Mandeb: seguro de {0} por passagem, 4 rodadas.
+news.suez.title	Suez bloqueado
+news.suez	Um porta-contêiner encalhou no canal de Suez — canal fechado por 2 rodadas.
+news.fuelUp.title	Combustível caro
+news.fuelUp	O preço do bunker subiu 60% por 3 rodadas.
+news.fuelDown.title	Combustível barato
+news.fuelDown	O preço do combustível caiu 30% por 3 rodadas.
+news.boomContainer.title	Boom dos fretes de contêiner
+news.boomContainer	Demanda de fim de ano: novos contratos de contêiner e refrigerados pagam 40% a mais.
+news.boomOil.title	Rali do petróleo
+news.boomOil	A OPEP+ cortou a produção: fretes de petróleo 40% mais altos.
+news.boomBulk.title	Safra recorde
+news.boomBulk	Safra recorde de grãos: fretes de granel 40% mais altos.
+news.strike.title	Greve: {0}
+news.strike	Greve dos estivadores no porto de {0}: porto parado por 2 rodadas.
+news.cyber.title	Ciberataque: {0}
+news.cyber	Ciberataque ao sistema do terminal do porto de {0}: porto fechado por uma rodada.
+news.calm	Notícias calmas: o mercado de fretes está estável.
+# ── Tela de configuração ──
+setup.subtitle	2026 · frete marítimo · estratégia por turnos
+setup.companies	Empresas
+setup.human	Humano
+setup.ai	IA
+setup.add	+ Empresa
+setup.remove	− Remover
+setup.match	Partida
+setup.victory	Vitória
+setup.modeCapital	Capital — quem tiver mais dinheiro
+setup.modeRecord	Recorde — mais entregas no prazo
+setup.rounds	Rodadas (2 semanas cada)
+setup.modules	Módulos de regras
+setup.start	Iniciar partida
+setup.defaultName	Empresa
+setup.hint.desktop	Mouse: arraste e roda — mapa · WASD — rolar · clique na casa destacada — mover
+setup.hint.touch	Mapa: arraste com o dedo, pinça para zoom · toque na casa destacada para escolher a rota
+opt.events	Eventos e notícias
+opt.deadlines	Prazos de entrega
+opt.broker	Corretor (qualquer pedido, pagando)
+opt.fees	Taxas e imposto de carbono da UE
+opt.spec	Especialização dos navios
+# ── Tela de jogo ──
+hud.round	Rodada {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Diário de bordo
+hud.aiTag	  · IA
+hud.stats	Entregas: {0}
+hud.statsLate	 (+{0} c/ atraso)
+hud.ships	  ·  Navios: {0}
+chip.nsrOpen	Rota Norte aberta
+chip.nsrClosed	Rota Norte fechada (gelo)
+chip.until	{0} · até R{1}
+chip.goalCapital	Meta: capital
+chip.goalRecord	Meta: recorde de entregas
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · navio {0}/{1}
+turn.inPort	No porto: {0}
+turn.atSea	No mar: {0}
+turn.holds	Porões
+turn.free	Livre
+turn.distance	até o porto: {0} casas · {1}
+turn.late	atraso: {0} t.
+turn.left	turnos restantes: {0}
+turn.noDeadline	sem prazo
+turn.roll	Rolar o dado
+turn.rollHint	O navio anda exatamente o número de casas tirado; entrar num porto é parada.
+turn.choose	Escolha uma casa destacada no mapa
+turn.chooseHint.desktop	Passe o mouse para ver a rota. Tab — alternar opções, Enter — navegar, espaço — ir ao navio.
+turn.chooseHint.touch	Toque no anel para ver a rota; toque de novo ou no botão acima para navegar.
+turn.sail	Navegar: {0} ({1} casas)
+turn.moving	Navio a caminho…
+turn.next	Avançar
+turn.end	Encerrar turno
+turn.aiRoll	A IA tirou no dado: {0}
+turn.aiPlan	A IA está planejando a viagem…
+turn.report	Relatório
+market.title	Bolsa de fretes · {0}
+market.closed	Porto fechado — embarque impossível
+market.line	{0} · {1} casas
+market.deadline	 · prazo {0} t.
+market.take	Pegar
+market.broker	Corretor\n{0}
+market.hint	O primeiro pedido da fila é grátis; os demais, via corretor.
+market.reroll	Novos pedidos ({0})
+market.buy	Comprar navio ({0})
+market.buySecond	Comprar 2º navio ({0})
+market.secondShip	Segundo navio: {0}
+btn.ok	Entendi
+btn.accept	Ciente
+toast.turn	Vez da empresa “{0}”
+toast.newShip	Novo navio “{0}” em serviço
+over.title	Partida encerrada
+over.winner	Vencedor: {0}!
+over.capital	Modo “Capital”: valor da empresa (dinheiro + frota)
+over.record	Modo “Recorde”: entregas no prazo
+over.row	{0}  ·  entregas: {1}
+over.again	Nova partida
+over.map	Ver o mapa
+tip.port	Porto
+tip.event	Casa de evento — parar aqui puxa uma carta de evento
+tip.strait	Estreito / passagem estreita
+tip.sea	Mar
+tip.fee	Taxa {0}
+tip.ets	 + ETS
+tip.closed	PORTO FECHADO
+tip.moveHere	Mover para cá: {0} casas
+tip.shipLine	• “{0}” ({1})
+# ── Portos (nomes das cidades) ──
+port.SHA	Xangai
+port.SIN	Singapura
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jidá
+port.PSD	Port Said
+port.PIR	Pireu
+port.IST	Istambul
+port.NVS	Novorossiysk
+port.LED	São Petersburgo
+port.MMK	Murmansk
+port.RTM	Roterdã
+port.HAM	Hamburgo
+port.TNG	Tânger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	Nova York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Áreas marítimas, estreitos e referências (dicas no mapa) ──
+wp.MAL	Estreito de Malaca
+wp.MALN	Mar de Andamão
+wp.SCS	Mar da China Meridional
+wp.SCS2	Mar da China Meridional
+wp.TWS	Estreito de Taiwan
+wp.GDNG	Costa de Guangdong
+wp.ECS	Mar da China Oriental
+wp.ECS2	Mar da China Oriental
+wp.KYU	Ao sul de Kyushu
+wp.KOR	Estreito da Coreia
+wp.KII	Ao sul de Honshu
+wp.YOKA	Baía de Sagami
+wp.SOJ	Mar do Japão
+wp.SOJ2	Mar do Japão
+wp.LUZ	Estreito de Luzon
+wp.JPE	A leste do Japão
+wp.WPAC	Mar das Filipinas
+wp.KARI	Estreito de Karimata
+wp.JAVA	Mar de Java
+wp.LOMB	Estreito de Lombok
+wp.TIMR	Mar de Timor
+wp.ARAF	Mar de Arafura
+wp.TORR	Estreito de Torres
+wp.CORL	Mar de Coral
+wp.CORL2	Mar de Coral
+wp.SYDN	Aproximação a Sydney
+wp.SUND	Estreito de Sunda
+wp.BENG	Golfo de Bengala
+wp.LKA	Ao sul do Sri Lanka
+wp.COM	Cabo Comorim
+wp.ARB2	Mar Arábico
+wp.ARB	Mar Arábico
+wp.OMAN	Golfo de Omã
+wp.HRM	Estreito de Ormuz
+wp.PGLF	Golfo Pérsico
+wp.ADEN	Golfo de Áden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Mar Vermelho
+wp.RED2	Mar Vermelho
+wp.RED3	Mar Vermelho
+wp.GSUZ	Golfo de Suez
+wp.SUEZ	Suez
+wp.HORN	Chifre da África
+wp.SOMA	Bacia da Somália
+wp.MOZ1	Canal de Moçambique
+wp.MOZ2	Canal de Moçambique
+wp.NATL	Costa do Natal
+wp.SIO1	Sul do Oceano Índico
+wp.SIO2	Sul do Oceano Índico
+wp.SIO3	Grande Baía Australiana
+wp.WAUS	A oeste da Austrália
+wp.SUM	Ao sul de Sumatra
+wp.GAB	Grande Baía Australiana
+wp.TAS	Ao sul da Tasmânia
+wp.TASS	Mar da Tasmânia
+wp.AGUL	Cabo das Agulhas
+wp.CAPE	Cabo da Boa Esperança
+wp.NAMB	Costa da Namíbia
+wp.ANGL	Bacia de Angola
+wp.GUIN	Golfo da Guiné
+wp.WAFR	África Ocidental
+wp.CVRD	Cabo Verde
+wp.CANR	Canárias
+wp.MORC	Costa do Marrocos
+wp.GIBW	Gibraltar
+wp.ALBO	Mar de Alborão
+wp.MEDW	Mediterrâneo Ocidental
+wp.SARD	Ao sul da Sardenha
+wp.SICL	Estreito da Sicília
+wp.MEDC	Mar Jônico
+wp.CRET	Ao sul do Peloponeso
+wp.SARO	Golfo Sarônico
+wp.AEGS	Mar Egeu
+wp.AEGN	Mar Egeu
+wp.DARD	Dardanelos
+wp.MARM	Mar de Mármara
+wp.BOSP	Bósforo
+wp.BLK1	Mar Negro
+wp.BLK2	Mar Negro
+wp.MEDE	Mar do Levante
+wp.CSV	Cabo de São Vicente
+wp.PORT	Costa de Portugal
+wp.FIN	Cabo Finisterra
+wp.BISC	Golfo da Biscaia
+wp.USHT	Ouessant
+wp.CHAN	Canal da Mancha
+wp.DOVR	Estreito de Dover
+wp.NSEA	Mar do Norte
+wp.GBGT	Baía da Heligolândia
+wp.NSEN	Mar do Norte
+wp.SKAG	Skagerrak
+wp.SKGN	Cabo Skagen
+wp.KATT	Kattegat
+wp.ORES	Estreitos dinamarqueses
+wp.BAL1	Mar Báltico
+wp.BAL2	Mar Báltico
+wp.GOF	Golfo da Finlândia
+wp.GOF2	Golfo da Finlândia
+wp.NORW	Mar da Noruega
+wp.NORW2	Mar da Noruega
+wp.LOFO	Norte da Noruega
+wp.NCAP	Cabo Norte
+wp.KOLA	Baía de Kola
+wp.ATL1	Atlântico Norte
+wp.ATL2	Atlântico Norte
+wp.ATL3	Grandes Bancos da Terra Nova
+wp.NYA	Aproximação a Nova York
+wp.AZOR	Açores
+wp.BERM	Triângulo das Bermudas
+wp.SARG	Mar dos Sargaços
+wp.MONA	Passagem da Mona
+wp.CARB	Mar do Caribe
+wp.ANTL	Pequenas Antilhas
+wp.GUYA	Costa das Guianas
+wp.SROQ	Cabo de São Roque
+wp.BAHI	Costa da Bahia
+wp.ABRO	Banco dos Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Atlântico Central
+wp.PLAT	Rio da Prata
+wp.PATG	Patagônia
+wp.HORC	Cabo Horn
+wp.CHL1	Costa do Chile
+wp.CHL2	Costa do Chile
+wp.PERU	Costa do Peru
+wp.ECUA	Costa do Equador
+wp.BALA	Golfo do Panamá
+wp.BALB	Balboa
+wp.CRIC	Litoral da Costa Rica
+wp.EPAC	Costa da Guatemala
+wp.MEXP	Costa do México
+wp.BAJA	Baixa Califórnia
+wp.LAXA	Aproximação a Los Angeles
+wp.CALN	Costa da Califórnia
+wp.YVRA	Estreito de Juan de Fuca
+wp.NPC4	Pacífico Norte
+wp.NPC3	Pacífico Norte
+wp.NPC2	Pacífico Norte
+wp.NPC1	Pacífico Norte
+wp.HAW	Havaí
+wp.CPAC	Pacífico Central
+wp.EQP	Pacífico Equatorial
+wp.SPAC	Pacífico Sul
+wp.SPAC2	Pacífico Sul
+wp.WPC2	Pacífico Ocidental
+wp.BRNT	Mar de Barents
+wp.KGAT	Estreito de Kara
+wp.KARA	Mar de Kara
+wp.VILK	Estreito de Vilkitski
+wp.LAPT	Mar de Laptev
+wp.SANN	Estreito de Sannikov
+wp.ESIB	Mar da Sibéria Oriental
+wp.CHUK	Mar de Chukchi
+wp.CHK2	Mar de Chukchi
+wp.BERG	Estreito de Bering
+wp.BERS	Mar de Bering
