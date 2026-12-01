@@ -75,7 +75,7 @@ rep.redsea	Ubezpieczenie Bab al-Mandab: −{0}
 rep.portClosed	Port {0} zamknięty — rozładunek niemożliwy
 rep.portFee	Opłata portowa {0}: −{1}
 rep.ets	Opłata węglowa UE (ETS): −{0}
-rep.delivered	Dostarczono: {0} z portu {1} → +{2}
+rep.delivered	Dostarczono: {0} ({1} → {3}) +{2}
 rep.late	 (z opóźnieniem)
 rep.event	Zdarzenie: {0}
 rep.noMoves	Nie ma dokąd płynąć (lód lub zamknięty kanał) — statek stoi w miejscu.
@@ -160,8 +160,8 @@ setup.add	+ Firma
 setup.remove	− Usuń
 setup.match	Partia
 setup.victory	Zwycięstwo
-setup.modeCapital	Kapitał — kto ma więcej pieniędzy
-setup.modeRecord	Rekord — najwięcej dostaw na czas
+setup.modeCapital	Kapitał — najcenniejsza firma
+setup.modeRecord	Rekord — najwięcej dostaw
 setup.rounds	Rundy (po 2 tygodnie)
 setup.modules	Moduły zasad
 setup.start	Rozpocznij partię
@@ -179,10 +179,10 @@ hud.roundShort	R{0}
 hud.log	Dziennik pokładowy
 hud.aiTag	  · SI
 hud.stats	Dostawy: {0}
-hud.statsLate	 (+{0} spóźn.)
+hud.statsLate	 (+{0} ze spóźnieniem)
 hud.ships	  ·  Statki: {0}
-chip.nsrOpen	Szlak Płn. otwarty
-chip.nsrClosed	Szlak Płn. zamknięty (lód)
+chip.nsrOpen	Północna Droga Morska otwarta
+chip.nsrClosed	Północna Droga Morska zamknięta
 chip.until	{0} · do R{1}
 chip.goalCapital	Cel: kapitał
 chip.goalRecord	Cel: rekord dostaw
@@ -193,7 +193,7 @@ turn.atSea	Na morzu: {0}
 turn.holds	Ładownie
 turn.free	Wolna
 turn.distance	do portu {0} węzł. · {1}
-turn.late	spóźnienie {0} tur.
+turn.late	spóźnienie, tury: {0}
 turn.left	pozostało tur: {0}
 turn.noDeadline	bez terminu
 turn.roll	Rzuć kostką
@@ -201,7 +201,7 @@ turn.rollHint	Statek płynie dokładnie o tyle węzłów, ile wypadło; wejście
 turn.choose	Wybierz podświetlony węzeł na mapie
 turn.chooseHint.desktop	Najedź — zobaczysz trasę. Tab — kolejne warianty, Enter — płyń, spacja — do statku.
 turn.chooseHint.touch	Dotknij pierścienia, by zobaczyć trasę; dotknij ponownie lub przycisku wyżej — płyń.
-turn.sail	Płyń: {0} ({1} węzł.)
+turn.sail	Płyń: {0} · węzły: {1}
 turn.moving	Statek w drodze…
 turn.next	Dalej
 turn.end	Zakończ turę
@@ -211,7 +211,7 @@ turn.report	Raport
 market.title	Giełda frachtowa · {0}
 market.closed	Port zamknięty — załadunek niemożliwy
 market.line	{0} · {1} węzł.
-market.deadline	 · termin {0} tur.
+market.deadline	 · termin, tury: {0}
 market.take	Weź
 market.broker	Broker\n{0}
 market.hint	Pierwsze zlecenie w kolejce — za darmo, pozostałe — przez brokera.
@@ -226,7 +226,7 @@ toast.newShip	Nowy statek „{0}” w służbie
 over.title	Partia zakończona
 over.winner	Zwycięzca: {0}!
 over.capital	Tryb „Kapitał”: wartość firmy (pieniądze + flota)
-over.record	Tryb „Rekord”: dostawy na czas
+over.record	Tryb „Rekord”: punkty za dostawy (na czas — 2, ze spóźnieniem — 1)
 over.row	{0}  ·  dostaw: {1}
 over.again	Nowa partia
 over.map	Pokaż mapę
@@ -237,7 +237,7 @@ tip.sea	Morze
 tip.fee	Opłata {0}
 tip.ets	 + ETS
 tip.closed	PORT ZAMKNIĘTY
-tip.moveHere	Ruch tutaj: {0} węzł.
+tip.moveHere	Ruch tutaj, węzły: {0}
 tip.shipLine	• „{0}” ({1})
 # ── Porty (nazwy miast) ──
 port.SHA	Szanghaj
@@ -424,3 +424,80 @@ wp.CHUK	Morze Czukockie
 wp.CHK2	Morze Czukockie
 wp.BERG	Cieśnina Beringa
 wp.BERS	Morze Beringa
+# ── v1.1: menu, samouczek, wyniki, ocena rejsu, zdarzenia z wyborem ──
+fx.sep	: 
+news.nsrClosing	Uwaga: to ostatnia runda żeglugi Północną Drogą Morską. Od następnej rundy szlak jest zamknięty do lipca; statki, które na nim zostaną, mogą go tylko opuścić.
+ev.sosCall.title	Sygnał SOS
+ev.sosCall.text	W pobliżu tonie kuter rybacki. Pomoc oznacza utratę tury, ale ubezpieczyciel uratowanych wypłaci nagrodę.
+ev.sosCall.opt0	Pomóż (utrata tury, +70 tys. $)
+ev.sosCall.opt1	Płyń dalej
+ev.sosCall.r0	Załoga uratowana. Straż przybrzeżna dziękuje, a ubezpieczyciel wypłacił nagrodę.
+ev.sosCall.r1	Współrzędne przekazano straży przybrzeżnej, a statek płynie dalej.
+ev.pirateThreat.title	Groźba piratów
+ev.pirateThreat.text	Do twojego załadowanego statku zbliżają się szybkie łodzie. Możesz wynająć uzbrojoną ochronę albo zaryzykować i płynąć całą naprzód.
+ev.pirateThreat.opt0	Wynajmij ochronę (−50 tys. $)
+ev.pirateThreat.opt1	Zaryzykuj
+ev.pirateThreat.r0	Ochrona na pokładzie — piraci zawrócili.
+ev.pirateThreat.hit	Piraci dogonili statek. Ubezpieczyciel wynegocjował okup, ale stracono czas i pieniądze.
+ev.pirateThreat.lucky	Udało się: statek uciekł przed pościgiem.
+hud.menu	Menu
+hud.recordLine	Punkty: {0} · {1}
+menu.title	Menu
+menu.resume	Wróć do gry
+menu.rules	Jak grać
+menu.newGame	Nowa partia
+menu.newGameConfirm	Bieżąca partia jest zapisana — możesz ją dokończyć z ekranu głównego.
+menu.settings	Ustawienia
+menu.language	Język
+menu.sound	Dźwięk
+menu.autoEnd	Automatycznie kończ turę na morzu
+menu.aiSpeed	Szybkość tur SI
+menu.quit	Wyjdź z gry
+menu.quitSaved	Partia jest zapisana — dokończysz ją przy następnym uruchomieniu.
+btn.close	Zamknij
+btn.yes	Tak
+btn.no	Nie
+tut.page	{0} z {1}
+tut.prev	Wstecz
+tut.next	Dalej
+tut.play	Graj
+tut.skip	Pomiń
+tut.1.title	Cel gry
+tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 27 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
+tut.2.title	Kontrakty
+tut.2.text	W porcie otwórz giełdę frachtową i weź kontrakt: ładunek, port docelowy i stawka. Statek ma dwie ładownie. Wybieraj ładunki płynące w tę samą stronę — dwie ładownie w jednym kierunku opłacają się najbardziej. Przy każdym kontrakcie widać, ile tur zajmie rejs i ile zostanie na czysto po odliczeniu paliwa i opłat.
+tut.3.title	Twoja tura
+tut.3.text	Rzuć kostką: statek przepływa dokładnie tyle węzłów, ile wypadło. Wejście do dowolnego portu to obowiązkowy postój. Podświetlone pierścienie na mapie pokazują, dokąd możesz popłynąć. Zapłatę za ładunek otrzymasz po wejściu do portu docelowego.
+tut.4.title	Morze nie wybacza
+tut.4.text	Czerwone kółka to węzły zdarzeń: sztormy, sygnały SOS, piraci, lód. Czasem trzeba podjąć decyzję. Kanały Sueski i Panamski są płatne, a Północna Droga Morska jest otwarta tylko od lipca do października. Co trzy rundy pojawiają się wiadomości rynkowe: strajki, boom stawek, susza w Panamie.
+tut.5.title	Koniec partii
+tut.5.text	Każda tura spóźnienia obniża zapłatę o 10%. Ładunek niedostarczony do końca partii nie jest nic wart. Drugi statek kosztuje 2,5 mln $ i wlicza się do wartości firmy z uwzględnieniem zużycia. Powodzenia i stopy wody pod kilem!
+setup.continue	Kontynuuj partię
+setup.continueHint	Gra zapisuje się automatycznie na początku każdej tury.
+setup.modeCapitalHint	Wygrywa najcenniejsza firma: pieniądze plus kupione statki z uwzględnieniem zużycia.
+setup.modeRecordHint	Dostawa na czas — 2 punkty, ze spóźnieniem — 1. Przy remisie decydują pieniądze.
+coach.preroll.port	Najpierw weź kontrakt z giełdy poniżej — karta pokaże trasę na mapie. Potem rzuć kostką.
+coach.preroll.sea	Rzuć kostką: statek przepłynie dokładnie tyle węzłów, ile wypadnie.
+coach.choose.touch	Dotknij podświetlonego pierścienia, by zobaczyć trasę, a potem dotknij go ponownie lub naciśnij „Płyń”.
+coach.choose.desktop	Najedź kursorem na podświetlony pierścień, by zobaczyć trasę, i kliknij, by płynąć.
+coach.post.port	Tu możesz rozładować ładunek i wziąć nowy. Gdy skończysz, zakończ turę.
+coach.post.sea	Ruch wykonany. Zakończ turę — teraz kolej rywali.
+turn.holdsEmpty	Ładownie są puste — weź ładunek w porcie.
+turn.oneFree	Druga ładownia jest wolna.
+turn.eta	Węzły do portu: {0} · tury ≈ {1} · {2}
+turn.payNow	Zapłata teraz: {0} z {1}
+warn.tooLate	Nie zdążysz przed końcem partii
+warn.likelyLate	Prawdopodobnie przekroczysz termin
+market.eta	Węzły: {0} · tury ≈ {1}
+market.net	Na czysto ≈ {0}
+market.sameWay	po drodze
+market.hint.touch	Dotknij karty — trasa pojawi się na mapie; dotknij ponownie, by ją wziąć.
+market.buyHint	Kupiony statek wlicza się do wartości firmy, ze zużyciem 2% na rundę.
+over.results	Wyniki partii
+over.rematch	Rewanż
+over.points	punkty: {0}
+over.details1	Pieniądze {0} · flota {1} · dostawy: {2} na czas, {3} ze spóźnieniem
+over.details2	Przychody {0} · koszty {1} · najlepszy rejs {2}
+over.undelivered	Niedostarczony ładunek o wartości {0} — nie liczy się
+over.recordRule	Przy równej liczbie punktów wyżej jest firma o większej wartości.
+toast.saveBroken	Zapis jest uszkodzony — rozpocznij nową partię.

@@ -1,4 +1,4 @@
-/* «Mircurius» — стиль интерфейса. Цвета — из арт-библии (Palette.cs). */
+﻿/* «Mircurius» — стиль интерфейса. Цвета — из арт-библии (Palette.cs). */
 :root {
     --ocean-deep: #081A26;
     --panel: #13202B;
@@ -22,7 +22,7 @@
 .h2 { font-size: 17px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 4px; }
 
 .panel {
-    background-color: rgba(19, 32, 43, 0.985);
+    background-color: rgb(19, 32, 43);
     border-color: var(--line);
     border-width: 1px;
     border-radius: 8px;
@@ -74,7 +74,7 @@
     border-width: 1px; border-color: rgba(0,0,0,0);
 }
 .company-row.active { border-color: var(--accent); background-color: rgba(255, 181, 71, 0.08); }
-.swatch { width: 12px; height: 12px; border-radius: 6px; margin-right: 8px; }
+.swatch { width: 18px; height: 18px; border-radius: 9px; margin-right: 8px; font-size: 11px; -unity-font-style: bold; color: #081A26; -unity-text-align: middle-center; padding: 0; flex-shrink: 0; }
 .company-info { flex-grow: 1; }
 .company-name { font-size: 15px; -unity-font-style: bold; }
 .company-stats { font-size: 12px; color: var(--muted); }
@@ -85,7 +85,7 @@
 .log-line { font-size: 12px; margin-bottom: 3px; }
 
 /* Правая панель хода */
-.turn { position: absolute; right: 12px; top: 58px; width: 360px; max-height: 92%; }
+.turn { position: absolute; right: 12px; top: 58px; bottom: 12px; width: 380px; }
 .turn ScrollView { flex-shrink: 1; }
 .ship-head { flex-direction: row; align-items: center; margin-bottom: 6px; }
 .hold {
@@ -179,48 +179,129 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .chips { flex-shrink: 0; flex-wrap: nowrap; justify-content: flex-end; }
 .log-toggle { display: none; margin-left: 8px; }
 
+/* ── Панель хода: прокручиваемое тело и закреплённый низ с кубиком ── */
+.turn-body { flex-grow: 1; flex-shrink: 1; }
+.turn-footer { flex-shrink: 0; border-top-width: 1px; border-color: var(--line); margin-top: 6px; padding-top: 4px; }
+.turn.turn-over .turn-footer .btn { margin: 3px 0; }
+.coach {
+    font-size: 14px; color: #FFE7C2; background-color: rgba(255, 181, 71, 0.12);
+    border-left-width: 3px; border-color: var(--accent); padding: 6px 8px; margin: 6px 0; border-radius: 4px;
+}
+.report { margin: 4px 0; padding: 4px 6px; border-radius: 4px; background-color: rgba(8, 26, 38, 0.6); }
+.warn { color: #FFC37A; font-size: 13px; }
+.reason { color: #FFB3B5; font-size: 13px; margin-top: 2px; }
+.small { font-size: 13px; }
+.shrink { flex-shrink: 1; }
+.center { -unity-text-align: middle-center; }
+.tag-good { font-size: 11px; color: #0B1A24; background-color: var(--good); border-radius: 4px; padding: 0 5px; }
+.holds-empty { margin: 6px 0; }
+.contract { flex-direction: row; align-items: center; transition-duration: 0.12s; transition-property: border-color, background-color; }
+.contract:hover, .contract.previewed { border-color: var(--accent); background-color: rgba(255, 181, 71, 0.10); }
+.contract-off { opacity: 0.75; }
+.take-btn { min-width: 76px; margin-left: 8px; }
+.btn-row { flex-direction: row; margin-top: 10px; }
+.btn-link { background-color: rgba(0,0,0,0); border-width: 0; color: var(--muted); font-size: 13px; }
+.pulse { border-width: 2px; border-color: #FFE7C2; }
+.menu-btn { margin-right: 12px; }
+.chip-goal { }
+.setup { flex-direction: column; }
+.setup-start { flex-shrink: 0; margin-top: 10px; }
+.menu { max-height: 92%; }
+.menu-scroll { flex-shrink: 1; }
+.menu .btn { margin: 4px 0; }
+.menu Toggle, .menu DropdownField { margin: 4px 0; }
+.tutorial { width: 600px; }
+.tutorial .event-text { min-height: 150px; }
+.standing { flex-direction: column; align-items: stretch; }
+.standing .row { align-items: center; }
+.standing-score { font-size: 17px; -unity-font-style: bold; }
+.port-label.port-hot { font-size: 14px; }
+/* Разрядку для иероглифов и каны убираем — иначе «ニ ュ ー ヨ ー ク» */
+.cjk .brand, .cjk .setup-title, .cjk .port-label { letter-spacing: 0; }
+/* Синтетический жирный у системных CJK-шрифтов раздвигает знаки («サ イ コ ロ») — для иероглифов только обычное начертание */
+.cjk Label, .cjk Button, .cjk TextElement { -unity-font-style: normal; }
+
 /* ── Справа налево (арабский): зеркалим раскладку панелей ── */
 .rtl .companies { left: auto; right: 12px; }
 .rtl .turn { right: auto; left: 12px; }
 .rtl .log { left: auto; right: 12px; }
-.rtl .row, .rtl .company-row, .rtl .ship-head, .rtl .contract, .rtl .player-row, .rtl .standing, .rtl .topbar, .rtl .topbar-left, .rtl .lang-row { flex-direction: row-reverse; }
+.rtl .row, .rtl .company-row, .rtl .ship-head, .rtl .contract, .rtl .player-row, .rtl .topbar, .rtl .topbar-left, .rtl .lang-row, .rtl .btn-row { flex-direction: row-reverse; }
 .rtl .swatch { margin-right: 0; margin-left: 8px; }
 .rtl .cargo-tag { margin-right: 0; margin-left: 6px; }
 .rtl .dice { margin-right: 0; margin-left: 12px; }
 .rtl .brand { margin-right: 0; margin-left: 18px; }
+.rtl .menu-btn { margin-right: 0; margin-left: 12px; }
+.rtl .take-btn { margin-left: 0; margin-right: 8px; }
+.rtl .gap-left { margin-left: 0; margin-right: 8px; }
+.rtl .coach { border-left-width: 0; border-right-width: 3px; }
 .rtl Label { -unity-text-align: middle-right; }
+/* Центрированное остаётся по центру и в арабском */
+.rtl .dice, .rtl .swatch, .rtl .setup-title, .rtl .setup-sub, .rtl .center, .rtl .toast, .rtl .standing-place { -unity-text-align: middle-center; }
 
-/* ── Телефон: крупнее, компактнее, журнал по кнопке ── */
-.mobile .topbar { height: 40px; padding: 0 10px; }
-.mobile .brand { font-size: 16px; margin-right: 10px; }
-.mobile .chip { font-size: 11px; }
-.mobile .companies { top: 48px; left: 8px; width: 210px; padding: 6px 8px; }
+/* ── Телефон: опорная высота 480 → 1 единица ≈ 0,85 dp. Кнопки ≥ 56 (≈48 dp), текст ≥ 14 (≈12 sp) ── */
+.mobile .label, .mobile Label { font-size: 16px; }
+.mobile .muted, .mobile .hint, .mobile .small, .mobile .warn, .mobile .reason, .mobile .report-line, .mobile .log-line, .mobile .coach { font-size: 14px; }
+.mobile .title { font-size: 19px; }
+.mobile .h2 { font-size: 16px; margin-top: 4px; margin-bottom: 2px; }
+.mobile .topbar { height: 48px; padding: 0 8px; }
+.mobile .brand { display: none; }
+.mobile .chip { font-size: 13px; }
+.mobile .chip-goal { display: none; }
+.mobile .companies { top: 54px; left: 6px; width: 200px; padding: 4px 6px; }
 .mobile .companies .h2 { display: none; }
 .mobile .company-row { padding: 3px 4px; }
-.mobile .company-name { font-size: 13px; }
+.mobile .company-name { font-size: 14px; }
+.mobile .company-money { font-size: 14px; }
 .mobile .company-stats { display: none; }
-.mobile .turn { top: 48px; right: 8px; width: 330px; max-height: 88%; padding: 8px 10px; }
-.mobile .log { display: none; left: 8px; bottom: 8px; width: 400px; height: 230px; }
+.mobile .turn { top: 54px; right: 6px; bottom: 6px; width: 380px; padding: 6px 8px; }
+.mobile .log { display: none; left: 6px; bottom: 6px; width: 380px; height: 220px; }
 .mobile .log.open { display: flex; }
 .mobile .log-toggle { display: flex; }
-.mobile .btn { padding: 8px 12px; min-height: 40px; }
-.mobile .btn-small { min-height: 34px; padding: 4px 8px; }
+.mobile .btn { min-height: 56px; padding: 6px 12px; font-size: 16px; }
+.mobile .btn-small { min-height: 48px; font-size: 15px; padding: 4px 10px; }
+.mobile .btn-primary { font-size: 17px; }
+.mobile .topbar .btn-small { min-height: 40px; margin: 0; }
+.mobile .take-btn { min-height: 56px; min-width: 84px; }
+.mobile .contract { padding: 6px 8px; min-height: 64px; }
+.mobile .cargo-tag { font-size: 13px; }
+.mobile .contract-pay { font-size: 16px; }
+.mobile .tag-good { font-size: 13px; }
 .mobile .dice { width: 56px; height: 56px; font-size: 30px; }
-.mobile .setup { width: 92%; max-height: 94%; padding: 12px 16px; }
-.mobile .setup-title { font-size: 32px; }
-.mobile .player-row TextField { width: 180px; }
-.mobile .player-row DropdownField { width: 170px; }
-.mobile .modal { width: 80%; }
-.mobile .tooltip { display: none; }
-.mobile.rtl .companies { left: auto; right: 8px; }
-.mobile.rtl .turn { right: auto; left: 8px; }
+.mobile .dice-col .btn-primary { font-size: 16px; }
+.mobile .setup { width: 94%; max-height: 96%; padding: 10px 14px; }
+.mobile .setup-title { font-size: 30px; }
+.mobile .setup-sub { margin-bottom: 6px; }
+.mobile .player-row DropdownField { width: 150px; }
+.mobile .unity-base-field__input, .mobile TextField > .unity-text-field__input { font-size: 16px; min-height: 44px; }
+.mobile .unity-base-field__label { font-size: 15px; }
+.mobile .unity-toggle__checkmark { width: 24px; height: 24px; }
+.mobile .opts Toggle { min-height: 44px; }
+.mobile .modal { width: 84%; max-height: 94%; padding: 14px 18px; }
+.mobile .tutorial .event-text { min-height: 100px; font-size: 16px; }
+.mobile .tooltip { font-size: 15px; }
+.mobile .toast { top: 56px; left: 22%; right: 22%; font-size: 17px; }
+.mobile .swatch { width: 20px; height: 20px; border-radius: 10px; font-size: 12px; }
+.mobile .dice-col .hint { display: none; }
+.mobile .dice-row { margin-top: 2px; }
+.mobile .ship-head .title { font-size: 17px; }
+.mobile .ship-head { margin-bottom: 2px; }
+.mobile .coach { padding: 4px 6px; margin: 4px 0; }
+.mobile .companies { width: 236px; }
+.mobile .company-info { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.mobile .company-name { margin-right: 6px; }
+.mobile.rtl .company-name { margin-right: 0; margin-left: 6px; }
+.mobile.rtl .company-info { flex-direction: row-reverse; }
+.mobile.rtl .companies { left: auto; right: 6px; }
+.mobile.rtl .turn { right: auto; left: 6px; }
+.mobile.rtl .log { left: auto; right: 6px; }
+
 /* ── Полосы прокрутки в цветах карты ── */
 .unity-scroller--vertical { width: 8px; }
 .unity-scroller--horizontal { height: 8px; }
 .unity-scroller .unity-base-slider__tracker { background-color: rgba(8, 26, 38, 0.6); border-width: 0; }
 .unity-scroller .unity-base-slider__dragger { background-color: #2A4252; border-width: 0; border-radius: 4px; }
 .unity-scroller .unity-repeat-button { display: none; }
-.mobile .unity-scroller--vertical { width: 12px; }
+.mobile .unity-scroller--vertical { width: 10px; }
 /* Длинные подписи кнопок (например «Плыть: …») переносятся, а не обрезаются */
 .btn { white-space: normal; }
 .dice-col .btn-primary { font-size: 15px; }

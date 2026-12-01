@@ -1,1 +1,1 @@
-Primeira versão: mapa-múndi com 27 portos, bolsa de fretes, eventos e notícias do mercado, rivais com IA e partidas a dois no mesmo aparelho. 15 idiomas.
+Primeira versão: mapa-múndi com 27 portos, bolsa de fretes com estimativa de viagem, eventos no mar com escolhas e notícias do mercado, rivais com IA e até 6 jogadores no mesmo aparelho. Tutorial, salvamento automático, som. 15 idiomas.

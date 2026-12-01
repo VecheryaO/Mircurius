@@ -75,7 +75,7 @@ rep.redsea	バブ・エル・マンデブ海峡の保険料：−{0}
 rep.portClosed	{0}港は閉鎖中——荷揚げできません
 rep.portFee	{0}の入港料：−{1}
 rep.ets	EU炭素課金（ETS）：−{0}
-rep.delivered	配達完了：{1}発の{0} → +{2}
+rep.delivered	配達完了：{0}（{1} → {3}）+{2}
 rep.late	（遅延）
 rep.event	イベント：{0}
 rep.noMoves	進める場所がありません（氷または運河閉鎖）——船はその場にとどまります。
@@ -160,8 +160,8 @@ setup.add	+ 会社
 setup.remove	− 削除
 setup.match	ゲーム
 setup.victory	勝利条件
-setup.modeCapital	資産 — 一番お金を持つ会社が勝ち
-setup.modeRecord	記録 — 期限内の配達数で勝負
+setup.modeCapital	資産 — 企業価値が最も高い会社
+setup.modeRecord	記録 — 配達数が最も多い会社
 setup.rounds	ラウンド数（1ラウンド＝2週間）
 setup.modules	ルールモジュール
 setup.start	ゲーム開始
@@ -179,10 +179,10 @@ hud.roundShort	R{0}
 hud.log	航海日誌
 hud.aiTag	  · AI
 hud.stats	配達：{0}
-hud.statsLate	（+遅延{0}）
+hud.statsLate	（+遅延{0}件）
 hud.ships	  ·  船：{0}隻
 chip.nsrOpen	北極海航路：開通
-chip.nsrClosed	北極海航路：閉鎖（氷）
+chip.nsrClosed	北極海航路：閉鎖
 chip.until	{0} · R{1}まで
 chip.goalCapital	目標：資産
 chip.goalRecord	目標：配達記録
@@ -193,7 +193,7 @@ turn.atSea	航海中：{0}
 turn.holds	船倉
 turn.free	空き
 turn.distance	港まで{0}マス · {1}
-turn.late	{0}ターン遅延
+turn.late	遅延：{0}ターン
 turn.left	残り{0}ターン
 turn.noDeadline	期限なし
 turn.roll	サイコロを振る
@@ -201,7 +201,7 @@ turn.rollHint	船は出た目の数だけちょうど進みます。港に入る
 turn.choose	地図上の光っているマスを選んでください
 turn.chooseHint.desktop	マウスを合わせるとルートが表示されます。Tab：候補切替、Enter：出航、スペース：船へ移動。
 turn.chooseHint.touch	リングをタップするとルートが表示されます。もう一度タップするか上のボタンで出航。
-turn.sail	{0}へ出航（{1}マス）
+turn.sail	出航：{0} · {1}マス
 turn.moving	航行中…
 turn.next	次へ
 turn.end	ターン終了
@@ -211,7 +211,7 @@ turn.report	レポート
 market.title	海運取引所 · {0}
 market.closed	港は閉鎖中——積み込みできません
 market.line	{0} · {1}マス
-market.deadline	 · 期限{0}ターン
+market.deadline	 · 期限：{0}ターン
 market.take	受注
 market.broker	ブローカー\n{0}
 market.hint	列の先頭の案件は無料、それ以外はブローカー経由です。
@@ -226,7 +226,7 @@ toast.newShip	新造船「{0}」が就航
 over.title	ゲーム終了
 over.winner	勝者は{0}！
 over.capital	「資産」モード：企業価値（資金＋船隊）
-over.record	「記録」モード：期限内の配達数
+over.record	「記録」モード：配達ポイント（期限内2点、遅延1点）
 over.row	{0}  ·  配達{1}件
 over.again	新しいゲーム
 over.map	地図を見る
@@ -424,3 +424,81 @@ wp.CHUK	チュクチ海
 wp.CHK2	チュクチ海
 wp.BERG	ベーリング海峡
 wp.BERS	ベーリング海
+# ── v1.1：メニュー、チュートリアル、結果、航海の見積もり、選択イベント ──
+fx.sep	：
+news.nsrClosing	注意：今ラウンドが北極海航路の最後の航行ラウンドです。次のラウンドから7月まで閉鎖され、航路上に残った船は航路から出ることしかできません。
+ev.sosCall.title	SOS信号
+ev.sosCall.text	近くで漁船が沈みかけています。助けると1ターン失いますが、救助した乗組員の保険会社から報奨金が出ます。
+ev.sosCall.opt0	助ける（1回休み、+7万ドル）
+ev.sosCall.opt1	そのまま進む
+ev.sosCall.r0	乗組員は無事です。沿岸警備隊から感謝され、保険会社が報奨金を支払いました。
+ev.sosCall.r1	沿岸警備隊に座標を伝え、航海を続けました。
+ev.pirateThreat.title	海賊の脅威
+ev.pirateThreat.text	貨物を積んだ船に高速ボートが迫っています。武装警備員を雇うか、全速力で振り切るか。
+ev.pirateThreat.opt0	警備員を雇う（−5万ドル）
+ev.pirateThreat.opt1	賭けに出る
+ev.pirateThreat.r0	警備員が乗船——海賊は引き返しました。
+ev.pirateThreat.hit	海賊に追いつかれました。保険会社が身代金の交渉をまとめましたが、時間とお金を失いました。
+ev.pirateThreat.lucky	運よく振り切りました。
+hud.menu	メニュー
+hud.recordLine	ポイント：{0} · {1}
+menu.title	メニュー
+menu.resume	再開
+menu.rules	遊び方
+menu.newGame	新しいゲーム
+menu.newGameConfirm	現在のゲームは保存されています。メイン画面から続きを遊べます。
+menu.settings	設定
+menu.language	言語
+menu.sound	サウンド
+menu.autoEnd	海上ではターンを自動で終了
+menu.aiSpeed	AIのターン速度
+menu.quit	ゲームを終了
+menu.quitSaved	ゲームは保存されました。次回は続きから遊べます。
+btn.close	閉じる
+btn.yes	はい
+btn.no	いいえ
+tut.page	{0} / {1}
+tut.prev	戻る
+tut.next	次へ
+tut.play	プレイ
+tut.skip	スキップ
+tut.1.title	ゲームの目的
+tut.1.text	あなたは2026年の海運会社の経営者です。世界27の港の間で貨物を運び、お金を稼ぎましょう。ゲームは決められたラウンド数で終わり、1ラウンドは2週間です。「資産」モードでは企業価値が最も高い会社が、「記録」モードでは配達数が最も多い会社が勝ちます。
+tut.2.title	契約
+tut.2.text	港で海運取引所を開き、契約を受注しましょう：貨物、目的港、運賃。船には船倉が2つあります。同じ方向へ向かう貨物を選びましょう——2つの船倉が同じ方向なら一番お得です。各契約には、航海にかかるターン数と、燃料費や料金を差し引いた手取りが表示されます。
+tut.3.title	あなたのターン
+tut.3.text	サイコロを振ると、船は出た目の数だけちょうどマスを進みます。どの港でも、入港したら必ず停止します。地図上の光っているリングが移動できる場所です。目的港に入港すると報酬を受け取れます。
+tut.4.title	海は容赦しない
+tut.4.text	赤い丸はイベントマスです：嵐、SOS、海賊、氷。選択を迫られることもあります。スエズとパナマは通航料がかかり、北極海航路は7月から10月までしか開いていません。3ラウンドごとに市場ニュースが届きます：ストライキ、運賃ブーム、パナマの干ばつ。
+tut.5.title	ゲームの終わり
+tut.5.text	1ターン遅れるごとに報酬が10%減ります。ゲーム終了までに届けられなかった貨物は価値ゼロです。2隻目の船は250万ドルで、減価分を差し引いて企業価値に加算されます。航海の安全を祈ります！
+setup.continue	続きから遊ぶ
+setup.continueHint	ゲームは毎ターンの開始時に自動で保存されます。
+setup.modeCapitalHint	企業価値が最も高い会社の勝ち：資金＋購入した船（減価分を差し引き）。
+setup.modeRecordHint	期限内の配達は2ポイント、遅延は1ポイント。同点なら資金で決まります。
+coach.preroll.port	まず下の取引所で契約を受注しましょう——カードを選ぶと地図にルートが表示されます。それからサイコロを振ります。
+coach.preroll.sea	サイコロを振りましょう。船は出た目の数だけちょうど進みます。
+coach.choose.touch	光っているリングをタップするとルートが表示されます。もう一度タップするか「出航」を押してください。
+coach.choose.desktop	光っているリングにマウスを合わせるとルートが表示されます。クリックで出航します。
+coach.post.port	ここで貨物を降ろし、新しい貨物を積めます。終わったらターンを終了しましょう。
+coach.post.sea	移動完了。ターンを終了すると、ライバルの番です。
+turn.holdsEmpty	船倉は空です——港で貨物を積みましょう。
+turn.oneFree	2つ目の船倉が空いています。
+turn.eta	港まで：{0}マス · 約{1}ターン · {2}
+turn.payNow	今届けた場合：{0}（満額{1}）
+warn.tooLate	ゲーム終了までに間に合いません
+warn.likelyLate	期限に遅れる可能性が高い
+market.eta	距離：{0}マス · 約{1}ターン
+market.net	手取り 約{0}
+market.sameWay	同じ方向
+market.hint.touch	カードをタップすると地図にルートが表示されます。もう一度タップで受注します。
+market.buyHint	購入した船は企業価値に加算されます（1ラウンドごとに2%減価）。
+over.results	結果
+over.rematch	再戦
+over.points	{0}ポイント
+over.details1	資金{0} · 船隊{1} · 配達：期限内{2}件、遅延{3}件
+over.details2	売上{0} · 費用{1} · 最高の航海{2}
+over.undelivered	未配達の貨物（{0}相当）——計上されません
+over.recordRule	同点の場合は、企業価値が高い会社が上位になります。
+toast.saveBroken	セーブデータが破損しています。新しいゲームを始めてください。
+money.wan	{0}万ドル

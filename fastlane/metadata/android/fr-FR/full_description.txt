@@ -1,12 +1,13 @@
 Prenez la tête d'une compagnie maritime et bâtissez un empire des mers sur la carte du monde de 2026.
 
-Mircurius est un jeu de stratégie économique au tour par tour, dans l'esprit des grands jeux de société classiques. Signez des contrats à la bourse de fret, lancez le dé et menez votre navire le long des routes maritimes, à travers 27 ports sur cinq continents : de Shanghai et Singapour à Rotterdam, New York et Santos.
+Mircurius est un jeu de stratégie économique au tour par tour, dans l'esprit des grands jeux de société classiques. Signez des contrats à la bourse de fret, lancez le dé et menez votre navire le long des routes maritimes, à travers 27 ports sur six continents : de Shanghai et Singapour à Rotterdam, New York et Santos.
 
 COMMENT JOUER
 • Au port, choisissez un contrat : conteneurs, pétrole et GNL, céréales et minerai, voitures électriques ou fret réfrigéré.
 • Lancez le dé : le navire avance d'exactement autant de cases sur sa route. Entrer au port, c'est toujours s'arrêter.
 • Livrez à temps et encaissez votre paiement. Les retards coûtent cher.
 • Gagnez de quoi acheter un second navire et distancez vos rivaux.
+• Lors de votre première partie, un tutoriel et des conseils vous guident pas à pas ; la progression est sauvegardée automatiquement.
 
 LA MER EN 2026
 • Les canaux de Suez et de Panama font gagner des semaines de trajet, mais ils se paient.
@@ -16,9 +17,9 @@ LA MER EN 2026
 • Taxe carbone de l'UE, droits de port et de canal, courtiers et spécialisation des navires : activez uniquement les modules de règles qui vous plaisent.
 
 EN SOLO OU ENTRE AMIS
-• De 2 à 6 compagnies : adversaires contrôlés par l'ordinateur, amis sur le même appareil… ou les deux à la fois.
-• Deux modes de victoire : « Capital », le plus riche l'emporte ; « Record », le plus de livraisons à temps.
-• Des parties de 10 à 52 manches : d'une courte traversée à une longue soirée.
+• De 2 à 6 compagnies : adversaires contrôlés par l'ordinateur, amis sur le même appareil… ou les deux à la fois.
+• Deux modes de victoire : « Capital », la compagnie la plus valorisée ; « Record », le plus de livraisons.
+• Des parties de 16 à 52 manches : d'une courte traversée à une longue soirée.
 
 Sans publicité ni achats intégrés. Le jeu fonctionne hors ligne.
 

@@ -1,12 +1,13 @@
 Guida una compagnia di navigazione e costruisci un impero marittimo sulla mappa del mondo del 2026.
 
-Mircurius è un gioco di strategia economica a turni nello spirito dei classici giochi da tavolo. Prendi contratti alla borsa noli, lancia il dado e guida la tua nave lungo le rotte marittime tra 27 porti di cinque continenti: da Shanghai e Singapore a Rotterdam, New York e Santos.
+Mircurius è un gioco di strategia economica a turni nello spirito dei classici giochi da tavolo. Prendi contratti alla borsa noli, lancia il dado e guida la tua nave lungo le rotte marittime tra 27 porti di sei continenti: da Shanghai e Singapore a Rotterdam, New York e Santos.
 
 COME SI GIOCA
 • In porto scegli un contratto: container, petrolio e GNL, grano e minerali, auto elettriche o carico refrigerato.
 • Lancia il dado: la nave avanza esattamente di altrettante caselle lungo la rotta. Entrare in porto significa sempre fermarsi.
 • Consegna il carico in tempo e incassa il compenso. Il ritardo costa caro.
 • Guadagna abbastanza per una seconda nave e supera i rivali.
+• Nella prima partita un tutorial e dei suggerimenti ti guidano passo passo; i progressi vengono salvati automaticamente.
 
 IL MARE DEL 2026
 • I canali di Suez e di Panama fanno risparmiare settimane di viaggio, ma si pagano.
@@ -17,8 +18,8 @@ IL MARE DEL 2026
 
 DA SOLO O IN COMPAGNIA
 • Da 2 a 6 compagnie: rivali guidati dal computer, amici sullo stesso dispositivo, o entrambe le cose.
-• Due modalità di vittoria: «Capitale» (chi ha più soldi) e «Record» (più consegne puntuali).
-• Partite da 10 a 52 round: da una breve traversata a una lunga serata.
+• Due modalità di vittoria: «Capitale» (la compagnia di maggior valore) e «Record» (più consegne).
+• Partite da 16 a 52 round: da una breve traversata a una lunga serata.
 
 Niente pubblicità né acquisti in-app. Funziona offline.
 

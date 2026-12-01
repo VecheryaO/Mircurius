@@ -1,1 +1,1 @@
-Erste Version: Weltkarte mit 27 Häfen, Frachtbörse, Ereignisse und Marktnachrichten, KI-Gegner und Spiel zu zweit an einem Gerät. 15 Sprachen.
+Erste Version: Weltkarte mit 27 Häfen, Frachtbörse mit Fahrtprognose, Ereignisse auf See mit Entscheidungen und Marktnachrichten, KI-Gegner und bis zu 6 Spieler an einem Gerät. Tutorial, automatisches Speichern, Sound. 15 Sprachen.

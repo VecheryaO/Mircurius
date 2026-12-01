@@ -1,1 +1,1 @@
-Prima versione: mappa del mondo con 27 porti, borsa noli, eventi e notizie di mercato, rivali con IA e partite in due sullo stesso dispositivo. 15 lingue.
+Prima versione: mappa del mondo con 27 porti, borsa noli con stima dei viaggi, eventi in mare con scelte e notizie di mercato, rivali con IA e fino a 6 giocatori sullo stesso dispositivo. Tutorial, salvataggio automatico, audio. 15 lingue.

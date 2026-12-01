@@ -75,7 +75,7 @@ rep.redsea	바브엘만데브 보험료: −{0}
 rep.portClosed	{0} 항구 폐쇄 — 하역할 수 없어요
 rep.portFee	{0} 항만 사용료: −{1}
 rep.ets	EU 탄소 배출 비용(ETS): −{0}
-rep.delivered	배송 완료: {1}에서 온 {0} → +{2}
+rep.delivered	배송 완료: {0} ({1} → {3}) +{2}
 rep.late	 (지연)
 rep.event	이벤트: {0}
 rep.noMoves	갈 곳이 없어요(결빙 또는 운하 폐쇄). 선박은 제자리에 머물러요.
@@ -160,8 +160,8 @@ setup.add	+ 회사
 setup.remove	− 삭제
 setup.match	게임
 setup.victory	승리 조건
-setup.modeCapital	자본 — 돈이 가장 많은 회사가 승리
-setup.modeRecord	기록 — 기한 내 배송이 가장 많은 회사가 승리
+setup.modeCapital	자본 — 회사 가치가 가장 높은 회사
+setup.modeRecord	기록 — 배송이 가장 많은 회사
 setup.rounds	라운드 수 (라운드당 2주)
 setup.modules	규칙 모듈
 setup.start	게임 시작
@@ -179,10 +179,10 @@ hud.roundShort	R{0}
 hud.log	항해 일지
 hud.aiTag	  · AI
 hud.stats	배송: {0}
-hud.statsLate	 (+지연 {0})
+hud.statsLate	 (+지연 {0}건)
 hud.ships	  ·  선박: {0}척
 chip.nsrOpen	북극항로 개방
-chip.nsrClosed	북극항로 폐쇄 (결빙)
+chip.nsrClosed	북극항로 폐쇄
 chip.until	{0} · R{1}까지
 chip.goalCapital	목표: 자본
 chip.goalRecord	목표: 배송 기록
@@ -193,7 +193,7 @@ turn.atSea	항해 중: {0}
 turn.holds	화물창
 turn.free	비어 있음
 turn.distance	항구까지 {0}칸 · {1}
-turn.late	{0}턴 지연
+turn.late	지연: {0}턴
 turn.left	남은 턴: {0}
 turn.noDeadline	기한 없음
 turn.roll	주사위 굴리기
@@ -201,7 +201,7 @@ turn.rollHint	선박은 나온 눈만큼 정확히 이동해요. 항구에 들�
 turn.choose	지도에서 강조된 칸을 선택하세요
 turn.chooseHint.desktop	마우스를 올리면 경로가 보여요. Tab: 후보 전환, Enter: 출항, 스페이스: 선박으로 이동.
 turn.chooseHint.touch	고리를 탭하면 경로가 보여요. 한 번 더 탭하거나 위 버튼을 누르면 출항해요.
-turn.sail	출항: {0} ({1}칸)
+turn.sail	출항: {0} · {1}칸
 turn.moving	항해 중…
 turn.next	다음
 turn.end	턴 종료
@@ -211,7 +211,7 @@ turn.report	항해 보고
 market.title	해운 거래소 · {0}
 market.closed	항구 폐쇄 — 선적할 수 없어요
 market.line	{0} · {1}칸
-market.deadline	 · 기한 {0}턴
+market.deadline	 · 기한: {0}턴
 market.take	수주
 market.broker	중개\n{0}
 market.hint	대기열 첫 번째 계약은 무료, 나머지는 중개인을 통해요.
@@ -226,7 +226,7 @@ toast.newShip	새 선박 ‘{0}’ 취항
 over.title	게임 종료
 over.winner	승자: {0}!
 over.capital	‘자본’ 모드: 회사 가치 (자금 + 선단)
-over.record	‘기록’ 모드: 기한 내 배송 수
+over.record	‘기록’ 모드: 배송 점수 (기한 내 2점, 지연 1점)
 over.row	{0}  ·  배송 {1}건
 over.again	새 게임
 over.map	지도 보기
@@ -424,3 +424,81 @@ wp.CHUK	추코트해
 wp.CHK2	추코트해
 wp.BERG	베링 해협
 wp.BERS	베링해
+# ── v1.1: 메뉴, 튜토리얼, 결과, 항해 예상, 선택 이벤트 ──
+fx.sep	: 
+news.nsrClosing	주의: 이번 라운드가 북극항로 운항의 마지막 라운드예요. 다음 라운드부터 7월까지 항로가 닫히며, 항로에 남아 있는 선박은 빠져나가는 것만 가능해요.
+ev.sosCall.title	SOS 신호
+ev.sosCall.text	근처에서 어선이 가라앉고 있어요. 도우면 한 턴을 잃지만, 구조된 선원들의 보험사가 포상금을 줘요.
+ev.sosCall.opt0	돕기 (1턴 휴식, +7만 달러)
+ev.sosCall.opt1	지나치기
+ev.sosCall.r0	선원들은 무사해요. 해안경비대가 감사를 전했고, 보험사가 포상금을 지급했어요.
+ev.sosCall.r1	해안경비대에 좌표를 알리고 항해를 계속했어요.
+ev.pirateThreat.title	해적의 위협
+ev.pirateThreat.text	화물을 실은 선박에 고속정이 다가오고 있어요. 무장 경비원을 고용하거나, 위험을 무릅쓰고 전속력으로 달릴 수 있어요.
+ev.pirateThreat.opt0	경비원 고용 (−5만 달러)
+ev.pirateThreat.opt1	위험 감수
+ev.pirateThreat.r0	경비원이 승선하자 해적이 물러갔어요.
+ev.pirateThreat.hit	해적에게 따라잡혔어요. 보험사가 몸값 협상을 마쳤지만, 시간과 돈을 잃었어요.
+ev.pirateThreat.lucky	운이 좋았어요: 선박이 해적을 따돌렸어요.
+hud.menu	메뉴
+hud.recordLine	점수: {0} · {1}
+menu.title	메뉴
+menu.resume	계속하기
+menu.rules	게임 방법
+menu.newGame	새 게임
+menu.newGameConfirm	현재 게임은 저장돼요. 메인 화면에서 이어서 할 수 있어요.
+menu.settings	설정
+menu.language	언어
+menu.sound	사운드
+menu.autoEnd	바다에서 자동으로 턴 종료
+menu.aiSpeed	AI 턴 속도
+menu.quit	게임 종료
+menu.quitSaved	게임이 저장됐어요. 다음에 이어서 하세요.
+btn.close	닫기
+btn.yes	예
+btn.no	아니요
+tut.page	{0}/{1}
+tut.prev	이전
+tut.next	다음
+tut.play	플레이
+tut.skip	건너뛰기
+tut.1.title	목표
+tut.1.text	2026년의 해운 회사를 운영해 보세요. 전 세계 27개 항구 사이에서 화물을 나르며 돈을 버는 게임이에요. 게임은 정해진 라운드 수만큼 진행되고, 1라운드는 2주예요. ‘자본’ 모드에서는 회사 가치가 가장 높은 회사가, ‘기록’ 모드에서는 배송을 가장 많이 한 회사가 승리해요.
+tut.2.title	계약
+tut.2.text	항구에서 해운 거래소를 열고 계약을 따세요: 화물, 목적지, 운임. 선박에는 화물창이 두 개 있어요. 같은 방향으로 가는 화물을 고르세요 — 두 화물창이 한 방향으로 가면 가장 이득이에요. 계약마다 항해에 걸리는 턴 수와 연료비·요금을 뺀 순이익이 표시돼요.
+tut.3.title	내 턴
+tut.3.text	주사위를 굴리면 선박이 나온 눈만큼 정확히 칸을 이동해요. 어느 항구든 들어가면 반드시 멈춰요. 지도에 강조된 고리가 갈 수 있는 곳이에요. 목적 항구에 들어가면 운임을 받아요.
+tut.4.title	바다는 무자비해요
+tut.4.text	빨간 원은 이벤트 칸이에요: 폭풍, SOS, 해적, 얼음. 때로는 결정을 내려야 해요. 수에즈와 파나마는 통행료가 있고, 북극항로는 7월부터 10월까지만 열려요. 3라운드마다 시장 뉴스가 나와요: 파업, 운임 호황, 파나마 가뭄.
+tut.5.title	게임 종료
+tut.5.text	한 턴 늦을 때마다 운임이 10%씩 줄어요. 게임이 끝날 때까지 배송하지 못한 화물은 가치가 없어요. 두 번째 선박은 250만 달러이며, 감가상각을 뺀 금액이 회사 가치에 포함돼요. 순항을 빌어요!
+setup.continue	이어하기
+setup.continueHint	매 턴 시작 시 게임이 자동으로 저장돼요.
+setup.modeCapitalHint	회사 가치가 가장 높은 회사가 승리: 자금 + 구매한 선박(감가상각 반영).
+setup.modeRecordHint	기한 내 배송은 2점, 지연은 1점. 동점이면 자금으로 결정해요.
+coach.preroll.port	먼저 아래 거래소에서 계약을 따세요 — 카드를 누르면 지도에 경로가 표시돼요. 그다음 주사위를 굴리세요.
+coach.preroll.sea	주사위를 굴리세요: 선박이 나온 눈만큼 정확히 이동해요.
+coach.choose.touch	강조된 고리를 탭하면 경로가 보여요. 한 번 더 탭하거나 ‘출항’을 누르세요.
+coach.choose.desktop	강조된 고리에 마우스를 올리면 경로가 보여요. 클릭하면 출항해요.
+coach.post.port	여기서 화물을 내리고 새 화물을 실을 수 있어요. 다 했으면 턴을 종료하세요.
+coach.post.sea	이동 완료. 턴을 종료하세요 — 다음은 경쟁사 차례예요.
+turn.holdsEmpty	화물창이 비어 있어요 — 항구에서 화물을 실으세요.
+turn.oneFree	두 번째 화물창이 비어 있어요.
+turn.eta	항구까지: {0}칸 · 약 {1}턴 · {2}
+turn.payNow	지금 받는 금액: {0} / {1}
+warn.tooLate	게임 종료 전에 도착할 수 없어요
+warn.likelyLate	기한을 넘길 가능성이 높아요
+market.eta	거리: {0}칸 · 약 {1}턴
+market.net	순이익 ≈ {0}
+market.sameWay	같은 방향
+market.hint.touch	카드를 탭하면 지도에 경로가 표시돼요. 한 번 더 탭하면 수주해요.
+market.buyHint	구매한 선박은 회사 가치에 포함되며, 라운드마다 2%씩 감가상각돼요.
+over.results	결과
+over.rematch	재대결
+over.points	점수: {0}
+over.details1	자금 {0} · 선단 {1} · 배송: 기한 내 {2}건, 지연 {3}건
+over.details2	매출 {0} · 비용 {1} · 최고 항해 {2}
+over.undelivered	미배송 화물 {0} — 집계 제외
+over.recordRule	점수가 같으면 회사 가치가 높은 회사가 더 높은 순위예요.
+toast.saveBroken	저장 데이터가 손상됐어요 — 새 게임을 시작하세요.
+money.wan	{0}만 달러

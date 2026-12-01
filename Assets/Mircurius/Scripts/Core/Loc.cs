@@ -92,9 +92,20 @@ namespace Mircurius.Core
             return key;
         }
 
+        /// <summary>Есть ли ключ в таблице текущего языка (без запасных языков).</summary>
+        public static bool Has(string key) => TryGet(Current, key, out _);
+
         public static string F(string key, params object[] args)
         {
             var fmt = T(key);
+            if (Rtl && args != null && args.Length > 0)
+            {
+                // Арабский: каждую подстановку изолируем (FSI … PDI), чтобы числа, скобки и латиница
+                // внутри не перемешивались с окружающим текстом справа налево.
+                var iso = new object[args.Length];
+                for (int i = 0; i < args.Length; i++) iso[i] = "⁨" + Convert.ToString(args[i], Culture) + "⁩";
+                args = iso;
+            }
             try { return string.Format(Culture, fmt, args); }
             catch (FormatException) { return fmt; }
         }
@@ -163,6 +174,8 @@ namespace Mircurius.Core
 
         /// <summary>Готовая строка без перевода (например, имя компании от игрока).</summary>
         public static LocText Raw(string s) => new LocText(s ?? "", null);
+        public string RawText => _raw;
+        public LocText[] Parts => _parts;
         public static LocText Concat(params LocText[] parts) => new LocText(null, parts);
 
         public override string ToString()

@@ -1,1 +1,1 @@
-Première version : carte du monde avec 27 ports, bourse de fret, événements et actualités du marché, adversaires IA et jeu à deux sur un même appareil. 15 langues.
+Première version : carte du monde avec 27 ports, bourse de fret avec estimation des trajets, événements en mer à choix et actualités du marché, adversaires IA et jusqu'à 6 joueurs sur un même appareil. Tutoriel, sauvegarde automatique, son. 15 langues.

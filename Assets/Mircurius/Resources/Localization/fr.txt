@@ -75,7 +75,7 @@ rep.redsea	Assurance Bab-el-Mandeb : −{0}
 rep.portClosed	{0} : port fermé — déchargement impossible
 rep.portFee	Droits de port ({0}) : −{1}
 rep.ets	Taxe carbone UE (ETS) : −{0}
-rep.delivered	Livré : {0} depuis {1} → +{2}
+rep.delivered	Livré : {0} ({1} → {3}) +{2}
 rep.late	 (en retard)
 rep.event	Événement : {0}
 rep.noMoves	Aucune route possible (glaces ou canal fermé) — le navire reste sur place.
@@ -160,8 +160,8 @@ setup.add	+ Compagnie
 setup.remove	− Retirer
 setup.match	Partie
 setup.victory	Victoire
-setup.modeCapital	Capital — le plus riche gagne
-setup.modeRecord	Record — le plus de livraisons à temps
+setup.modeCapital	Capital — la compagnie la plus valorisée
+setup.modeRecord	Record — le plus de livraisons
 setup.rounds	Manches (2 semaines chacune)
 setup.modules	Modules de règles
 setup.start	Lancer la partie
@@ -181,8 +181,8 @@ hud.aiTag	  · IA
 hud.stats	Livraisons : {0}
 hud.statsLate	 (+{0} en retard)
 hud.ships	  ·  Navires : {0}
-chip.nsrOpen	RMN ouverte
-chip.nsrClosed	RMN fermée (glace)
+chip.nsrOpen	Route maritime du Nord ouverte
+chip.nsrClosed	Route maritime du Nord fermée
 chip.until	{0} · jusqu'à M{1}
 chip.goalCapital	Objectif : capital
 chip.goalRecord	Objectif : record de livraisons
@@ -193,7 +193,7 @@ turn.atSea	En mer : {0}
 turn.holds	Cales
 turn.free	Libre
 turn.distance	port à {0} cases · {1}
-turn.late	retard : {0} tours
+turn.late	retard, tours : {0}
 turn.left	tours restants : {0}
 turn.noDeadline	sans délai
 turn.roll	Lancer le dé
@@ -201,7 +201,7 @@ turn.rollHint	Le navire avance d'autant de cases que le dé indique ; entrer au
 turn.choose	Choisissez une case en surbrillance sur la carte
 turn.chooseHint.desktop	Survolez pour voir la route. Tab — options, Entrée — appareiller, Espace — vers le navire.
 turn.chooseHint.touch	Touchez un anneau pour voir la route ; touchez encore ou le bouton ci-dessus pour appareiller.
-turn.sail	Appareiller : {0} ({1} cases)
+turn.sail	Appareiller : {0} · cases : {1}
 turn.moving	Navire en route…
 turn.next	Suivant
 turn.end	Fin du tour
@@ -211,7 +211,7 @@ turn.report	Rapport
 market.title	Bourse de fret · {0}
 market.closed	Port fermé — chargement impossible
 market.line	{0} · {1} cases
-market.deadline	 · délai {0} tours
+market.deadline	 · délai, tours : {0}
 market.take	Prendre
 market.broker	Courtier\n{0}
 market.hint	La première commande de la file est gratuite, les autres passent par le courtier.
@@ -226,7 +226,7 @@ toast.newShip	Nouveau navire « {0} » en service
 over.title	Partie terminée
 over.winner	Vainqueur : {0} !
 over.capital	Mode « Capital » : valeur de la compagnie (argent + flotte)
-over.record	Mode « Record » : livraisons à temps
+over.record	Mode « Record » : points de livraison (à temps — 2, en retard — 1)
 over.row	{0}  ·  livraisons : {1}
 over.again	Nouvelle partie
 over.map	Voir la carte
@@ -237,7 +237,7 @@ tip.sea	Mer
 tip.fee	Droits {0}
 tip.ets	 + ETS
 tip.closed	PORT FERMÉ
-tip.moveHere	Aller ici : {0} cases
+tip.moveHere	Aller ici, cases : {0}
 tip.shipLine	• « {0} » ({1})
 # ── Ports (noms des villes) ──
 port.SHA	Shanghai
@@ -424,3 +424,80 @@ wp.CHUK	Mer des Tchouktches
 wp.CHK2	Mer des Tchouktches
 wp.BERG	Détroit de Béring
 wp.BERS	Mer de Béring
+# ── v1.1 : menu, tutoriel, résultats, estimation du trajet, événements à choix ──
+fx.sep	 : 
+news.nsrClosing	Attention : c'est la dernière manche de navigation sur la Route maritime du Nord. Dès la manche suivante, elle est fermée jusqu'en juillet ; les navires qui s'y trouvent encore peuvent seulement en sortir.
+ev.sosCall.title	Signal SOS
+ev.sosCall.text	Un bateau de pêche coule non loin d'ici. L'aider vous coûte un tour, mais l'assureur de l'équipage secouru versera une prime.
+ev.sosCall.opt0	Aider (tour passé, +70 k$)
+ev.sosCall.opt1	Poursuivre la route
+ev.sosCall.r0	L'équipage est sain et sauf. Les garde-côtes vous remercient et l'assureur a versé la prime.
+ev.sosCall.r1	Vous avez transmis les coordonnées aux garde-côtes et poursuivi votre route.
+ev.pirateThreat.title	Menace pirate
+ev.pirateThreat.text	Des embarcations rapides se rapprochent de votre navire chargé. Vous pouvez engager des gardes armés ou tenter votre chance à toute vitesse.
+ev.pirateThreat.opt0	Engager des gardes (−50 k$)
+ev.pirateThreat.opt1	Prendre le risque
+ev.pirateThreat.r0	Gardes à bord — les pirates ont fait demi-tour.
+ev.pirateThreat.hit	Les pirates vous ont rattrapés. L'assureur a négocié la rançon, mais vous avez perdu du temps et de l'argent.
+ev.pirateThreat.lucky	Coup de chance : le navire les a distancés.
+hud.menu	Menu
+hud.recordLine	Points : {0} · {1}
+menu.title	Menu
+menu.resume	Reprendre
+menu.rules	Comment jouer
+menu.newGame	Nouvelle partie
+menu.newGameConfirm	La partie en cours est sauvegardée — vous pourrez la reprendre depuis l'écran principal.
+menu.settings	Paramètres
+menu.language	Langue
+menu.sound	Son
+menu.autoEnd	Finir le tour en mer automatiquement
+menu.aiSpeed	Vitesse des tours de l'IA
+menu.quit	Quitter le jeu
+menu.quitSaved	La partie est sauvegardée — reprenez-la la prochaine fois.
+btn.close	Fermer
+btn.yes	Oui
+btn.no	Non
+tut.page	{0} sur {1}
+tut.prev	Retour
+tut.next	Suivant
+tut.play	Jouer
+tut.skip	Passer
+tut.1.title	Objectif
+tut.1.text	Vous dirigez une compagnie maritime en 2026. Transportez des marchandises entre 27 ports du monde et gagnez de l'argent. Une partie dure un nombre de manches fixé à l'avance ; une manche représente deux semaines. En mode « Capital », la compagnie la plus valorisée l'emporte ; en mode « Record », celle qui a effectué le plus de livraisons.
+tut.2.title	Contrats
+tut.2.text	Au port, ouvrez la bourse de fret et prenez un contrat : marchandise, destination et taux de fret. Votre navire a deux cales. Choisissez des cargaisons qui vont dans la même direction : deux cales vers le même cap, c'est le plus rentable. Chaque contrat indique combien de tours prendra le trajet et ce qu'il restera après carburant et droits.
+tut.3.title	Votre tour
+tut.3.text	Lancez le dé : le navire avance d'exactement autant de cases. Entrer dans un port impose toujours l'arrêt. Les anneaux en surbrillance sur la carte indiquent où vous pouvez aller. Vous êtes payé en entrant dans le port de destination.
+tut.4.title	La mer est impitoyable
+tut.4.text	Les cercles rouges sont des cases événement : tempêtes, appels SOS, pirates, glaces. Parfois, il faut prendre une décision. Suez et Panama sont payants, la Route maritime du Nord n'est ouverte que de juillet à octobre. Toutes les trois manches arrivent des actualités du marché : grèves, envolée des taux, sécheresse à Panama.
+tut.5.title	Fin de partie
+tut.5.text	Chaque tour de retard réduit le paiement de 10 %. Une cargaison non livrée à la fin de la partie ne vaut rien. Un second navire coûte 2,5 M$ et compte dans la valeur de la compagnie, moins l'usure. Bon vent et bonne mer !
+setup.continue	Reprendre la partie
+setup.continueHint	La partie est sauvegardée automatiquement au début de chaque tour.
+setup.modeCapitalHint	La compagnie la plus valorisée l'emporte : argent plus navires achetés, moins l'usure.
+setup.modeRecordHint	Livraison à temps — 2 points, en retard — 1. En cas d'égalité, l'argent départage.
+coach.preroll.port	Prenez d'abord un contrat à la bourse ci-dessous : son itinéraire s'affiche sur la carte. Puis lancez le dé.
+coach.preroll.sea	Lancez le dé : le navire avancera d'exactement autant de cases.
+coach.choose.touch	Touchez un anneau en surbrillance pour voir le trajet, puis touchez-le à nouveau ou appuyez sur Appareiller.
+coach.choose.desktop	Survolez un anneau en surbrillance pour voir le trajet, puis cliquez pour appareiller.
+coach.post.port	Ici, vous pouvez décharger et prendre une nouvelle cargaison. Ensuite, finissez votre tour.
+coach.post.sea	Déplacement terminé. Finissez votre tour : c'est au tour de vos rivaux.
+turn.holdsEmpty	Les cales sont vides — prenez une cargaison au port.
+turn.oneFree	La seconde cale est libre.
+turn.eta	Cases jusqu'au port : {0} · tours ≈ {1} · {2}
+turn.payNow	Payé maintenant : {0} sur {1}
+warn.tooLate	Impossible d'arriver avant la fin de la partie
+warn.likelyLate	Retard probable sur le délai
+market.eta	Cases : {0} · tours ≈ {1}
+market.net	Net ≈ {0}
+market.sameWay	même direction
+market.hint.touch	Touchez un contrat pour afficher son itinéraire sur la carte ; touchez-le encore pour le prendre.
+market.buyHint	Un navire acheté compte dans la valeur de la compagnie, moins 2 % d'usure par manche.
+over.results	Résultats
+over.rematch	Revanche
+over.points	points : {0}
+over.details1	Argent {0} · flotte {1} · livraisons : {2} à temps, {3} en retard
+over.details2	Recettes {0} · dépenses {1} · meilleur trajet {2}
+over.undelivered	Cargaison non livrée d'une valeur de {0} — non comptée
+over.recordRule	À points égaux, la compagnie la plus valorisée se classe devant.
+toast.saveBroken	La sauvegarde est endommagée — veuillez lancer une nouvelle partie.

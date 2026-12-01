@@ -38,12 +38,13 @@ namespace Mircurius.Core
         public readonly List<LocText> Lines = new List<LocText>();
         public LocText EventTitle, EventText;
         public bool EventIsBad;
+        public PendingChoice Choice;    // событие ждёт решения игрока (Game.ResolveChoice)
         public void Add(LocText s) => Lines.Add(s);
         public void Add(string key, params object[] args) => Lines.Add(new LocText(key, args));
     }
 
     /// <summary>Состояние партии и все правила. Чистый C#, без Unity.</summary>
-    public sealed class Game
+    public sealed partial class Game
     {
         public readonly GameSettings Settings;
         public readonly MapGraph Map;
@@ -51,7 +52,7 @@ namespace Mircurius.Core
         public readonly List<Contract>[] Market;
         public readonly List<ActiveEffect> Effects = new List<ActiveEffect>();
         public readonly List<LogEntry> Log = new List<LogEntry>();
-        public readonly Random Rng;
+        public readonly GameRandom Rng;
 
         public int Round { get; private set; } = 1;
         public int CurrentCompany { get; private set; }
@@ -69,13 +70,18 @@ namespace Mircurius.Core
         /// <summary>Число имён судов в таблицах локализации (ship.0 … ship.N-1).</summary>
         public const int ShipNameCount = 20;
 
-        public Game(GameSettings settings)
+        /// <summary>Пустая партия для загрузки сохранения.</summary>
+        Game(GameSettings settings, bool _)
         {
             Settings = settings;
-            Rng = new Random(settings.Seed);
+            Rng = new GameRandom(settings.Seed);
             Map = new MapGraph();
             Market = new List<Contract>[WorldData.Ports.Length];
             for (int i = 0; i < Market.Length; i++) Market[i] = new List<Contract>();
+        }
+
+        public Game(GameSettings settings) : this(settings, false)
+        {
 
             var names = Enumerable.Range(0, ShipNameCount).OrderBy(_ => Rng.Next()).ToList();
             var startPorts = Enumerable.Range(0, WorldData.Ports.Length)
@@ -110,6 +116,7 @@ namespace Mircurius.Core
         {
             readonly DateTime _d;
             public DateArg(DateTime d) { _d = d; }
+            public DateTime Value => _d;
             public override string ToString() => Loc.Date(_d);
         }
 
@@ -162,7 +169,75 @@ namespace Mircurius.Core
             }
         }
 
-        Contract MakeContract(int from)
+        /// <summary>
+        /// Специализация: в порту, где стоит судно, должен быть хотя бы один груз под его класс —
+        /// иначе танкер или балкер неделями ходят пустыми.
+        /// </summary>
+        public void EnsureCarriable(Ship ship)
+        {
+            int port = Map.Nodes[ship.Node].Port;
+            if (!Settings.Specialization || port < 0 || ship.Class == ShipClass.Universal) return;
+            var list = Market[port];
+            if (list.Any(c => CargoInfo.CanCarry(ship.Class, c.Cargo))) return;
+            var cargo = ship.Class switch
+            {
+                ShipClass.Tanker => CargoType.Oil,
+                ShipClass.Bulker => CargoType.Bulk,
+                ShipClass.RoRo => CargoType.RoRo,
+                _ => Rng.NextDouble() < 0.25 ? CargoType.Reefer : CargoType.Container
+            };
+            var c2 = MakeContract(port, cargo);
+            if (c2 == null) return;
+            if (list.Count >= Rules.ContractsPerPort) list.RemoveAt(list.Count - 1);
+            list.Add(c2);
+        }
+
+        /// <summary>Сколько раундов осталось, включая текущий.</summary>
+        public int RoundsLeft => Settings.Rounds - Round + 1;
+
+        /// <summary>Средний ход судна в узлах (кубик 3,5 минус вынужденные остановки в портах).</summary>
+        public const float AvgNodesPerTurn = 3.2f;
+
+        public sealed class Estimate
+        {
+            public int Distance = int.MaxValue;   // узлов по кратчайшему открытому пути
+            public int Turns;                     // ≈ ходов
+            public long Net;                      // ставка − топливо − каналы − сбор порта назначения
+            public bool TooLate;                  // не успеть до конца партии
+            public bool LikelyLate;               // вероятно опоздание по сроку
+            public MapGraph.Move Path;            // путь для подсветки на карте
+        }
+
+        /// <summary>Оценка рейса для игрока: сколько ходов, сколько чистыми, успеть ли.</summary>
+        public Estimate EstimateDelivery(int fromNode, Contract c, bool loaded = false)
+        {
+            var est = new Estimate();
+            int toNode = Map.PortNode[c.To];
+            var path = Map.ShortestPath(fromNode, toNode, EdgeBlocked) ?? Map.ShortestPath(fromNode, toNode, null);
+            if (path == null) { est.TooLate = true; return est; }
+            est.Path = path;
+            est.Distance = path.Path.Count - 1;
+            est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / AvgNodesPerTurn));
+            long cost = est.Distance * (long)Rules.FuelPerStep;
+            foreach (int ei in path.PathEdges)
+            {
+                var tag = Map.Edges[ei].Tag;
+                if (tag == "suez") cost += Rules.SuezFee;
+                if (tag == "panama") cost += Has(GlobalEffect.PanamaDrought) ? Rules.PanamaFee * 5 / 2 : Rules.PanamaFee;
+            }
+            if (Settings.Fees)
+            {
+                cost += WorldData.Ports[c.To].Fee;
+                if (WorldData.Ports[c.To].Eu) cost += Rules.EuEtsFee;
+            }
+            est.Net = c.Pay - cost;
+            est.TooLate = est.Turns > RoundsLeft;
+            int left = loaded ? c.TurnsLeft : c.DeadlineTurns;
+            est.LikelyLate = Settings.Deadlines && est.Turns > left;
+            return est;
+        }
+
+        Contract MakeContract(int from, CargoType? forced = null)
         {
             if (_baseDist == null)
             {
@@ -183,7 +258,7 @@ namespace Mircurius.Core
             var pick = candidates[0];
             foreach (var c in candidates) { r -= c.w; if (r <= 0) { pick = c; break; } }
 
-            var cargo = RollCargo(from);
+            var cargo = forced ?? RollCargo(from);
             float mult = CargoInfo.RateMult(cargo) * (0.85f + 0.35f * (float)Rng.NextDouble());
             mult *= 1f + 0.05f * WorldData.Ports[from].Size;
             if (Effects.Any(e => e.Type == GlobalEffect.CargoBoom && (e.Cargo == cargo ||
@@ -260,9 +335,11 @@ namespace Mircurius.Core
             var ship = new Ship
             {
                 Id = _nextShipId++, NameIndex = name, Owner = c.Index, Node = ActiveShip.Node,
-                Class = Settings.Specialization ? cls : ShipClass.Universal
+                Class = Settings.Specialization ? cls : ShipClass.Universal,
+                BoughtRound = Round
             };
             c.Ships.Add(ship);
+            UpdateFleetValues();
             AddLog(c.Index, LogKind.Money, new LocText("log.buy", c.Name, ship.NameL, new LocText("class." + ship.Class), new Cash(Rules.ShipPrice)));
             return ship;
         }
@@ -296,6 +373,7 @@ namespace Mircurius.Core
                 rep.Add(ship.SkipTurns > 0 ? LocText.Concat(skip, new LocText("rep.skipMore", ship.SkipTurns)) : skip);
                 return false;
             }
+            EnsureCarriable(ship);
             return true;
         }
 
@@ -307,7 +385,16 @@ namespace Mircurius.Core
             return LastRoll;
         }
 
-        public List<MapGraph.Move> Destinations(Ship ship, int steps) => Map.Destinations(ship.Node, steps, EdgeBlocked);
+        /// <summary>
+        /// Варианты хода. Если все пути закрыты (например, судно на Северном морском пути, а он закрылся),
+        /// судну разрешается идти по закрытым линиям — иначе оно застрянет до конца партии.
+        /// </summary>
+        public List<MapGraph.Move> Destinations(Ship ship, int steps)
+        {
+            var moves = Map.Destinations(ship.Node, steps, EdgeBlocked);
+            if (moves.Count == 0) moves = Map.Destinations(ship.Node, steps, null);
+            return moves;
+        }
 
         /// <summary>Перемещение по выбранному пути + все последствия прибытия.</summary>
         public StepReport ApplyMove(Ship ship, MapGraph.Move move)
@@ -316,10 +403,11 @@ namespace Mircurius.Core
             var comp = Companies[ship.Owner];
             int steps = move.Path.Count - 1;
 
-            float fuelMult = 1f;
-            if (Has(GlobalEffect.FuelSpike)) fuelMult *= 1.6f;
-            if (Has(GlobalEffect.FuelDrop)) fuelMult *= 0.7f;
-            long fuel = (long)(steps * Rules.FuelPerStep * fuelMult);
+            // Деньги считаем в целых, без float (иначе на счету появляются «1 538 003 $»).
+            long fuelPct = 100;
+            if (Has(GlobalEffect.FuelSpike)) fuelPct = fuelPct * 160 / 100;
+            if (Has(GlobalEffect.FuelDrop)) fuelPct = fuelPct * 70 / 100;
+            long fuel = steps * (long)Rules.FuelPerStep * fuelPct / 100;
             if (fuel > 0) { Spend(comp, fuel); rep.Add("rep.fuel", new Cash(fuel)); }
 
             foreach (int ei in move.PathEdges)
@@ -346,6 +434,18 @@ namespace Mircurius.Core
             return rep;
         }
 
+        /// <summary>
+        /// Сколько заплатят, если доставить сейчас: опоздание −10% за ход (не ниже 30%),
+        /// универсал при специализации −15%. В целых процентах — без float.
+        /// </summary>
+        public long PayOnDelivery(Ship ship, Contract c)
+        {
+            long pct = 100;
+            if (Settings.Deadlines && c.IsLate) pct = Math.Max(30, 100 - 10 * (c.TurnsElapsed - c.DeadlineTurns));
+            if (Settings.Specialization && ship.Class == ShipClass.Universal) pct = pct * 85 / 100;
+            return c.Pay * pct / 100;
+        }
+
         void ArriveAtPort(Ship ship, int port, StepReport rep)
         {
             var comp = Companies[ship.Owner];
@@ -365,18 +465,17 @@ namespace Mircurius.Core
                 var c = ship.Holds[i];
                 if (c == null || c.To != port) continue;
                 ship.Holds[i] = null;
-                float k = 1f;
                 bool late = Settings.Deadlines && c.IsLate;
-                if (late) k = Math.Max(0.3f, 1f - 0.1f * (c.TurnsElapsed - c.DeadlineTurns));
-                if (Settings.Specialization && ship.Class == ShipClass.Universal) k *= 0.85f;
-                long pay = (long)(c.Pay * k);
+                long pay = PayOnDelivery(ship, c);
                 Earn(comp, pay);
                 if (late) comp.DeliveredLate++; else comp.Delivered++;
-                var msg = new LocText("rep.delivered", CargoL(c.Cargo), PortL(c.From), new Cash(pay));
+                comp.BestDelivery = Math.Max(comp.BestDelivery, pay);
+                var msg = new LocText("rep.delivered", CargoL(c.Cargo), PortL(c.From), new Cash(pay), PortL(c.To));
                 if (late) msg = LocText.Concat(msg, new LocText("rep.late"));
                 rep.Add(msg);
                 AddLog(comp.Index, late ? LogKind.Money : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, msg));
             }
+            EnsureCarriable(ship);
         }
 
         // ───────────────────────── события ─────────────────────────
@@ -393,25 +492,23 @@ namespace Mircurius.Core
             {
                 var title = new LocText($"ev.{id}.title");
                 rep.EventTitle = title; rep.EventText = new LocText($"ev.{id}.text"); rep.EventIsBad = bad;
-                if (skip > 0) ship.SkipTurns += skip;
-                if (money < 0) Spend(comp, -money); else if (money > 0) Earn(comp, money);
-                ship.RollBonus += bonus;
-                var parts = new List<LocText> { title };
-                if (skip > 0) parts.Add(new LocText("fx.skip", skip));
-                if (money > 0) parts.Add(new LocText("fx.plus", new Cash(money)));
-                if (money < 0) parts.Add(new LocText("fx.minus", new Cash(-money)));
-                if (bonus > 0) parts.Add(new LocText("fx.bonus", bonus));
-                var summary = LocText.Concat(parts.ToArray());
-                rep.Add("rep.event", summary);
-                AddLog(comp.Index, bad ? LogKind.Bad : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, summary));
+                ApplyEventEffects(ship, rep, title, bad, skip, money, bonus);
+            }
+
+            void Choice(string id, bool bad)
+            {
+                rep.EventTitle = new LocText($"ev.{id}.title"); rep.EventText = new LocText($"ev.{id}.text");
+                rep.EventIsBad = bad;
+                rep.Choice = new PendingChoice { Id = id };
             }
 
             if (pirateZone && roll < 4)
             {
-                if (ship.HasCargo) Ev("pirates", true, 1, -90_000);
+                if (ship.HasCargo) Choice("pirateThreat", true);
                 else Ev("piratesGone", false);
                 return;
             }
+            if (roll == 1) { Choice("sosCall", false); return; }
             if (cold && roll < 5)
             {
                 Ev("ice", true, 1, -25_000);
@@ -444,6 +541,58 @@ namespace Mircurius.Core
             }
         }
 
+        void ApplyEventEffects(Ship ship, StepReport rep, LocText title, bool bad, int skip, long money, int bonus)
+        {
+            var comp = Companies[ship.Owner];
+            if (skip > 0) ship.SkipTurns += skip;
+            if (money < 0) Spend(comp, -money); else if (money > 0) Earn(comp, money);
+            ship.RollBonus += bonus;
+            var parts = new List<LocText> { title };
+            if (skip > 0) parts.Add(new LocText("fx.skip", skip));
+            if (money > 0) parts.Add(new LocText("fx.plus", new Cash(money)));
+            if (money < 0) parts.Add(new LocText("fx.minus", new Cash(-money)));
+            if (bonus > 0) parts.Add(new LocText("fx.bonus", bonus));
+            var summary = LocText.Concat(parts.ToArray());
+            rep.Add("rep.event", summary);
+            AddLog(comp.Index, bad ? LogKind.Bad : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, summary));
+        }
+
+        /// <summary>
+        /// Решение по событию с выбором. Вариант 0 — «осторожный/помочь», 1 — «рискнуть/пройти мимо».
+        /// Возвращает строки отчёта, в EventText — чем всё кончилось.
+        /// </summary>
+        public StepReport ResolveChoice(Ship ship, PendingChoice ch, int option)
+        {
+            var rep = new StepReport();
+            int skip = 0; long money = 0; bool bad = false;
+            string result = $"ev.{ch.Id}.r{option}";
+            switch (ch.Id)
+            {
+                case "sosCall":
+                    if (option == 0) { skip = 1; money = 70_000; }
+                    break;
+                case "pirateThreat":
+                    if (option == 0) { money = -50_000; }
+                    else if (Rng.Next(2) == 0) { money = -90_000; skip = 1; bad = true; result = "ev.pirateThreat.hit"; }
+                    else result = "ev.pirateThreat.lucky";
+                    break;
+            }
+            rep.EventTitle = new LocText($"ev.{ch.Id}.title");
+            rep.EventText = new LocText(result);
+            rep.EventIsBad = bad;
+            ApplyEventEffects(ship, rep, LocText.Concat(new LocText($"ev.{ch.Id}.title"), new LocText("fx.sep"), new LocText($"ev.{ch.Id}.opt{option}")), bad, skip, money, 0);
+            return rep;
+        }
+
+        /// <summary>Решение ИИ по событию с выбором.</summary>
+        public int AiChoice(Ship ship, PendingChoice ch)
+        {
+            if (ch.Id == "sosCall")   // помогаем, если груз не горит по срокам
+                return ship.Holds.Any(h => h != null && Settings.Deadlines && h.TurnsLeft <= 2) ? 1 : 0;
+            if (ch.Id == "pirateThreat") return Companies[ship.Owner].Money > 400_000 ? 0 : 1;
+            return 0;
+        }
+
         // ───────────────────────── очередность ─────────────────────────
 
         /// <summary>Закончить ход текущего судна. Возвращает true, если начался новый раунд.</summary>
@@ -462,13 +611,30 @@ namespace Mircurius.Core
             return true;
         }
 
+        /// <summary>Купленное судно входит в стоимость компании по полной цене с износом 2% за раунд (не ниже 50%).</summary>
+        void UpdateFleetValues()
+        {
+            foreach (var c in Companies)
+            {
+                long v = 0;
+                foreach (var s in c.Ships)
+                    if (s.BoughtRound > 0 && !s.Sunk)
+                        v += Rules.ShipPrice * Math.Max(50, 100 - 2 * (Round - s.BoughtRound)) / 100;
+                c.FleetValue = v;
+            }
+        }
+
         void StartRound()
         {
+            UpdateFleetValues();
             Effects.RemoveAll(e => e.UntilRound < Round);
             if (Date.Month == 7 && (Round == 1 || Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 6))
                 AddLog(-1, LogKind.News, new LocText("news.nsrOpen"));
             if (Date.Month == 11 && Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 10)
                 AddLog(-1, LogKind.News, new LocText("news.nsrClosed"));
+            // Предупреждение: это последний раунд навигации по Северному морскому пути.
+            if (Date.Month == 10 && Date.AddDays(Rules.DaysPerRound).Month == 11)
+                AddLog(-1, LogKind.News, new LocText("news.nsrClosing"));
             if (Settings.Events && Round % 3 == 0) DrawNews();
         }
 
@@ -476,7 +642,7 @@ namespace Mircurius.Core
         {
             int r = Rng.Next(11);
             ActiveEffect E(GlobalEffect t, int rounds, LocText title) =>
-                new ActiveEffect { Type = t, UntilRound = Round + rounds - 1, Title = title };
+                new ActiveEffect { Type = t, UntilRound = Math.Min(Settings.Rounds, Round + rounds - 1), Title = title };
             ActiveEffect fx = null;
             LocText text;
             switch (r)
@@ -521,7 +687,7 @@ namespace Mircurius.Core
         public void ForceFinish() { if (!IsOver) FinishGame(); }
 
         public IEnumerable<Company> Standings() => Settings.Mode == VictoryMode.Record
-            ? Companies.OrderByDescending(c => c.Delivered).ThenByDescending(c => c.NetWorth)
+            ? Companies.OrderByDescending(c => c.RecordPoints).ThenByDescending(c => c.NetWorth)
             : Companies.OrderByDescending(c => c.NetWorth).ThenByDescending(c => c.Delivered);
 
         public Company Winner() => Standings().First();

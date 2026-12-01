@@ -86,8 +86,8 @@ namespace Mircurius.Core
                 float t = s / (float)segs;
                 float lon = WrapLon(na.Lon + dLon * t);
                 float lat = na.Lat + dLat * t;
-                // Детерминированно ~каждый четвёртый промежуточный узел — «событие».
-                var kind = generated % 4 == 1 ? NodeKind.Event : NodeKind.Sea;
+                // Детерминированно ~каждый третий промежуточный узел — «событие».
+                var kind = generated % 3 == 1 ? NodeKind.Event : NodeKind.Sea;
                 string name = t < 0.5f ? na.NameKey : nb.NameKey;
                 int id = AddNode(lon, lat, kind, name, null, -1);
                 generated++;
@@ -135,6 +135,43 @@ namespace Mircurius.Core
                 }
             }
             return dist;
+        }
+
+        /// <summary>Кратчайший путь между узлами (BFS) или null, если пути нет.</summary>
+        public Move ShortestPath(int from, int to, Func<MapEdge, bool> blocked)
+        {
+            if (from == to) return new Move { End = to, Path = new List<int> { from }, PathEdges = new List<int>() };
+            var prevEdge = new int[Nodes.Count];
+            for (int i = 0; i < prevEdge.Length; i++) prevEdge[i] = -2;
+            prevEdge[from] = -1;
+            var q = new Queue<int>();
+            q.Enqueue(from);
+            while (q.Count > 0)
+            {
+                int n = q.Dequeue();
+                if (n == to) break;
+                foreach (int ei in Nodes[n].Edges)
+                {
+                    var e = Edges[ei];
+                    if (blocked != null && blocked(e)) continue;
+                    int m = e.Other(n);
+                    if (prevEdge[m] != -2) continue;
+                    prevEdge[m] = ei;
+                    q.Enqueue(m);
+                }
+            }
+            if (prevEdge[to] == -2) return null;
+            var path = new List<int>(); var edges = new List<int>();
+            for (int n = to; n != from;)
+            {
+                path.Add(n);
+                int ei = prevEdge[n];
+                edges.Add(ei);
+                n = Edges[ei].Other(n);
+            }
+            path.Add(from);
+            path.Reverse(); edges.Reverse();
+            return new Move { End = to, Path = path, PathEdges = edges };
         }
 
         public sealed class Move

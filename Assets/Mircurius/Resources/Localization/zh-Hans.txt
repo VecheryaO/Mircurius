@@ -75,7 +75,7 @@ rep.redsea	曼德海峡保险费：−{0}
 rep.portClosed	{0}港已关闭，无法卸货
 rep.portFee	{0}港务费：−{1}
 rep.ets	欧盟碳排放费（ETS）：−{0}
-rep.delivered	已交付：来自{1}的{0} → +{2}
+rep.delivered	已交付：{0}（{1} → {3}）+{2}
 rep.late	（逾期）
 rep.event	事件：{0}
 rep.noMoves	无路可走（冰封或运河关闭），船只原地停留。
@@ -160,8 +160,8 @@ setup.add	+ 公司
 setup.remove	− 移除
 setup.match	对局
 setup.victory	胜利条件
-setup.modeCapital	资本——比谁钱多
-setup.modeRecord	纪录——比谁准时交付多
+setup.modeCapital	资本——公司价值最高
+setup.modeRecord	纪录——交付次数最多
 setup.rounds	轮数（每轮2周）
 setup.modules	规则模块
 setup.start	开始游戏
@@ -179,10 +179,10 @@ hud.roundShort	第{0}轮
 hud.log	航海日志
 hud.aiTag	  · AI
 hud.stats	交付：{0}
-hud.statsLate	（+{0}逾期）
+hud.statsLate	（+{0}次逾期）
 hud.ships	  ·  船只：{0}
 chip.nsrOpen	北方海航道开放
-chip.nsrClosed	北方海航道关闭（冰封）
+chip.nsrClosed	北方海航道关闭
 chip.until	{0} · 至第{1}轮
 chip.goalCapital	目标：资本
 chip.goalRecord	目标：交付纪录
@@ -193,7 +193,7 @@ turn.atSea	海上：{0}
 turn.holds	货舱
 turn.free	空闲
 turn.distance	距港口{0}格 · {1}
-turn.late	逾期{0}回合
+turn.late	逾期：{0}回合
 turn.left	剩余{0}回合
 turn.noDeadline	无期限
 turn.roll	掷骰子
@@ -201,7 +201,7 @@ turn.rollHint	船恰好前进骰子点数的格数；进港即停。
 turn.choose	选择地图上高亮的格子
 turn.chooseHint.desktop	悬停可查看路线。Tab切换选项，Enter起航，空格键回到船只。
 turn.chooseHint.touch	点击圆环查看路线；再点一次或点击上方按钮即可起航。
-turn.sail	起航：{0}（{1}格）
+turn.sail	起航：{0} · {1}格
 turn.moving	航行中…
 turn.next	下一步
 turn.end	结束回合
@@ -211,7 +211,7 @@ turn.report	报告
 market.title	货运交易所 · {0}
 market.closed	港口关闭——无法装货
 market.line	{0} · {1}格
-market.deadline	 · 期限{0}回合
+market.deadline	 · 期限：{0}回合
 market.take	接单
 market.broker	经纪人\n{0}
 market.hint	队列中的第一单免费，其余需通过经纪人。
@@ -226,7 +226,7 @@ toast.newShip	新船“{0}”已入列
 over.title	本局结束
 over.winner	胜者：{0}！
 over.capital	“资本”模式：公司价值（现金+船队）
-over.record	“纪录”模式：准时交付数
+over.record	“纪录”模式：交付积分（准时2分，逾期1分）
 over.row	{0}  ·  交付{1}
 over.again	再来一局
 over.map	查看地图
@@ -424,3 +424,81 @@ wp.CHUK	楚科奇海
 wp.CHK2	楚科奇海
 wp.BERG	白令海峡
 wp.BERS	白令海
+# ── v1.1：菜单、教程、结算、航程预估、选择事件 ──
+fx.sep	：
+news.nsrClosing	注意：本轮是北方海航道通航的最后一轮。从下一轮起航道关闭至7月；仍在航道上的船只只能驶出。
+ev.sosCall.title	SOS求救信号
+ev.sosCall.text	附近有一艘渔船正在下沉。救援会让你损失一回合，但获救船员的保险公司会支付奖金。
+ev.sosCall.opt0	救援（停航一回合，+7万美元）
+ev.sosCall.opt1	继续航行
+ev.sosCall.r0	船员获救。海岸警卫队向你致谢，保险公司已支付奖金。
+ev.sosCall.r1	你把坐标转告海岸警卫队，继续航行。
+ev.pirateThreat.title	海盗威胁
+ev.pirateThreat.text	几艘快艇正逼近你的满载货船。你可以雇用武装护卫，也可以冒险全速前进。
+ev.pirateThreat.opt0	雇用护卫（−5万美元）
+ev.pirateThreat.opt1	冒险一试
+ev.pirateThreat.r0	护卫登船——海盗掉头离开了。
+ev.pirateThreat.hit	海盗追上了货船。保险公司谈妥了赎金，但你损失了时间和金钱。
+ev.pirateThreat.lucky	运气不错：货船甩掉了海盗。
+hud.menu	菜单
+hud.recordLine	积分：{0} · {1}
+menu.title	菜单
+menu.resume	继续
+menu.rules	玩法说明
+menu.newGame	新对局
+menu.newGameConfirm	当前对局已保存，可以在主界面继续。
+menu.settings	设置
+menu.language	语言
+menu.sound	声音
+menu.autoEnd	在海上自动结束回合
+menu.aiSpeed	AI回合速度
+menu.quit	退出游戏
+menu.quitSaved	对局已保存，下次启动时可以继续。
+btn.close	关闭
+btn.yes	是
+btn.no	否
+tut.page	{0}/{1}
+tut.prev	上一步
+tut.next	下一步
+tut.play	开始
+tut.skip	跳过
+tut.1.title	目标
+tut.1.text	你经营着一家2026年的航运公司。在全球27个港口之间运送货物，赚取利润。每局有固定的轮数，每轮为两周。“资本”模式中公司价值最高者获胜，“纪录”模式中交付次数最多者获胜。
+tut.2.title	合同
+tut.2.text	在港口打开货运交易所并接下合同：货物、目的港和运费。你的船有两个货舱。选择同方向的货物——两个货舱都朝一个方向最划算。每份合同都会显示航程需要几个回合，以及扣除燃油和费用后的净收入。
+tut.3.title	你的回合
+tut.3.text	掷骰子：船恰好前进点数对应的格数。进入任何港口都必须停靠。地图上高亮的圆环表示可以前往的位置。驶入目的港时即可收款。
+tut.4.title	大海无情
+tut.4.text	红色圆圈是事件格：风暴、SOS求救、海盗、冰封。有时你需要做出选择。苏伊士和巴拿马运河要收费，北方海航道只在7月至10月开放。每三轮会有一次市场新闻：罢工、运价飙升、巴拿马干旱。
+tut.5.title	对局结束
+tut.5.text	每逾期一回合，运费减少10%。对局结束时仍未交付的货物毫无价值。第二艘船售价250万美元，计入公司价值时扣除折旧。祝一帆风顺！
+setup.continue	继续对局
+setup.continueHint	每回合开始时自动保存。
+setup.modeCapitalHint	公司价值最高者获胜：现金加上所购船只（扣除折旧）。
+setup.modeRecordHint	准时交付得2分，逾期得1分。同分时比较资金。
+coach.preroll.port	先在下方交易所接一份合同——卡片会在地图上显示路线。然后掷骰子。
+coach.preroll.sea	掷骰子：船会恰好前进相应的格数。
+coach.choose.touch	点击高亮的圆环查看路线，再点一次或点击“起航”。
+coach.choose.desktop	将鼠标悬停在高亮的圆环上查看路线，点击即可起航。
+coach.post.port	你可以在这里卸货并装载新货物。完成后请结束回合。
+coach.post.sea	移动完成。结束回合——接下来轮到对手。
+turn.holdsEmpty	货舱是空的——去港口装货吧。
+turn.oneFree	第二个货舱空闲。
+turn.eta	距港口：{0}格 · 约{1}回合 · {2}
+turn.payNow	现在交付可得{0}（全额{1}）
+warn.tooLate	对局结束前无法送达
+warn.likelyLate	很可能逾期
+market.eta	距离：{0}格 · 约{1}回合
+market.net	净收入≈{0}
+market.sameWay	同方向
+market.hint.touch	点击卡片可在地图上显示路线；再点一次即可接单。
+market.buyHint	购买的船只计入公司价值，每轮折旧2%。
+over.results	结算
+over.rematch	再战一局
+over.points	积分：{0}
+over.details1	现金{0} · 船队{1} · 交付：准时{2}次，逾期{3}次
+over.details2	收入{0} · 支出{1} · 最佳航程{2}
+over.undelivered	未交付货物价值{0}——不计入
+over.recordRule	积分相同时，公司价值较高者排名靠前。
+toast.saveBroken	存档已损坏——请开始新对局。
+money.wan	{0}万美元

@@ -1,0 +1,223 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+
+namespace Mircurius.Core
+{
+    /// <summary>
+    /// Сохранение партии в текст: поток значений по одному в строке. Без зависимостей от Unity,
+    /// поэтому проверяется в тестах ядра. Формат версионирован (первая строка).
+    /// </summary>
+    public sealed partial class Game
+    {
+        const string SaveMagic = "MIRCURIUS-SAVE";
+        const int SaveVersion = 1;
+        const int SavedLogEntries = 150;
+
+        public string Serialize()
+        {
+            var w = new SaveWriter();
+            w.S(SaveMagic); w.I(SaveVersion);
+
+            var s = Settings;
+            w.I(s.Players.Count);
+            foreach (var p in s.Players) { w.S(p.Name); w.B(p.IsAI); w.I((int)p.StartClass); }
+            w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed);
+
+            w.U(Rng.State);
+            w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll);
+            w.I(_nextContractId); w.I(_nextShipId);
+
+            foreach (var c in Companies)
+            {
+                w.L(c.Money); w.I(c.Delivered); w.I(c.DeliveredLate); w.L(c.Revenue); w.L(c.Expenses); w.L(c.BestDelivery);
+                w.I(c.Ships.Count);
+                foreach (var sh in c.Ships)
+                {
+                    w.I(sh.Id); w.I(sh.NameIndex); w.I((int)sh.Class); w.I(sh.Node); w.I(sh.SkipTurns); w.I(sh.RollBonus);
+                    w.B(sh.Sunk); w.I(sh.BoughtRound);
+                    foreach (var h in sh.Holds) { w.B(h != null); if (h != null) WriteContract(w, h); }
+                }
+            }
+
+            foreach (var list in Market) { w.I(list.Count); foreach (var c in list) WriteContract(w, c); }
+
+            w.I(Effects.Count);
+            foreach (var e in Effects) { w.I((int)e.Type); w.I(e.UntilRound); w.I((int)e.Cargo); w.I(e.Port); WriteText(w, e.Title); }
+
+            int from = Math.Max(0, Log.Count - SavedLogEntries);
+            w.I(Log.Count - from);
+            for (int i = from; i < Log.Count; i++)
+            {
+                var e = Log[i];
+                w.I(e.Round); w.I(e.Company); w.I((int)e.Kind); WriteText(w, e.Text);
+            }
+            return w.ToString();
+        }
+
+        /// <summary>Восстановить партию. null — сохранение повреждено или от другой версии.</summary>
+        public static Game Deserialize(string text)
+        {
+            try
+            {
+                var r = new SaveReader(text);
+                if (r.S() != SaveMagic || r.I() != SaveVersion) return null;
+
+                var s = new GameSettings();
+                int players = r.I();
+                for (int i = 0; i < players; i++) s.Players.Add(new PlayerSetup { Name = r.S(), IsAI = r.B(), StartClass = (ShipClass)r.I() });
+                s.Mode = (VictoryMode)r.I(); s.Rounds = r.I(); s.Events = r.B(); s.Specialization = r.B(); s.Deadlines = r.B();
+                s.Broker = r.B(); s.Fees = r.B(); s.Seed = r.I();
+
+                var g = new Game(s, false);
+                g.Rng.State = r.U();
+                g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I();
+                g._nextContractId = r.I(); g._nextShipId = r.I();
+
+                for (int i = 0; i < players; i++)
+                {
+                    var c = new Company { Index = i, Name = s.Players[i].Name, IsAI = s.Players[i].IsAI };
+                    c.Money = r.L(); c.Delivered = r.I(); c.DeliveredLate = r.I(); c.Revenue = r.L(); c.Expenses = r.L(); c.BestDelivery = r.L();
+                    int ships = r.I();
+                    for (int k = 0; k < ships; k++)
+                    {
+                        var sh = new Ship
+                        {
+                            Id = r.I(), NameIndex = r.I(), Class = (ShipClass)r.I(), Node = r.I(), SkipTurns = r.I(), RollBonus = r.I(),
+                            Sunk = r.B(), BoughtRound = r.I(), Owner = i
+                        };
+                        for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r) : null;
+                        c.Ships.Add(sh);
+                    }
+                    g.Companies.Add(c);
+                }
+
+                foreach (var list in g.Market) { int n = r.I(); for (int k = 0; k < n; k++) list.Add(ReadContract(r)); }
+
+                int fx = r.I();
+                for (int k = 0; k < fx; k++)
+                    g.Effects.Add(new ActiveEffect { Type = (GlobalEffect)r.I(), UntilRound = r.I(), Cargo = (CargoType)r.I(), Port = r.I(), Title = ReadText(r) });
+
+                int logs = r.I();
+                for (int k = 0; k < logs; k++)
+                {
+                    int round = r.I(), comp = r.I(); var kind = (LogKind)r.I();
+                    g.Log.Add(new LogEntry(round, comp, kind, ReadText(r)));
+                }
+
+                // Проверка целостности: индексы в пределах карты и списков.
+                if (g.CurrentCompany < 0 || g.CurrentCompany >= g.Companies.Count) return null;
+                if (g.CurrentShip < 0 || g.CurrentShip >= g.Active.Ships.Count) return null;
+                foreach (var c in g.Companies) foreach (var sh in c.Ships) if (sh.Node < 0 || sh.Node >= g.Map.Nodes.Count) return null;
+                g.UpdateFleetValues();
+                return g;
+            }
+            catch (Exception) { return null; }
+        }
+
+        static void WriteContract(SaveWriter w, Contract c)
+        {
+            w.I(c.Id); w.I((int)c.Cargo); w.I(c.From); w.I(c.To); w.I(c.Pay); w.I(c.Distance); w.I(c.DeadlineTurns); w.I(c.TurnsElapsed);
+        }
+
+        static Contract ReadContract(SaveReader r) => new Contract
+        {
+            Id = r.I(), Cargo = (CargoType)r.I(), From = r.I(), To = r.I(), Pay = r.I(), Distance = r.I(), DeadlineTurns = r.I(), TurnsElapsed = r.I()
+        };
+
+        // LocText: n — null, r — готовая строка, c — склейка частей, k — ключ с аргументами.
+        static void WriteText(SaveWriter w, LocText t)
+        {
+            if (t == null) { w.S("n"); return; }
+            if (t.Parts != null) { w.S("c"); w.I(t.Parts.Length); foreach (var p in t.Parts) WriteText(w, p); return; }
+            if (t.RawText != null) { w.S("r"); w.S(t.RawText); return; }
+            w.S("k"); w.S(t.Key);
+            var args = t.Args ?? Array.Empty<object>();
+            w.I(args.Length);
+            foreach (var a in args)
+            {
+                switch (a)
+                {
+                    case LocText lt: w.S("t"); WriteText(w, lt); break;
+                    case Cash cash: w.S("$"); w.L(cash.Value); break;
+                    case DateArg d: w.S("d"); w.L(d.Value.Ticks); break;
+                    case int i: w.S("i"); w.I(i); break;
+                    case long l: w.S("l"); w.L(l); break;
+                    default: w.S("s"); w.S(Convert.ToString(a, CultureInfo.InvariantCulture)); break;
+                }
+            }
+        }
+
+        static LocText ReadText(SaveReader r)
+        {
+            switch (r.S())
+            {
+                case "n": return null;
+                case "r": return LocText.Raw(r.S());
+                case "c":
+                    {
+                        int n = r.I();
+                        var parts = new LocText[n];
+                        for (int i = 0; i < n; i++) parts[i] = ReadText(r);
+                        return LocText.Concat(parts);
+                    }
+                default:
+                    {
+                        string key = r.S();
+                        int n = r.I();
+                        var args = new object[n];
+                        for (int i = 0; i < n; i++)
+                        {
+                            switch (r.S())
+                            {
+                                case "t": args[i] = ReadText(r); break;
+                                case "$": args[i] = new Cash(r.L()); break;
+                                case "d": args[i] = new DateArg(new DateTime(r.L())); break;
+                                case "i": args[i] = r.I(); break;
+                                case "l": args[i] = r.L(); break;
+                                default: args[i] = r.S(); break;
+                            }
+                        }
+                        return new LocText(key, args);
+                    }
+            }
+        }
+
+        sealed class SaveWriter
+        {
+            readonly StringBuilder _sb = new StringBuilder();
+            void Put(string v) => _sb.Append(v).Append('\n');
+            public void S(string v) => Put((v ?? "").Replace("\\", "\\\\").Replace("\n", "\\n").Replace("\r", ""));
+            public void I(int v) => Put(v.ToString(CultureInfo.InvariantCulture));
+            public void L(long v) => Put(v.ToString(CultureInfo.InvariantCulture));
+            public void U(ulong v) => Put(v.ToString(CultureInfo.InvariantCulture));
+            public void B(bool v) => Put(v ? "1" : "0");
+            public override string ToString() => _sb.ToString();
+        }
+
+        sealed class SaveReader
+        {
+            readonly string[] _lines;
+            int _i;
+            public SaveReader(string text) { _lines = text.Replace("\r", "").Split('\n'); }
+            string Next() => _lines[_i++];
+            public string S()
+            {
+                var v = Next();
+                if (v.IndexOf('\\') < 0) return v;
+                var sb = new StringBuilder(v.Length);
+                for (int k = 0; k < v.Length; k++)
+                {
+                    if (v[k] == '\\' && k + 1 < v.Length) { sb.Append(v[k + 1] == 'n' ? '\n' : v[k + 1]); k++; }
+                    else sb.Append(v[k]);
+                }
+                return sb.ToString();
+            }
+            public int I() => int.Parse(Next(), CultureInfo.InvariantCulture);
+            public long L() => long.Parse(Next(), CultureInfo.InvariantCulture);
+            public ulong U() => ulong.Parse(Next(), CultureInfo.InvariantCulture);
+            public bool B() => Next() == "1";
+        }
+    }
+}

@@ -75,7 +75,7 @@ rep.redsea	Bab el-Mandeb insurance: −{0}
 rep.portClosed	Port {0} is closed — can't unload
 rep.portFee	Port fee {0}: −{1}
 rep.ets	EU carbon levy (ETS): −{0}
-rep.delivered	Delivered: {0} from {1} → +{2}
+rep.delivered	Delivered: {0} ({1} → {3}) +{2}
 rep.late	 (late)
 rep.event	Event: {0}
 rep.noMoves	Nowhere to go (ice or a closed canal) — the ship stays put.
@@ -160,8 +160,8 @@ setup.add	+ Company
 setup.remove	− Remove
 setup.match	Game
 setup.victory	Victory
-setup.modeCapital	Capital — most money wins
-setup.modeRecord	Record — most on-time deliveries
+setup.modeCapital	Capital — most valuable company
+setup.modeRecord	Record — most deliveries
 setup.rounds	Rounds (2 weeks each)
 setup.modules	Rule modules
 setup.start	Start game
@@ -181,8 +181,8 @@ hud.aiTag	  · AI
 hud.stats	Deliveries: {0}
 hud.statsLate	 (+{0} late)
 hud.ships	  ·  Ships: {0}
-chip.nsrOpen	NSR open
-chip.nsrClosed	NSR closed (ice)
+chip.nsrOpen	Northern Sea Route open
+chip.nsrClosed	Northern Sea Route closed
 chip.until	{0} · until R{1}
 chip.goalCapital	Goal: capital
 chip.goalRecord	Goal: delivery record
@@ -193,7 +193,7 @@ turn.atSea	At sea: {0}
 turn.holds	Holds
 turn.free	Empty
 turn.distance	{0} nodes to port · {1}
-turn.late	{0} turns late
+turn.late	late, turns: {0}
 turn.left	turns left: {0}
 turn.noDeadline	no deadline
 turn.roll	Roll the die
@@ -201,7 +201,7 @@ turn.rollHint	The ship moves exactly the number of nodes rolled; entering a port
 turn.choose	Pick a highlighted node on the map
 turn.chooseHint.desktop	Hover to see the route. Tab — cycle options, Enter — sail, Space — go to ship.
 turn.chooseHint.touch	Tap a ring to see the route; tap it again or the button above to sail.
-turn.sail	Sail: {0} ({1} nodes)
+turn.sail	Sail: {0} · nodes: {1}
 turn.moving	Ship underway…
 turn.next	Next
 turn.end	End turn
@@ -211,7 +211,7 @@ turn.report	Report
 market.title	Freight exchange · {0}
 market.closed	Port closed — no loading possible
 market.line	{0} · {1} nodes
-market.deadline	 · due in {0} turns
+market.deadline	 · deadline, turns: {0}
 market.take	Take
 market.broker	Broker\n{0}
 market.hint	The first order in the queue is free; the rest go through the broker.
@@ -226,7 +226,7 @@ toast.newShip	New ship “{0}” enters service
 over.title	Game over
 over.winner	The winner is {0}!
 over.capital	“Capital” mode: company value (cash + fleet)
-over.record	“Record” mode: on-time deliveries
+over.record	Record mode: delivery points (on time — 2, late — 1)
 over.row	{0}  ·  {1} deliveries
 over.again	New game
 over.map	View map
@@ -237,7 +237,7 @@ tip.sea	Sea
 tip.fee	Fee {0}
 tip.ets	 + ETS
 tip.closed	PORT CLOSED
-tip.moveHere	Move here: {0} nodes
+tip.moveHere	Move here, nodes: {0}
 tip.shipLine	• “{0}” ({1})
 # ── Ports (city names) ──
 port.SHA	Shanghai
@@ -424,3 +424,80 @@ wp.CHUK	Chukchi Sea
 wp.CHK2	Chukchi Sea
 wp.BERG	Bering Strait
 wp.BERS	Bering Sea
+# ── v1.1: menu, tutorial, results, trip estimate, choice events ──
+fx.sep	: 
+news.nsrClosing	Heads up: this is the last round of navigation on the Northern Sea Route. From next round it is closed until July; ships still on it can only sail out.
+ev.sosCall.title	SOS signal
+ev.sosCall.text	A fishing boat is sinking nearby. Helping costs you a turn, but the rescued crew's insurer will pay a reward.
+ev.sosCall.opt0	Help (skip a turn, +$70K)
+ev.sosCall.opt1	Sail on
+ev.sosCall.r0	The crew is safe. The coast guard thanks you and the insurer has paid the reward.
+ev.sosCall.r1	You passed the coordinates to the coast guard and sailed on.
+ev.pirateThreat.title	Pirate threat
+ev.pirateThreat.text	Fast boats are closing in on your loaded ship. You can hire armed guards or risk it at full speed.
+ev.pirateThreat.opt0	Hire guards (−$50K)
+ev.pirateThreat.opt1	Risk it
+ev.pirateThreat.r0	Guards on board — the pirates turned away.
+ev.pirateThreat.hit	The pirates caught up. The insurer negotiated a ransom, but you lost time and money.
+ev.pirateThreat.lucky	Lucky: the ship outran them.
+hud.menu	Menu
+hud.recordLine	Points: {0} · {1}
+menu.title	Menu
+menu.resume	Resume
+menu.rules	How to play
+menu.newGame	New game
+menu.newGameConfirm	The current game is saved — you can continue it from the main screen.
+menu.settings	Settings
+menu.language	Language
+menu.sound	Sound
+menu.autoEnd	End turn at sea automatically
+menu.aiSpeed	AI turn speed
+menu.quit	Quit game
+menu.quitSaved	The game is saved — continue it next time.
+btn.close	Close
+btn.yes	Yes
+btn.no	No
+tut.page	{0} of {1}
+tut.prev	Back
+tut.next	Next
+tut.play	Play
+tut.skip	Skip
+tut.1.title	Goal
+tut.1.text	You run a shipping company in 2026. Carry cargo between 27 world ports and make money. A game lasts a set number of rounds; a round is two weeks. In Capital mode the most valuable company wins, in Record mode the one with the most deliveries.
+tut.2.title	Contracts
+tut.2.text	In port, open the freight exchange and take a contract: cargo, destination and rate. Your ship has two holds. Pick cargo going the same way — two holds headed in one direction pay off best. Each contract shows how many turns the trip takes and what is left after fuel and fees.
+tut.3.title	Your turn
+tut.3.text	Roll the die: the ship moves exactly that many nodes. Entering any port is a mandatory stop. Highlighted rings on the map show where you can go. You are paid when you enter the destination port.
+tut.4.title	The sea is merciless
+tut.4.text	Red circles are event nodes: storms, SOS calls, pirates, ice. Sometimes you must decide. Suez and Panama charge fees, the Northern Sea Route is open only from July to October. Every three rounds there is market news: strikes, rate booms, drought in Panama.
+tut.5.title	End of the game
+tut.5.text	Each turn late cuts the payment by 10%. Cargo not delivered by the end of the game is worth nothing. A second ship costs $2.5M and counts toward company value minus wear. Fair winds!
+setup.continue	Continue game
+setup.continueHint	The game is saved automatically at the start of every turn.
+setup.modeCapitalHint	The most valuable company wins: cash plus bought ships minus wear.
+setup.modeRecordHint	On-time delivery — 2 points, late — 1. Ties are decided by money.
+coach.preroll.port	First take a contract from the exchange below — the card shows the route on the map. Then roll the die.
+coach.preroll.sea	Roll the die: the ship will move exactly that many nodes.
+coach.choose.touch	Tap a highlighted ring to see the path, then tap it again or press Sail.
+coach.choose.desktop	Hover a highlighted ring to see the path and click to sail.
+coach.post.port	Here you can unload and take new cargo. When done, end your turn.
+coach.post.sea	Move done. End your turn — your rivals go next.
+turn.holdsEmpty	Holds are empty — take cargo in port.
+turn.oneFree	The second hold is free.
+turn.eta	Nodes to port: {0} · turns ≈ {1} · {2}
+turn.payNow	Pays now: {0} of {1}
+warn.tooLate	Can't make it before the game ends
+warn.likelyLate	Likely to miss the deadline
+market.eta	Nodes: {0} · turns ≈ {1}
+market.net	Net ≈ {0}
+market.sameWay	same way
+market.hint.touch	Tap a card to show its route on the map; tap again to take it.
+market.buyHint	A bought ship counts toward company value, minus 2% wear per round.
+over.results	Results
+over.rematch	Rematch
+over.points	points: {0}
+over.details1	Cash {0} · fleet {1} · deliveries: {2} on time, {3} late
+over.details2	Revenue {0} · costs {1} · best trip {2}
+over.undelivered	Undelivered cargo worth {0} — not counted
+over.recordRule	On equal points, the company with higher value ranks higher.
+toast.saveBroken	The save is damaged — please start a new game.

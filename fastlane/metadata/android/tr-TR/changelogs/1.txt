@@ -1,1 +1,1 @@
-İlk sürüm: 27 limanlı dünya haritası, navlun borsası, olaylar ve piyasa haberleri, yapay zekâ rakipler ve aynı cihazda iki kişilik oyun. 15 dil.
+İlk sürüm: 27 limanlı dünya haritası, sefer tahminli navlun borsası, seçimli deniz olayları ve piyasa haberleri, yapay zekâ rakipler ve aynı cihazda 6 oyuncuya kadar oyun. Eğitim, otomatik kayıt, ses. 15 dil.

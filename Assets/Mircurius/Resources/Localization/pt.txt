@@ -75,7 +75,7 @@ rep.redsea	Seguro de Bab el-Mandeb: −{0}
 rep.portClosed	Porto de {0} fechado — descarga impossível
 rep.portFee	Taxa portuária de {0}: −{1}
 rep.ets	Taxa de carbono da UE (ETS): −{0}
-rep.delivered	Entregue: {0} de {1} → +{2}
+rep.delivered	Entregue: {0} ({1} → {3}) +{2}
 rep.late	 (com atraso)
 rep.event	Evento: {0}
 rep.noMoves	Sem para onde ir (gelo ou canal fechado) — o navio fica parado.
@@ -160,8 +160,8 @@ setup.add	+ Empresa
 setup.remove	− Remover
 setup.match	Partida
 setup.victory	Vitória
-setup.modeCapital	Capital — quem tiver mais dinheiro
-setup.modeRecord	Recorde — mais entregas no prazo
+setup.modeCapital	Capital — empresa mais valiosa
+setup.modeRecord	Recorde — mais entregas
 setup.rounds	Rodadas (2 semanas cada)
 setup.modules	Módulos de regras
 setup.start	Iniciar partida
@@ -179,10 +179,10 @@ hud.roundShort	R{0}
 hud.log	Diário de bordo
 hud.aiTag	  · IA
 hud.stats	Entregas: {0}
-hud.statsLate	 (+{0} c/ atraso)
+hud.statsLate	 (+{0} com atraso)
 hud.ships	  ·  Navios: {0}
-chip.nsrOpen	Rota Norte aberta
-chip.nsrClosed	Rota Norte fechada (gelo)
+chip.nsrOpen	Rota do Mar do Norte aberta
+chip.nsrClosed	Rota do Mar do Norte fechada
 chip.until	{0} · até R{1}
 chip.goalCapital	Meta: capital
 chip.goalRecord	Meta: recorde de entregas
@@ -193,7 +193,7 @@ turn.atSea	No mar: {0}
 turn.holds	Porões
 turn.free	Livre
 turn.distance	até o porto: {0} casas · {1}
-turn.late	atraso: {0} t.
+turn.late	atraso, turnos: {0}
 turn.left	turnos restantes: {0}
 turn.noDeadline	sem prazo
 turn.roll	Rolar o dado
@@ -201,7 +201,7 @@ turn.rollHint	O navio anda exatamente o número de casas tirado; entrar num port
 turn.choose	Escolha uma casa destacada no mapa
 turn.chooseHint.desktop	Passe o mouse para ver a rota. Tab — alternar opções, Enter — navegar, espaço — ir ao navio.
 turn.chooseHint.touch	Toque no anel para ver a rota; toque de novo ou no botão acima para navegar.
-turn.sail	Navegar: {0} ({1} casas)
+turn.sail	Navegar: {0} · casas: {1}
 turn.moving	Navio a caminho…
 turn.next	Avançar
 turn.end	Encerrar turno
@@ -211,7 +211,7 @@ turn.report	Relatório
 market.title	Bolsa de fretes · {0}
 market.closed	Porto fechado — embarque impossível
 market.line	{0} · {1} casas
-market.deadline	 · prazo {0} t.
+market.deadline	 · prazo, turnos: {0}
 market.take	Pegar
 market.broker	Corretor\n{0}
 market.hint	O primeiro pedido da fila é grátis; os demais, via corretor.
@@ -226,7 +226,7 @@ toast.newShip	Novo navio “{0}” em serviço
 over.title	Partida encerrada
 over.winner	Vencedor: {0}!
 over.capital	Modo “Capital”: valor da empresa (dinheiro + frota)
-over.record	Modo “Recorde”: entregas no prazo
+over.record	Modo “Recorde”: pontos por entregas (no prazo — 2, com atraso — 1)
 over.row	{0}  ·  entregas: {1}
 over.again	Nova partida
 over.map	Ver o mapa
@@ -237,7 +237,7 @@ tip.sea	Mar
 tip.fee	Taxa {0}
 tip.ets	 + ETS
 tip.closed	PORTO FECHADO
-tip.moveHere	Mover para cá: {0} casas
+tip.moveHere	Mover para cá, casas: {0}
 tip.shipLine	• “{0}” ({1})
 # ── Portos (nomes das cidades) ──
 port.SHA	Xangai
@@ -424,3 +424,80 @@ wp.CHUK	Mar de Chukchi
 wp.CHK2	Mar de Chukchi
 wp.BERG	Estreito de Bering
 wp.BERS	Mar de Bering
+# ── v1.1: menu, tutorial, resultados, estimativa de viagem, eventos com escolha ──
+fx.sep	: 
+news.nsrClosing	Atenção: esta é a última rodada de navegação na Rota do Mar do Norte. A partir da próxima rodada ela fica fechada até julho; os navios que ainda estiverem nela só poderão sair.
+ev.sosCall.title	Sinal de SOS
+ev.sosCall.text	Um barco de pesca está afundando aqui perto. Ajudar custa um turno, mas a seguradora da tripulação resgatada vai pagar um prêmio.
+ev.sosCall.opt0	Ajudar (perde um turno, +US$ 70 mil)
+ev.sosCall.opt1	Seguir viagem
+ev.sosCall.r0	A tripulação está salva. A Guarda Costeira agradece, e a seguradora pagou o prêmio.
+ev.sosCall.r1	Você passou as coordenadas para a Guarda Costeira e seguiu viagem.
+ev.pirateThreat.title	Ameaça pirata
+ev.pirateThreat.text	Lanchas rápidas estão se aproximando do seu navio carregado. Você pode contratar seguranças armados ou arriscar a toda a velocidade.
+ev.pirateThreat.opt0	Contratar seguranças (−US$ 50 mil)
+ev.pirateThreat.opt1	Arriscar
+ev.pirateThreat.r0	Seguranças a bordo — os piratas deram meia-volta.
+ev.pirateThreat.hit	Os piratas alcançaram o navio. A seguradora negociou o resgate, mas você perdeu tempo e dinheiro.
+ev.pirateThreat.lucky	Que sorte: o navio escapou.
+hud.menu	Menu
+hud.recordLine	Pontos: {0} · {1}
+menu.title	Menu
+menu.resume	Continuar
+menu.rules	Como jogar
+menu.newGame	Nova partida
+menu.newGameConfirm	A partida atual está salva — você pode continuá-la pela tela inicial.
+menu.settings	Configurações
+menu.language	Idioma
+menu.sound	Som
+menu.autoEnd	Encerrar o turno no mar automaticamente
+menu.aiSpeed	Velocidade dos turnos da IA
+menu.quit	Sair do jogo
+menu.quitSaved	A partida está salva — continue na próxima vez.
+btn.close	Fechar
+btn.yes	Sim
+btn.no	Não
+tut.page	{0} de {1}
+tut.prev	Voltar
+tut.next	Avançar
+tut.play	Jogar
+tut.skip	Pular
+tut.1.title	Objetivo
+tut.1.text	Você comanda uma empresa de navegação em 2026. Transporte cargas entre 27 portos do mundo e ganhe dinheiro. A partida dura um número definido de rodadas; cada rodada equivale a duas semanas. No modo “Capital”, vence a empresa mais valiosa; no modo “Recorde”, a que fizer mais entregas.
+tut.2.title	Contratos
+tut.2.text	No porto, abra a bolsa de fretes e pegue um contrato: carga, destino e frete. Seu navio tem dois porões. Escolha cargas na mesma direção — os dois porões indo para o mesmo lado rendem mais. Cada contrato mostra quantos turnos a viagem leva e quanto sobra depois do combustível e das taxas.
+tut.3.title	Seu turno
+tut.3.text	Role o dado: o navio anda exatamente esse número de casas. Entrar em qualquer porto é parada obrigatória. Os anéis destacados no mapa mostram para onde você pode ir. Você recebe ao entrar no porto de destino.
+tut.4.title	O mar não perdoa
+tut.4.text	Os círculos vermelhos são casas de evento: tempestades, pedidos de SOS, piratas, gelo. Às vezes é preciso decidir. Suez e Panamá cobram tarifa, e a Rota do Mar do Norte só fica aberta de julho a outubro. A cada três rodadas saem notícias do mercado: greves, alta dos fretes, seca no Panamá.
+tut.5.title	Fim da partida
+tut.5.text	Cada turno de atraso reduz o pagamento em 10%. Carga não entregue até o fim da partida não vale nada. Um segundo navio custa US$ 2,5 mi e entra no valor da empresa, descontado o desgaste. Bons ventos!
+setup.continue	Continuar partida
+setup.continueHint	A partida é salva automaticamente no início de cada turno.
+setup.modeCapitalHint	Vence a empresa mais valiosa: dinheiro mais navios comprados, descontado o desgaste.
+setup.modeRecordHint	Entrega no prazo — 2 pontos, com atraso — 1. Em caso de empate, decide o dinheiro.
+coach.preroll.port	Primeiro pegue um contrato na bolsa abaixo — a rota dele aparece no mapa. Depois role o dado.
+coach.preroll.sea	Role o dado: o navio vai andar exatamente esse número de casas.
+coach.choose.touch	Toque num anel destacado para ver o caminho; depois toque nele de novo ou em Navegar.
+coach.choose.desktop	Passe o mouse sobre um anel destacado para ver o caminho e clique para navegar.
+coach.post.port	Aqui você pode descarregar e pegar carga nova. Quando terminar, encerre o turno.
+coach.post.sea	Movimento feito. Encerre o turno — agora é a vez dos rivais.
+turn.holdsEmpty	Os porões estão vazios — pegue carga no porto.
+turn.oneFree	O segundo porão está livre.
+turn.eta	Casas até o porto: {0} · turnos ≈ {1} · {2}
+turn.payNow	Paga agora: {0} de {1}
+warn.tooLate	Não dá tempo antes do fim da partida
+warn.likelyLate	Provável atraso no prazo
+market.eta	Casas: {0} · turnos ≈ {1}
+market.net	Líquido ≈ {0}
+market.sameWay	mesma direção
+market.hint.touch	Toque num contrato para ver a rota no mapa; toque de novo para pegá-lo.
+market.buyHint	Um navio comprado entra no valor da empresa, com desgaste de 2% por rodada.
+over.results	Resultados
+over.rematch	Revanche
+over.points	pontos: {0}
+over.details1	Dinheiro {0} · frota {1} · entregas: {2} no prazo, {3} com atraso
+over.details2	Receita {0} · custos {1} · melhor viagem {2}
+over.undelivered	Carga não entregue no valor de {0} — não contabilizada
+over.recordRule	Com pontos iguais, fica à frente a empresa de maior valor.
+toast.saveBroken	O jogo salvo está corrompido — comece uma nova partida.

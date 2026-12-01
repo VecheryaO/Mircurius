@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Mircurius.View
@@ -26,11 +26,25 @@ namespace Mircurius.View
             _cam.orthographic = true;
         }
 
+        /// <summary>
+        /// Где на экране (0..1 от левого нижнего угла) должна оказаться цель перелёта.
+        /// Интерфейс задаёт центр свободной от панелей области, чтобы судно не пряталось под панелью хода.
+        /// </summary>
+        public System.Func<Vector2> FocusAnchor;
+
         public void FlyTo(Vector2 world, float? size = null)
         {
+            world = MapView.NearX(world, transform.position.x);
+            float h = size ?? _cam.orthographicSize, w = h * _cam.aspect;
+            Vector2 a = FocusAnchor != null ? FocusAnchor() : new Vector2(0.5f, 0.5f);
+            // Сдвиг камеры так, чтобы точка оказалась в «якоре», а не в центре экрана.
+            world -= new Vector2((a.x - 0.5f) * 2f * w, (a.y - 0.5f) * 2f * h);
             _flyTarget = new Vector3(world.x, world.y, transform.position.z);
             _flySize = size;
         }
+
+        /// <summary>Самое дальнее отдаление: кадр не выше карты и не шире мира (иначе видна склейка копий).</summary>
+        float MaxZoom => Mathf.Min(MaxSize, MapView.WorldRect.height * 0.5f + 0.4f, MapView.Period * 0.48f / Mathf.Max(0.5f, _cam.aspect));
 
         public Vector2 ScreenToWorld(Vector2 screen) => _cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_cam.transform.position.z));
 
@@ -65,7 +79,7 @@ namespace Mircurius.View
                 }
                 else
                 {
-                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (_pinchDist / dist), MinSize, MaxSize);
+                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (_pinchDist / dist), MinSize, MaxZoom);
                     _pinchDist = dist;
                     // Точка под пальцами остаётся на месте.
                     transform.position += _pinchWorld - (Vector3)ScreenToWorld(mid);
@@ -142,7 +156,7 @@ namespace Mircurius.View
                 if (!overUI && Mathf.Abs(scroll) > 0.01f)
                 {
                     Vector3 before = ScreenToWorld(mp);
-                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (scroll > 0 ? 0.88f : 1.13f), MinSize, MaxSize);
+                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (scroll > 0 ? 0.88f : 1.13f), MinSize, MaxZoom);
                     Vector3 after = ScreenToWorld(mp);
                     transform.position += before - after;
                     _flySize = null;
@@ -162,7 +176,7 @@ namespace Mircurius.View
                     _flyTarget = null;
                 }
                 if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Max(MinSize, _cam.orthographicSize * 0.8f);
-                if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Min(MaxSize, _cam.orthographicSize * 1.25f);
+                if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Min(MaxZoom, _cam.orthographicSize * 1.25f);
             }
 
             if (_flyTarget.HasValue)
@@ -181,13 +195,24 @@ namespace Mircurius.View
 
         void Clamp()
         {
+            if (_cam.orthographicSize > MaxZoom) _cam.orthographicSize = MaxZoom;
             var r = MapView.WorldRect;
-            float h = _cam.orthographicSize, w = h * _cam.aspect;
+            float h = _cam.orthographicSize;
             var p = transform.position;
-            // Держим кадр внутри рамки карты (с небольшим запасом под панели интерфейса).
-            float minX = r.xMin + w * 0.85f, maxX = r.xMax - w * 0.85f;
-            float minY = r.yMin + h * 0.8f, maxY = r.yMax - h * 0.8f;
-            p.x = minX > maxX ? r.center.x : Mathf.Clamp(p.x, minX, maxX);
+
+            // По долготе мир замкнут: держим камеру в пределах одного «оборота» и сдвигаем всё, что от неё зависит.
+            float shift = 0f;
+            if (p.x > r.xMax) shift = -MapView.Period; else if (p.x < r.xMin) shift = MapView.Period;
+            if (shift != 0f)
+            {
+                p.x += shift;
+                _dragOriginWorld.x += shift;
+                _pinchWorld.x += shift;
+                if (_flyTarget.HasValue) _flyTarget = _flyTarget.Value + new Vector3(shift, 0, 0);
+            }
+
+            // По широте кадр не выходит за рамку карты (небольшой запас сверху — под верхнюю полосу интерфейса).
+            float minY = r.yMin + h, maxY = r.yMax - h * 0.92f;
             p.y = minY > maxY ? r.center.y : Mathf.Clamp(p.y, minY, maxY);
             transform.position = p;
         }

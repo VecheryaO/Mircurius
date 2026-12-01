@@ -4,21 +4,54 @@ using UnityEngine;
 
 namespace Mircurius.View
 {
-    /// <summary>Отрисовка карты мира: океан, сетка, суша, морские линии, узлы, порты, подсветка ходов.</summary>
+    /// <summary>
+    /// Отрисовка карты мира: океан, сетка, суша, морские линии, узлы, порты, подсветка ходов и маршрутов.
+    /// Карта бесшовная по долготе: каждый слой рисуется трижды (со сдвигом ±360°), камера и фишки
+    /// переносятся к ближайшей копии — Тихий океан больше не разрезан краем карты.
+    /// </summary>
     public sealed class MapView : MonoBehaviour
     {
         public const float Scale = 0.1f;            // мировых единиц на градус
         public const float MinLat = -62f, MaxLat = 84f;
+        public const float Period = 360f * Scale;   // ширина мира в мировых единицах
 
         Game _game;
         Material _base, _glow;
-        MeshFilter _highlight, _portState;
+        Layer _highlight, _portState, _routes;
         readonly MeshBuilder _mb = new MeshBuilder();
+
+        /// <summary>Набор из трёх копий слоя (−360°, 0, +360°), у всех один и тот же меш.</summary>
+        sealed class Layer
+        {
+            public readonly MeshFilter[] Filters = new MeshFilter[3];
+            public Mesh Mesh => Filters[0].sharedMesh;
+            public void Set(Mesh m) { foreach (var f in Filters) f.sharedMesh = m; }
+        }
 
         public static Vector2 ToWorld(float lon, float lat) => new Vector2(lon * Scale, lat * Scale);
         public Vector2 NodePos(int node) { var n = _game.Map.Nodes[node]; return ToWorld(n.Lon, n.Lat); }
 
         public static Rect WorldRect => Rect.MinMaxRect(-180f * Scale, MinLat * Scale, 180f * Scale, MaxLat * Scale);
+
+        static Camera _cam;
+        static float CamX
+        {
+            get
+            {
+                if (_cam == null) _cam = Camera.main;
+                return _cam != null ? _cam.transform.position.x : 0f;
+            }
+        }
+
+        /// <summary>Та копия точки, что ближе всего к камере (для фишек, подписей, перелёта камеры).</summary>
+        public static Vector2 NearCam(Vector2 p) => NearX(p, CamX);
+
+        public static Vector2 NearX(Vector2 p, float x)
+        {
+            float k = Mathf.Round((x - p.x) / Period);
+            p.x += k * Period;
+            return p;
+        }
 
         public void Build(Game game)
         {
@@ -36,28 +69,41 @@ namespace Mircurius.View
             BuildRoutes();
             BuildNodes();
             BuildPorts();
-            _portState = Layer("PortState", 6, _glow);
-            _highlight = Layer("Highlight", 7, _glow);
+            _portState = MakeLayer("PortState", 6, _glow);
+            _routes = MakeLayer("CargoRoutes", 6, _glow);
+            _highlight = MakeLayer("Highlight", 7, _glow);
             RefreshPortState();
         }
 
-        MeshFilter Layer(string name, int order, Material mat)
+        Layer MakeLayer(string name, int order, Material mat)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(transform, false);
-            var mf = go.AddComponent<MeshFilter>();
-            var mr = go.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = mat;
-            mr.sortingOrder = order;
-            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            mr.receiveShadows = false;
-            return mf;
+            var layer = new Layer();
+            for (int i = 0; i < 3; i++)
+            {
+                var go = new GameObject(i == 0 ? name : $"{name} {(i == 1 ? "-360" : "+360")}");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(i == 0 ? 0 : i == 1 ? -Period : Period, 0, 0);
+                var mf = go.AddComponent<MeshFilter>();
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = mat;
+                mr.sortingOrder = order;
+                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                mr.receiveShadows = false;
+                layer.Filters[i] = mf;
+            }
+            return layer;
         }
 
         void Commit(string name, int order, Material mat)
         {
-            var mf = Layer(name, order, mat);
-            mf.sharedMesh = _mb.ToMesh();
+            var layer = MakeLayer(name, order, mat);
+            layer.Set(_mb.ToMesh());
+            _mb.Clear();
+        }
+
+        void Flush(Layer layer)
+        {
+            layer.Set(_mb.ToMesh(layer.Mesh));
             _mb.Clear();
         }
 
@@ -65,29 +111,27 @@ namespace Mircurius.View
         {
             var r = WorldRect;
             float pad = 40f * Scale;
-            // Градиент «экрана»: к полюсам темнее.
+            // Градиент «экрана»: к полюсам темнее. По горизонтали без запаса — копии стыкуются встык.
             var top = Palette.OceanDeep; var mid = Palette.Ocean;
-            AddGradientBand(r.xMin - pad, r.xMax + pad, r.yMax + pad, 50f * Scale, top, mid);
-            AddGradientBand(r.xMin - pad, r.xMax + pad, 50f * Scale, -40f * Scale, mid, mid);
-            AddGradientBand(r.xMin - pad, r.xMax + pad, -40f * Scale, r.yMin - pad, mid, top);
+            AddGradientBand(r.xMin, r.xMax, r.yMax + pad, 50f * Scale, top, mid);
+            AddGradientBand(r.xMin, r.xMax, 50f * Scale, -40f * Scale, mid, mid);
+            AddGradientBand(r.xMin, r.xMax, -40f * Scale, r.yMin - pad, mid, top);
 
-            for (int lon = -180; lon <= 180; lon += 15)
+            for (int lon = -180; lon < 180; lon += 15)
                 _mb.Line(ToWorld(lon, MinLat), ToWorld(lon, MaxLat), lon % 45 == 0 ? 0.018f : 0.01f, Palette.Grid);
             for (int lat = -60; lat <= 80; lat += 15)
                 _mb.Line(ToWorld(-180, lat), ToWorld(180, lat), lat == 0 ? 0.02f : 0.01f, Palette.Grid);
-            // Рамка карты
-            _mb.Outline(new[] { ToWorld(-180, MinLat), ToWorld(180, MinLat), ToWorld(180, MaxLat), ToWorld(-180, MaxLat) },
-                0.03f, Palette.WithA(Palette.Route, 0.35f));
+            // Верхний и нижний край карты (боковых краёв больше нет).
+            _mb.Line(ToWorld(-180, MinLat), ToWorld(180, MinLat), 0.03f, Palette.WithA(Palette.Route, 0.35f));
+            _mb.Line(ToWorld(-180, MaxLat), ToWorld(180, MaxLat), 0.03f, Palette.WithA(Palette.Route, 0.35f));
             Commit("Ocean", 0, _base);
         }
 
         void AddGradientBand(float x0, float x1, float yTop, float yBottom, Color cTop, Color cBottom)
         {
-            // Две вершины сверху одного цвета, две снизу — другого: собираем квадом из двух треугольников.
             _mb.Quad(new Vector2(x0, yBottom), new Vector2(x0, yTop), new Vector2(x1, yTop), new Vector2(x1, yBottom), cBottom);
             if (cTop != cBottom)
             {
-                // Плавный переход: несколько полупрозрачных полос.
                 const int steps = 8;
                 for (int i = 0; i < steps; i++)
                 {
@@ -202,13 +246,51 @@ namespace Mircurius.View
                 _mb.Ring(pos, 0.3f, 0.05f, Palette.Danger);
                 _mb.Line(pos + new Vector2(-0.18f, -0.18f), pos + new Vector2(0.18f, 0.18f), 0.05f, Palette.Danger);
             }
-            _portState.sharedMesh = _mb.ToMesh(_portState.sharedMesh);
+            Flush(_portState);
+        }
+
+        void DrawPath(MapGraph.Move m, float width, Color color, bool dashed)
+        {
+            for (int i = 0; i + 1 < m.Path.Count; i++)
+            {
+                var a = _game.Map.Nodes[m.Path[i]]; var b = _game.Map.Nodes[m.Path[i + 1]];
+                foreach (var (p, q) in WrappedSegment(a.Lon, a.Lat, b.Lon, b.Lat))
+                {
+                    if (dashed) _mb.DashedLine(p, q, width, 0.12f, 0.08f, color);
+                    else _mb.Line(p, q, width, color);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Маршруты грузов: пунктир от судна к портам назначения из трюмов и яркий путь
+        /// для контракта, который игрок сейчас рассматривает на бирже.
+        /// </summary>
+        public void ShowCargoRoutes(IList<MapGraph.Move> holds, MapGraph.Move focus, Color color)
+        {
+            if (_routes == null) return;
             _mb.Clear();
+            if (holds != null)
+                foreach (var m in holds)
+                {
+                    if (m == null) continue;
+                    DrawPath(m, 0.035f, Palette.WithA(color, 0.6f), true);
+                    _mb.Ring(NodePos(m.End), 0.36f, 0.04f, Palette.WithA(color, 0.8f));
+                }
+            if (focus != null)
+            {
+                DrawPath(focus, 0.06f, Palette.WithA(Palette.Accent, 0.9f), true);
+                var end = NodePos(focus.End);
+                _mb.Ring(end, 0.42f, 0.06f, Palette.Accent);
+                _mb.Ring(end, 0.56f, 0.025f, Palette.WithA(Palette.Accent, 0.6f));
+            }
+            Flush(_routes);
         }
 
         /// <summary>Подсветить конечные точки ходов и (опционально) один путь.</summary>
-        public void ShowMoves(IList<MapGraph.Move> moves, MapGraph.Move preview, Color color, float pulse)
+        public void ShowMoves(IList<MapGraph.Move> moves, MapGraph.Move preview, Color color, float pulse, float scale = 1f)
         {
+            if (_highlight == null) return;
             _mb.Clear();
             if (moves != null)
             {
@@ -216,33 +298,28 @@ namespace Mircurius.View
                 {
                     var p = NodePos(m.End);
                     bool sel = preview != null && preview.End == m.End;
-                    _mb.Ring(p, (sel ? 0.26f : 0.2f) + pulse * 0.03f, sel ? 0.06f : 0.04f, color);
+                    _mb.Ring(p, ((sel ? 0.26f : 0.2f) + pulse * 0.03f) * scale, (sel ? 0.06f : 0.04f) * scale, color);
+                    if (!sel) _mb.Circle(p, 0.05f * scale, Palette.WithA(color, 0.8f), 10);
                 }
             }
             if (preview != null)
             {
-                for (int i = 0; i + 1 < preview.Path.Count; i++)
-                {
-                    var a = _game.Map.Nodes[preview.Path[i]]; var b = _game.Map.Nodes[preview.Path[i + 1]];
-                    foreach (var (p, q) in WrappedSegment(a.Lon, a.Lat, b.Lon, b.Lat))
-                        _mb.Line(p, q, 0.06f, Palette.WithA(color, 0.85f));
-                }
+                DrawPath(preview, 0.06f, Palette.WithA(color, 0.85f), false);
                 foreach (int n in preview.Path) _mb.Circle(NodePos(n), 0.06f, color, 10);
             }
-            _highlight.sharedMesh = _mb.ToMesh(_highlight.sharedMesh);
-            _mb.Clear();
+            Flush(_highlight);
         }
 
         public void ClearMoves() => ShowMoves(null, null, Color.clear, 0);
 
-        /// <summary>Ближайший к точке узел из списка ходов (или -1).</summary>
+        /// <summary>Ближайший к точке узел из списка ходов (или null). Учитывает копии карты.</summary>
         public MapGraph.Move PickMove(Vector2 world, IList<MapGraph.Move> moves, float radius = 0.4f)
         {
             MapGraph.Move best = null; float bestD = radius * radius;
             if (moves == null) return null;
             foreach (var m in moves)
             {
-                float d = (NodePos(m.End) - world).sqrMagnitude;
+                float d = (NearX(NodePos(m.End), world.x) - world).sqrMagnitude;
                 if (d < bestD) { bestD = d; best = m; }
             }
             return best;
@@ -254,7 +331,7 @@ namespace Mircurius.View
             int best = -1; float bestD = radius * radius;
             foreach (var n in _game.Map.Nodes)
             {
-                float d = (ToWorld(n.Lon, n.Lat) - world).sqrMagnitude;
+                float d = (NearX(ToWorld(n.Lon, n.Lat), world.x) - world).sqrMagnitude;
                 if (d < bestD) { bestD = d; best = n.Id; }
             }
             return best;

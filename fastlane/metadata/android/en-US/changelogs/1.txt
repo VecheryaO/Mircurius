@@ -1,1 +1,1 @@
-First release: a world map with 27 ports, a freight exchange, sea events and market news, AI rivals and two-player mode on one device. 15 languages.
+First release: a world map with 27 ports, a freight exchange with trip estimates, sea events with choices and market news, AI rivals and up to 6 players on one device. Tutorial, autosave, sound. 15 languages.

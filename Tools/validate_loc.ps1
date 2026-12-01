@@ -1,4 +1,4 @@
-# Проверка перевода: .\Tools\validate_loc.ps1 -Lang de -PlayLocale de-DE
+﻿# Проверка перевода: .\Tools\validate_loc.ps1 -Lang de -PlayLocale de-DE
 # Сверяет таблицу <Lang>.txt с эталоном ru.txt (ключи, порядок, подстановки {n}, \n, пустые значения)
 # и тексты карточки Google Play в fastlane/metadata/android/<PlayLocale> (лимиты символов).
 param([Parameter(Mandatory = $true)][string]$Lang, [Parameter(Mandatory = $true)][string]$PlayLocale)
@@ -35,7 +35,8 @@ $tr = Read-Table $path
 
 $ruKeys = @($ru.Keys); $trKeys = @($tr.Keys)
 foreach ($k in $ruKeys) { if (-not $tr.Contains($k)) { $errors.Add("Missing key $k") } }
-foreach ($k in $trKeys) { if (-not $ru.Contains($k)) { $errors.Add("Unknown key $k") } }
+foreach ($k in $trKeys) { if (-not $ru.Contains($k) -and $k -ne 'money.wan') { $errors.Add("Unknown key $k") } }
+$trKeys = @($trKeys | Where-Object { $_ -ne 'money.wan' })  # money.wan — только в ja/ko/zh (счёт в 万/만)
 if ($errors.Count -eq 0 -and (($ruKeys -join '|') -ne ($trKeys -join '|'))) { $errors.Add('Key order differs from ru.txt') }
 
 foreach ($k in $ruKeys) {

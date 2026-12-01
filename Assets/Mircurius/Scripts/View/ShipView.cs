@@ -75,6 +75,14 @@ namespace Mircurius.View
                 _selRing.transform.localScale = Vector3.one * (1f + Mathf.Sin(Time.time * 4f) * 0.08f);
         }
 
+        /// <summary>Карта бесшовная: держим фишку на той копии мира, что ближе к камере.</summary>
+        void LateUpdate()
+        {
+            var p = transform.localPosition;
+            var w = MapView.NearCam(p);
+            if (w.x != p.x) transform.localPosition = new Vector3(w.x, p.y, p.z);
+        }
+
         /// <summary>Плавно провести фишку по узлам пути (с учётом перехода через 180°).</summary>
         public IEnumerator MoveAlong(MapView map, Game game, IList<int> path, float secondsPerStep)
         {

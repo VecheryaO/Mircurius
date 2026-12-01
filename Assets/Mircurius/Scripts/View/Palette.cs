@@ -22,7 +22,8 @@ namespace Mircurius.View
 
         public static readonly Color[] Companies =
         {
-            Hex(0x4FD1C5), Hex(0xF687B3), Hex(0x9F7AEA), Hex(0xF6AD55), Hex(0x68D391), Hex(0x63B3ED)
+            // Оранжевый убран — путался с янтарным цветом денег. Номер компании дублирует цвет (дальтонизм).
+            Hex(0x4FD1C5), Hex(0xF687B3), Hex(0x9F7AEA), Hex(0xE2E8F0), Hex(0x68D391), Hex(0x63B3ED)
         };
 
         public static Color Company(int i) => Companies[((i % Companies.Length) + Companies.Length) % Companies.Length];

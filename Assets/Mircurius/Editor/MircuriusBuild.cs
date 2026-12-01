@@ -90,7 +90,12 @@ namespace Mircurius.EditorTools
             };
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
-            string msg = $"{s.result} {path} {s.totalSize / (1024f * 1024f):0.0} MB in {s.totalTime.TotalMinutes:0.0} min, errors={s.totalErrors}, signed={(PlayerSettings.Android.useCustomKeystore ? "upload key" : "debug key")}";
+            // Пакет тестов при сборке кладёт служебный файл в Assets/Resources — убираем, чтобы не копился.
+            foreach (var junk in new[] { "Assets/Resources/PerformanceTestRunInfo.json", "Assets/Resources/PerformanceTestRunSettings.json" })
+                if (File.Exists(junk)) AssetDatabase.DeleteAsset(junk);
+            // BuildSummary.totalSize — несжатый объём ресурсов, а не размер файла; показываем реальный размер.
+            long bytes = File.Exists(path) ? new FileInfo(path).Length : 0;
+            string msg = $"{s.result} {path} {bytes / (1024f * 1024f):0.0} MB in {s.totalTime.TotalMinutes:0.0} min, errors={s.totalErrors}, signed={(PlayerSettings.Android.useCustomKeystore ? "upload key" : "debug key")}";
             if (s.result == BuildResult.Succeeded) Debug.Log("[Mircurius] Build " + msg); else Debug.LogError("[Mircurius] Build " + msg);
             return msg;
         }

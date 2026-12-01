@@ -20,8 +20,8 @@ namespace Mircurius.Core
         {
             CargoType.Container => 1.00f,
             CargoType.Oil => 1.25f,
-            CargoType.Bulk => 0.85f,
-            CargoType.RoRo => 1.10f,
+            CargoType.Bulk => 1.05f,
+            CargoType.RoRo => 1.20f,
             CargoType.Reefer => 1.35f,
             _ => 1f
         };
@@ -86,6 +86,7 @@ namespace Mircurius.Core
         public int SkipTurns;
         public int RollBonus;
         public bool Sunk;
+        public int BoughtRound;       // 0 — стартовое судно (в стоимость компании не входит)
 
         public int FreeHolds { get { int n = 0; foreach (var h in Holds) if (h == null) n++; return n; } }
         public bool HasCargo => Holds[0] != null || Holds[1] != null;
@@ -100,8 +101,43 @@ namespace Mircurius.Core
         public int Delivered;        // доставлено в срок
         public int DeliveredLate;
         public long Revenue, Expenses;
+        public long BestDelivery;     // самая дорогая доставка за партию
+        public long FleetValue;       // остаточная стоимость купленных судов (считает Game)
         public readonly List<Ship> Ships = new List<Ship>();
-        public long NetWorth => Money + Math.Max(0, Ships.Count - 1) * (Rules.ShipPrice / 2);
+        public long NetWorth => Money + FleetValue;
+        /// <summary>Очки режима «Рекорд»: доставка в срок — 2, с опозданием — 1.</summary>
+        public int RecordPoints => Delivered * 2 + DeliveredLate;
+    }
+
+    /// <summary>
+    /// Детерминированный генератор (SplitMix64) с сохраняемым состоянием: партию можно сохранить и продолжить
+    /// с тем же потоком случайностей. System.Random так не умеет.
+    /// </summary>
+    public sealed class GameRandom
+    {
+        ulong _s;
+        public GameRandom(int seed) { _s = (ulong)(uint)seed * 0x9E3779B97F4A7C15UL + 0x632BE59BD9B4E019UL; }
+        public ulong State { get => _s; set => _s = value; }
+
+        ulong NextU()
+        {
+            ulong z = _s += 0x9E3779B97F4A7C15UL;
+            z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+            z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+            return z ^ (z >> 31);
+        }
+
+        public int Next() => (int)(NextU() >> 33);
+        public int Next(int max) => max <= 0 ? 0 : (int)((NextU() >> 33) % (ulong)max);
+        public int Next(int min, int max) => min + Next(max - min);
+        public double NextDouble() => (NextU() >> 11) * (1.0 / (1UL << 53));
+    }
+
+    /// <summary>Событие с выбором: игрок решает, как поступить.</summary>
+    public sealed class PendingChoice
+    {
+        public string Id;          // ev.<Id>.title / ev.<Id>.text, варианты ev.<Id>.opt0 / opt1
+        public int Options = 2;
     }
 
     public enum LogKind { Info, Money, Good, Bad, News }
@@ -122,6 +158,8 @@ namespace Mircurius.Core
         {
             string sign = v < 0 ? "−" : "";
             long a = Math.Abs(v);
+            // Китайский, японский, корейский считают десятками тысяч: «150万ドル», «65.5만 달러».
+            if (a >= 10_000 && Loc.Has("money.wan")) return sign + Loc.F("money.wan", Loc.Num(a / 10_000.0, a >= 1_000_000 ? "0" : "0.#"));
             if (a >= 1_000_000) return sign + Loc.F("money.m", Loc.Num(a / 1_000_000.0, "0.00"));
             if (a >= 1_000) return sign + Loc.F("money.k", Loc.Num(a / 1000, "0"));
             return sign + Loc.F("money.u", Loc.Num(a, "0"));

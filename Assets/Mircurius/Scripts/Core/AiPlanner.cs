@@ -60,8 +60,11 @@ namespace Mircurius.Core
         /// <summary>Ценность контракта с учётом пути и попутности с уже взятым грузом.</summary>
         static float Score(Game g, Ship ship, Contract c)
         {
-            float profit = c.Pay - c.Distance * Rules.FuelPerStep;
-            float perTurn = profit / (c.Distance / 3.5f + 1f);
+            var est = g.EstimateDelivery(ship.Node, c);
+            if (est.TooLate) return 0;                       // не успеть до конца партии — груз ничего не стоит
+            float profit = est.Net;
+            if (est.LikelyLate) profit *= 0.75f;
+            float perTurn = profit / (est.Turns + 1f);
             var other = ship.Holds.FirstOrDefault(h => h != null);
             if (other != null)
             {
@@ -80,11 +83,11 @@ namespace Mircurius.Core
             MapGraph.Move best = null; float bestScore = float.MaxValue;
             foreach (var m in moves)
             {
-                int d = g.PortDistance(target, m.End);
+                int d = Dist(g, target, m.End);
                 if (d == int.MaxValue) d = 999;
                 float s = d;
                 var n = g.Map.Nodes[m.End];
-                if (n.Port == target) s -= 100;                      // приход в цель — лучший вариант
+                if (n.Port == target && !g.PortClosed(target)) s -= 100;   // приход в цель — лучший вариант
                 else if (n.Port >= 0 && ship.Holds.Any(h => h != null && h.To == n.Port)) s -= 50;
                 if (n.Kind == NodeKind.Event) s += 0.2f;             // чуть избегаем событий
                 if (m.PathEdges.Any(e => g.Map.Edges[e].Tag == "panama" || g.Map.Edges[e].Tag == "suez")) s += 0.3f;
@@ -94,6 +97,15 @@ namespace Mircurius.Core
             return best;
         }
 
+        /// <summary>Расстояние с учётом закрытых линий; если судно отрезано (зима на СМП) — по всем линиям.</summary>
+        static int Dist(Game g, int port, int node)
+        {
+            int d = g.PortDistance(port, node);
+            if (d != int.MaxValue) return d;
+            var p = g.Map.ShortestPath(node, g.Map.PortNode[port], null);
+            return p == null ? int.MaxValue : p.Path.Count - 1;
+        }
+
         static int TargetPort(Game g, Ship ship)
         {
             // Ближайший порт назначения из трюмов.
@@ -101,7 +113,7 @@ namespace Mircurius.Core
             foreach (var h in ship.Holds)
             {
                 if (h == null) continue;
-                int d = g.PortDistance(h.To, ship.Node);
+                int d = Dist(g, h.To, ship.Node);
                 if (d < bestD) { bestD = d; best = h.To; }
             }
             if (best >= 0) return best;
@@ -111,7 +123,7 @@ namespace Mircurius.Core
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
                 if (g.Map.PortNode[p] == ship.Node || g.PortClosed(p)) continue;
-                int d = g.PortDistance(p, ship.Node);
+                int d = Dist(g, p, ship.Node);
                 if (d == int.MaxValue) continue;
                 float market = g.Market[p].Where(c => !g.Settings.Specialization || CargoInfo.CanCarry(ship.Class, c.Cargo))
                     .Select(c => (float)c.Pay).DefaultIfEmpty(0).Max();

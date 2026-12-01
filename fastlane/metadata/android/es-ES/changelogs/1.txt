@@ -1,1 +1,1 @@
-Primera versión: mapa mundial con 27 puertos, bolsa de fletes, eventos y noticias del mercado, rivales con IA y partidas para dos en el mismo dispositivo. 15 idiomas.
+Primera versión: mapa mundial con 27 puertos, bolsa de fletes con estimación de viajes, eventos en el mar con decisiones y noticias del mercado, rivales con IA y hasta 6 jugadores en el mismo dispositivo. Tutorial, guardado automático, sonido. 15 idiomas.

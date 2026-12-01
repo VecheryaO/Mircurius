@@ -75,7 +75,7 @@ rep.redsea	Babülmendep sigortası: −{0}
 rep.portClosed	Liman kapalı: {0} — boşaltma yapılamaz
 rep.portFee	Liman ücreti ({0}): −{1}
 rep.ets	AB karbon ücreti (ETS): −{0}
-rep.delivered	Teslim edildi: {0} ({1} çıkışlı) → +{2}
+rep.delivered	Teslim edildi: {0} ({1} → {3}) +{2}
 rep.late	 (gecikmeli)
 rep.event	Olay: {0}
 rep.noMoves	Gidecek yer yok (buz ya da kapalı kanal) — gemi yerinde bekliyor.
@@ -160,8 +160,8 @@ setup.add	+ Şirket
 setup.remove	− Çıkar
 setup.match	Oyun
 setup.victory	Zafer
-setup.modeCapital	Sermaye — en çok parası olan
-setup.modeRecord	Rekor — en çok zamanında teslimat
+setup.modeCapital	Sermaye — en değerli şirket
+setup.modeRecord	Rekor — en çok teslimat
 setup.rounds	Tur sayısı (her biri 2 hafta)
 setup.modules	Kural modülleri
 setup.start	Oyunu başlat
@@ -181,8 +181,8 @@ hud.aiTag	  · YZ
 hud.stats	Teslimat: {0}
 hud.statsLate	 (+{0} gecikmeli)
 hud.ships	  ·  Gemi: {0}
-chip.nsrOpen	Kuzey Yolu açık
-chip.nsrClosed	Kuzey Yolu kapalı (buz)
+chip.nsrOpen	Kuzey Deniz Yolu açık
+chip.nsrClosed	Kuzey Deniz Yolu kapalı
 chip.until	{0} · son: T{1}
 chip.goalCapital	Hedef: sermaye
 chip.goalRecord	Hedef: teslimat rekoru
@@ -193,7 +193,7 @@ turn.atSea	Denizde: {0}
 turn.holds	Ambarlar
 turn.free	Boş
 turn.distance	limana {0} düğüm · {1}
-turn.late	gecikme: {0} hamle
+turn.late	gecikme, hamle: {0}
 turn.left	kalan hamle: {0}
 turn.noDeadline	süresiz
 turn.roll	Zar at
@@ -201,7 +201,7 @@ turn.rollHint	Gemi, zarda çıkan sayı kadar düğüm ilerler; limana girince d
 turn.choose	Haritada vurgulu bir düğüm seç
 turn.chooseHint.desktop	Üzerine gel — rotayı gör. Tab — seçenekler, Enter — yola çık, boşluk — gemiye dön.
 turn.chooseHint.touch	Rotayı görmek için halkaya dokun; yola çıkmak için tekrar dokun ya da yukarıdaki düğmeye bas.
-turn.sail	Yola çık: {0} ({1} düğüm)
+turn.sail	Yola çık: {0} · düğüm: {1}
 turn.moving	Gemi yolda…
 turn.next	İleri
 turn.end	Sırayı bitir
@@ -211,7 +211,7 @@ turn.report	Rapor
 market.title	Navlun borsası · {0}
 market.closed	Liman kapalı — yükleme yapılamaz
 market.line	{0} · {1} düğüm
-market.deadline	 · süre {0} hamle
+market.deadline	 · süre, hamle: {0}
 market.take	Al
 market.broker	Broker\n{0}
 market.hint	Sıradaki ilk sipariş ücretsiz, diğerleri broker üzerinden.
@@ -226,7 +226,7 @@ toast.newShip	Yeni gemi hizmette: “{0}”
 over.title	Oyun bitti
 over.winner	Kazanan: {0}!
 over.capital	“Sermaye” modu: şirket değeri (para + filo)
-over.record	“Rekor” modu: zamanında teslimat
+over.record	“Rekor” modu: teslimat puanı (zamanında — 2, gecikmeli — 1)
 over.row	{0}  ·  teslimat: {1}
 over.again	Yeni oyun
 over.map	Haritaya bak
@@ -237,7 +237,7 @@ tip.sea	Deniz
 tip.fee	Ücret {0}
 tip.ets	 + ETS
 tip.closed	LİMAN KAPALI
-tip.moveHere	Buraya hamle: {0} düğüm
+tip.moveHere	Buraya git, düğüm: {0}
 tip.shipLine	• “{0}” ({1})
 # ── Limanlar (şehir adları) ──
 port.SHA	Şanghay
@@ -424,3 +424,80 @@ wp.CHUK	Çukçi Denizi
 wp.CHK2	Çukçi Denizi
 wp.BERG	Bering Boğazı
 wp.BERS	Bering Denizi
+# ── v1.1: menü, eğitim, sonuçlar, sefer tahmini, seçimli olaylar ──
+fx.sep	: 
+news.nsrClosing	Dikkat: Bu, Kuzey Deniz Yolu'ndaki seferlerin son turu. Bir sonraki turdan itibaren yol temmuza kadar kapalı; üzerinde kalan gemiler yalnızca yoldan çıkabilir.
+ev.sosCall.title	SOS sinyali
+ev.sosCall.text	Yakında bir balıkçı teknesi batıyor. Yardım edersen bir hamle kaybedersin, ama kurtarılanların sigortacısı ödül öder.
+ev.sosCall.opt0	Yardım et (hamle kaybı, +70 bin $)
+ev.sosCall.opt1	Yoluna devam et
+ev.sosCall.r0	Mürettebat kurtarıldı. Sahil Güvenlik teşekkür ediyor, sigortacı da ödülü ödedi.
+ev.sosCall.r1	Koordinatları Sahil Güvenlik'e ilettin ve yoluna devam ettin.
+ev.pirateThreat.title	Korsan tehdidi
+ev.pirateThreat.text	Yüklü gemine hızlı tekneler yaklaşıyor. Silahlı koruma tutabilir ya da riske girip tam yol ilerleyebilirsin.
+ev.pirateThreat.opt0	Koruma tut (−50 bin $)
+ev.pirateThreat.opt1	Riske gir
+ev.pirateThreat.r0	Korumalar gemide — korsanlar geri döndü.
+ev.pirateThreat.hit	Korsanlar gemiye yetişti. Sigortacı fidye için anlaştı, ama zaman ve para kaybettin.
+ev.pirateThreat.lucky	Şanslıydın: Gemi kovalayanlardan kurtuldu.
+hud.menu	Menü
+hud.recordLine	Puan: {0} · {1}
+menu.title	Menü
+menu.resume	Devam et
+menu.rules	Nasıl oynanır
+menu.newGame	Yeni oyun
+menu.newGameConfirm	Mevcut oyun kaydedildi — ana ekrandan devam edebilirsin.
+menu.settings	Ayarlar
+menu.language	Dil
+menu.sound	Ses
+menu.autoEnd	Denizde sırayı otomatik bitir
+menu.aiSpeed	YZ hamle hızı
+menu.quit	Oyundan çık
+menu.quitSaved	Oyun kaydedildi — bir dahaki açılışta devam edebilirsin.
+btn.close	Kapat
+btn.yes	Evet
+btn.no	Hayır
+tut.page	{0} / {1}
+tut.prev	Geri
+tut.next	İleri
+tut.play	Oyna
+tut.skip	Geç
+tut.1.title	Oyunun amacı
+tut.1.text	2026 yılında bir denizcilik şirketi yönetiyorsun. Dünyanın 27 limanı arasında yük taşı ve para kazan. Oyun belirlenen sayıda tur sürer; bir tur iki haftadır. “Sermaye” modunda en değerli şirket, “Rekor” modunda en çok teslimat yapan şirket kazanır.
+tut.2.title	Sözleşmeler
+tut.2.text	Limanda navlun borsasını aç ve bir sözleşme al: yük, varış limanı ve ücret. Geminin iki ambarı var. Aynı yöne giden yükleri seç — iki ambarın da aynı yöne gitmesi en kârlısıdır. Her sözleşmenin altında seferin kaç hamle süreceği ve yakıt ile ücretlerden sonra net ne kalacağı görünür.
+tut.3.title	Hamle
+tut.3.text	Zar at: Gemi tam olarak zarda çıkan sayı kadar düğüm ilerler. Herhangi bir limana giriş zorunlu bir duraktır. Haritadaki vurgulu halkalar gidebileceğin yerleri gösterir. Yükün ücretini varış limanına girdiğinde alırsın.
+tut.4.title	Deniz affetmez
+tut.4.text	Kırmızı daireler olay düğümleridir: fırtına, SOS, korsanlar, buz. Bazen karar vermen gerekir. Süveyş ve Panama ücretlidir, Kuzey Deniz Yolu ise yalnızca temmuzdan ekime kadar açıktır. Her üç turda bir piyasa haberleri gelir: grevler, navlun patlamaları, Panama'da kuraklık.
+tut.5.title	Oyunun sonu
+tut.5.text	Her gecikmeli hamle ödemeyi %10 düşürür. Oyun sonuna kadar teslim edilmeyen yük hiçbir şey etmez. İkinci gemi 2,5 milyon $ tutar ve aşınma düşülerek şirket değerine eklenir. Bol şans, pruvanız neta olsun!
+setup.continue	Oyuna devam et
+setup.continueHint	Oyun her hamlenin başında otomatik olarak kaydedilir.
+setup.modeCapitalHint	En değerli şirket kazanır: para artı satın alınan gemiler (aşınma düşülerek).
+setup.modeRecordHint	Zamanında teslimat — 2 puan, gecikmeli — 1. Eşitlikte para belirler.
+coach.preroll.port	Önce aşağıdaki borsadan bir sözleşme al — kart rotayı haritada gösterir. Sonra zar at.
+coach.preroll.sea	Zar at: Gemi tam o kadar düğüm ilerleyecek.
+coach.choose.touch	Rotayı görmek için vurgulu bir halkaya dokun, sonra ona tekrar dokun ya da “Yola çık” düğmesine bas.
+coach.choose.desktop	Rotayı görmek için imleci vurgulu bir halkanın üzerine getir, yola çıkmak için tıkla.
+coach.post.port	Burada yükü boşaltıp yeni yük alabilirsin. İşin bitince sırayı bitir.
+coach.post.sea	Hamle yapıldı. Sırayı bitir — şimdi sıra rakiplerinde.
+turn.holdsEmpty	Ambarlar boş — limanda yük al.
+turn.oneFree	İkinci ambar boş.
+turn.eta	Limana düğüm: {0} · hamle ≈ {1} · {2}
+turn.payNow	Şimdi ödenecek: {0} / {1}
+warn.tooLate	Oyun bitmeden yetiştirilemez
+warn.likelyLate	Büyük olasılıkla süre aşılacak
+market.eta	Düğüm: {0} · hamle ≈ {1}
+market.net	Net ≈ {0}
+market.sameWay	aynı yönde
+market.hint.touch	Karta dokun — rota haritada görünür; almak için tekrar dokun.
+market.buyHint	Satın alınan gemi, tur başına %2 aşınma düşülerek şirket değerine eklenir.
+over.results	Oyun sonuçları
+over.rematch	Rövanş
+over.points	puan: {0}
+over.details1	Para {0} · filo {1} · teslimat: {2} zamanında, {3} gecikmeli
+over.details2	Gelir {0} · gider {1} · en iyi sefer {2}
+over.undelivered	Teslim edilmeyen {0} değerinde yük — sayılmadı
+over.recordRule	Puanlar eşitse değeri daha yüksek olan şirket üstte yer alır.
+toast.saveBroken	Kayıt bozuk — lütfen yeni bir oyun başlat.

@@ -75,7 +75,7 @@ rep.redsea	Versicherung Bab al-Mandab: −{0}
 rep.portClosed	Hafen {0} gesperrt – Löschen unmöglich
 rep.portFee	Hafengebühr {0}: −{1}
 rep.ets	EU-CO2-Abgabe (ETS): −{0}
-rep.delivered	Geliefert: {0} aus {1} → +{2}
+rep.delivered	Geliefert: {0} ({1} → {3}) +{2}
 rep.late	 (verspätet)
 rep.event	Ereignis: {0}
 rep.noMoves	Kein Weg frei (Eis oder gesperrter Kanal) – das Schiff bleibt liegen.
@@ -160,8 +160,8 @@ setup.add	+ Firma
 setup.remove	− Entfernen
 setup.match	Partie
 setup.victory	Sieg
-setup.modeCapital	Kapital – wer am meisten Geld hat
-setup.modeRecord	Rekord – die meisten pünktlichen Lieferungen
+setup.modeCapital	Kapital – wertvollste Firma
+setup.modeRecord	Rekord – die meisten Lieferungen
 setup.rounds	Runden (je 2 Wochen)
 setup.modules	Regelmodule
 setup.start	Partie starten
@@ -179,10 +179,10 @@ hud.roundShort	R{0}
 hud.log	Logbuch
 hud.aiTag	  · KI
 hud.stats	Lieferungen: {0}
-hud.statsLate	 (+{0} verspät.)
+hud.statsLate	 (+{0} verspätet)
 hud.ships	  ·  Schiffe: {0}
-chip.nsrOpen	NSR offen
-chip.nsrClosed	NSR gesperrt (Eis)
+chip.nsrOpen	Nördlicher Seeweg offen
+chip.nsrClosed	Nördlicher Seeweg gesperrt
 chip.until	{0} · bis R{1}
 chip.goalCapital	Ziel: Kapital
 chip.goalRecord	Ziel: Lieferrekord
@@ -193,7 +193,7 @@ turn.atSea	Auf See: {0}
 turn.holds	Laderäume
 turn.free	Frei
 turn.distance	{0} Knoten bis Hafen · {1}
-turn.late	{0} Züge verspätet
+turn.late	verspätet, Züge: {0}
 turn.left	Züge übrig: {0}
 turn.noDeadline	ohne Frist
 turn.roll	Würfeln
@@ -201,7 +201,7 @@ turn.rollHint	Das Schiff fährt genau die gewürfelte Zahl an Knoten; ein Hafen 
 turn.choose	Wähle einen markierten Knoten auf der Karte
 turn.chooseHint.desktop	Zeigen – Route sehen. Tab – Optionen durchgehen, Enter – losfahren, Leertaste – zum Schiff.
 turn.chooseHint.touch	Tippe auf einen Ring, um die Route zu sehen; noch mal tippen oder Knopf oben – losfahren.
-turn.sail	Fahren: {0} ({1} Knoten)
+turn.sail	Fahren: {0} · Knoten: {1}
 turn.moving	Schiff unterwegs…
 turn.next	Weiter
 turn.end	Zug beenden
@@ -211,7 +211,7 @@ turn.report	Bericht
 market.title	Frachtbörse · {0}
 market.closed	Hafen gesperrt – Laden unmöglich
 market.line	{0} · {1} Knoten
-market.deadline	 · Frist {0} Züge
+market.deadline	 · Frist, Züge: {0}
 market.take	Annehmen
 market.broker	Makler\n{0}
 market.hint	Der erste Auftrag in der Liste ist gratis, alle weiteren nur über den Makler.
@@ -226,7 +226,7 @@ toast.newShip	Neues Schiff „{0}“ im Dienst
 over.title	Partie beendet
 over.winner	Sieger: {0}!
 over.capital	Modus „Kapital“: Firmenwert (Geld + Flotte)
-over.record	Modus „Rekord“: pünktliche Lieferungen
+over.record	Modus „Rekord“: Lieferpunkte (pünktlich – 2, verspätet – 1)
 over.row	{0}  ·  {1} Lieferungen
 over.again	Neue Partie
 over.map	Karte ansehen
@@ -237,7 +237,7 @@ tip.sea	Meer
 tip.fee	Gebühr {0}
 tip.ets	 + ETS
 tip.closed	HAFEN GESPERRT
-tip.moveHere	Zug hierher: {0} Knoten
+tip.moveHere	Zug hierher, Knoten: {0}
 tip.shipLine	• „{0}“ ({1})
 # ── Ports (city names) ──
 port.SHA	Shanghai
@@ -424,3 +424,80 @@ wp.CHUK	Tschuktschensee
 wp.CHK2	Tschuktschensee
 wp.BERG	Beringstraße
 wp.BERS	Beringmeer
+# ── v1.1: Menü, Tutorial, Ergebnisse, Fahrtprognose, Ereignisse mit Auswahl ──
+fx.sep	: 
+news.nsrClosing	Achtung: Dies ist die letzte Navigationsrunde auf dem Nördlichen Seeweg. Ab der nächsten Runde ist er bis Juli gesperrt; Schiffe, die noch darauf unterwegs sind, können ihn nur noch verlassen.
+ev.sosCall.title	SOS-Signal
+ev.sosCall.text	In der Nähe sinkt ein Fischkutter. Hilfe kostet dich einen Zug, aber der Versicherer der Geretteten zahlt eine Prämie.
+ev.sosCall.opt0	Helfen (Zug aussetzen, +70 Tsd. $)
+ev.sosCall.opt1	Weiterfahren
+ev.sosCall.r0	Die Crew ist gerettet. Die Küstenwache dankt dir, und der Versicherer hat die Prämie gezahlt.
+ev.sosCall.r1	Du hast die Koordinaten an die Küstenwache weitergegeben und bist weitergefahren.
+ev.pirateThreat.title	Piratengefahr
+ev.pirateThreat.text	Schnellboote nähern sich deinem beladenen Schiff. Du kannst bewaffnete Wachleute anheuern oder es mit voller Fahrt riskieren.
+ev.pirateThreat.opt0	Wachleute anheuern (−50 Tsd. $)
+ev.pirateThreat.opt1	Riskieren
+ev.pirateThreat.r0	Wachleute an Bord – die Piraten drehen ab.
+ev.pirateThreat.hit	Die Piraten haben aufgeholt. Der Versicherer hat ein Lösegeld ausgehandelt, aber du hast Zeit und Geld verloren.
+ev.pirateThreat.lucky	Glück gehabt: Das Schiff ist entkommen.
+hud.menu	Menü
+hud.recordLine	Punkte: {0} · {1}
+menu.title	Menü
+menu.resume	Fortsetzen
+menu.rules	Spielanleitung
+menu.newGame	Neue Partie
+menu.newGameConfirm	Die aktuelle Partie ist gespeichert – du kannst sie im Hauptbildschirm fortsetzen.
+menu.settings	Einstellungen
+menu.language	Sprache
+menu.sound	Ton
+menu.autoEnd	Zug auf See automatisch beenden
+menu.aiSpeed	Tempo der KI-Züge
+menu.quit	Spiel beenden
+menu.quitSaved	Die Partie ist gespeichert – setze sie beim nächsten Mal fort.
+btn.close	Schließen
+btn.yes	Ja
+btn.no	Nein
+tut.page	{0} von {1}
+tut.prev	Zurück
+tut.next	Weiter
+tut.play	Spielen
+tut.skip	Überspringen
+tut.1.title	Spielziel
+tut.1.text	Du leitest im Jahr 2026 eine Reederei. Transportiere Fracht zwischen 27 Häfen der Welt und verdiene Geld. Eine Partie dauert eine festgelegte Zahl von Runden; eine Runde entspricht zwei Wochen. Im Modus „Kapital“ gewinnt die wertvollste Firma, im Modus „Rekord“ die mit den meisten Lieferungen.
+tut.2.title	Aufträge
+tut.2.text	Öffne im Hafen die Frachtbörse und nimm einen Auftrag an: Fracht, Zielhafen und Rate. Dein Schiff hat zwei Laderäume. Wähle Fracht in dieselbe Richtung – zwei Laderäume mit demselben Kurs lohnen sich am meisten. Bei jedem Auftrag siehst du, wie viele Züge die Fahrt dauert und was nach Treibstoff und Gebühren übrig bleibt.
+tut.3.title	Dein Zug
+tut.3.text	Würfle: Das Schiff fährt genau so viele Knoten. Jeder Hafen ist ein Pflichthalt. Markierte Ringe auf der Karte zeigen, wohin du fahren kannst. Bezahlt wirst du, sobald du den Zielhafen erreichst.
+tut.4.title	Die See ist gnadenlos
+tut.4.text	Rote Kreise sind Ereignisknoten: Stürme, SOS-Rufe, Piraten, Eis. Manchmal musst du eine Entscheidung treffen. Suez und Panama kosten Gebühren, der Nördliche Seeweg ist nur von Juli bis Oktober offen. Alle drei Runden gibt es Marktnachrichten: Streiks, Frachtraten-Booms, Dürre in Panama.
+tut.5.title	Ende der Partie
+tut.5.text	Jeder Zug Verspätung kürzt die Bezahlung um 10 %. Fracht, die bis zum Ende der Partie nicht geliefert ist, ist nichts wert. Ein zweites Schiff kostet 2,5 Mio. $ und zählt abzüglich Verschleiß zum Firmenwert. Allzeit eine Handbreit Wasser unterm Kiel!
+setup.continue	Partie fortsetzen
+setup.continueHint	Die Partie wird zu Beginn jedes Zuges automatisch gespeichert.
+setup.modeCapitalHint	Die wertvollste Firma gewinnt: Geld plus gekaufte Schiffe abzüglich Verschleiß.
+setup.modeRecordHint	Pünktliche Lieferung – 2 Punkte, verspätet – 1. Bei Gleichstand entscheidet das Geld.
+coach.preroll.port	Nimm zuerst unten an der Börse einen Auftrag an – seine Route erscheint auf der Karte. Dann würfle.
+coach.preroll.sea	Würfle: Das Schiff fährt genau so viele Knoten.
+coach.choose.touch	Tippe auf einen markierten Ring, um den Weg zu sehen, dann noch einmal darauf oder auf „Fahren“.
+coach.choose.desktop	Zeige auf einen markierten Ring, um den Weg zu sehen, und klicke, um loszufahren.
+coach.post.port	Hier kannst du Fracht abliefern und neue aufnehmen. Wenn du fertig bist, beende deinen Zug.
+coach.post.sea	Zug ausgeführt. Beende ihn – dann sind deine Gegner dran.
+turn.holdsEmpty	Laderäume leer – nimm im Hafen Fracht auf.
+turn.oneFree	Der zweite Laderaum ist frei.
+turn.eta	Knoten bis Hafen: {0} · Züge ≈ {1} · {2}
+turn.payNow	Zahlung jetzt: {0} von {1}
+warn.tooLate	Vor Spielende nicht zu schaffen
+warn.likelyLate	Frist wird wohl verpasst
+market.eta	Knoten: {0} · Züge ≈ {1}
+market.net	Netto ≈ {0}
+market.sameWay	gleiche Richtung
+market.hint.touch	Tippe auf einen Auftrag, um seine Route auf der Karte zu sehen; tippe erneut, um ihn anzunehmen.
+market.buyHint	Ein gekauftes Schiff zählt zum Firmenwert, abzüglich 2 % Verschleiß pro Runde.
+over.results	Ergebnisse
+over.rematch	Revanche
+over.points	Punkte: {0}
+over.details1	Geld {0} · Flotte {1} · Lieferungen: {2} pünktlich, {3} verspätet
+over.details2	Umsatz {0} · Kosten {1} · beste Fahrt {2}
+over.undelivered	Nicht gelieferte Fracht im Wert von {0} – nicht gewertet
+over.recordRule	Bei Punktgleichstand liegt die Firma mit dem höheren Wert vorn.
+toast.saveBroken	Der Spielstand ist beschädigt – bitte starte eine neue Partie.
