@@ -1,0 +1,193 @@
+using System;
+using System.Collections.Generic;
+
+namespace Mircurius.Core
+{
+    public sealed class MapNode
+    {
+        public int Id;
+        public float Lon, Lat;
+        public NodeKind Kind;
+        public int Port = -1;           // индекс порта, если это порт
+        public string Name;             // имя ориентира/порта (у промежуточных — имя ближайшего)
+        public string Key;              // id из WorldData (у промежуточных — null)
+        public readonly List<int> Edges = new List<int>();
+    }
+
+    public sealed class MapEdge
+    {
+        public int Id, A, B;
+        public string Tag;              // null | "suez" | "panama" | "nsr"
+        public int Other(int n) => n == A ? B : A;
+    }
+
+    /// <summary>Граф морских линий: порты и ориентиры + промежуточные «кружки».</summary>
+    public sealed class MapGraph
+    {
+        public const float StepDegrees = 7.5f;
+
+        public readonly List<MapNode> Nodes = new List<MapNode>();
+        public readonly List<MapEdge> Edges = new List<MapEdge>();
+        public readonly int[] PortNode;                         // порт → узел
+        public readonly Dictionary<string, int> ByKey = new Dictionary<string, int>();
+
+        static readonly HashSet<string> Straits = new HashSet<string>
+        {
+            "MAL", "BAB", "HRM", "GIBW", "BOSP", "DARD", "DOVR", "ORES", "TORR", "SUND", "LOMB",
+            "LUZ", "TWS", "KOR", "BERG", "VILK", "MONA", "KGAT", "SKAG", "SUEZ", "BALB", "HORC", "CAPE"
+        };
+
+        public MapGraph()
+        {
+            PortNode = new int[WorldData.Ports.Length];
+            for (int i = 0; i < WorldData.Ports.Length; i++)
+            {
+                var p = WorldData.Ports[i];
+                PortNode[i] = AddNode(p.Lon, p.Lat, NodeKind.Port, p.Name, p.Id, i);
+            }
+            foreach (var w in WorldData.Waypoints)
+                AddNode(w.Lon, w.Lat, Straits.Contains(w.Id) ? NodeKind.Strait : NodeKind.Sea, w.Name, w.Id, -1);
+
+            int generated = 0;
+            var seen = new HashSet<(int, int)>();
+            foreach (var r in WorldData.Routes)
+            {
+                for (int i = 0; i + 1 < r.Points.Length; i++)
+                {
+                    int a = ByKey[r.Points[i]], b = ByKey[r.Points[i + 1]];
+                    var pair = a < b ? (a, b) : (b, a);
+                    if (!seen.Add(pair)) continue;
+                    Subdivide(a, b, r.Tag, ref generated);
+                }
+            }
+        }
+
+        int AddNode(float lon, float lat, NodeKind kind, string name, string key, int port)
+        {
+            var n = new MapNode { Id = Nodes.Count, Lon = lon, Lat = lat, Kind = kind, Name = name, Key = key, Port = port };
+            Nodes.Add(n);
+            if (key != null) ByKey[key] = n.Id;
+            return n.Id;
+        }
+
+        void Subdivide(int a, int b, string tag, ref int generated)
+        {
+            var na = Nodes[a]; var nb = Nodes[b];
+            float dLon = WrapLon(nb.Lon - na.Lon);
+            float dLat = nb.Lat - na.Lat;
+            float midLat = (na.Lat + nb.Lat) * 0.5f;
+            float dist = MathF.Sqrt(Sq(dLon * MathF.Cos(midLat * MathF.PI / 180f)) + Sq(dLat));
+            int segs = tag == "suez" || tag == "panama" ? 1 : Math.Max(1, (int)MathF.Round(dist / StepDegrees));
+
+            int prev = a;
+            for (int s = 1; s < segs; s++)
+            {
+                float t = s / (float)segs;
+                float lon = WrapLon(na.Lon + dLon * t);
+                float lat = na.Lat + dLat * t;
+                // Детерминированно ~каждый четвёртый промежуточный узел — «событие».
+                var kind = generated % 4 == 1 ? NodeKind.Event : NodeKind.Sea;
+                string name = t < 0.5f ? na.Name : nb.Name;
+                int id = AddNode(lon, lat, kind, name, null, -1);
+                generated++;
+                Link(prev, id, tag);
+                prev = id;
+            }
+            Link(prev, b, tag);
+        }
+
+        void Link(int a, int b, string tag)
+        {
+            var e = new MapEdge { Id = Edges.Count, A = a, B = b, Tag = tag };
+            Edges.Add(e);
+            Nodes[a].Edges.Add(e.Id);
+            Nodes[b].Edges.Add(e.Id);
+        }
+
+        public static float WrapLon(float lon)
+        {
+            while (lon > 180f) lon -= 360f;
+            while (lon < -180f) lon += 360f;
+            return lon;
+        }
+
+        static float Sq(float x) => x * x;
+
+        /// <summary>Кратчайшие расстояния (в узлах) от узла до всех узлов. blocked(edge) → ребро закрыто.</summary>
+        public int[] Bfs(int from, Func<MapEdge, bool> blocked)
+        {
+            var dist = new int[Nodes.Count];
+            for (int i = 0; i < dist.Length; i++) dist[i] = int.MaxValue;
+            var q = new Queue<int>();
+            dist[from] = 0; q.Enqueue(from);
+            while (q.Count > 0)
+            {
+                int n = q.Dequeue();
+                foreach (int ei in Nodes[n].Edges)
+                {
+                    var e = Edges[ei];
+                    if (blocked != null && blocked(e)) continue;
+                    int m = e.Other(n);
+                    if (dist[m] != int.MaxValue) continue;
+                    dist[m] = dist[n] + 1;
+                    q.Enqueue(m);
+                }
+            }
+            return dist;
+        }
+
+        public sealed class Move
+        {
+            public int End;
+            public List<int> Path;   // включая стартовый узел
+            public List<int> PathEdges;
+        }
+
+        /// <summary>
+        /// Куда может прийти судно ровно за steps шагов (без разворота на месте).
+        /// Заход в порт — обязательная остановка. Если ровно steps не выходит (тупик), берутся самые длинные пути.
+        /// </summary>
+        public List<Move> Destinations(int start, int steps, Func<MapEdge, bool> blocked)
+        {
+            var best = new Dictionary<int, Move>();
+            var path = new List<int> { start };
+            var pathEdges = new List<int>();
+            int longest = 0;
+            var stuck = new List<Move>();
+
+            void Dfs(int node, int prevEdge, int depth)
+            {
+                bool terminal = depth == steps || (depth > 0 && Nodes[node].Port >= 0);
+                if (terminal)
+                {
+                    if (!best.ContainsKey(node))
+                        best[node] = new Move { End = node, Path = new List<int>(path), PathEdges = new List<int>(pathEdges) };
+                    return;
+                }
+                bool moved = false;
+                foreach (int ei in Nodes[node].Edges)
+                {
+                    if (ei == prevEdge) continue;
+                    var e = Edges[ei];
+                    if (blocked != null && blocked(e)) continue;
+                    int m = e.Other(node);
+                    moved = true;
+                    path.Add(m); pathEdges.Add(ei);
+                    Dfs(m, ei, depth + 1);
+                    path.RemoveAt(path.Count - 1); pathEdges.RemoveAt(pathEdges.Count - 1);
+                }
+                if (!moved && depth > 0)
+                {
+                    if (depth > longest) { longest = depth; stuck.Clear(); }
+                    if (depth == longest)
+                        stuck.Add(new Move { End = node, Path = new List<int>(path), PathEdges = new List<int>(pathEdges) });
+                }
+            }
+
+            Dfs(start, -1, 0);
+            var result = new List<Move>(best.Values);
+            if (result.Count == 0) result.AddRange(stuck);
+            return result;
+        }
+    }
+}

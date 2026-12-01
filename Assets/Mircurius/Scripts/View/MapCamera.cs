@@ -1,0 +1,123 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Mircurius.View
+{
+    /// <summary>Камера карты: перетаскивание мышью, колесо — масштаб к курсору, WASD/стрелки, плавный перелёт к фишке.</summary>
+    [RequireComponent(typeof(Camera))]
+    public sealed class MapCamera : MonoBehaviour
+    {
+        public float MinSize = 1.6f, MaxSize = 9f;
+        public float PanSpeed = 1.2f;
+
+        Camera _cam;
+        Vector3 _dragOriginWorld;
+        bool _dragging;
+        Vector2 _pressScreen;
+        Vector3? _flyTarget;
+        float? _flySize;
+
+        public bool DraggedThisPress { get; private set; }
+        public System.Func<bool> PointerOverUI;
+
+        void Awake()
+        {
+            _cam = GetComponent<Camera>();
+            _cam.orthographic = true;
+        }
+
+        public void FlyTo(Vector2 world, float? size = null)
+        {
+            _flyTarget = new Vector3(world.x, world.y, transform.position.z);
+            _flySize = size;
+        }
+
+        public Vector2 ScreenToWorld(Vector2 screen) => _cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_cam.transform.position.z));
+
+        void LateUpdate()
+        {
+            var mouse = Mouse.current;
+            var kb = Keyboard.current;
+            bool overUI = PointerOverUI != null && PointerOverUI();
+
+            if (mouse != null)
+            {
+                Vector2 mp = mouse.position.ReadValue();
+                if (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame)
+                {
+                    if (!overUI)
+                    {
+                        _dragging = true;
+                        DraggedThisPress = false;
+                        _pressScreen = mp;
+                        _dragOriginWorld = ScreenToWorld(mp);
+                    }
+                }
+                bool held = mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.middleButton.isPressed;
+                if (!held) _dragging = false;
+                if (_dragging)
+                {
+                    if ((mp - _pressScreen).sqrMagnitude > 64f) DraggedThisPress = true;
+                    if (DraggedThisPress)
+                    {
+                        Vector3 now = ScreenToWorld(mp);
+                        transform.position += _dragOriginWorld - now;
+                        _flyTarget = null;
+                    }
+                }
+
+                float scroll = mouse.scroll.ReadValue().y;
+                if (!overUI && Mathf.Abs(scroll) > 0.01f)
+                {
+                    Vector3 before = ScreenToWorld(mp);
+                    _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (scroll > 0 ? 0.88f : 1.13f), MinSize, MaxSize);
+                    Vector3 after = ScreenToWorld(mp);
+                    transform.position += before - after;
+                    _flySize = null;
+                }
+            }
+
+            if (kb != null)
+            {
+                Vector2 dir = Vector2.zero;
+                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) dir.x -= 1;
+                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) dir.x += 1;
+                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) dir.y += 1;
+                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) dir.y -= 1;
+                if (dir != Vector2.zero)
+                {
+                    transform.position += (Vector3)(dir * PanSpeed * _cam.orthographicSize * Time.unscaledDeltaTime);
+                    _flyTarget = null;
+                }
+                if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Max(MinSize, _cam.orthographicSize * 0.8f);
+                if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Min(MaxSize, _cam.orthographicSize * 1.25f);
+            }
+
+            if (_flyTarget.HasValue)
+            {
+                transform.position = Vector3.Lerp(transform.position, _flyTarget.Value, 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime));
+                if ((transform.position - _flyTarget.Value).sqrMagnitude < 0.0004f) _flyTarget = null;
+            }
+            if (_flySize.HasValue)
+            {
+                _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, _flySize.Value, 1f - Mathf.Exp(-5f * Time.unscaledDeltaTime));
+                if (Mathf.Abs(_cam.orthographicSize - _flySize.Value) < 0.01f) _flySize = null;
+            }
+
+            Clamp();
+        }
+
+        void Clamp()
+        {
+            var r = MapView.WorldRect;
+            float h = _cam.orthographicSize, w = h * _cam.aspect;
+            var p = transform.position;
+            // Держим кадр внутри рамки карты (с небольшим запасом под панели интерфейса).
+            float minX = r.xMin + w * 0.85f, maxX = r.xMax - w * 0.85f;
+            float minY = r.yMin + h * 0.8f, maxY = r.yMax - h * 0.8f;
+            p.x = minX > maxX ? r.center.x : Mathf.Clamp(p.x, minX, maxX);
+            p.y = minY > maxY ? r.center.y : Mathf.Clamp(p.y, minY, maxY);
+            transform.position = p;
+        }
+    }
+}

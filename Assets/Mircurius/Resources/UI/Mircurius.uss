@@ -1,0 +1,163 @@
+/* «Mircurius» — стиль интерфейса. Цвета — из арт-библии (Palette.cs). */
+:root {
+    --ocean-deep: #081A26;
+    --panel: #13202B;
+    --panel-2: #1A2B38;
+    --line: #2A4252;
+    --route: #3FA7C9;
+    --text: #E6EEF2;
+    --muted: #8FA6B2;
+    --accent: #FFB547;
+    --danger: #E5484D;
+    --good: #68D391;
+}
+
+.root { flex-grow: 1; }
+.label, Label { color: var(--text); font-size: 15px; -unity-text-align: middle-left; white-space: normal; }
+.muted { color: var(--muted); font-size: 13px; }
+.accent { color: var(--accent); }
+.danger { color: var(--danger); }
+.good { color: var(--good); }
+.title { font-size: 22px; -unity-font-style: bold; }
+.h2 { font-size: 17px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 4px; }
+
+.panel {
+    background-color: rgba(19, 32, 43, 0.94);
+    border-color: var(--line);
+    border-width: 1px;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+/* Кнопки */
+.btn {
+    background-color: var(--panel-2);
+    border-color: var(--route);
+    border-width: 1px;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 15px;
+    padding: 6px 12px;
+    margin: 3px 0;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+    transition-property: background-color, scale;
+}
+.btn:hover { background-color: #23394A; scale: 1.02 1.02; }
+.btn:active { background-color: #0F1C26; scale: 0.98 0.98; }
+.btn:disabled { opacity: 0.4; scale: 1 1; }
+.btn-primary { background-color: #8A5A12; border-color: var(--accent); color: #FFF4DE; -unity-font-style: bold; font-size: 17px; }
+.btn-primary:hover { background-color: #A86E18; }
+.btn-small { font-size: 13px; padding: 3px 8px; margin: 2px 0; }
+
+/* Верхняя полоса */
+.topbar {
+    position: absolute; left: 0; right: 0; top: 0; height: 46px;
+    flex-direction: row; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+    background-color: rgba(8, 26, 38, 0.92);
+    border-bottom-width: 1px; border-color: var(--line);
+}
+.topbar-left { flex-direction: row; align-items: center; }
+.brand { font-size: 20px; -unity-font-style: bold; color: var(--accent); margin-right: 18px; letter-spacing: 2px; }
+.chip {
+    background-color: var(--panel-2); border-radius: 10px; border-width: 1px; border-color: var(--line);
+    padding: 2px 8px; margin-left: 6px; font-size: 12px;
+}
+.chip-bad { border-color: var(--danger); color: #FFC9CB; }
+.chip-good { border-color: var(--good); color: #D2F7DF; }
+
+/* Список компаний */
+.companies { position: absolute; left: 12px; top: 58px; width: 270px; }
+.company-row {
+    flex-direction: row; align-items: center; padding: 6px 6px; border-radius: 6px; margin-bottom: 2px;
+    border-width: 1px; border-color: rgba(0,0,0,0);
+}
+.company-row.active { border-color: var(--accent); background-color: rgba(255, 181, 71, 0.08); }
+.swatch { width: 12px; height: 12px; border-radius: 6px; margin-right: 8px; }
+.company-info { flex-grow: 1; }
+.company-name { font-size: 15px; -unity-font-style: bold; }
+.company-stats { font-size: 12px; color: var(--muted); }
+
+/* Журнал */
+.log { position: absolute; left: 12px; bottom: 12px; width: 420px; height: 210px; }
+.log ScrollView { flex-grow: 1; }
+.log-line { font-size: 12px; margin-bottom: 3px; }
+
+/* Правая панель хода */
+.turn { position: absolute; right: 12px; top: 58px; width: 360px; max-height: 92%; }
+.turn ScrollView { flex-shrink: 1; }
+.ship-head { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.hold {
+    border-width: 1px; border-color: var(--line); border-radius: 6px; padding: 6px 8px; margin: 3px 0;
+    background-color: rgba(8, 26, 38, 0.6);
+}
+.hold-empty { opacity: 0.6; }
+.contract {
+    border-width: 1px; border-color: var(--line); border-radius: 6px; padding: 6px 8px; margin: 3px 0;
+    background-color: rgba(26, 43, 56, 0.8); flex-direction: row; align-items: center;
+}
+.contract-body { flex-grow: 1; flex-shrink: 1; }
+.contract-pay { color: var(--accent); -unity-font-style: bold; font-size: 15px; }
+.cargo-tag {
+    font-size: 11px; -unity-font-style: bold; border-radius: 4px; padding: 1px 5px; margin-right: 6px;
+    background-color: var(--line); color: var(--text);
+}
+.row { flex-direction: row; align-items: center; }
+.spacer { flex-grow: 1; }
+.dice {
+    width: 64px; height: 64px; border-radius: 12px; background-color: #F2F5F7;
+    color: #0B1A24; font-size: 36px; -unity-font-style: bold; -unity-text-align: middle-center;
+    margin-right: 12px; border-width: 2px; border-color: var(--accent);
+}
+.hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.report-line { font-size: 13px; margin: 1px 0; }
+
+/* Модальные окна */
+.modal-back {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(4, 12, 18, 0.72);
+    align-items: center; justify-content: center;
+}
+.modal { width: 520px; max-width: 90%; padding: 20px 24px; }
+.event-title { font-size: 24px; -unity-font-style: bold; margin-bottom: 8px; }
+.event-text { font-size: 16px; margin-bottom: 10px; }
+
+/* Экран настройки */
+.setup { width: 760px; max-width: 96%; max-height: 96%; padding: 22px 28px; }
+.setup-title { font-size: 44px; -unity-font-style: bold; color: var(--accent); letter-spacing: 6px; -unity-text-align: middle-center; }
+.setup-sub { -unity-text-align: middle-center; color: var(--muted); margin-bottom: 14px; }
+.player-row { flex-direction: row; align-items: center; margin: 3px 0; }
+.player-row TextField { width: 220px; margin-right: 8px; }
+.player-row DropdownField { width: 160px; margin-right: 8px; }
+.opts { flex-direction: row; flex-wrap: wrap; }
+.opts Toggle { width: 48%; margin: 3px 0; }
+TextField > .unity-text-field__input, .unity-base-field__input {
+    background-color: var(--ocean-deep); border-color: var(--line); color: var(--text); font-size: 15px;
+}
+.unity-base-field__label { color: var(--muted); min-width: 120px; }
+.unity-toggle__checkmark { background-color: var(--ocean-deep); border-color: var(--route); }
+.unity-toggle__label, .unity-toggle__text { color: var(--text); }
+
+/* Таблица итогов */
+.standing { flex-direction: row; align-items: center; padding: 6px 4px; border-bottom-width: 1px; border-color: var(--line); }
+.standing-place { width: 34px; font-size: 20px; -unity-font-style: bold; color: var(--accent); }
+
+/* Подписи портов на карте */
+.port-label {
+    position: absolute; font-size: 12px; color: #FFE3B3; -unity-font-style: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+    translate: -50% 0;
+}
+.tooltip {
+    position: absolute; padding: 4px 8px; font-size: 13px; border-radius: 4px;
+    background-color: rgba(8, 26, 38, 0.95); border-width: 1px; border-color: var(--route);
+}
+.toast {
+    position: absolute; top: 60px; left: 30%; right: 30%;
+    -unity-text-align: middle-center; font-size: 18px; padding: 10px;
+    background-color: rgba(19, 32, 43, 0.96); border-radius: 8px; border-width: 1px; border-color: var(--accent);
+    transition-duration: 0.25s; transition-property: opacity, translate;
+}
+.toast.hidden { opacity: 0; translate: 0 -20px; }
+.help { position: absolute; right: 12px; bottom: 12px; }
