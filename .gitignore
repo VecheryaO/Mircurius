@@ -40,6 +40,8 @@ sysinfo.txt
 *.apk
 *.aab
 *.unitypackage
+*.jks
+*.keystore
 *.app
 crashlytics-build.properties
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
