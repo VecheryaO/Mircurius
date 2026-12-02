@@ -512,3 +512,101 @@ menu.stats	Statistik
 stats.line1	Gespielte Partien: {0} · Siege: {1}
 stats.line2	Bester Firmenwert: {0} · Lieferungen gesamt: {1}
 hud.newsTitle	Nachrichten · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapstadt
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Golf von Mexiko
+wp.YUC	Straße von Yucatán
+wp.FLST	Floridastraße
+wp.BAHM	Bahamas
+log.soloGoal	„Solo“: Bring den Firmenwert bis spätestens Runde {1} auf {0}.
+log.soloDone	{0}: Ziel in Runde {1} erreicht!
+log.soloFail	{0}: Ziel verfehlt, Firmenwert am Ende {1}.
+log.upgrade	{0}: „{1}“ – {2} für {3}
+log.sell	{0} verkauft das Schiff „{1}“ für {2}
+log.loan	{0} nimmt einen Kredit über {1} auf, Schulden {2}
+log.repay	{0} tilgt {1}, Schulden {2}
+log.insureOn	{0} versichert die Flotte: {1} pro Runde
+log.insureOff	{0} kündigt die Versicherung
+log.interest	{0}: Kreditzinsen {1}
+log.overdraft	{0}: Konto im Minus – die Bank gewährt einen Kredit über {1}, Schulden {2}
+fx.insured	. −{0} von der Versicherung gedeckt
+scen.None	Kein Szenario
+scen.None.hint	Normale Partie: Kanäle und Meerengen sind offen, Nachrichten kommen im Spielverlauf.
+scen.SuezCrisis	Suezkrise
+scen.SuezCrisis.hint	Der Suezkanal ist die ersten 8 Runden gesperrt, im Roten Meer ist bis Runde 12 eine Kriegsrisikoversicherung nötig.
+scen.SuezCrisis.news	Szenario „Suezkrise“: Der Kanal ist gesperrt, Schiffe fahren um Afrika herum. Das Rote Meer ist ein Hochrisikogebiet.
+scen.PanamaDrought	Dürre in Panama
+scen.PanamaDrought.hint	Die ganze Partie über kostet die Passage durch den Panamakanal das 2,5-Fache.
+scen.PanamaDrought.news	Szenario „Dürre in Panama“: Der Gatúnsee führt Niedrigwasser, der Kanal ist die ganze Partie über eingeschränkt.
+scen.ArcticSummer	Arktischer Sommer
+scen.ArcticSummer.hint	Die Partie beginnt Mitte Juni: Der Nördliche Seeweg öffnet schon in Runde 3.
+scen.ArcticSummer.news	Szenario „Arktischer Sommer“: Die Arktis-Saison beginnt bald – der Nördliche Seeweg öffnet im Juli.
+scen.ContainerBoom	Containerboom
+scen.ContainerBoom.hint	In den ersten 10 Runden bringen Container- und Kühlgutfrachten 40 % mehr.
+scen.ContainerBoom.news	Szenario „Containerboom“: Der Handel boomt, Containerschiffe sind gefragt.
+setup.daily	Partie des Tages
+setup.dailyHint	Heute: „{0}“. Bring deine Firma bis spätestens Runde {2} auf {1}. Alle spielen dieselbe Partie.
+setup.dailyBest	Heute: „{0}“. Dein Bestwert: Ziel in Runde {1}.
+setup.modeSolo	„Solo“
+setup.modeSoloHint	Eine Firma ohne Gegner: Bring den Firmenwert in möglichst wenigen Runden auf {0}. Die Rundenzahl ist das Limit.
+setup.soloCompany	Deine Firma
+setup.scenario	Szenario
+setup.aiStrong	Schwer
+opt.finance	Kredite und Versicherung
+chip.goalSolo	Ziel: {0}
+hud.debt	Schulden {0}
+hud.insured	Versichert
+hud.soloProgress	Wert {0} von {1}
+fleet.open	Flotte und Finanzen…
+fleet.title	Flotte und Finanzen
+fleet.money	Geld {0} · Firmenwert {1}
+fleet.ships	Schiffe
+fleet.shipInfo	Ladung {0} von {1} · {2}
+fleet.bookValue	Restwert {0}
+fleet.sell	Verkaufen für {0}
+fleet.upgrades	Werft: „{0}“ modernisieren
+fleet.owned	Eingebaut
+fleet.finance	Bank und Versicherung
+fleet.buyShip	Schiff kaufen ({0})
+fleet.buyNo	Neues Schiff: {0}
+fin.debt	Schulden {0} von {1} · {2} % pro Runde
+fin.borrow	{0} leihen
+fin.repay	{0} tilgen
+fin.hint	Zinsen werden zu Beginn jeder Runde fällig, Schulden werden vom Firmenwert abgezogen. Rutscht dein Konto ins Minus, gibt dir die Bank automatisch einen Kredit.
+fin.insurance	Flottenversicherung: {0} pro Runde
+fin.insuranceHint	Deckt Geldschäden durch Stürme, Eis, Pannen, verrutschte Ladung und Piraten. Verlorene Züge ersetzt sie nicht.
+upg.ExtraHold	Dritter Laderaum
+upg.ExtraHold.hint	Das Schiff nimmt drei Aufträge statt zwei.
+upg.FastEngine	Hochleistungsmotor
+upg.FastEngine.hint	+1 auf jeden Würfelwurf.
+upg.EcoEngine	LNG-Motor
+upg.EcoEngine.hint	Treibstoff 40 % billiger, keine EU-CO2-Abgabe.
+turn.freeHolds	Freie Laderäume: {0}
+err.upgradeOwned	Schon eingebaut
+err.notYourTurn	Du bist nicht am Zug
+err.upgradeInPort	Modernisierung nur in einer Werft im Hafen
+err.sellStarter	Das Startschiff ist unverkäuflich
+err.sellActive	Das Schiff, das gerade fährt, ist nicht verkäuflich
+err.sellLast	Dein letztes Schiff kannst du nicht verkaufen
+err.sellCargo	Liefere zuerst die Ladung ab
+err.sellAtSea	Schiffe lassen sich nur im Hafen verkaufen
+toast.upgrade	Eingebaut: {0}
+menu.music	Musik
+menu.glow	Kartenleuchten
+over.solo	Modus „Solo“: Ziel ist der Firmenwert.
+over.soloDone	Ziel {1} in Runde {0} erreicht!
+over.soloFail	Ziel {0} im Rundenlimit ({1}) verfehlt.
+over.soloRecord	Neue persönliche Bestleistung!
+over.dailyRecord	Dein bestes Ergebnis in der heutigen Partie des Tages!
+over.soloBest	Dein Bestwert: Ziel in Runde {0}.
+over.details3	Schulden {0} · Zinsen {1} · Versicherung {2} (ausgezahlt {3})
+stats.line3	Bestwert „Solo“: Ziel in Runde {0}

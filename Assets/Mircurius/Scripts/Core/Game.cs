@@ -8,7 +8,7 @@ namespace Mircurius.Core
     {
         public const long StartMoney = 1_500_000;
         public const long ShipPrice = 2_500_000;
-        public const int MaxShips = 2;
+        public const int MaxShips = 3;
         public const int FuelPerStep = 6_000;
         public const int RatePerNode = 22_000;
         public const int SuezFee = 150_000;
@@ -17,9 +17,28 @@ namespace Mircurius.Core
         public const int BrokerFee = 20_000;
         public const int RedSeaInsurance = 120_000;
         public const int ContractsPerPort = 3;
+        /// <summary>
+        /// Оплата универсала при специализации, % от ставки. Подобрано симуляцией (Tests/balance-report.md):
+        /// при 85% универсал выигрывал чаще профильных судов — он возит всё и не ходит порожняком.
+        /// </summary>
+        public const int UniversalPayPct = 80;
         public const int MinContractDistance = 5;
         public static readonly DateTime StartDate = new DateTime(2026, 1, 5);
         public const int DaysPerRound = 14;
+
+        // ── v1.1: модернизация, финансы, «Соло» ──
+        // Цены подобраны экспериментом «подарок» (dotnet run … -- value): окупаемость каждой — около 17–19 раундов.
+        public const int UpgradeHoldPrice = 500_000;   // третий трюм
+        public const int UpgradeFastPrice = 1_200_000; // скоростной двигатель: +1 к каждому броску
+        public const int UpgradeEcoPrice = 300_000;    // двигатель на СПГ: топливо −40%, без углеродного сбора ЕС
+        public const int EcoFuelPct = 60;
+        public const long LoanStep = 500_000;
+        public const long MaxDebt = 2_000_000;
+        public const int LoanInterestPct = 1;          // за раунд (две недели)
+        public const int InsurancePerShip = 2_500;     // взнос за судно за раунд
+        public const long SoloTarget = 5_000_000;      // цель режима «Соло»
+        /// <summary>Сценарий «Арктическое лето»: партия начинается 15 июня (5 января + 161 день), СМП открывается в 3-м раунде.</summary>
+        public const int ArcticStartOffsetDays = 161;
     }
 
     public enum GlobalEffect { PanamaDrought, RedSeaRisk, SuezBlocked, FuelSpike, FuelDrop, CargoBoom, PortClosed }
@@ -59,6 +78,8 @@ namespace Mircurius.Core
         public int CurrentShip { get; private set; }
         public bool IsOver { get; private set; }
         public int LastRoll { get; private set; }
+        /// <summary>«Соло»: раунд, в котором достигнута цель (0 — ещё нет или не достигнута).</summary>
+        public int SoloRound { get; private set; }
 
         public event Action<LogEntry> Logged;
 
@@ -90,7 +111,8 @@ namespace Mircurius.Core
             for (int i = 0; i < settings.Players.Count; i++)
             {
                 var ps = settings.Players[i];
-                var c = new Company { Index = i, Name = ps.Name, IsAI = ps.IsAI, Money = Rules.StartMoney };
+                var c = new Company { Index = i, Name = ps.Name, IsAI = ps.IsAI, Money = Rules.StartMoney,
+                                      AiLevel = ps.AiLevel >= 0 ? ps.AiLevel : settings.AiLevel };
                 var ship = new Ship
                 {
                     Id = _nextShipId++, NameIndex = names[i % names.Count], Owner = i,
@@ -101,13 +123,19 @@ namespace Mircurius.Core
                 Companies.Add(c);
             }
 
+            ApplyScenarioEffects();
             for (int p = 0; p < Market.Length; p++) RefillMarket(p);
             AddLog(-1, LogKind.News, new LocText("log.start", new DateArg(Date)));
+            if (Settings.Scenario != Scenario.None) AddLog(-1, LogKind.News, new LocText("scen." + Settings.Scenario + ".news"));
+            if (Settings.Mode == VictoryMode.Solo) AddLog(-1, LogKind.News, new LocText("log.soloGoal", new Cash(Rules.SoloTarget), Settings.Rounds));
         }
 
         // ───────────────────────── время и сезоны ─────────────────────────
 
-        public DateTime Date => Rules.StartDate.AddDays((Round - 1) * Rules.DaysPerRound);
+        public DateTime Date => DateOf(Round);
+
+        public DateTime DateOf(int round) =>
+            Rules.StartDate.AddDays((Settings.Scenario == Scenario.ArcticSummer ? Rules.ArcticStartOffsetDays : 0) + (round - 1) * Rules.DaysPerRound);
 
         public string DateLabel => Loc.Date(Date);
 
@@ -156,6 +184,8 @@ namespace Mircurius.Core
             { "SSZ", CargoType.Bulk }, { "SYD", CargoType.Bulk }, { "DUR", CargoType.Bulk }, { "VVO", CargoType.Bulk },
             { "YOK", CargoType.RoRo }, { "PUS", CargoType.RoRo }, { "HAM", CargoType.RoRo },
             { "CMB", CargoType.Reefer }, { "LOS", CargoType.Oil }, { "ONX", CargoType.Reefer },
+            { "HOU", CargoType.Oil }, { "FRE", CargoType.Bulk }, { "BUE", CargoType.Bulk }, { "VAP", CargoType.Reefer },
+            { "MBA", CargoType.Container }, { "JKT", CargoType.Container },
         };
 
         public void RefillMarket(int port)
@@ -209,7 +239,12 @@ namespace Mircurius.Core
         }
 
         /// <summary>Оценка рейса для игрока: сколько ходов, сколько чистыми, успеть ли.</summary>
-        public Estimate EstimateDelivery(int fromNode, Contract c, bool loaded = false)
+        public Estimate EstimateDelivery(int fromNode, Contract c, bool loaded = false) => EstimateDelivery(fromNode, c, loaded, null);
+
+        /// <summary>Оценка рейса конкретного судна: учитывает скоростной и экономичный двигатели.</summary>
+        public Estimate EstimateDelivery(Ship ship, Contract c, bool loaded = false) => EstimateDelivery(ship.Node, c, loaded, ship);
+
+        Estimate EstimateDelivery(int fromNode, Contract c, bool loaded, Ship ship)
         {
             var est = new Estimate();
             int toNode = Map.PortNode[c.To];
@@ -217,8 +252,10 @@ namespace Mircurius.Core
             if (path == null) { est.TooLate = true; return est; }
             est.Path = path;
             est.Distance = path.Path.Count - 1;
-            est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / (Settings.PassPorts ? 3.5f : AvgNodesPerTurn)));
+            float perTurn = (Settings.PassPorts ? 3.5f : AvgNodesPerTurn) + (ship != null && ship.Has(Upgrade.FastEngine) ? 1f : 0f);
+            est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / perTurn));
             long cost = est.Distance * (long)Rules.FuelPerStep;
+            if (ship != null && ship.Has(Upgrade.EcoEngine)) cost = cost * Rules.EcoFuelPct / 100;
             foreach (int ei in path.PathEdges)
             {
                 var tag = Map.Edges[ei].Tag;
@@ -228,7 +265,7 @@ namespace Mircurius.Core
             if (Settings.Fees)
             {
                 cost += WorldData.Ports[c.To].Fee;
-                if (WorldData.Ports[c.To].Eu) cost += Rules.EuEtsFee;
+                if (WorldData.Ports[c.To].Eu && !(ship != null && ship.Has(Upgrade.EcoEngine))) cost += Rules.EuEtsFee;
             }
             est.Net = c.Pay - cost;
             est.TooLate = est.Turns > RoundsLeft;
@@ -304,7 +341,8 @@ namespace Mircurius.Core
             if (cost < 0) return false;
             var comp = Companies[ship.Owner];
             if (cost > 0) Spend(comp, cost);
-            int slot = ship.Holds[0] == null ? 0 : 1;
+            int slot = 0;
+            while (ship.Holds[slot] != null) slot++;
             ship.Holds[slot] = c;
             c.TurnsElapsed = 0;
             Market[c.From].Remove(c);
@@ -373,14 +411,30 @@ namespace Mircurius.Core
                 rep.Add(ship.SkipTurns > 0 ? LocText.Concat(skip, new LocText("rep.skipMore", ship.SkipTurns)) : skip);
                 return false;
             }
+            // Судно пришло в порт назначения, пока тот был закрыт (забастовка, кибератака), и ждёт в нём:
+            // порт открылся — выгружаемся сразу, а не уходим и возвращаемся. Сборы берутся сейчас,
+            // при заходе в закрытый порт их не было.
+            int port = Map.Nodes[ship.Node].Port;
+            if (HasCargoFor(ship, port) && !PortClosed(port))
+            {
+                ArriveAtPort(ship, port, rep);
+                return true;
+            }
             EnsureCarriable(ship);
             return true;
+        }
+
+        static bool HasCargoFor(Ship ship, int port)
+        {
+            if (port < 0) return false;
+            foreach (var h in ship.Holds) if (h != null && h.To == port) return true;
+            return false;
         }
 
         public int RollDice()
         {
             var ship = ActiveShip;
-            LastRoll = Rng.Next(1, 7) + ship.RollBonus;
+            LastRoll = Rng.Next(1, 7) + ship.RollBonus + (ship.Has(Upgrade.FastEngine) ? 1 : 0);
             ship.RollBonus = 0;
             return LastRoll;
         }
@@ -407,6 +461,7 @@ namespace Mircurius.Core
             long fuelPct = 100;
             if (Has(GlobalEffect.FuelSpike)) fuelPct = fuelPct * 160 / 100;
             if (Has(GlobalEffect.FuelDrop)) fuelPct = fuelPct * 70 / 100;
+            if (ship.Has(Upgrade.EcoEngine)) fuelPct = fuelPct * Rules.EcoFuelPct / 100;
             long fuel = steps * (long)Rules.FuelPerStep * fuelPct / 100;
             if (fuel > 0) { Spend(comp, fuel); rep.Add("rep.fuel", new Cash(fuel)); }
 
@@ -436,13 +491,13 @@ namespace Mircurius.Core
 
         /// <summary>
         /// Сколько заплатят, если доставить сейчас: опоздание −10% за ход (не ниже 30%),
-        /// универсал при специализации −15%. В целых процентах — без float.
+        /// универсал при специализации получает Rules.UniversalPayPct. В целых процентах — без float.
         /// </summary>
         public long PayOnDelivery(Ship ship, Contract c)
         {
             long pct = 100;
             if (Settings.Deadlines && c.IsLate) pct = Math.Max(30, 100 - 10 * (c.TurnsElapsed - c.DeadlineTurns));
-            if (Settings.Specialization && ship.Class == ShipClass.Universal) pct = pct * 85 / 100;
+            if (Settings.Specialization && ship.Class == ShipClass.Universal) pct = pct * Rules.UniversalPayPct / 100;
             return c.Pay * pct / 100;
         }
 
@@ -458,7 +513,7 @@ namespace Mircurius.Core
             if (Settings.Fees)
             {
                 Spend(comp, pd.Fee); rep.Add("rep.portFee", PortL(port), new Cash(pd.Fee));
-                if (pd.Eu) { Spend(comp, Rules.EuEtsFee); rep.Add("rep.ets", new Cash(Rules.EuEtsFee)); }
+                if (pd.Eu && !ship.Has(Upgrade.EcoEngine)) { Spend(comp, Rules.EuEtsFee); rep.Add("rep.ets", new Cash(Rules.EuEtsFee)); }
             }
             for (int i = 0; i < ship.Holds.Length; i++)
             {
@@ -487,6 +542,8 @@ namespace Mircurius.Core
             bool cold = n.Lat > 55 || n.Lat < -45;
             bool pirateZone = (n.Lat > -5 && n.Lat < 15) && ((n.Lon > -12 && n.Lon < 12) || (n.Lon > 40 && n.Lon < 62));
             int roll = Rng.Next(16);
+            // Ущерб растёт с ценностью груза в трюмах: шторм с полными трюмами обходится дороже.
+            long Dmg(long fixedLoss, int cargoPct) => -(fixedLoss + ship.CargoValue * cargoPct / 100);
 
             void Ev(string id, bool bad, int skip = 0, long money = 0, int bonus = 0)
             {
@@ -511,14 +568,14 @@ namespace Mircurius.Core
             if (roll == 1) { Choice("sosCall", false); return; }
             if (cold && roll < 5)
             {
-                Ev("ice", true, 1, -25_000);
+                Ev("ice", true, 1, Dmg(25_000, 5));
                 return;
             }
             switch (roll)
             {
-                case 0: Ev("storm", true, 1, -30_000); break;
+                case 0: Ev("storm", true, 1, Dmg(30_000, 6)); break;
                 case 1: Ev("sos", false, 1, 20_000); break;
-                case 2: Ev("engine", true, 1, -40_000); break;
+                case 2: Ev("engine", true, 1, Dmg(40_000, 0)); break;
                 case 3: Ev("current", false, 0, 0, 2); break;
                 case 4: Ev("cyber", true, 1); break;
                 case 5:
@@ -528,12 +585,12 @@ namespace Mircurius.Core
                 case 6: Ev("fog", true, 1); break;
                 case 7: Ev("medevac", true, 1); break;
                 case 8:
-                    if (ship.HasCargo) Ev("cargoShift", true, 0, -35_000);
+                    if (ship.HasCargo) Ev("cargoShift", true, 0, Dmg(35_000, 10));
                     else Ev("drill", false);
                     break;
                 case 9: Ev("eco", false, 0, 30_000); break;
                 case 10: Ev("forecast", false, 0, 0, 1); break;
-                case 11: Ev("container", true, 1, -50_000); break;
+                case 11: Ev("container", true, 1, Dmg(50_000, 15)); break;
                 case 12: Ev("spot", false, 0, 45_000); break;
                 case 13: Ev("satcom", true, 1); break;
                 case 14: Ev("navy", true, 1); break;
@@ -545,12 +602,16 @@ namespace Mircurius.Core
         {
             var comp = Companies[ship.Owner];
             if (skip > 0) ship.SkipTurns += skip;
-            if (money < 0) Spend(comp, -money); else if (money > 0) Earn(comp, money);
+            // Страховка покрывает денежный ущерб от событий (но не потерю хода).
+            bool covered = money < 0 && comp.Insured && Settings.Finance;
+            if (covered) comp.InsurancePaidOut += -money;
+            else if (money < 0) Spend(comp, -money);
+            else if (money > 0) Earn(comp, money);
             ship.RollBonus += bonus;
             var parts = new List<LocText> { title };
             if (skip > 0) parts.Add(new LocText("fx.skip", skip));
             if (money > 0) parts.Add(new LocText("fx.plus", new Cash(money)));
-            if (money < 0) parts.Add(new LocText("fx.minus", new Cash(-money)));
+            if (money < 0) parts.Add(new LocText(covered ? "fx.insured" : "fx.minus", new Cash(-money)));
             if (bonus > 0) parts.Add(new LocText("fx.bonus", bonus));
             var summary = LocText.Concat(parts.ToArray());
             rep.Add("rep.event", summary);
@@ -573,7 +634,7 @@ namespace Mircurius.Core
                     break;
                 case "pirateThreat":
                     if (option == 0) { money = -50_000; }
-                    else if (Rng.Next(2) == 0) { money = -90_000; skip = 1; bad = true; result = "ev.pirateThreat.hit"; }
+                    else if (Rng.Next(2) == 0) { money = -(90_000 + ship.CargoValue * 15 / 100); skip = 1; bad = true; result = "ev.pirateThreat.hit"; }
                     else result = "ev.pirateThreat.lucky";
                     break;
             }
@@ -589,7 +650,14 @@ namespace Mircurius.Core
         {
             if (ch.Id == "sosCall")   // помогаем, если груз не горит по срокам
                 return ship.Holds.Any(h => h != null && Settings.Deadlines && h.TurnsLeft <= 2) ? 1 : 0;
-            if (ch.Id == "pirateThreat") return Companies[ship.Owner].Money > 400_000 ? 0 : 1;
+            if (ch.Id == "pirateThreat")
+            {
+                var comp = Companies[ship.Owner];
+                if (comp.Insured && Settings.Finance) return 1;      // ущерб покроет страховка
+                // Охрана (50 тыс) против риска 50% потерять 90 тыс + 10% груза и ход.
+                long risk = (90_000 + ship.CargoValue * 15 / 100) / 2;
+                return comp.Money > 400_000 && (risk > 50_000 || comp.AiLevel < 2) ? 0 : 1;
+            }
             return 0;
         }
 
@@ -602,6 +670,12 @@ namespace Mircurius.Core
             CurrentShip++;
             if (CurrentShip < Active.Ships.Count) return false;
             CurrentShip = 0;
+            // «Соло»: цель проверяется после хода всех судов компании.
+            if (Settings.Mode == VictoryMode.Solo)
+            {
+                UpdateFleetValues();
+                if (Active.NetWorth >= Rules.SoloTarget) { SoloRound = Round; FinishGame(); return false; }
+            }
             CurrentCompany++;
             if (CurrentCompany < Companies.Count) return false;
             CurrentCompany = 0;
@@ -611,26 +685,36 @@ namespace Mircurius.Core
             return true;
         }
 
-        /// <summary>Купленное судно входит в стоимость компании по полной цене с износом 2% за раунд (не ниже 50%).</summary>
-        void UpdateFleetValues()
+        /// <summary>
+        /// Купленное судно входит в стоимость компании по полной цене с износом 2% за раунд (не ниже 50%),
+        /// модернизация — за половину вложенного.
+        /// </summary>
+        public void UpdateFleetValues()
         {
             foreach (var c in Companies)
             {
                 long v = 0;
-                foreach (var s in c.Ships)
-                    if (s.BoughtRound > 0 && !s.Sunk)
-                        v += Rules.ShipPrice * Math.Max(50, 100 - 2 * (Round - s.BoughtRound)) / 100;
+                foreach (var s in c.Ships) if (!s.Sunk) v += BookValue(s);
                 c.FleetValue = v;
             }
+        }
+
+        /// <summary>Остаточная стоимость судна: столько же дают при продаже.</summary>
+        public long BookValue(Ship s)
+        {
+            long v = s.UpgradeSpent / 2;
+            if (s.BoughtRound > 0) v += Rules.ShipPrice * Math.Max(50, 100 - 2 * (Round - s.BoughtRound)) / 100;
+            return v;
         }
 
         void StartRound()
         {
             UpdateFleetValues();
             Effects.RemoveAll(e => e.UntilRound < Round);
-            if (Date.Month == 7 && (Round == 1 || Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 6))
+            if (Settings.Finance) ChargeFinance();
+            if (Date.Month == 7 && DateOf(Round - 1).Month == 6)
                 AddLog(-1, LogKind.News, new LocText("news.nsrOpen"));
-            if (Date.Month == 11 && Rules.StartDate.AddDays((Round - 2) * Rules.DaysPerRound).Month == 10)
+            if (Date.Month == 11 && DateOf(Round - 1).Month == 10)
                 AddLog(-1, LogKind.News, new LocText("news.nsrClosed"));
             // Предупреждение: это последний раунд навигации по Северному морскому пути.
             if (Date.Month == 10 && Date.AddDays(Rules.DaysPerRound).Month == 11)
@@ -680,8 +764,13 @@ namespace Mircurius.Core
         void FinishGame()
         {
             IsOver = true;
+            UpdateFleetValues();
             var w = Winner();
-            AddLog(-1, LogKind.News, new LocText("log.over", w.Name));
+            if (Settings.Mode == VictoryMode.Solo)
+                AddLog(-1, LogKind.News, SoloRound > 0
+                    ? new LocText("log.soloDone", w.Name, SoloRound)
+                    : new LocText("log.soloFail", w.Name, new Cash(w.NetWorth)));
+            else AddLog(-1, LogKind.News, new LocText("log.over", w.Name));
         }
 
         public void ForceFinish() { if (!IsOver) FinishGame(); }

@@ -1,0 +1,1 @@
+Versión 1.1: 10 puertos nuevos (37), modo «Solo» y partida del día, 4 escenarios, IA de nivel «Difícil». Flotas de hasta tres buques, mejoras y venta de buques, préstamos y seguro. Ilustraciones de eventos y puertos, música, brillo del mapa. Corregida la descarga en puerto tras una huelga; clases de buques reequilibradas.

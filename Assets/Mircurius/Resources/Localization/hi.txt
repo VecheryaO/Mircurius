@@ -512,3 +512,101 @@ menu.stats	आँकड़े
 stats.line1	खेले गए मैच: {0} · जीत: {1}
 stats.line2	कंपनी का सर्वोच्च मूल्य: {0} · कुल डिलीवरी: {1}
 hud.newsTitle	समाचार · {0}
+# ── v1.1 ──
+port.HOU	ह्यूस्टन
+port.BUE	ब्यूनस आयर्स
+port.VAP	वालपराइसो
+port.CLL	कायाओ
+port.DKR	डकार
+port.CPT	केप टाउन
+port.MBA	मोम्बासा
+port.FRE	फ़्रीमैंटल
+port.JKT	जकार्ता
+port.MNL	मनीला
+wp.GOMX	मेक्सिको की खाड़ी
+wp.YUC	युकाटन जलडमरूमध्य
+wp.FLST	फ़्लोरिडा जलडमरूमध्य
+wp.BAHM	बहामास
+log.soloGoal	“सोलो”: राउंड {1} तक कंपनी का मूल्य {0} तक पहुँचाएँ।
+log.soloDone	{0}: राउंड {1} में लक्ष्य पूरा!
+log.soloFail	{0}: लक्ष्य पूरा नहीं हुआ, कंपनी का अंतिम मूल्य {1}।
+log.upgrade	{0}: “{1}” — {2}, {3} में
+log.sell	{0} ने जहाज़ “{1}” {2} में बेचा
+log.loan	{0} ने {1} का कर्ज़ लिया, कुल कर्ज़ {2}
+log.repay	{0} ने {1} का कर्ज़ चुकाया, कुल कर्ज़ {2}
+log.insureOn	{0} ने बेड़े का बीमा कराया: हर राउंड {1}
+log.insureOff	{0} ने बीमा रद्द किया
+log.interest	{0}: कर्ज़ पर ब्याज {1}
+log.overdraft	{0}: खाता माइनस में — बैंक ने {1} का कर्ज़ दिया, कुल कर्ज़ {2}
+fx.insured	। −{0} की भरपाई बीमा से
+scen.None	कोई परिदृश्य नहीं
+scen.None.hint	सामान्य मैच: नहरें और जलडमरूमध्य खुले हैं, समाचार खेल के दौरान आते हैं।
+scen.SuezCrisis	स्वेज़ संकट
+scen.SuezCrisis.hint	पहले 8 राउंड स्वेज़ नहर बंद रहती है, और राउंड 12 तक लाल सागर में युद्ध-जोखिम बीमा ज़रूरी है।
+scen.SuezCrisis.news	परिदृश्य “स्वेज़ संकट”: नहर बंद है, जहाज़ अफ़्रीका का चक्कर लगा रहे हैं। लाल सागर उच्च जोखिम वाला क्षेत्र है।
+scen.PanamaDrought	पनामा में सूखा
+scen.PanamaDrought.hint	पूरे मैच में पनामा नहर पार करना 2.5 गुना महँगा है।
+scen.PanamaDrought.news	परिदृश्य “पनामा में सूखा”: गाटुन झील का जलस्तर कम है, नहर पूरे मैच पाबंदियों के साथ चलती है।
+scen.ArcticSummer	आर्कटिक गर्मी
+scen.ArcticSummer.hint	मैच जून के मध्य में शुरू होता है: उत्तरी समुद्री मार्ग राउंड 3 में ही खुल जाएगा।
+scen.ArcticSummer.news	परिदृश्य “आर्कटिक गर्मी”: आर्कटिक में नौवहन शुरू होने वाला है — उत्तरी समुद्री मार्ग जुलाई में खुलेगा।
+scen.ContainerBoom	कंटेनर बूम
+scen.ContainerBoom.hint	पहले 10 राउंड कंटेनर और रेफ्रिजरेटेड माल की दरें 40% ज़्यादा हैं।
+scen.ContainerBoom.news	परिदृश्य “कंटेनर बूम”: व्यापार उछाल पर है, कंटेनर जहाज़ों की भारी माँग है।
+setup.daily	आज का मैच
+setup.dailyHint	आज: “{0}”। राउंड {2} तक कंपनी का मूल्य {1} तक पहुँचाएँ। सभी खिलाड़ियों के लिए एक ही मैच।
+setup.dailyBest	आज: “{0}”। आपका सबसे अच्छा नतीजा: राउंड {1} में लक्ष्य।
+setup.modeSolo	“सोलो”
+setup.modeSoloHint	बिना प्रतिद्वंद्वियों के एक कंपनी: कम से कम राउंड में कंपनी का मूल्य {0} तक पहुँचाएँ। राउंड की संख्या सीमा है।
+setup.soloCompany	आपकी कंपनी
+setup.scenario	परिदृश्य
+setup.aiStrong	कठिन
+opt.finance	कर्ज़ और बीमा
+chip.goalSolo	लक्ष्य: {0}
+hud.debt	कर्ज़ {0}
+hud.insured	बीमित
+hud.soloProgress	मूल्य {0} / {1}
+fleet.open	बेड़ा और वित्त…
+fleet.title	बेड़ा और वित्त
+fleet.money	खाते में {0} · कंपनी का मूल्य {1}
+fleet.ships	जहाज़
+fleet.shipInfo	माल {0}/{1} · {2}
+fleet.bookValue	बुक वैल्यू {0}
+fleet.sell	{0} में बेचें
+fleet.upgrades	शिपयार्ड: “{0}” का अपग्रेड
+fleet.owned	लगा हुआ
+fleet.finance	बैंक और बीमा
+fleet.buyShip	जहाज़ ख़रीदें ({0})
+fleet.buyNo	नया जहाज़: {0}
+fin.debt	कर्ज़ {0} / {1} · हर राउंड {2}%
+fin.borrow	{0} उधार लें
+fin.repay	{0} चुकाएँ
+fin.hint	ब्याज हर राउंड की शुरुआत में कटता है; कर्ज़ कंपनी के मूल्य से घटाया जाता है। खाता माइनस में जाने पर बैंक अपने-आप कर्ज़ देता है।
+fin.insurance	बेड़े का बीमा: हर राउंड {0}
+fin.insuranceHint	तूफ़ान, बर्फ़, ख़राबी, माल खिसकने और समुद्री डाकुओं से हुए पैसों के नुकसान की भरपाई करता है। गँवाई गई चालें वापस नहीं मिलतीं।
+upg.ExtraHold	तीसरा होल्ड
+upg.ExtraHold.hint	जहाज़ दो की जगह तीन अनुबंध ले सकता है।
+upg.FastEngine	तेज़ इंजन
+upg.FastEngine.hint	हर पासे पर +1।
+upg.EcoEngine	LNG इंजन
+upg.EcoEngine.hint	ईंधन 40% सस्ता, EU कार्बन शुल्क नहीं लगता।
+turn.freeHolds	ख़ाली होल्ड: {0}
+err.upgradeOwned	पहले से लगा है
+err.notYourTurn	अभी आपकी चाल नहीं है
+err.upgradeInPort	अपग्रेड केवल बंदरगाह के शिपयार्ड में
+err.sellStarter	शुरुआती जहाज़ बेचा नहीं जा सकता
+err.sellActive	अभी चल रहा जहाज़ बेचा नहीं जा सकता
+err.sellLast	आख़िरी जहाज़ बेचा नहीं जा सकता
+err.sellCargo	पहले माल पहुँचाएँ
+err.sellAtSea	जहाज़ केवल बंदरगाह में बेचा जा सकता है
+toast.upgrade	लगाया गया: {0}
+menu.music	संगीत
+menu.glow	मैप की चमक
+over.solo	“सोलो” मोड: लक्ष्य कंपनी का मूल्य।
+over.soloDone	राउंड {0} में {1} का लक्ष्य पूरा!
+over.soloFail	तय राउंड ({1}) में {0} का लक्ष्य पूरा नहीं हुआ।
+over.soloRecord	नया निजी रिकॉर्ड!
+over.dailyRecord	आज के मैच में आपका सबसे अच्छा नतीजा!
+over.soloBest	आपका रिकॉर्ड: राउंड {0} में लक्ष्य।
+over.details3	कर्ज़ {0} · ब्याज {1} · बीमा {2} (भुगतान मिला {3})
+stats.line3	“सोलो” रिकॉर्ड: राउंड {0} में लक्ष्य

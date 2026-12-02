@@ -512,3 +512,101 @@ menu.stats	Statistics
 stats.line1	Games played: {0} · wins: {1}
 stats.line2	Best company value: {0} · total deliveries: {1}
 hud.newsTitle	News · {0}
+# ── v1.1: new ports, Solo, daily game, scenarios, fleet, finance, music ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Gulf of Mexico
+wp.YUC	Yucatán Channel
+wp.FLST	Straits of Florida
+wp.BAHM	Bahamas
+log.soloGoal	Solo: grow your company value to {0} by round {1}.
+log.soloDone	{0} reached the goal in round {1}!
+log.soloFail	{0} missed the goal; final company value {1}.
+log.upgrade	{0}: “{1}” — {2} for {3}
+log.sell	{0} sold “{1}” for {2}
+log.loan	{0} borrows {1}, debt {2}
+log.repay	{0} repays {1}, debt {2}
+log.insureOn	{0} insures the fleet: {1} per round
+log.insureOff	{0} cancels the insurance
+log.interest	{0}: loan interest {1}
+log.overdraft	{0}: account overdrawn — the bank lent {1}, debt {2}
+fx.insured	. −{0} covered by insurance
+scen.None	No scenario
+scen.None.hint	A regular game: canals and straits are open, news comes as you play.
+scen.SuezCrisis	Suez crisis
+scen.SuezCrisis.hint	The Suez Canal is closed for the first 8 rounds, and the Red Sea needs war-risk cover until round 12.
+scen.SuezCrisis.news	Scenario “Suez crisis”: the canal is blocked and ships sail around Africa. The Red Sea is a high-risk zone.
+scen.PanamaDrought	Panama drought
+scen.PanamaDrought.hint	All game long, the Panama Canal costs 2.5 times more.
+scen.PanamaDrought.news	Scenario “Panama drought”: Gatun Lake is low and the canal runs with restrictions all game.
+scen.ArcticSummer	Arctic summer
+scen.ArcticSummer.hint	The game starts in mid-June: the Northern Sea Route opens as early as round 3.
+scen.ArcticSummer.news	Scenario “Arctic summer”: Arctic navigation is about to begin — the Northern Sea Route opens in July.
+scen.ContainerBoom	Container boom
+scen.ContainerBoom.hint	For the first 10 rounds, container and reefer rates are 40% higher.
+scen.ContainerBoom.news	Scenario “Container boom”: trade is booming and container ships are in demand.
+setup.daily	Daily game
+setup.dailyHint	Today: “{0}”. Grow your company to {1} by round {2}. Everyone gets the same game.
+setup.dailyBest	Today: “{0}”. Your best: goal reached in round {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	One company, no rivals: reach a company value of {0} in as few rounds as possible. The round count is the limit.
+setup.soloCompany	Your company
+setup.scenario	Scenario
+setup.aiStrong	Strong
+opt.finance	Loans and insurance
+chip.goalSolo	Goal: {0}
+hud.debt	Debt {0}
+hud.insured	Insured
+hud.soloProgress	Value {0} of {1}
+fleet.open	Fleet and finance…
+fleet.title	Fleet and finance
+fleet.money	Cash {0} · company value {1}
+fleet.ships	Ships
+fleet.shipInfo	Cargo {0} of {1} · {2}
+fleet.bookValue	Book value {0}
+fleet.sell	Sell for {0}
+fleet.upgrades	Shipyard: upgrade “{0}”
+fleet.owned	Installed
+fleet.finance	Bank and insurance
+fleet.buyShip	Buy a ship ({0})
+fleet.buyNo	New ship: {0}
+fin.debt	Debt {0} of {1} · {2}% per round
+fin.borrow	Borrow {0}
+fin.repay	Repay {0}
+fin.hint	Interest is charged at the start of each round; debt is subtracted from company value. If your account goes negative, the bank lends automatically.
+fin.insurance	Fleet insurance: {0} per round
+fin.insuranceHint	Covers money losses from storms, ice, breakdowns, shifted cargo and pirates. Lost turns are not refunded.
+upg.ExtraHold	Third hold
+upg.ExtraHold.hint	The ship carries three contracts instead of two.
+upg.FastEngine	Fast engine
+upg.FastEngine.hint	+1 to every dice roll.
+upg.EcoEngine	LNG engine
+upg.EcoEngine.hint	Fuel is 40% cheaper and the EU carbon levy does not apply.
+turn.freeHolds	Free holds: {0}
+err.upgradeOwned	Already installed
+err.notYourTurn	It's not your turn
+err.upgradeInPort	Upgrades are done at a shipyard in port
+err.sellStarter	The starting ship can't be sold
+err.sellActive	You can't sell the ship that is moving now
+err.sellLast	You can't sell your last ship
+err.sellCargo	Deliver the cargo first
+err.sellAtSea	Ships can only be sold in port
+toast.upgrade	Installed: {0}
+menu.music	Music
+menu.glow	Map glow
+over.solo	Solo mode: reach the target company value.
+over.soloDone	Goal of {1} reached in round {0}!
+over.soloFail	Goal of {0} not reached within the round limit ({1}).
+over.soloRecord	New personal best!
+over.dailyRecord	Your best result in today's daily game!
+over.soloBest	Your best: goal reached in round {0}.
+over.details3	Debt {0} · interest {1} · insurance {2} (paid out {3})
+stats.line3	Solo best: goal in round {0}

@@ -512,3 +512,101 @@ menu.stats	Statistiques
 stats.line1	Parties jouées : {0} · victoires : {1}
 stats.line2	Meilleure valeur de compagnie : {0} · livraisons au total : {1}
 hud.newsTitle	Actualités · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Le Cap
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manille
+wp.GOMX	Golfe du Mexique
+wp.YUC	Canal du Yucatán
+wp.FLST	Détroit de Floride
+wp.BAHM	Bahamas
+log.soloGoal	« Solo » : portez la valeur de la compagnie à {0} au plus tard à la manche {1}.
+log.soloDone	{0} : objectif atteint à la manche {1} !
+log.soloFail	{0} : objectif manqué, valeur finale {1}.
+log.upgrade	{0} : « {1} » — {2} pour {3}
+log.sell	{0} a vendu le navire « {1} » pour {2}
+log.loan	{0} emprunte {1}, dette {2}
+log.repay	{0} rembourse {1}, dette {2}
+log.insureOn	{0} assure la flotte : {1} par manche
+log.insureOff	{0} résilie l'assurance
+log.interest	{0} : intérêts du prêt {1}
+log.overdraft	{0} : compte à découvert — la banque a prêté {1}, dette {2}
+fx.insured	. −{0} couverts par l'assurance
+scen.None	Sans scénario
+scen.None.hint	Partie classique : canaux et détroits ouverts, les actualités arrivent en cours de jeu.
+scen.SuezCrisis	Crise de Suez
+scen.SuezCrisis.hint	Le canal de Suez est fermé les 8 premières manches, et la mer Rouge exige une assurance risques de guerre jusqu'à la manche 12.
+scen.SuezCrisis.news	Scénario « Crise de Suez » : le canal est bloqué, les navires contournent l'Afrique. La mer Rouge est une zone à haut risque.
+scen.PanamaDrought	Sécheresse à Panama
+scen.PanamaDrought.hint	Toute la partie, le passage du canal de Panama coûte 2,5 fois plus cher.
+scen.PanamaDrought.news	Scénario « Sécheresse à Panama » : le lac Gatún est bas, le canal fonctionne avec des restrictions toute la partie.
+scen.ArcticSummer	Été arctique
+scen.ArcticSummer.hint	La partie commence mi-juin : la Route maritime du Nord ouvre dès la 3e manche.
+scen.ArcticSummer.news	Scénario « Été arctique » : la navigation dans l'Arctique va commencer — la Route maritime du Nord ouvre en juillet.
+scen.ContainerBoom	Boom des conteneurs
+scen.ContainerBoom.hint	Pendant les 10 premières manches, les taux conteneurs et frigo sont 40 % plus élevés.
+scen.ContainerBoom.news	Scénario « Boom des conteneurs » : le commerce est en plein essor, les porte-conteneurs s'arrachent.
+setup.daily	Partie du jour
+setup.dailyHint	Aujourd'hui : « {0} ». Portez votre compagnie à {1} au plus tard à la manche {2}. Même partie pour tous les joueurs.
+setup.dailyBest	Aujourd'hui : « {0} ». Votre meilleur résultat : objectif à la manche {1}.
+setup.modeSolo	« Solo »
+setup.modeSoloHint	Une compagnie, sans rivaux : atteignez une valeur de {0} en un minimum de manches. Le nombre de manches est la limite.
+setup.soloCompany	Votre compagnie
+setup.scenario	Scénario
+setup.aiStrong	Difficile
+opt.finance	Prêts et assurance
+chip.goalSolo	Objectif : {0}
+hud.debt	Dette {0}
+hud.insured	Assuré
+hud.soloProgress	Valeur {0} sur {1}
+fleet.open	Flotte et finances…
+fleet.title	Flotte et finances
+fleet.money	Argent {0} · valeur de la compagnie {1}
+fleet.ships	Navires
+fleet.shipInfo	Cargaisons {0} sur {1} · {2}
+fleet.bookValue	Valeur résiduelle {0}
+fleet.sell	Vendre pour {0}
+fleet.upgrades	Chantier naval : moderniser « {0} »
+fleet.owned	Installé
+fleet.finance	Banque et assurance
+fleet.buyShip	Acheter un navire ({0})
+fleet.buyNo	Nouveau navire : {0}
+fin.debt	Dette {0} sur {1} · {2} % par manche
+fin.borrow	Emprunter {0}
+fin.repay	Rembourser {0}
+fin.hint	Les intérêts sont prélevés au début de chaque manche ; la dette est déduite de la valeur de la compagnie. Si votre compte passe en négatif, la banque vous prête automatiquement.
+fin.insurance	Assurance de la flotte : {0} par manche
+fin.insuranceHint	Couvre les pertes d'argent dues aux tempêtes, glaces, pannes, ripages de cargaison et pirates. Les tours perdus ne sont pas rendus.
+upg.ExtraHold	Troisième cale
+upg.ExtraHold.hint	Le navire prend trois contrats au lieu de deux.
+upg.FastEngine	Moteur rapide
+upg.FastEngine.hint	+1 à chaque lancer de dé.
+upg.EcoEngine	Moteur au GNL
+upg.EcoEngine.hint	Carburant 40 % moins cher, pas de taxe carbone UE.
+turn.freeHolds	Cales libres : {0}
+err.upgradeOwned	Déjà installé
+err.notYourTurn	Ce n'est pas votre tour
+err.upgradeInPort	Modernisation uniquement au chantier naval d'un port
+err.sellStarter	Le navire de départ ne se vend pas
+err.sellActive	Impossible de vendre le navire en mouvement
+err.sellLast	Impossible de vendre votre dernier navire
+err.sellCargo	Livrez d'abord la cargaison
+err.sellAtSea	Vente de navire au port uniquement
+toast.upgrade	Installé : {0}
+menu.music	Musique
+menu.glow	Lueur de la carte
+over.solo	Mode « Solo » : atteindre la valeur de compagnie visée.
+over.soloDone	Objectif de {1} atteint à la manche {0} !
+over.soloFail	Objectif de {0} non atteint dans la limite de manches ({1}).
+over.soloRecord	Nouveau record personnel !
+over.dailyRecord	Votre meilleur résultat dans la partie du jour !
+over.soloBest	Votre record : objectif à la manche {0}.
+over.details3	Dette {0} · intérêts {1} · assurance {2} (indemnités {3})
+stats.line3	Record « Solo » : objectif à la manche {0}

@@ -1,0 +1,1 @@
+Sürüm 1.1: 10 yeni liman (37), “Solo” modu ve günün oyunu, 4 senaryo, “Zor” YZ seviyesi. Üç gemiye kadar filo, gemi modernizasyonu ve satışı, kredi ve sigorta. Olay ve liman görselleri, müzik, harita parıltısı. Grevden sonra limanda boşaltma hatası giderildi; gemi sınıflarının dengesi yenilendi.

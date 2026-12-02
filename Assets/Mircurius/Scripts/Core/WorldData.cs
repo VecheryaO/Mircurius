@@ -61,6 +61,17 @@ namespace Mircurius.Core
             new PortDef("LAX", "Лос-Анджелес",   -118.25f,  33.73f, 30000, false, 3),
             new PortDef("YVR", "Ванкувер",       -123.10f,  49.29f, 20000, false, 2),
             new PortDef("SYD", "Сидней",          151.20f, -33.86f, 20000, false, 2),
+            // v1.1: Южная Америка, Африка, Австралия, Мексиканский залив, Юго-Восточная Азия.
+            new PortDef("HOU", "Хьюстон",         -94.80f,  29.30f, 25000, false, 3),
+            new PortDef("BUE", "Буэнос-Айрес",    -58.37f, -34.60f, 15000, false, 2),
+            new PortDef("VAP", "Вальпараисо",     -71.63f, -33.03f, 12000, false, 1),
+            new PortDef("CLL", "Кальяо",          -77.15f, -12.05f, 12000, false, 1),
+            new PortDef("DKR", "Дакар",           -17.45f,  14.68f, 10000, false, 1),
+            new PortDef("CPT", "Кейптаун",         18.42f, -33.90f, 15000, false, 2),
+            new PortDef("MBA", "Момбаса",          39.66f,  -4.06f, 12000, false, 1),
+            new PortDef("FRE", "Фримантл",        115.74f, -32.05f, 15000, false, 2),
+            new PortDef("JKT", "Джакарта",        106.88f,  -6.10f, 20000, false, 2),
+            new PortDef("MNL", "Манила",          120.95f,  14.60f, 15000, false, 2),
         };
 
         public static readonly WaypointDef[] Waypoints =
@@ -198,6 +209,10 @@ namespace Mircurius.Core
             new WaypointDef("BALA", "Панамский залив",    -79.60f,   7.50f),
             new WaypointDef("BALB", "Бальбоа",            -79.40f,   8.70f),
             new WaypointDef("CRIC", "Берег Коста-Рики",   -83.00f,   6.50f),
+            new WaypointDef("GOMX", "Мексиканский залив", -88.00f,  25.00f),
+            new WaypointDef("YUC",  "Юкатанский пролив",  -85.80f,  21.80f),
+            new WaypointDef("FLST", "Флоридский пролив",  -81.00f,  23.90f),
+            new WaypointDef("BAHM", "Багамы",             -79.20f,  27.50f),
             // Тихий океан (восток)
             new WaypointDef("EPAC", "Берег Гватемалы",    -92.00f,  12.00f),
             new WaypointDef("MEXP", "Берег Мексики",     -108.00f,  18.00f),
@@ -281,6 +296,18 @@ namespace Mircurius.Core
             new RouteDef(null, "BALA", "CRIC", "EPAC", "MEXP", "BAJA", "LAXA"),
             new RouteDef(null, "LAXA", "CPAC", "HAW"),
             new RouteDef(null, "HAW", "EQP", "SPAC", "SPAC2", "SYDN"),
+            // v1.1: новые порты
+            new RouteDef(null, "HOU", "GOMX", "FLST", "BAHM", "BERM"),
+            new RouteDef(null, "GOMX", "YUC", "CARB"),
+            new RouteDef(null, "PLAT", "BUE"),
+            new RouteDef(null, "CHL2", "VAP"),
+            new RouteDef(null, "PERU", "CLL"),
+            new RouteDef(null, "CVRD", "DKR"),
+            new RouteDef(null, "CAPE", "CPT", "NAMB"),
+            new RouteDef(null, "SOMA", "MBA", "MOZ1"),
+            new RouteDef(null, "WAUS", "FRE", "SIO3"),
+            new RouteDef(null, "KARI", "JKT", "JAVA"),
+            new RouteDef(null, "SCS2", "MNL"),
             // Северный морской путь (только летом)
             new RouteDef("nsr", "KOLA", "BRNT", "KGAT", "KARA", "VILK", "LAPT", "SANN", "ESIB", "CHUK", "CHK2", "BERG", "BERS", "NPC2"),
         };

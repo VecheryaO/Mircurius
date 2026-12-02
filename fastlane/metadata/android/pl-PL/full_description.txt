@@ -1,12 +1,12 @@
 Stań na czele firmy żeglugowej i zbuduj morskie imperium na mapie świata 2026 roku.
 
-Mircurius to turowa strategia ekonomiczna w duchu klasycznych gier planszowych. Bierz kontrakty na giełdzie frachtowej, rzucaj kostką i prowadź statek szlakami morskimi przez 27 portów na sześciu kontynentach: od Szanghaju i Singapuru po Rotterdam, Nowy Jork i Santos.
+Mircurius to turowa strategia ekonomiczna w duchu klasycznych gier planszowych. Bierz kontrakty na giełdzie frachtowej, rzucaj kostką i prowadź statek szlakami morskimi przez 37 portów na sześciu kontynentach: od Szanghaju i Singapuru po Rotterdam, Nowy Jork i Santos.
 
 JAK GRAĆ
 • W porcie wybierz kontrakt: kontenery, ropa i LNG, zboże i ruda, samochody elektryczne lub ładunek chłodzony.
 • Rzuć kostką — statek przepłynie dokładnie tyle węzłów trasy. Wejście do portu to zawsze postój.
 • Dostarcz ładunek na czas i odbierz zapłatę. Spóźnienie kosztuje.
-• Zarób na drugi statek i wyprzedź rywali.
+• Zarób na drugi i trzeci statek i wyprzedź rywali.
 • W pierwszej partii pomogą ci samouczek i podpowiedzi, a postęp zapisuje się automatycznie.
 
 MORZA ROKU 2026
@@ -20,6 +20,13 @@ DLA JEDNEGO GRACZA I DLA PACZKI
 • Od 2 do 6 firm: rywale sterowani przez komputer, znajomi przy jednym urządzeniu — albo wszystko naraz.
 • Dwa tryby zwycięstwa: „Kapitał” — najcenniejsza firma, „Rekord” — najwięcej dostaw.
 • Partia od 16 do 52 rund — od krótkiego rejsu po długi wieczór.
+
+NOWOŚCI W WERSJI 1.1
+• Tryb „Solo”: doprowadź wartość firmy do 5 mln $ w jak najmniejszej liczbie rund. Do tego partia dnia — taka sama dla wszystkich graczy.
+• Cztery scenariusze: kryzys sueski, susza w Panamie, arktyczne lato i boom kontenerowy.
+• Flota do trzech statków, modernizacje (trzecia ładownia, szybki silnik, silnik na LNG) i sprzedaż statków.
+• Kredyty bankowe i ubezpieczenie floty.
+• Trzy poziomy SI: łatwy, normalny i trudny.
 
 Bez reklam i zakupów w aplikacji. Gra działa bez internetu.
 

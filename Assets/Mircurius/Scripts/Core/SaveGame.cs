@@ -12,7 +12,9 @@ namespace Mircurius.Core
     public sealed partial class Game
     {
         const string SaveMagic = "MIRCURIUS-SAVE";
-        const int SaveVersion = 2;
+        /// <summary>v3 (игра 1.1): 37 портов — номера узлов карты сдвинулись, сохранения v1–v2 не читаются.</summary>
+        const int SaveVersion = 3;
+        const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
         public string Serialize()
@@ -22,21 +24,23 @@ namespace Mircurius.Core
 
             var s = Settings;
             w.I(s.Players.Count);
-            foreach (var p in s.Players) { w.S(p.Name); w.B(p.IsAI); w.I((int)p.StartClass); }
+            foreach (var p in s.Players) { w.S(p.Name); w.B(p.IsAI); w.I((int)p.StartClass); w.I(p.AiLevel); }
             w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed); w.B(s.PassPorts); w.I(s.AiLevel);
+            w.I((int)s.Scenario); w.B(s.Finance); w.B(s.Daily);
 
             w.U(Rng.State);
-            w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll);
+            w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll); w.I(SoloRound);
             w.I(_nextContractId); w.I(_nextShipId);
 
             foreach (var c in Companies)
             {
                 w.L(c.Money); w.I(c.Delivered); w.I(c.DeliveredLate); w.L(c.Revenue); w.L(c.Expenses); w.L(c.BestDelivery);
+                w.L(c.Debt); w.B(c.Insured); w.L(c.InterestPaid); w.L(c.PremiumsPaid); w.L(c.InsurancePaidOut); w.L(c.ShipSales); w.I(c.AiLevel);
                 w.I(c.Ships.Count);
                 foreach (var sh in c.Ships)
                 {
                     w.I(sh.Id); w.I(sh.NameIndex); w.I((int)sh.Class); w.I(sh.Node); w.I(sh.SkipTurns); w.I(sh.RollBonus);
-                    w.B(sh.Sunk); w.I(sh.BoughtRound);
+                    w.B(sh.Sunk); w.I(sh.BoughtRound); w.I((int)sh.Upgrades); w.L(sh.UpgradeSpent);
                     foreach (var h in sh.Holds) { w.B(h != null); if (h != null) WriteContract(w, h); }
                 }
             }
@@ -64,31 +68,33 @@ namespace Mircurius.Core
                 var r = new SaveReader(text);
                 if (r.S() != SaveMagic) return null;
                 int version = r.I();
-                if (version < 1 || version > SaveVersion) return null;
+                if (version < MinSaveVersion || version > SaveVersion) return null;
 
                 var s = new GameSettings();
                 int players = r.I();
-                for (int i = 0; i < players; i++) s.Players.Add(new PlayerSetup { Name = r.S(), IsAI = r.B(), StartClass = (ShipClass)r.I() });
+                for (int i = 0; i < players; i++) s.Players.Add(new PlayerSetup { Name = r.S(), IsAI = r.B(), StartClass = (ShipClass)r.I(), AiLevel = r.I() });
                 s.Mode = (VictoryMode)r.I(); s.Rounds = r.I(); s.Events = r.B(); s.Specialization = r.B(); s.Deadlines = r.B();
                 s.Broker = r.B(); s.Fees = r.B(); s.Seed = r.I();
-                if (version >= 2) { s.PassPorts = r.B(); s.AiLevel = r.I(); }
+                s.PassPorts = r.B(); s.AiLevel = r.I();
+                s.Scenario = (Scenario)r.I(); s.Finance = r.B(); s.Daily = r.B();
 
                 var g = new Game(s, false);
                 g.Rng.State = r.U();
-                g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I();
+                g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I(); g.SoloRound = r.I();
                 g._nextContractId = r.I(); g._nextShipId = r.I();
 
                 for (int i = 0; i < players; i++)
                 {
                     var c = new Company { Index = i, Name = s.Players[i].Name, IsAI = s.Players[i].IsAI };
                     c.Money = r.L(); c.Delivered = r.I(); c.DeliveredLate = r.I(); c.Revenue = r.L(); c.Expenses = r.L(); c.BestDelivery = r.L();
+                    c.Debt = r.L(); c.Insured = r.B(); c.InterestPaid = r.L(); c.PremiumsPaid = r.L(); c.InsurancePaidOut = r.L(); c.ShipSales = r.L(); c.AiLevel = r.I();
                     int ships = r.I();
                     for (int k = 0; k < ships; k++)
                     {
                         var sh = new Ship
                         {
                             Id = r.I(), NameIndex = r.I(), Class = (ShipClass)r.I(), Node = r.I(), SkipTurns = r.I(), RollBonus = r.I(),
-                            Sunk = r.B(), BoughtRound = r.I(), Owner = i
+                            Sunk = r.B(), BoughtRound = r.I(), Upgrades = (Upgrade)r.I(), UpgradeSpent = r.L(), Owner = i
                         };
                         for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r) : null;
                         c.Ships.Add(sh);
@@ -97,6 +103,7 @@ namespace Mircurius.Core
                 }
 
                 foreach (var list in g.Market) { int n = r.I(); for (int k = 0; k < n; k++) list.Add(ReadContract(r)); }
+                foreach (var list in g.Market) foreach (var ct in list) if (ct.From < 0 || ct.To < 0 || ct.To >= WorldData.Ports.Length) return null;
 
                 int fx = r.I();
                 for (int k = 0; k < fx; k++)

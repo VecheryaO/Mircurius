@@ -512,3 +512,101 @@ menu.stats	الإحصاءات
 stats.line1	المباريات الملعوبة: {0} · الانتصارات: {1}
 stats.line2	أعلى قيمة للشركة: {0} · إجمالي التسليمات: {1}
 hud.newsTitle	أخبار · {0}
+# ── v1.1 ──
+port.HOU	هيوستن
+port.BUE	بوينس آيرس
+port.VAP	فالبارايسو
+port.CLL	كاياو
+port.DKR	داكار
+port.CPT	كيب تاون
+port.MBA	مومباسا
+port.FRE	فريمانتل
+port.JKT	جاكرتا
+port.MNL	مانيلا
+wp.GOMX	خليج المكسيك
+wp.YUC	قناة يوكاتان
+wp.FLST	مضيق فلوريدا
+wp.BAHM	جزر البهاما
+log.soloGoal	«فردي»: ارفع قيمة الشركة إلى {0} في موعد أقصاه الجولة {1}.
+log.soloDone	{0}: تحقق الهدف في الجولة {1}!
+log.soloFail	{0}: لم يتحقق الهدف، والقيمة النهائية للشركة {1}.
+log.upgrade	{0}: «{1}» — {2} مقابل {3}
+log.sell	{0} باعت السفينة «{1}» مقابل {2}
+log.loan	{0} تقترض {1}، الدين {2}
+log.repay	{0} تسدد {1} من القرض، الدين {2}
+log.insureOn	{0} تؤمّن الأسطول: {1} لكل جولة
+log.insureOff	{0} تلغي التأمين
+log.interest	{0}: فوائد القرض {1}
+log.overdraft	{0}: الرصيد بالسالب — منح البنك قرضًا بقيمة {1}، الدين {2}
+fx.insured	. −{0} يغطيها التأمين
+scen.None	بلا سيناريو
+scen.None.hint	مباراة عادية: القنوات والمضائق مفتوحة، والأخبار تصل أثناء اللعب.
+scen.SuezCrisis	أزمة السويس
+scen.SuezCrisis.hint	قناة السويس مغلقة في أول 8 جولات، ويلزم تأمين مخاطر الحرب في البحر الأحمر حتى الجولة 12.
+scen.SuezCrisis.news	سيناريو «أزمة السويس»: القناة مغلقة والسفن تلتف حول أفريقيا. البحر الأحمر منطقة عالية المخاطر.
+scen.PanamaDrought	جفاف في بنما
+scen.PanamaDrought.hint	طوال المباراة، يكلّف عبور قناة بنما 2.5 ضعف.
+scen.PanamaDrought.news	سيناريو «جفاف في بنما»: منسوب بحيرة غاتون منخفض، والقناة تعمل بقيود طوال المباراة.
+scen.ArcticSummer	صيف القطب الشمالي
+scen.ArcticSummer.hint	تبدأ المباراة في منتصف يونيو: يُفتح طريق البحر الشمالي منذ الجولة 3.
+scen.ArcticSummer.news	سيناريو «صيف القطب الشمالي»: الملاحة في القطب الشمالي على وشك البدء — يُفتح طريق البحر الشمالي في يوليو.
+scen.ContainerBoom	طفرة الحاويات
+scen.ContainerBoom.hint	في أول 10 جولات، أسعار شحن الحاويات والبضائع المبردة أعلى بنسبة 40%.
+scen.ContainerBoom.news	سيناريو «طفرة الحاويات»: التجارة مزدهرة والطلب على سفن الحاويات كبير.
+setup.daily	مباراة اليوم
+setup.dailyHint	اليوم: «{0}». ارفع قيمة شركتك إلى {1} في موعد أقصاه الجولة {2}. المباراة نفسها لجميع اللاعبين.
+setup.dailyBest	اليوم: «{0}». أفضل نتيجة لك: الهدف في الجولة {1}.
+setup.modeSolo	«فردي»
+setup.modeSoloHint	شركة واحدة بلا منافسين: ارفع قيمة الشركة إلى {0} في أقل عدد ممكن من الجولات. عدد الجولات هو الحد الأقصى.
+setup.soloCompany	شركتك
+setup.scenario	السيناريو
+setup.aiStrong	صعب
+opt.finance	القروض والتأمين
+chip.goalSolo	الهدف: {0}
+hud.debt	الدين {0}
+hud.insured	مؤمَّن
+hud.soloProgress	القيمة {0} من {1}
+fleet.open	الأسطول والمالية…
+fleet.title	الأسطول والمالية
+fleet.money	الرصيد {0} · قيمة الشركة {1}
+fleet.ships	السفن
+fleet.shipInfo	الشحنات {0} من {1} · {2}
+fleet.bookValue	القيمة الدفترية {0}
+fleet.sell	بِع مقابل {0}
+fleet.upgrades	حوض السفن: تحديث «{0}»
+fleet.owned	مُركَّب
+fleet.finance	البنك والتأمين
+fleet.buyShip	شراء سفينة ({0})
+fleet.buyNo	سفينة جديدة: {0}
+fin.debt	الدين {0} من {1} · {2}% لكل جولة
+fin.borrow	اقترض {0}
+fin.repay	سدِّد {0}
+fin.hint	تُخصم الفوائد في بداية كل جولة، ويُطرح الدين من قيمة الشركة. إذا صار رصيدك بالسالب، يمنحك البنك قرضًا تلقائيًا.
+fin.insurance	تأمين الأسطول: {0} لكل جولة
+fin.insuranceHint	يغطي الخسائر المالية الناتجة عن العواصف والجليد والأعطال وانزياح الشحنة والقراصنة. لا يعوّض الأدوار الضائعة.
+upg.ExtraHold	عنبر ثالث
+upg.ExtraHold.hint	تحمل السفينة ثلاثة عقود بدلًا من اثنين.
+upg.FastEngine	محرك سريع
+upg.FastEngine.hint	+1 لكل رمية نرد.
+upg.EcoEngine	محرك بالغاز المسال
+upg.EcoEngine.hint	الوقود أرخص بنسبة 40%، ولا تُفرض ضريبة الكربون الأوروبية.
+turn.freeHolds	عنابر فارغة: {0}
+err.upgradeOwned	مُركَّب بالفعل
+err.notYourTurn	ليس دورك الآن
+err.upgradeInPort	التحديث في حوض السفن بالميناء فقط
+err.sellStarter	لا يمكن بيع سفينة البداية
+err.sellActive	لا يمكن بيع السفينة التي تتحرك الآن
+err.sellLast	لا يمكن بيع آخر سفينة لديك
+err.sellCargo	سلِّم الشحنة أولًا
+err.sellAtSea	لا تُباع السفن إلا في الميناء
+toast.upgrade	تم التركيب: {0}
+menu.music	الموسيقى
+menu.glow	توهج الخريطة
+over.solo	وضع «فردي»: الهدف قيمة الشركة.
+over.soloDone	تحقق هدف {1} في الجولة {0}!
+over.soloFail	لم يتحقق هدف {0} خلال الجولات المحددة ({1}).
+over.soloRecord	رقم قياسي شخصي جديد!
+over.dailyRecord	أفضل نتيجة لك في مباراة اليوم!
+over.soloBest	رقمك القياسي: الهدف في الجولة {0}.
+over.details3	الدين {0} · الفوائد {1} · التأمين {2} (التعويضات {3})
+stats.line3	أفضل نتيجة في «فردي»: الهدف في الجولة {0}

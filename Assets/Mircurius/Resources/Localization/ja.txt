@@ -513,3 +513,101 @@ stats.line1	プレイ回数：{0} · 勝利数：{1}
 stats.line2	最高企業価値：{0} · 配達総数：{1}
 hud.newsTitle	ニュース · {0}
 money.wan	{0}万ドル
+# ── v1.1 ──
+port.HOU	ヒューストン
+port.BUE	ブエノスアイレス
+port.VAP	バルパライソ
+port.CLL	カヤオ
+port.DKR	ダカール
+port.CPT	ケープタウン
+port.MBA	モンバサ
+port.FRE	フリーマントル
+port.JKT	ジャカルタ
+port.MNL	マニラ
+wp.GOMX	メキシコ湾
+wp.YUC	ユカタン海峡
+wp.FLST	フロリダ海峡
+wp.BAHM	バハマ
+log.soloGoal	「ソロ」：ラウンド{1}までに企業価値を{0}に到達させましょう。
+log.soloDone	{0}：ラウンド{1}で目標達成！
+log.soloFail	{0}：目標未達成。最終企業価値は{1}。
+log.upgrade	{0}：「{1}」— {2}（{3}）
+log.sell	{0}が「{1}」を{2}で売却
+log.loan	{0}が{1}を借入、負債{2}
+log.repay	{0}が{1}を返済、負債{2}
+log.insureOn	{0}が船隊に保険をかけました：1ラウンド{1}
+log.insureOff	{0}が保険を解約
+log.interest	{0}：借入金の利息{1}
+log.overdraft	{0}：残高がマイナス——銀行が{1}を融資、負債{2}
+fx.insured	。−{0}は保険で補償
+scen.None	シナリオなし
+scen.None.hint	通常のゲーム：運河と海峡は通航可能、ニュースはゲーム中に届きます。
+scen.SuezCrisis	スエズ危機
+scen.SuezCrisis.hint	最初の8ラウンドはスエズ運河が閉鎖、紅海ではラウンド12まで戦争保険が必要です。
+scen.SuezCrisis.news	シナリオ「スエズ危機」：運河が封鎖され、船はアフリカを迂回しています。紅海は高リスク海域です。
+scen.PanamaDrought	パナマの干ばつ
+scen.PanamaDrought.hint	ゲーム中ずっと、パナマ運河の通航料が2.5倍です。
+scen.PanamaDrought.news	シナリオ「パナマの干ばつ」：ガトゥン湖の水位が低く、運河はゲーム中ずっと通航制限中です。
+scen.ArcticSummer	北極の夏
+scen.ArcticSummer.hint	ゲームは6月中旬に始まります：北極海航路は早くもラウンド3で開通します。
+scen.ArcticSummer.news	シナリオ「北極の夏」：北極海の航行シーズンがまもなく始まります——北極海航路は7月に開通します。
+scen.ContainerBoom	コンテナブーム
+scen.ContainerBoom.hint	最初の10ラウンドは、コンテナと冷凍貨物の運賃が40%高くなります。
+scen.ContainerBoom.news	シナリオ「コンテナブーム」：貿易が好調で、コンテナ船が引っ張りだこです。
+setup.daily	今日のゲーム
+setup.dailyHint	今日：「{0}」。ラウンド{2}までに企業価値を{1}に到達させましょう。全プレイヤー共通のゲームです。
+setup.dailyBest	今日：「{0}」。自己ベスト：ラウンド{1}で目標達成。
+setup.modeSolo	「ソロ」
+setup.modeSoloHint	ライバルなしの1社プレイ：できるだけ少ないラウンドで企業価値を{0}に到達させましょう。ラウンド数が上限です。
+setup.soloCompany	あなたの会社
+setup.scenario	シナリオ
+setup.aiStrong	むずかしい
+opt.finance	融資と保険
+chip.goalSolo	目標：{0}
+hud.debt	負債{0}
+hud.insured	保険加入中
+hud.soloProgress	企業価値 {0} / {1}
+fleet.open	船隊と財務…
+fleet.title	船隊と財務
+fleet.money	資金{0} · 企業価値{1}
+fleet.ships	船
+fleet.shipInfo	貨物{0}/{1} · {2}
+fleet.bookValue	簿価{0}
+fleet.sell	{0}で売却
+fleet.upgrades	造船所：「{0}」を改装
+fleet.owned	装備済み
+fleet.finance	銀行と保険
+fleet.buyShip	船を購入（{0}）
+fleet.buyNo	新しい船：{0}
+fin.debt	負債{0}/{1} · 1ラウンド{2}%
+fin.borrow	{0}を借りる
+fin.repay	{0}を返す
+fin.hint	利息は毎ラウンドの開始時に引き落とされ、負債は企業価値から差し引かれます。残高がマイナスになると、銀行が自動で融資します。
+fin.insurance	船隊保険：1ラウンド{0}
+fin.insuranceHint	嵐、氷、故障、荷崩れ、海賊による金銭的損害を補償します。失ったターンは戻りません。
+upg.ExtraHold	第3船倉
+upg.ExtraHold.hint	契約を2件ではなく3件積めます。
+upg.FastEngine	高速エンジン
+upg.FastEngine.hint	サイコロの出目が毎回+1。
+upg.EcoEngine	LNGエンジン
+upg.EcoEngine.hint	燃料費が40%安くなり、EU炭素課金がかかりません。
+turn.freeHolds	空き船倉：{0}
+err.upgradeOwned	装備済みです
+err.notYourTurn	あなたのターンではありません
+err.upgradeInPort	改装は港の造船所でのみ可能です
+err.sellStarter	初期の船は売却できません
+err.sellActive	移動中の船は売却できません
+err.sellLast	最後の1隻は売却できません
+err.sellCargo	先に貨物を届けてください
+err.sellAtSea	船の売却は港でのみ可能です
+toast.upgrade	装備完了：{0}
+menu.music	音楽
+menu.glow	マップの光彩
+over.solo	「ソロ」モード：目標は企業価値。
+over.soloDone	ラウンド{0}で目標{1}を達成！
+over.soloFail	規定ラウンド（{1}）内に目標{0}を達成できませんでした。
+over.soloRecord	自己ベスト更新！
+over.dailyRecord	今日のゲームの自己ベスト！
+over.soloBest	自己ベスト：ラウンド{0}で目標達成。
+over.details3	負債{0} · 利息{1} · 保険料{2}（保険金{3}）
+stats.line3	「ソロ」自己ベスト：ラウンド{0}で目標達成

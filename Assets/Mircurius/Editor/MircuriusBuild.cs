@@ -14,8 +14,8 @@ namespace Mircurius.EditorTools
     public static class MircuriusBuild
     {
         public const string PackageName = "com.vecheryao.mircurius";
-        public const string Version = "1.0.0";
-        public const int VersionCode = 1;
+        public const string Version = "1.1.0";
+        public const int VersionCode = 2;
 
         [MenuItem("Mircurius/Android/Настроить проект")]
         public static void ConfigureAndroid()
@@ -45,6 +45,10 @@ namespace Mircurius.EditorTools
             UnityEditor.CrashReporting.CrashReportingSettings.enabled = false;
             PlayerSettings.enableCrashReportAPI = false;
             PlayerSettings.Android.forceInternetPermission = false;
+            // Таблица символов нативного кода внутри AAB: Google Play сам расшифрует стеки сбоев и ANR
+            // (без этого Play Console предупреждает «App Bundle содержит нативный код…»).
+            UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.SymbolTable;
+            UnityEditor.Android.UserBuildSettings.DebugSymbols.format = Unity.Android.Types.DebugSymbolFormat.IncludeInBundle;
             SetIcons();
             AssetDatabase.SaveAssets();
             Debug.Log($"[Mircurius] Android configured: {PackageName} v{Version} ({VersionCode})");
@@ -70,6 +74,15 @@ namespace Mircurius.EditorTools
 
         [MenuItem("Mircurius/Android/Собрать AAB (Google Play)")]
         public static string BuildAab() => Build(true);
+
+        /// <summary>Пакетная сборка (unity run … -executeMethod): AAB для Google Play и APK для телефона.</summary>
+        public static void BuildAllBatch()
+        {
+            string a = BuildAab();
+            string b = BuildApk();
+            Debug.Log("[Mircurius] Batch: " + a + " || " + b);
+            if (!a.StartsWith("Succeeded") || !b.StartsWith("Succeeded")) EditorApplication.Exit(1);
+        }
 
         static string Build(bool aab)
         {

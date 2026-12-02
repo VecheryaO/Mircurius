@@ -1,0 +1,1 @@
+Version 1.1: 10 new ports (37), Solo mode and a daily game, 4 scenarios, a strong AI. Fleets of up to three ships, ship upgrades and sales, loans and insurance. Event and port artwork, music, map glow. Fixed unloading at a port after a strike; rebalanced ship classes.

@@ -18,6 +18,9 @@
 .idea/
 .gradle/
 *.csproj
+!/Tests/**/*.csproj
+/Tests/**/bin/
+/Tests/**/obj/
 *.unityproj
 *.sln
 *.suo

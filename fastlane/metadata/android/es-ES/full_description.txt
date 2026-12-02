@@ -1,12 +1,12 @@
 Dirige una naviera y construye un imperio marítimo en el mapa mundial de 2026.
 
-Mircurius es un juego de estrategia económica por turnos al estilo de los juegos de mesa clásicos. Acepta contratos en la bolsa de fletes, tira el dado y guía tu buque por las rutas marítimas entre 27 puertos de seis continentes: de Shanghái y Singapur a Róterdam, Nueva York y Santos.
+Mircurius es un juego de estrategia económica por turnos al estilo de los juegos de mesa clásicos. Acepta contratos en la bolsa de fletes, tira el dado y guía tu buque por las rutas marítimas entre 37 puertos de seis continentes: de Shanghái y Singapur a Róterdam, Nueva York y Santos.
 
 CÓMO SE JUEGA
 • En puerto, elige un contrato: contenedores, petróleo y GNL, grano y mineral, coches eléctricos o carga refrigerada.
 • Tira el dado: el buque avanza exactamente esas casillas por la ruta. Entrar en puerto siempre significa detenerse.
 • Entrega la carga a tiempo y cobra. Los retrasos cuestan dinero.
-• Gana lo suficiente para un segundo buque y deja atrás a tus rivales.
+• Gana lo suficiente para un segundo y un tercer buque y deja atrás a tus rivales.
 • En tu primera partida, un tutorial y consejos te guían paso a paso; el progreso se guarda automáticamente.
 
 EL MAR EN 2026
@@ -20,6 +20,13 @@ EN SOLITARIO O EN COMPAÑÍA
 • De 2 a 6 compañías: rivales controlados por el ordenador, amigos en el mismo dispositivo… o todo a la vez.
 • Dos modos de victoria: «Capital», gana la compañía más valiosa; «Récord», gana quien haga más entregas.
 • Partidas de 16 a 52 rondas: desde un rato corto hasta una larga velada.
+
+NOVEDADES DE LA VERSIÓN 1.1
+• Modo «Solo»: lleva el valor de tu compañía a 5 M$ en el menor número de rondas posible. Y una partida del día, igual para todos los jugadores.
+• Cuatro escenarios: crisis de Suez, sequía en Panamá, verano ártico y boom de contenedores.
+• Flotas de hasta tres buques, mejoras (tercera bodega, motor rápido, motor de GNL) y venta de buques.
+• Préstamos bancarios y seguro de la flota.
+• Tres niveles de IA: fácil, normal y difícil.
 
 Sin anuncios ni compras dentro de la aplicación. Funciona sin conexión a internet.
 

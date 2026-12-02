@@ -512,3 +512,101 @@ menu.stats	Statystyki
 stats.line1	Rozegrane partie: {0} · zwycięstwa: {1}
 stats.line2	Najwyższa wartość firmy: {0} · dostawy łącznie: {1}
 hud.newsTitle	Wiadomości · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapsztad
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Dżakarta
+port.MNL	Manila
+wp.GOMX	Zatoka Meksykańska
+wp.YUC	Cieśnina Jukatańska
+wp.FLST	Cieśnina Florydzka
+wp.BAHM	Bahamy
+log.soloGoal	„Solo”: doprowadź wartość firmy do {0} najpóźniej w rundzie {1}.
+log.soloDone	{0}: cel osiągnięty w rundzie {1}!
+log.soloFail	{0}: cel nieosiągnięty, końcowa wartość firmy {1}.
+log.upgrade	{0}: „{1}” — {2} za {3}
+log.sell	{0} sprzedaje statek „{1}” za {2}
+log.loan	{0} bierze kredyt {1}, dług {2}
+log.repay	{0} spłaca {1} kredytu, dług {2}
+log.insureOn	{0} ubezpiecza flotę: {1} na rundę
+log.insureOff	{0} rezygnuje z ubezpieczenia
+log.interest	{0}: odsetki od kredytu {1}
+log.overdraft	{0}: debet na koncie — bank udzielił kredytu {1}, dług {2}
+fx.insured	. −{0} pokrywa ubezpieczenie
+scen.None	Bez scenariusza
+scen.None.hint	Zwykła partia: kanały i cieśniny otwarte, wiadomości pojawiają się w trakcie gry.
+scen.SuezCrisis	Kryzys sueski
+scen.SuezCrisis.hint	Kanał Sueski jest zamknięty przez pierwsze 8 rund, a na Morzu Czerwonym do 12. rundy potrzebne jest ubezpieczenie od ryzyka wojennego.
+scen.SuezCrisis.news	Scenariusz „Kryzys sueski”: kanał zablokowany, statki płyną dookoła Afryki. Morze Czerwone to strefa podwyższonego ryzyka.
+scen.PanamaDrought	Susza w Panamie
+scen.PanamaDrought.hint	Przez całą partię przejście Kanałem Panamskim kosztuje 2,5 raza więcej.
+scen.PanamaDrought.news	Scenariusz „Susza w Panamie”: poziom wody w jeziorze Gatun jest niski, kanał działa z ograniczeniami przez całą partię.
+scen.ArcticSummer	Arktyczne lato
+scen.ArcticSummer.hint	Partia zaczyna się w połowie czerwca: Północna Droga Morska otworzy się już w 3. rundzie.
+scen.ArcticSummer.news	Scenariusz „Arktyczne lato”: żegluga w Arktyce zaraz ruszy — Północna Droga Morska otworzy się w lipcu.
+scen.ContainerBoom	Boom kontenerowy
+scen.ContainerBoom.hint	Przez pierwsze 10 rund stawki za kontenery i ładunki chłodzone są wyższe o 40%.
+scen.ContainerBoom.news	Scenariusz „Boom kontenerowy”: handel kwitnie, kontenerowce są rozchwytywane.
+setup.daily	Partia dnia
+setup.dailyHint	Dziś: „{0}”. Doprowadź firmę do {1} najpóźniej w rundzie {2}. Układ jest taki sam dla wszystkich graczy.
+setup.dailyBest	Dziś: „{0}”. Twój najlepszy wynik: cel w rundzie {1}.
+setup.modeSolo	„Solo”
+setup.modeSoloHint	Jedna firma bez rywali: doprowadź wartość firmy do {0} w jak najmniejszej liczbie rund. Liczba rund to limit.
+setup.soloCompany	Twoja firma
+setup.scenario	Scenariusz
+setup.aiStrong	Trudny
+opt.finance	Kredyty i ubezpieczenie
+chip.goalSolo	Cel: {0}
+hud.debt	Dług {0}
+hud.insured	Ubezpieczony
+hud.soloProgress	Wartość {0} z {1}
+fleet.open	Flota i finanse…
+fleet.title	Flota i finanse
+fleet.money	Na koncie {0} · wartość firmy {1}
+fleet.ships	Statki
+fleet.shipInfo	Ładunek {0} z {1} · {2}
+fleet.bookValue	Wartość księgowa {0}
+fleet.sell	Sprzedaj za {0}
+fleet.upgrades	Stocznia: modernizacja „{0}”
+fleet.owned	Zamontowane
+fleet.finance	Bank i ubezpieczenie
+fleet.buyShip	Kup statek ({0})
+fleet.buyNo	Nowy statek: {0}
+fin.debt	Dług {0} z {1} · {2}% na rundę
+fin.borrow	Pożycz {0}
+fin.repay	Spłać {0}
+fin.hint	Odsetki są pobierane na początku każdej rundy, a dług odejmuje się od wartości firmy. Gdy na koncie pojawi się minus, bank sam udzieli kredytu.
+fin.insurance	Ubezpieczenie floty: {0} na rundę
+fin.insuranceHint	Pokrywa straty pieniężne po sztormach, lodzie, awariach, przesunięciu ładunku i atakach piratów. Straconych tur nie zwraca.
+upg.ExtraHold	Trzecia ładownia
+upg.ExtraHold.hint	Statek bierze trzy kontrakty zamiast dwóch.
+upg.FastEngine	Szybki silnik
+upg.FastEngine.hint	+1 do każdego rzutu kostką.
+upg.EcoEngine	Silnik na LNG
+upg.EcoEngine.hint	Paliwo tańsze o 40%, bez opłaty węglowej UE.
+turn.freeHolds	Wolne ładownie: {0}
+err.upgradeOwned	Już zamontowane
+err.notYourTurn	To nie twoja tura
+err.upgradeInPort	Modernizacja — tylko w stoczni w porcie
+err.sellStarter	Statku startowego nie można sprzedać
+err.sellActive	Nie można sprzedać statku, który właśnie płynie
+err.sellLast	Nie można sprzedać ostatniego statku
+err.sellCargo	Najpierw dostarcz ładunek
+err.sellAtSea	Statek można sprzedać tylko w porcie
+toast.upgrade	Zamontowano: {0}
+menu.music	Muzyka
+menu.glow	Poświata mapy
+over.solo	Tryb „Solo”: celem jest wartość firmy.
+over.soloDone	Cel {1} osiągnięty w rundzie {0}!
+over.soloFail	Cel {0} nieosiągnięty w limicie rund ({1}).
+over.soloRecord	Nowy rekord osobisty!
+over.dailyRecord	Twój najlepszy wynik w dzisiejszej partii dnia!
+over.soloBest	Twój rekord: cel w rundzie {0}.
+over.details3	Dług {0} · odsetki {1} · ubezpieczenie {2} (wypłacono {3})
+stats.line3	Rekord „Solo”: cel w rundzie {0}

@@ -1,0 +1,1 @@
+Wersja 1.1: 10 nowych portów (37), tryb „Solo” i partia dnia, 4 scenariusze, poziom SI „Trudny”. Flota do trzech statków, modernizacja i sprzedaż statków, kredyty i ubezpieczenie. Ilustracje zdarzeń i portów, muzyka, poświata mapy. Naprawiono rozładunek w porcie po strajku; poprawiono balans klas statków.

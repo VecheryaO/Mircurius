@@ -1,12 +1,12 @@
 Übernimm eine Reederei und baue ein Seefahrtsimperium auf der Weltkarte von 2026 auf.
 
-Mircurius ist ein rundenbasiertes Wirtschaftsstrategiespiel im Stil klassischer Brettspiele. Nimm Aufträge an der Frachtbörse an, würfle und steuere dein Schiff über die Seewege zwischen 27 Häfen auf sechs Kontinenten: von Shanghai und Singapur bis Rotterdam, New York und Santos.
+Mircurius ist ein rundenbasiertes Wirtschaftsstrategiespiel im Stil klassischer Brettspiele. Nimm Aufträge an der Frachtbörse an, würfle und steuere dein Schiff über die Seewege zwischen 37 Häfen auf sechs Kontinenten: von Shanghai und Singapur bis Rotterdam, New York und Santos.
 
 SO WIRD GESPIELT
 • Wähle im Hafen einen Auftrag: Container, Öl und LNG, Getreide und Erz, E-Autos oder Kühlgut.
 • Würfle – dein Schiff fährt genau so viele Knoten der Route. Ein Hafen beendet den Zug immer.
 • Liefere pünktlich und kassiere. Verspätung kostet Geld.
-• Verdiene genug für ein zweites Schiff und lass die Konkurrenz im Kielwasser zurück.
+• Verdiene genug für ein zweites und drittes Schiff und lass die Konkurrenz im Kielwasser zurück.
 • In der ersten Partie führen dich ein Tutorial und Tipps durchs Spiel; der Fortschritt wird automatisch gespeichert.
 
 DIE MEERE VON 2026
@@ -20,6 +20,13 @@ ALLEIN ODER MIT FREUNDEN
 • 2 bis 6 Firmen: Computergegner, Freunde am selben Gerät – oder beides gemischt.
 • Zwei Siegmodi: „Kapital“ – die wertvollste Firma, „Rekord“ – die meisten Lieferungen.
 • Partien von 16 bis 52 Runden – von der kurzen Überfahrt bis zum langen Spieleabend.
+
+NEU IN VERSION 1.1
+• Modus „Solo“: Bring den Firmenwert in möglichst wenigen Runden auf 5 Mio. $. Dazu die Partie des Tages – für alle gleich.
+• Vier Szenarien: Suezkrise, Dürre in Panama, Arktischer Sommer und Containerboom.
+• Flotten mit bis zu drei Schiffen, Modernisierungen (dritter Laderaum, Hochleistungsmotor, LNG-Motor) und Schiffsverkauf.
+• Bankkredite und Flottenversicherung.
+• Drei KI-Stufen: leicht, normal und schwer.
 
 Ohne Werbung und ohne In-App-Käufe. Spielbar ganz ohne Internet.
 

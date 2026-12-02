@@ -513,3 +513,101 @@ stats.line1	플레이한 게임: {0} · 승리: {1}
 stats.line2	최고 회사 가치: {0} · 총 배송: {1}
 hud.newsTitle	뉴스 · {0}
 money.wan	{0}만 달러
+# ── v1.1 ──
+port.HOU	휴스턴
+port.BUE	부에노스아이레스
+port.VAP	발파라이소
+port.CLL	카야오
+port.DKR	다카르
+port.CPT	케이프타운
+port.MBA	몸바사
+port.FRE	프리맨틀
+port.JKT	자카르타
+port.MNL	마닐라
+wp.GOMX	멕시코만
+wp.YUC	유카탄 해협
+wp.FLST	플로리다 해협
+wp.BAHM	바하마
+log.soloGoal	‘솔로’: {1}라운드까지 회사 가치 {0}에 도달하세요.
+log.soloDone	{0}: {1}라운드에 목표 달성!
+log.soloFail	{0}: 목표 달성 실패, 최종 회사 가치 {1}.
+log.upgrade	{0}: ‘{1}’ — {2} ({3})
+log.sell	{0}: 선박 ‘{1}’ 매각, {2}
+log.loan	{0}: 대출 {1}, 부채 {2}
+log.repay	{0}: 대출 {1} 상환, 부채 {2}
+log.insureOn	{0}: 선단 보험 가입, 라운드당 {1}
+log.insureOff	{0}: 보험 해지
+log.interest	{0}: 대출 이자 {1}
+log.overdraft	{0}: 잔액 마이너스 — 은행이 {1} 대출, 부채 {2}
+fx.insured	. −{0} 보험으로 보상
+scen.None	시나리오 없음
+scen.None.hint	일반 게임: 운하와 해협이 열려 있고, 뉴스는 게임 중에 나와요.
+scen.SuezCrisis	수에즈 위기
+scen.SuezCrisis.hint	처음 8라운드 동안 수에즈 운하가 막히고, 홍해에서는 12라운드까지 전쟁 위험 보험이 필요해요.
+scen.SuezCrisis.news	시나리오 ‘수에즈 위기’: 운하가 막혀 선박들이 아프리카를 돌아가요. 홍해는 고위험 해역이에요.
+scen.PanamaDrought	파나마 가뭄
+scen.PanamaDrought.hint	게임 내내 파나마 운하 통행료가 2.5배예요.
+scen.PanamaDrought.news	시나리오 ‘파나마 가뭄’: 가툰 호수 수위가 낮아 게임 내내 운하 통행이 제한돼요.
+scen.ArcticSummer	북극의 여름
+scen.ArcticSummer.hint	게임이 6월 중순에 시작돼요: 북극항로가 벌써 3라운드에 열려요.
+scen.ArcticSummer.news	시나리오 ‘북극의 여름’: 북극 항해철이 곧 시작돼요 — 북극항로는 7월에 열려요.
+scen.ContainerBoom	컨테이너 호황
+scen.ContainerBoom.hint	처음 10라운드 동안 컨테이너·냉동 화물 운임이 40% 높아요.
+scen.ContainerBoom.news	시나리오 ‘컨테이너 호황’: 무역이 활기를 띠고 컨테이너선 수요가 넘쳐요.
+setup.daily	오늘의 게임
+setup.dailyHint	오늘: ‘{0}’. {2}라운드까지 회사 가치 {1}에 도달하세요. 모든 플레이어가 같은 게임을 해요.
+setup.dailyBest	오늘: ‘{0}’. 내 최고 기록: {1}라운드에 목표 달성.
+setup.modeSolo	‘솔로’
+setup.modeSoloHint	경쟁자 없이 회사 하나로: 최대한 적은 라운드 안에 회사 가치 {0}에 도달하세요. 라운드 수가 한도예요.
+setup.soloCompany	내 회사
+setup.scenario	시나리오
+setup.aiStrong	어려움
+opt.finance	대출과 보험
+chip.goalSolo	목표: {0}
+hud.debt	부채 {0}
+hud.insured	보험 가입
+hud.soloProgress	가치 {0} / {1}
+fleet.open	선단과 재무…
+fleet.title	선단과 재무
+fleet.money	자금 {0} · 회사 가치 {1}
+fleet.ships	선박
+fleet.shipInfo	화물 {0}/{1} · {2}
+fleet.bookValue	장부가 {0}
+fleet.sell	{0}에 매각
+fleet.upgrades	조선소: ‘{0}’ 개조
+fleet.owned	설치됨
+fleet.finance	은행과 보험
+fleet.buyShip	선박 구매 ({0})
+fleet.buyNo	새 선박: {0}
+fin.debt	부채 {0} / {1} · 라운드당 {2}%
+fin.borrow	{0} 대출
+fin.repay	{0} 상환
+fin.hint	이자는 매 라운드 시작 시 빠져나가고, 부채는 회사 가치에서 차감돼요. 잔액이 마이너스가 되면 은행이 자동으로 대출해 줘요.
+fin.insurance	선단 보험: 라운드당 {0}
+fin.insuranceHint	폭풍, 얼음, 고장, 화물 쏠림, 해적으로 인한 금전 손실을 보상해요. 잃은 턴은 돌려받지 못해요.
+upg.ExtraHold	세 번째 화물창
+upg.ExtraHold.hint	계약을 두 개 대신 세 개 실을 수 있어요.
+upg.FastEngine	고속 엔진
+upg.FastEngine.hint	주사위를 굴릴 때마다 +1.
+upg.EcoEngine	LNG 엔진
+upg.EcoEngine.hint	연료비 40% 절감, EU 탄소 배출 비용 면제.
+turn.freeHolds	빈 화물창: {0}
+err.upgradeOwned	이미 설치됐어요
+err.notYourTurn	지금은 내 차례가 아니에요
+err.upgradeInPort	개조는 항구의 조선소에서만 가능해요
+err.sellStarter	시작 선박은 팔 수 없어요
+err.sellActive	지금 이동 중인 선박은 팔 수 없어요
+err.sellLast	마지막 선박은 팔 수 없어요
+err.sellCargo	먼저 화물을 배송하세요
+err.sellAtSea	선박은 항구에서만 팔 수 있어요
+toast.upgrade	설치 완료: {0}
+menu.music	음악
+menu.glow	지도 빛 효과
+over.solo	‘솔로’ 모드: 목표는 회사 가치.
+over.soloDone	{0}라운드에 목표 {1} 달성!
+over.soloFail	제한 라운드({1}) 안에 목표 {0} 달성 실패.
+over.soloRecord	개인 최고 기록 경신!
+over.dailyRecord	오늘의 게임 최고 기록!
+over.soloBest	내 최고 기록: {0}라운드에 목표 달성.
+over.details3	부채 {0} · 이자 {1} · 보험료 {2} (보험금 {3})
+stats.line3	‘솔로’ 최고 기록: {0}라운드에 목표 달성

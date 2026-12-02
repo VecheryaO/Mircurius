@@ -1,12 +1,12 @@
 Bir denizcilik şirketinin başına geç ve 2026 dünya haritasında kendi deniz imparatorluğunu kur.
 
-Mircurius, klasik masa oyunlarının ruhunu taşıyan sıra tabanlı bir ekonomi stratejisidir. Navlun borsasından sözleşmeler al, zar at ve gemini altı kıtadaki 27 liman arasında deniz yollarında yönet: Şanghay ve Singapur'dan Rotterdam, New York ve Santos'a kadar.
+Mircurius, klasik masa oyunlarının ruhunu taşıyan sıra tabanlı bir ekonomi stratejisidir. Navlun borsasından sözleşmeler al, zar at ve gemini altı kıtadaki 37 liman arasında deniz yollarında yönet: Şanghay ve Singapur'dan Rotterdam, New York ve Santos'a kadar.
 
 NASIL OYNANIR
 • Limanda bir sözleşme seç: konteyner, petrol ve LNG, tahıl ve maden cevheri, elektrikli araçlar ya da soğuk zincir yükü.
 • Zar at — gemi rota üzerinde tam o kadar düğüm ilerler. Limana giriş her zaman bir duraktır.
 • Yükü zamanında teslim et ve ücretini al. Gecikmenin bir bedeli var.
-• İkinci gemi için para kazan ve rakiplerini geride bırak.
+• İkinci ve üçüncü gemi için para kazan ve rakiplerini geride bırak.
 • İlk oyununda eğitim ve ipuçları sana yol gösterir; ilerlemen otomatik olarak kaydedilir.
 
 2026'NIN DENİZLERİ
@@ -20,6 +20,13 @@ TEK BAŞINA YA DA ARKADAŞLARLA
 • 2 ila 6 şirket: bilgisayarın yönettiği rakipler, aynı cihazda arkadaşlar — ya da hepsi birden.
 • İki zafer modu: “Sermaye” — en değerli şirket, “Rekor” — en çok teslimat yapan şirket kazanır.
 • 16 ila 52 turluk oyunlar — kısa bir seferden uzun bir akşama.
+
+SÜRÜM 1.1'DEKİ YENİLİKLER
+• “Solo” modu: şirket değerini olabildiğince az turda 5 milyon dolara çıkar. Bir de herkes için aynı olan günün oyunu.
+• Dört senaryo: Süveyş krizi, Panama'da kuraklık, Arktik yazı ve konteyner patlaması.
+• Üç gemiye kadar filo, modernizasyonlar (üçüncü ambar, hızlı motor, LNG motoru) ve gemi satışı.
+• Banka kredileri ve filo sigortası.
+• Üç YZ seviyesi: kolay, normal ve zor.
 
 Reklam ve uygulama içi satın alma yok. Oyun internetsiz çalışır.
 

@@ -1,0 +1,1 @@
+Version 1.1: 10 neue Häfen (37), Modus „Solo“ und Partie des Tages, 4 Szenarien, KI-Stufe „Schwer“. Flotten mit bis zu drei Schiffen, Modernisierung und Verkauf von Schiffen, Kredite und Versicherung. Bilder für Ereignisse und Häfen, Musik, Kartenleuchten. Behoben: Entladen im Hafen nach einem Streik; Schiffsklassen neu ausbalanciert.

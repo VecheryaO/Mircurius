@@ -1,0 +1,1 @@
+Version 1.1 : 10 nouveaux ports (37), mode « Solo » et partie du jour, 4 scénarios, IA de niveau « Difficile ». Flottes jusqu'à trois navires, modernisation et vente de navires, prêts et assurance. Illustrations des événements et des ports, musique, lueur de la carte. Corrigé : le déchargement au port après une grève ; classes de navires rééquilibrées.

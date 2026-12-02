@@ -1,12 +1,12 @@
 Comande uma empresa de navegação e construa um império marítimo no mapa-múndi de 2026.
 
-Mircurius é um jogo de estratégia econômica por turnos no espírito dos clássicos jogos de tabuleiro. Feche contratos na bolsa de fretes, role o dado e conduza seu navio pelas rotas marítimas entre 27 portos de seis continentes: de Xangai e Singapura a Roterdã, Nova York e Santos.
+Mircurius é um jogo de estratégia econômica por turnos no espírito dos clássicos jogos de tabuleiro. Feche contratos na bolsa de fretes, role o dado e conduza seu navio pelas rotas marítimas entre 37 portos de seis continentes: de Xangai e Singapura a Roterdã, Nova York e Santos.
 
 COMO JOGAR
 • No porto, escolha um contrato: contêineres, petróleo e GNL, grãos e minério, carros elétricos ou carga refrigerada.
 • Role o dado: o navio avança exatamente esse número de casas na rota. Entrar num porto é sempre parada obrigatória.
 • Entregue a carga no prazo e receba o pagamento. Atrasar custa dinheiro.
-• Junte dinheiro para um segundo navio e deixe os rivais para trás.
+• Junte dinheiro para um segundo e um terceiro navio e deixe os rivais para trás.
 • Na primeira partida, um tutorial e dicas guiam você passo a passo; o progresso é salvo automaticamente.
 
 O MAR EM 2026
@@ -20,6 +20,13 @@ SOZINHO OU COM AMIGOS
 • De 2 a 6 empresas: rivais controlados pelo computador, amigos no mesmo aparelho — ou tudo junto.
 • Dois modos de vitória: “Capital” (empresa mais valiosa) e “Recorde” (mais entregas).
 • Partidas de 16 a 52 rodadas — de uma viagem rápida a uma longa noite de jogo.
+
+NOVIDADES DA VERSÃO 1.1
+• Modo “Solo”: leve o valor da empresa a US$ 5 mi no menor número de rodadas. E a partida do dia, igual para todos os jogadores.
+• Quatro cenários: crise de Suez, seca no Panamá, verão ártico e boom dos contêineres.
+• Frotas de até três navios, melhorias (terceiro porão, motor veloz, motor a GNL) e venda de navios.
+• Empréstimos bancários e seguro da frota.
+• Três níveis de IA: fácil, normal e difícil.
 
 Sem anúncios e sem compras no app. Funciona offline.
 

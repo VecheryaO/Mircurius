@@ -512,3 +512,101 @@ menu.stats	İstatistikler
 stats.line1	Oynanan oyun: {0} · galibiyet: {1}
 stats.line2	En yüksek şirket değeri: {0} · toplam teslimat: {1}
 hud.newsTitle	Haberler · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Cakarta
+port.MNL	Manila
+wp.GOMX	Meksika Körfezi
+wp.YUC	Yukatan Kanalı
+wp.FLST	Florida Boğazı
+wp.BAHM	Bahamalar
+log.soloGoal	“Solo”: şirket değerini en geç {1}. turda {0} seviyesine çıkar.
+log.soloDone	{0}: hedefe {1}. turda ulaşıldı!
+log.soloFail	{0}: hedefe ulaşılamadı, son şirket değeri {1}.
+log.upgrade	{0}: “{1}” — {2}, ücret {3}
+log.sell	{0} gemiyi sattı: “{1}”, fiyat {2}
+log.loan	{0} kredi aldı: {1}, borç {2}
+log.repay	{0} kredi ödedi: {1}, borç {2}
+log.insureOn	{0} filoyu sigortaladı: tur başına {1}
+log.insureOff	{0} sigortayı iptal etti
+log.interest	{0}: kredi faizi {1}
+log.overdraft	{0}: hesap ekside — banka {1} kredi verdi, borç {2}
+fx.insured	. −{0} sigortadan karşılandı
+scen.None	Senaryosuz
+scen.None.hint	Normal oyun: kanallar ve boğazlar açık, haberler oyun sırasında gelir.
+scen.SuezCrisis	Süveyş krizi
+scen.SuezCrisis.hint	Süveyş Kanalı ilk 8 tur kapalı; Kızıldeniz'de ise 12. tura kadar savaş riski sigortası gerekiyor.
+scen.SuezCrisis.news	“Süveyş krizi” senaryosu: kanal kapandı, gemiler Afrika'nın etrafından dolaşıyor. Kızıldeniz yüksek riskli bölge.
+scen.PanamaDrought	Panama'da kuraklık
+scen.PanamaDrought.hint	Oyun boyunca Panama Kanalı geçişi 2,5 kat daha pahalı.
+scen.PanamaDrought.news	“Panama'da kuraklık” senaryosu: Gatun Gölü'nde su seviyesi düşük, kanal oyun boyunca kısıtlı çalışıyor.
+scen.ArcticSummer	Arktik yazı
+scen.ArcticSummer.hint	Oyun haziran ortasında başlar: Kuzey Deniz Yolu daha 3. turda açılır.
+scen.ArcticSummer.news	“Arktik yazı” senaryosu: Arktik'te seferler başlamak üzere — Kuzey Deniz Yolu temmuzda açılıyor.
+scen.ContainerBoom	Konteyner patlaması
+scen.ContainerBoom.hint	İlk 10 tur boyunca konteyner ve soğuk zincir navlunları %40 daha yüksek.
+scen.ContainerBoom.news	“Konteyner patlaması” senaryosu: ticaret yükselişte, konteyner gemileri kapış kapış.
+setup.daily	Günün oyunu
+setup.dailyHint	Bugün: “{0}”. Şirketini en geç {2}. turda {1} değerine çıkar. Herkes aynı oyunu oynar.
+setup.dailyBest	Bugün: “{0}”. En iyi sonucun: hedef {1}. turda.
+setup.modeSolo	“Solo”
+setup.modeSoloHint	Rakipsiz tek şirket: şirket değerini olabildiğince az turda {0} seviyesine çıkar. Tur sayısı üst sınırdır.
+setup.soloCompany	Şirketin
+setup.scenario	Senaryo
+setup.aiStrong	Zor
+opt.finance	Kredi ve sigorta
+chip.goalSolo	Hedef: {0}
+hud.debt	Borç {0}
+hud.insured	Sigortalı
+hud.soloProgress	Değer {0} / {1}
+fleet.open	Filo ve finans…
+fleet.title	Filo ve finans
+fleet.money	Para {0} · şirket değeri {1}
+fleet.ships	Gemiler
+fleet.shipInfo	Yük {0}/{1} · {2}
+fleet.bookValue	Defter değeri {0}
+fleet.sell	{0} karşılığında sat
+fleet.upgrades	Tersane: “{0}” modernizasyonu
+fleet.owned	Takılı
+fleet.finance	Banka ve sigorta
+fleet.buyShip	Gemi al ({0})
+fleet.buyNo	Yeni gemi: {0}
+fin.debt	Borç {0} / {1} · tur başına %{2}
+fin.borrow	{0} borç al
+fin.repay	{0} öde
+fin.hint	Faiz her turun başında tahsil edilir; borç şirket değerinden düşülür. Hesap eksiye düşerse banka otomatik olarak kredi verir.
+fin.insurance	Filo sigortası: tur başına {0}
+fin.insuranceHint	Fırtına, buz, arıza, yük kayması ve korsanlardan doğan para kayıplarını karşılar. Kaybedilen hamleler geri verilmez.
+upg.ExtraHold	Üçüncü ambar
+upg.ExtraHold.hint	Gemi iki yerine üç sözleşme taşır.
+upg.FastEngine	Hızlı motor
+upg.FastEngine.hint	Her zar atışına +1.
+upg.EcoEngine	LNG motoru
+upg.EcoEngine.hint	Yakıt %40 daha ucuz, AB karbon ücreti alınmaz.
+turn.freeHolds	Boş ambar: {0}
+err.upgradeOwned	Zaten takılı
+err.notYourTurn	Şu an sıra sende değil
+err.upgradeInPort	Modernizasyon yalnızca limandaki tersanede
+err.sellStarter	Başlangıç gemisi satılamaz
+err.sellActive	Şu an hareket eden gemi satılamaz
+err.sellLast	Son gemin satılamaz
+err.sellCargo	Önce yükü teslim et
+err.sellAtSea	Gemi yalnızca limanda satılabilir
+toast.upgrade	Takıldı: {0}
+menu.music	Müzik
+menu.glow	Harita parıltısı
+over.solo	“Solo” modu: hedef şirket değeri.
+over.soloDone	{1} hedefine {0}. turda ulaşıldı!
+over.soloFail	{0} hedefine tur sınırı ({1}) içinde ulaşılamadı.
+over.soloRecord	Yeni kişisel rekor!
+over.dailyRecord	Günün oyununda bugünkü en iyi sonucun!
+over.soloBest	Rekorun: hedef {0}. turda.
+over.details3	Borç {0} · faiz {1} · sigorta {2} (ödenen tazminat {3})
+stats.line3	“Solo” rekoru: hedef {0}. turda

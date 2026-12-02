@@ -512,3 +512,101 @@ menu.stats	Estatísticas
 stats.line1	Partidas jogadas: {0} · vitórias: {1}
 stats.line2	Maior valor da empresa: {0} · total de entregas: {1}
 hud.newsTitle	Notícias · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dacar
+port.CPT	Cidade do Cabo
+port.MBA	Mombaça
+port.FRE	Fremantle
+port.JKT	Jacarta
+port.MNL	Manila
+wp.GOMX	Golfo do México
+wp.YUC	Canal de Iucatã
+wp.FLST	Estreito da Flórida
+wp.BAHM	Bahamas
+log.soloGoal	“Solo”: leve o valor da empresa a {0} até a rodada {1}.
+log.soloDone	{0}: meta atingida na rodada {1}!
+log.soloFail	{0}: meta não atingida, valor final {1}.
+log.upgrade	{0}: “{1}” — {2} por {3}
+log.sell	{0} vendeu o navio “{1}” por {2}
+log.loan	{0} pega um empréstimo de {1}, dívida {2}
+log.repay	{0} paga {1} do empréstimo, dívida {2}
+log.insureOn	{0} faz seguro da frota: {1} por rodada
+log.insureOff	{0} cancela o seguro
+log.interest	{0}: juros do empréstimo {1}
+log.overdraft	{0}: conta no vermelho — o banco emprestou {1}, dívida {2}
+fx.insured	. −{0} coberto pelo seguro
+scen.None	Sem cenário
+scen.None.hint	Partida normal: canais e estreitos abertos, as notícias chegam durante o jogo.
+scen.SuezCrisis	Crise de Suez
+scen.SuezCrisis.hint	O canal de Suez fica fechado nas primeiras 8 rodadas, e no mar Vermelho é preciso seguro contra riscos de guerra até a rodada 12.
+scen.SuezCrisis.news	Cenário “Crise de Suez”: o canal está bloqueado e os navios contornam a África. O mar Vermelho é zona de alto risco.
+scen.PanamaDrought	Seca no Panamá
+scen.PanamaDrought.hint	Durante toda a partida, a passagem pelo canal do Panamá custa 2,5 vezes mais.
+scen.PanamaDrought.news	Cenário “Seca no Panamá”: o lago Gatún está baixo e o canal opera com restrições a partida inteira.
+scen.ArcticSummer	Verão ártico
+scen.ArcticSummer.hint	A partida começa em meados de junho: a Rota do Mar do Norte abre já na rodada 3.
+scen.ArcticSummer.news	Cenário “Verão ártico”: a navegação no Ártico está para começar — a Rota do Mar do Norte abre em julho.
+scen.ContainerBoom	Boom dos contêineres
+scen.ContainerBoom.hint	Nas primeiras 10 rodadas, os fretes de contêiner e refrigerados são 40% mais altos.
+scen.ContainerBoom.news	Cenário “Boom dos contêineres”: o comércio está em alta e os porta-contêineres estão disputados.
+setup.daily	Partida do dia
+setup.dailyHint	Hoje: “{0}”. Leve sua empresa a {1} até a rodada {2}. A partida é igual para todos os jogadores.
+setup.dailyBest	Hoje: “{0}”. Seu melhor resultado: meta na rodada {1}.
+setup.modeSolo	“Solo”
+setup.modeSoloHint	Uma empresa sem rivais: leve o valor da empresa a {0} no menor número de rodadas. O número de rodadas é o limite.
+setup.soloCompany	Sua empresa
+setup.scenario	Cenário
+setup.aiStrong	Difícil
+opt.finance	Empréstimos e seguro
+chip.goalSolo	Meta: {0}
+hud.debt	Dívida {0}
+hud.insured	Com seguro
+hud.soloProgress	Valor {0} de {1}
+fleet.open	Frota e finanças…
+fleet.title	Frota e finanças
+fleet.money	Dinheiro {0} · valor da empresa {1}
+fleet.ships	Navios
+fleet.shipInfo	Carga {0} de {1} · {2}
+fleet.bookValue	Valor contábil {0}
+fleet.sell	Vender por {0}
+fleet.upgrades	Estaleiro: melhorar “{0}”
+fleet.owned	Instalado
+fleet.finance	Banco e seguro
+fleet.buyShip	Comprar navio ({0})
+fleet.buyNo	Novo navio: {0}
+fin.debt	Dívida {0} de {1} · {2}% por rodada
+fin.borrow	Pegar {0}
+fin.repay	Quitar {0}
+fin.hint	Os juros são cobrados no início de cada rodada; a dívida é descontada do valor da empresa. Se a conta ficar negativa, o banco empresta automaticamente.
+fin.insurance	Seguro da frota: {0} por rodada
+fin.insuranceHint	Cobre perdas em dinheiro por tempestades, gelo, panes, carga deslocada e piratas. Turnos perdidos não são devolvidos.
+upg.ExtraHold	Terceiro porão
+upg.ExtraHold.hint	O navio leva três contratos em vez de dois.
+upg.FastEngine	Motor veloz
+upg.FastEngine.hint	+1 em cada lançamento do dado.
+upg.EcoEngine	Motor a GNL
+upg.EcoEngine.hint	Combustível 40% mais barato e sem taxa de carbono da UE.
+turn.freeHolds	Porões livres: {0}
+err.upgradeOwned	Já instalado
+err.notYourTurn	Não é a sua vez
+err.upgradeInPort	Melhorias só no estaleiro, no porto
+err.sellStarter	O navio inicial não pode ser vendido
+err.sellActive	Não dá para vender o navio que está se movendo
+err.sellLast	Não dá para vender o último navio
+err.sellCargo	Entregue a carga primeiro
+err.sellAtSea	Navios só podem ser vendidos no porto
+toast.upgrade	Instalado: {0}
+menu.music	Música
+menu.glow	Brilho do mapa
+over.solo	Modo “Solo”: a meta é o valor da empresa.
+over.soloDone	Meta de {1} atingida na rodada {0}!
+over.soloFail	Meta de {0} não atingida dentro do limite de rodadas ({1}).
+over.soloRecord	Novo recorde pessoal!
+over.dailyRecord	Seu melhor resultado na partida do dia de hoje!
+over.soloBest	Seu recorde: meta na rodada {0}.
+over.details3	Dívida {0} · juros {1} · seguro {2} (indenizado {3})
+stats.line3	Recorde “Solo”: meta na rodada {0}

@@ -512,3 +512,101 @@ menu.stats	Estadísticas
 stats.line1	Partidas jugadas: {0} · victorias: {1}
 stats.line2	Mejor valor de la compañía: {0} · entregas en total: {1}
 hud.newsTitle	Noticias · {0}
+# ── v1.1 ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Ciudad del Cabo
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Yakarta
+port.MNL	Manila
+wp.GOMX	Golfo de México
+wp.YUC	Canal de Yucatán
+wp.FLST	Estrecho de Florida
+wp.BAHM	Bahamas
+log.soloGoal	«Solo»: lleva el valor de la compañía a {0} como muy tarde en la ronda {1}.
+log.soloDone	{0}: ¡objetivo cumplido en la ronda {1}!
+log.soloFail	{0}: objetivo no cumplido, valor final {1}.
+log.upgrade	{0}: «{1}» — {2} por {3}
+log.sell	{0} vendió el buque «{1}» por {2}
+log.loan	{0} pide un préstamo de {1}, deuda {2}
+log.repay	{0} devuelve {1}, deuda {2}
+log.insureOn	{0} asegura la flota: {1} por ronda
+log.insureOff	{0} cancela el seguro
+log.interest	{0}: intereses del préstamo {1}
+log.overdraft	{0}: cuenta en números rojos — el banco prestó {1}, deuda {2}
+fx.insured	. −{0} cubiertos por el seguro
+scen.None	Sin escenario
+scen.None.hint	Partida normal: canales y estrechos abiertos, las noticias llegan durante el juego.
+scen.SuezCrisis	Crisis de Suez
+scen.SuezCrisis.hint	El canal de Suez está cerrado las primeras 8 rondas, y en el mar Rojo hace falta seguro de riesgo bélico hasta la ronda 12.
+scen.SuezCrisis.news	Escenario «Crisis de Suez»: el canal está bloqueado y los buques rodean África. El mar Rojo es zona de alto riesgo.
+scen.PanamaDrought	Sequía en Panamá
+scen.PanamaDrought.hint	Durante toda la partida, el paso por el canal de Panamá cuesta 2,5 veces más.
+scen.PanamaDrought.news	Escenario «Sequía en Panamá»: el lago Gatún está bajo y el canal funciona con restricciones toda la partida.
+scen.ArcticSummer	Verano ártico
+scen.ArcticSummer.hint	La partida empieza a mediados de junio: la Ruta Marítima del Norte se abre ya en la ronda 3.
+scen.ArcticSummer.news	Escenario «Verano ártico»: la navegación por el Ártico está a punto de empezar; la Ruta Marítima del Norte se abre en julio.
+scen.ContainerBoom	Boom de contenedores
+scen.ContainerBoom.hint	Durante las primeras 10 rondas, los fletes de contenedores y refrigerados son un 40 % más altos.
+scen.ContainerBoom.news	Escenario «Boom de contenedores»: el comercio está en auge y los portacontenedores se los rifan.
+setup.daily	Partida del día
+setup.dailyHint	Hoy: «{0}». Lleva tu compañía a {1} como muy tarde en la ronda {2}. La partida es la misma para todos.
+setup.dailyBest	Hoy: «{0}». Tu mejor resultado: objetivo en la ronda {1}.
+setup.modeSolo	«Solo»
+setup.modeSoloHint	Una compañía sin rivales: lleva su valor a {0} en el menor número de rondas posible. El número de rondas es el límite.
+setup.soloCompany	Tu compañía
+setup.scenario	Escenario
+setup.aiStrong	Difícil
+opt.finance	Préstamos y seguro
+chip.goalSolo	Objetivo: {0}
+hud.debt	Deuda {0}
+hud.insured	Asegurado
+hud.soloProgress	Valor {0} de {1}
+fleet.open	Flota y finanzas…
+fleet.title	Flota y finanzas
+fleet.money	Dinero {0} · valor de la compañía {1}
+fleet.ships	Buques
+fleet.shipInfo	Carga {0} de {1} · {2}
+fleet.bookValue	Valor residual {0}
+fleet.sell	Vender por {0}
+fleet.upgrades	Astillero: mejorar «{0}»
+fleet.owned	Instalado
+fleet.finance	Banco y seguro
+fleet.buyShip	Comprar buque ({0})
+fleet.buyNo	Nuevo buque: {0}
+fin.debt	Deuda {0} de {1} · {2} % por ronda
+fin.borrow	Pedir {0}
+fin.repay	Devolver {0}
+fin.hint	Los intereses se cobran al inicio de cada ronda; la deuda se resta del valor de la compañía. Si tu cuenta queda en negativo, el banco te presta automáticamente.
+fin.insurance	Seguro de la flota: {0} por ronda
+fin.insuranceHint	Cubre las pérdidas de dinero por temporales, hielo, averías, corrimiento de carga y piratas. Los turnos perdidos no se recuperan.
+upg.ExtraHold	Tercera bodega
+upg.ExtraHold.hint	El buque lleva tres contratos en vez de dos.
+upg.FastEngine	Motor rápido
+upg.FastEngine.hint	+1 a cada tirada del dado.
+upg.EcoEngine	Motor de GNL
+upg.EcoEngine.hint	Combustible un 40 % más barato y sin tasa de carbono UE.
+turn.freeHolds	Bodegas libres: {0}
+err.upgradeOwned	Ya instalado
+err.notYourTurn	No es tu turno
+err.upgradeInPort	Las mejoras solo se hacen en el astillero de un puerto
+err.sellStarter	El buque inicial no se puede vender
+err.sellActive	No puedes vender el buque que se está moviendo
+err.sellLast	No puedes vender tu último buque
+err.sellCargo	Primero entrega la carga
+err.sellAtSea	Los buques solo se venden en puerto
+toast.upgrade	Instalado: {0}
+menu.music	Música
+menu.glow	Brillo del mapa
+over.solo	Modo «Solo»: alcanza el valor de compañía fijado.
+over.soloDone	¡Objetivo de {1} cumplido en la ronda {0}!
+over.soloFail	Objetivo de {0} no cumplido dentro del límite de rondas ({1}).
+over.soloRecord	¡Nuevo récord personal!
+over.dailyRecord	¡Tu mejor resultado en la partida del día de hoy!
+over.soloBest	Tu récord: objetivo en la ronda {0}.
+over.details3	Deuda {0} · intereses {1} · seguro {2} (indemnizado {3})
+stats.line3	Récord «Solo»: objetivo en la ronda {0}

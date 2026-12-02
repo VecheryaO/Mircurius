@@ -6,7 +6,14 @@ namespace Mircurius.Core
     public enum NodeKind { Sea, Port, Event, Strait }
     public enum CargoType { Container, Oil, Bulk, RoRo, Reefer }
     public enum ShipClass { Universal, Container, Tanker, Bulker, RoRo }
-    public enum VictoryMode { Capital, Record }
+    public enum VictoryMode { Capital, Record, Solo }
+
+    /// <summary>Сценарий партии: особые условия с первого раунда.</summary>
+    public enum Scenario { None, SuezCrisis, PanamaDrought, ArcticSummer, ContainerBoom }
+
+    /// <summary>Модернизация судна (флаги, можно несколько).</summary>
+    [Flags]
+    public enum Upgrade { None = 0, ExtraHold = 1, FastEngine = 2, EcoEngine = 4 }
 
     public static class CargoInfo
     {
@@ -16,12 +23,17 @@ namespace Mircurius.Core
         public static string Name(CargoType t) => Loc.T("cargo." + t);
         public static string Short(CargoType t) => Loc.T("cargo.short." + t);
 
+        /// <summary>
+        /// Множитель ставки груза. Нефть, навалочные и ро-ро подобраны симуляцией так, чтобы при специализации
+        /// все классы судов выигрывали примерно поровну (было: нефть 1,25, навалочные 1,05, ро-ро 1,20 —
+        /// балкер побеждал в 9% партий, танкер в 26%).
+        /// </summary>
         public static float RateMult(CargoType t) => t switch
         {
             CargoType.Container => 1.00f,
-            CargoType.Oil => 1.25f,
-            CargoType.Bulk => 1.05f,
-            CargoType.RoRo => 1.20f,
+            CargoType.Oil => 1.20f,
+            CargoType.Bulk => 1.20f,
+            CargoType.RoRo => 1.27f,
             CargoType.Reefer => 1.35f,
             _ => 1f
         };
@@ -44,6 +56,8 @@ namespace Mircurius.Core
         public string Name;
         public bool IsAI;
         public ShipClass StartClass = ShipClass.Universal;
+        /// <summary>Уровень ИИ этой компании; −1 — общий из настроек партии (так в интерфейсе).</summary>
+        public int AiLevel = -1;
     }
 
     public sealed class GameSettings
@@ -57,8 +71,11 @@ namespace Mircurius.Core
         public bool Broker = true;          // без брокера бесплатно берётся только первый контракт
         public bool Fees = true;            // портовые сборы и углеродный сбор ЕС
         public bool PassPorts = false;      // можно проходить чужие порты насквозь (остановка по желанию)
-        public int AiLevel = 1;             // 0 — лёгкий ИИ, 1 — обычный
+        public int AiLevel = 1;             // 0 — лёгкий ИИ, 1 — обычный, 2 — сильный
         public int Seed = Environment.TickCount;
+        public Scenario Scenario = Scenario.None;
+        public bool Finance = true;         // кредиты и страховка
+        public bool Daily;                  // «Партия дня»: общий для всех seed по дате
     }
 
     public sealed class Contract
@@ -84,14 +101,21 @@ namespace Mircurius.Core
         public ShipClass Class;
         public int Owner;
         public int Node;
-        public readonly Contract[] Holds = new Contract[2];
+        /// <summary>Трюмы: третий доступен только с модернизацией ExtraHold (см. HoldCount).</summary>
+        public readonly Contract[] Holds = new Contract[3];
         public int SkipTurns;
         public int RollBonus;
         public bool Sunk;
         public int BoughtRound;       // 0 — стартовое судно (в стоимость компании не входит)
+        public Upgrade Upgrades;
+        public long UpgradeSpent;     // сколько вложено в модернизацию (в стоимость компании идёт половина)
 
-        public int FreeHolds { get { int n = 0; foreach (var h in Holds) if (h == null) n++; return n; } }
-        public bool HasCargo => Holds[0] != null || Holds[1] != null;
+        public bool Has(Upgrade u) => (Upgrades & u) != 0;
+        public int HoldCount => Has(Upgrade.ExtraHold) ? 3 : 2;
+        public int FreeHolds { get { int n = 0; for (int i = 0; i < HoldCount; i++) if (Holds[i] == null) n++; return n; } }
+        public bool HasCargo { get { foreach (var h in Holds) if (h != null) return true; return false; } }
+        public int CargoCount { get { int n = 0; foreach (var h in Holds) if (h != null) n++; return n; } }
+        public long CargoValue { get { long v = 0; foreach (var h in Holds) if (h != null) v += h.Pay; return v; } }
     }
 
     public sealed class Company
@@ -104,9 +128,14 @@ namespace Mircurius.Core
         public int DeliveredLate;
         public long Revenue, Expenses;
         public long BestDelivery;     // самая дорогая доставка за партию
-        public long FleetValue;       // остаточная стоимость купленных судов (считает Game)
+        public long FleetValue;       // остаточная стоимость купленных судов и модернизации (считает Game)
+        public long Debt;             // кредит банка
+        public bool Insured;          // страховка грузов и судов (взнос каждый раунд)
+        public long InterestPaid, PremiumsPaid, InsurancePaidOut;
+        public long ShipSales;        // выручено за проданные суда (не доход от перевозок)
+        public int AiLevel = 1;       // для компаний под управлением ИИ
         public readonly List<Ship> Ships = new List<Ship>();
-        public long NetWorth => Money + FleetValue;
+        public long NetWorth => Money + FleetValue - Debt;
         /// <summary>Очки режима «Рекорд»: доставка в срок — 2, с опозданием — 1.</summary>
         public int RecordPoints => Delivered * 2 + DeliveredLate;
     }
