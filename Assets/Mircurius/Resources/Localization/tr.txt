@@ -610,3 +610,224 @@ over.dailyRecord	Günün oyununda bugünkü en iyi sonucun!
 over.soloBest	Rekorun: hedef {0}. turda.
 over.details3	Borç {0} · faiz {1} · sigorta {2} (ödenen tazminat {3})
 stats.line3	“Solo” rekoru: hedef {0}. turda
+# ── v1.2 ──
+err.fleetMaxFree	Üçüncü gemi tam sürümde
+lock.suffix	 · tam sürüm
+menu.achievements	Başarılar
+menu.fullVersion	Tam sürüm…
+menu.fullOwned	Tam sürüm satın alındı
+full.title	Tam sürüm
+full.ownedTitle	Tam sürüm açıldı
+full.text	Tek seferlik satın alma, sonsuza dek. Reklam ve abonelik yok. Açılanlar:
+full.ownedText	Teşekkürler! Tüm modlar, senaryolar ve üçüncü gemi bu cihazda ve aynı Google hesabını kullanan diğer cihazlarda açıldı.
+full.f1	“Solo” modu ve günün oyunu
+full.f2	4 senaryo: Süveyş krizi, Panama'da kuraklık, Arktik yazı, konteyner patlaması
+full.f3	“Zor” YZ seviyesi
+full.f4	filonda üçüncü bir gemi
+full.f5	yeni liman ve modların geliştirilmesine destek
+full.buy	{0} karşılığında satın al
+full.busy	Satın alınıyor…
+full.loading	Fiyat yükleniyor…
+full.restore	Satın almayı geri yükle
+full.note	Ödeme Google Play üzerinden. YZ'ye karşı en fazla iki gemiyle oynanan normal oyunlar ücretsiz kalır.
+full.deferred	Satın alma onay bekliyor — Google Play onaylar onaylamaz açılacak.
+full.unavailable	Google Play Store şu anda kullanılamıyor. İnternet bağlantını kontrol edip daha sonra tekrar dene.
+full.failed	Satın alma gerçekleşmedi. Hesabından ücret alınmadı.
+full.thanks	Tam sürüm açıldı. Teşekkürler!
+toast.achievement	Başarı: {0}
+ach.title	Başarılar
+ach.progress	{1} başarıdan {0} tanesi açıldı
+ach.bestSolo	“Solo” rekoru: hedef {0}. turda
+ach.bestWorth	En yüksek şirket değeri (“Sermaye”): {0}
+ach.scenariosProgress	 ({0}/{1})
+ach.playGames	Google Play Oyunlar
+ach.showPgs	Play Oyunlar'daki başarılar
+ach.showBoards	Skor tabloları
+ach.signIn	Play Oyunlar'da oturum aç
+ach.signInFailed	Play Oyunlar'da oturum açılamadı
+ach.first_delivery.title	İlk sefer
+ach.first_delivery.text	İlk yükünü teslim et.
+ach.deliveries_10.title	Deneyimli taşımacı
+ach.deliveries_10.text	Bir oyunda 10 yük teslim et.
+ach.punctual.title	Tam zamanında
+ach.punctual.text	Bir oyunda hiç gecikmeden 8 yük teslim et.
+ach.big_delivery.title	Büyük sözleşme
+ach.big_delivery.text	Tek bir teslimattan 1,5 milyon $ veya daha fazla kazan.
+ach.three_ships.title	Filotilla
+ach.three_ships.text	Aynı anda üç gemiye sahip ol.
+ach.full_upgrade.title	Son teknoloji
+ach.full_upgrade.text	Bir gemiye üçüncü ambar, hızlı motor ve LNG motoru tak.
+ach.canals.title	İki kanal
+ach.canals.text	Bir oyunda hem Süveyş hem Panama Kanalı'ndan geç.
+ach.nsr.title	Kutup seferi
+ach.nsr.text	Kuzey Deniz Yolu'nda sefer yap.
+ach.world_tour.title	Dünya turu
+ach.world_tour.text	Bir oyunda 15 farklı limana uğra.
+ach.tycoon.title	Patron
+ach.tycoon.text	Şirket değerini 10 milyon $ seviyesine çıkar.
+ach.win_game.title	İlk zafer
+ach.win_game.text	YZ'ye karşı bir oyun kazan.
+ach.win_record.title	Rekortmen
+ach.win_record.text	“Rekor” modunda bir oyun kazan.
+ach.win_strong.title	Zorlu rakip
+ach.win_strong.text	“Zor” seviyedeki YZ'yi yen.
+ach.solo_done.title	Kendi gücünle
+ach.solo_done.text	“Solo” modunda hedefe ulaş.
+ach.solo_fast.title	Tam yol ileri
+ach.solo_fast.text	“Solo” hedefine en geç 25. turda ulaş.
+ach.daily_done.title	Günün vardiyası
+ach.daily_done.text	Günün oyununu tamamla.
+ach.all_scenarios.title	Kurt denizci
+ach.all_scenarios.text	Dört senaryonun hepsini tamamla.
+turn.slotFree	boş
+port.arrive	LİMANA GİRİŞ
+dice.engine	motor
+dice.event	olay
+camp.title	Kampanya
+camp.stars	Yıldız: {0} / {1}
+camp.hint	Her görev, kendi hedefi olan ayrı bir oyundur. Hedefe ne kadar erken ulaşırsan o kadar çok yıldız alırsın. En az bir yıldız, sonraki görevin kilidini açar.
+camp.lockedPrev	Önceki görevi tamamlayınca açılır
+camp.play	Oyna
+camp.replay	Tekrar oyna
+card.Boost	Tam yol ileri
+card.Boost.hint	Sonraki zara +2
+card.Pilot	Kılavuz kaptan
+card.Pilot.hint	Sonraki geçiş: tehlikeler zarar vermez, kanallar ücretsiz
+card.Rush	Acil navlun
+card.Rush.hint	Limanda: çift ücretli acil sipariş
+card.Shield	Poliçe
+card.Shield.hint	Denizdeki bir sonraki kaybı karşılar
+card.fx.boost	Etkin: zara +{0}
+card.fx.pilot	Kılavuz kaptan gemide
+card.fx.shield	Poliçe etkin
+card.notNow	Kartlar zar atmadan önce ya da hamleden sonra oynanır
+err.cardActive	Bu kart zaten etkin
+err.rushInPort	Acil navlun yalnızca açık bir limanda alınabilir
+err.terminalInPort	Terminal yalnızca limanda satın alınabilir
+err.terminalMax	En fazla {0} terminal
+err.terminalOwned	Buradaki terminal zaten {0} şirketine ait
+fx.shield	. −{0} poliçeden karşılandı
+goal.Worth	{1} tur içinde şirket değerini {0} seviyesine çıkar
+goal.Cargo	{2} tur içinde “{1}” yükünü {0} kez teslim et
+goal.Deliveries	{1} tur içinde {0} teslimat yap
+goal.Terminals	{1} tur içinde {0} limanda terminal satın al
+goal.Hot	{1} tur içinde {0} fırsat navlunu kap
+goal.Lead	{1} tur içinde her rakibinle arana {0} fark koy
+guide.offer.title	İlk sefer
+guide.offer.text	Kısa bir eğitim: oklar sana yük almayı, zar atmayı, rota seçmeyi ve teslimat yapmayı gösterecek. Yalnızca birkaç dakika sürer.
+guide.offer.yes	Eğitime başla
+guide.offer.no	Sadece kurallar
+guide.take	Bu yükü al
+guide.roll	Zar at
+guide.sail	Buraya git — halkaya tıkla
+guide.sail.touch	Buraya git — halkaya dokun
+guide.confirm	“Yola çık” düğmesine bas
+guide.end	Sırayı bitir
+guide.deliver	Gemiyi varış limanına götür — haritada yük simgesiyle işaretli. Teslimat sana para kazandıracak.
+guide.done.title	İlk teslimat!
+guide.done.text	Harika, kaptan! Temel şeyleri artık biliyorsun: kârlı yükler al, sürelere dikkat et ve fırtınalardan uzak dur. Gerisi sende. Ana ekrandaki kampanya seni terminaller ve taktik kartlarıyla tanıştıracak.
+hand.empty	Kart yok. Taktik kartları teslimatlardan ve şanslı olaylardan gelir.
+hand.title	Kartlar: {0} / {1}
+hot.title	Fırsat navlunları
+hot.text	Normal ücretin bir buçuk katını öderler ama uzun beklemezler — ve rakiplerin de onları görür.
+hot.none	Şu anda fırsat navlunu yok.
+hot.tag	FIRSAT
+hot.until	son: {0}. tur
+hot.dist	yüklemeye {0} düğüm
+hot.watch	Takip et
+hot.unwatch	Takibi bırak
+hot.watchHint	Bir navlunu takip edersen onu ilk hangi rakibin kaptığını öğrenirsin.
+hud.hot	Navlun: {0}
+hud.cards	  ·  Kart: {0}
+hud.terminals	  ·  Terminal: {0}
+hz.Storm	fırtına
+hz.Ice	buz
+hz.Pirates	korsanlar
+hz.Storm.title	Fırtınaya yakalandı
+hz.Storm.text	Gemi haritada gösterilen fırtınaya girdi. Yükü yeniden bağlamak gerekti, güverte donanımının bir kısmı hasar gördü.
+hz.Ice.title	Buzda mahsur
+hz.Ice.text	Kuzey Deniz Yolu'nda buz var. Gemi buzkıranı bekliyor.
+hz.Pirates.title	Korsanlar!
+hz.Pirates.text	Gemi korsanların faaliyet gösterdiği sulara girdi ve saldırıya uğradı. Fidye ödemek zorunda kaldın.
+hz.until	son: T{0}
+log.card	{0} kart aldı: “{1}”
+log.hot	Fırsat navlunu: {0}, {1} → {2}, ücret {3}. Son tur: {4}
+log.hotTaken	{0} fırsat navlununu kaptı ({1}), liman: {2}, ücret {3}
+log.ice	Kuzey Deniz Yolu'nda buz: sezonun başında ve sonunda geçiş tehlikeli.
+log.missionDone	“{0}” görevi {1}. turda tamamlandı! Yıldız: {2}
+log.missionFail	“{0}” görevi başarısız
+log.pirates	Korsanlar bölgede: {0}. {1}. tura kadar tehlikeli
+log.playCard	{0} kart oynadı: “{1}”
+log.sniped	{1}, {0} şirketinden önce davrandı: navlun ({2}) kaçtı, liman: {3}
+log.storm	Fırtına bölgede: {0}. {1}. tura kadar sürecek
+log.terminal	{0} terminal satın aldı, liman: {1}, fiyat {2}
+log.terminalFee	{1}, {0} şirketine terminal ücreti ödedi (liman: {2}): {3}
+log.terminalIncome	{0}: terminal geliri {1}
+mis.first.title	Kendi işin
+mis.first.text	Tek şirket, rakip yok: para kazanmayı öğren.
+mis.reefer.title	Soğuk zincir
+mis.reefer.text	Soğutmalı yükler iyi kazandırır ama gecikmeyi kaldırmaz.
+mis.oil.title	Petrol piyasası
+mis.oil.text	Bir tanker şirketi yönetiyorsun: gemi uzmanlığı açık.
+mis.berths.title	Kendi rıhtımlarımız
+mis.berths.text	Terminaller her tur gelir getirir ve rakiplerden ücret alır.
+mis.arctic.title	Arktik yazı
+mis.arctic.text	Kuzey Deniz Yolu uzun süre açık kalır, ama buzlar tehlikeli olabilir.
+mis.hot.title	Navlun avcısı
+mis.hot.text	Fırsat navlunları en hızlıya gider. Rakiplerinden önce davran.
+mis.suez.title	Süveyş krizi
+mis.suez.text	Kanal kapalı, rotalar uzadı. Rakiplerini geride bırak.
+mis.panama.title	Panama'da kuraklık
+mis.panama.text	Panama Kanalı sığlaşıyor ve pahalanıyor. Önemli olan sefer sayısı.
+mis.magnate.title	Patron
+mis.magnate.text	Üç güçlü rakip ve uzun bir oyun. Son sınav.
+mis.progress	İlerleme: {0}
+mis.starBy	{0}. tura kadar tamamla
+opt.terminals	Terminaller
+opt.tactics	Taktik kartları
+opt.hazards	Fırtına, buz, korsanlar
+over.details4	Terminal {0} · terminal geliri {1} · fırsat navlunu {2}
+over.missionDone	“{0}” görevi {1}. turda tamamlandı!
+over.missionFail	“{0}” görevi başarısız
+over.rankUp	Yeni rütbe: {0}!
+over.starRounds	İki yıldız — {0}. tura kadar, üç — {1}. tura kadar
+over.xp	+{0} kaptan deneyimi
+rank.0	Miço
+rank.1	Gemici
+rank.2	Lostromo
+rank.3	Üçüncü zabit
+rank.4	İkinci zabit
+rank.5	Birinci zabit
+rank.6	Kaptan
+rank.7	Uzakyol kaptanı
+rank.8	Komodor
+rank.9	Amiral
+rank.line	Rütbe: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Yeni kart: “{0}”
+rep.cardLost	El dolu — “{0}” kartı kayboldu
+rep.hazardPassed	Tehlikeli bölge ({0}) hasarsız geçildi
+rep.pilotCanal	Kılavuz kaptan kanaldan ücretsiz geçirdi
+rep.pilotSafe	Kılavuz kaptan tehlikeden ({0}) uzak tuttu
+rep.ownBerth	Kendi terminalin ({0}): liman ücreti yok
+rep.terminalFee	{0} terminali: −{1}
+rush.tag	ACİL
+setup.campaign	Kampanya · yıldız {0}/{1}
+setup.guide	Eğitim
+sum.hint	Kapatmak için dokun
+sum.title	{0}. tur sonuçları
+term.buy	Satın al
+term.buyHint	Tur başına {0} kazandırır; rakipler her uğrayışta {1} öder. Sahip olduğun: {2} / {3}.
+term.buyTitle	Liman terminali: {0}
+term.rival	{0} terminali
+term.rivalHint	Buraya uğramak {0} tutar, ücret sahibine gider
+term.yours	Senin terminalin
+term.yoursHint	Tur başına {0} kazandırır; rakipler sana {1} öder; burada liman ücreti ödemezsin
+tip.hazard	Tehlike: {0} (%{1})
+tip.terminal	Terminal: {0} (ücret {1})
+toast.card	Kart oynandı: {0}
+toast.terminal	Terminal satın alındı! Rakipler buraya uğradıklarında sana ödeme yapacak.
+toast.watch	Takipte: bir rakip bu navlunu alırsa haberin olacak
+warn.hazard	Rotada tehlike ({0}): %{1} sorun çıkma ihtimali
+warn.hazardPilot	(kılavuz kaptan seni koruyacak)

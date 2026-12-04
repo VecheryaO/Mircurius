@@ -610,3 +610,224 @@ over.dailyRecord	أفضل نتيجة لك في مباراة اليوم!
 over.soloBest	رقمك القياسي: الهدف في الجولة {0}.
 over.details3	الدين {0} · الفوائد {1} · التأمين {2} (التعويضات {3})
 stats.line3	أفضل نتيجة في «فردي»: الهدف في الجولة {0}
+# ── v1.2 ──
+err.fleetMaxFree	السفينة الثالثة متاحة في النسخة الكاملة
+lock.suffix	 · النسخة الكاملة
+menu.achievements	الإنجازات
+menu.fullVersion	النسخة الكاملة…
+menu.fullOwned	تم شراء النسخة الكاملة
+full.title	النسخة الكاملة
+full.ownedTitle	تم فتح النسخة الكاملة
+full.text	شراء واحد للأبد، بلا إعلانات ولا اشتراكات. يفتح:
+full.ownedText	شكرًا! تم فتح جميع الأوضاع والسيناريوهات والسفينة الثالثة على هذا الجهاز وعلى الأجهزة الأخرى التي تستخدم حساب Google نفسه.
+full.f1	وضع «فردي» ومباراة اليوم
+full.f2	4 سيناريوهات: أزمة السويس، جفاف في بنما، صيف القطب الشمالي، طفرة الحاويات
+full.f3	مستوى الصعوبة «صعب» للكمبيوتر
+full.f4	سفينة ثالثة في أسطولك
+full.f5	دعم تطوير موانئ وأوضاع جديدة
+full.buy	اشترِ مقابل {0}
+full.busy	جارٍ الشراء…
+full.loading	جارٍ تحميل السعر…
+full.restore	استعادة الشراء
+full.note	الدفع عبر Google Play. تبقى المباريات العادية ضد الكمبيوتر، بسفينتين كحد أقصى، مجانية.
+full.deferred	الشراء بانتظار التأكيد — سيُفتح فور موافقة Google Play عليه.
+full.unavailable	متجر Google Play غير متاح حاليًا. تحقق من اتصالك بالإنترنت وحاول لاحقًا.
+full.failed	لم تتم عملية الشراء. لم يُخصم أي مبلغ.
+full.thanks	تم فتح النسخة الكاملة. شكرًا!
+toast.achievement	إنجاز: {0}
+ach.title	الإنجازات
+ach.progress	تم فتح {0} من {1}
+ach.bestSolo	أفضل نتيجة في «فردي»: الهدف في الجولة {0}
+ach.bestWorth	أعلى قيمة للشركة («رأس المال»): {0}
+ach.scenariosProgress	 ({0} من {1})
+ach.playGames	ألعاب Google Play
+ach.showPgs	الإنجازات في ألعاب Play
+ach.showBoards	لوحات الصدارة
+ach.signIn	تسجيل الدخول إلى ألعاب Play
+ach.signInFailed	تعذّر تسجيل الدخول إلى ألعاب Play
+ach.first_delivery.title	الرحلة الأولى
+ach.first_delivery.text	سلّم أول شحنة.
+ach.deliveries_10.title	وكيل شحن متمرّس
+ach.deliveries_10.text	سلّم 10 شحنات في مباراة واحدة.
+ach.punctual.title	في الموعد تمامًا
+ach.punctual.text	سلّم 8 شحنات في مباراة واحدة دون أي تأخير.
+ach.big_delivery.title	عقد ضخم
+ach.big_delivery.text	اكسب 1.5 مليون $ أو أكثر من تسليم واحد.
+ach.three_ships.title	أسطول صغير
+ach.three_ships.text	امتلك ثلاث سفن في وقت واحد.
+ach.full_upgrade.title	أحدث التقنيات
+ach.full_upgrade.text	جهّز سفينة واحدة بعنبر ثالث ومحرك سريع ومحرك بالغاز المسال.
+ach.canals.title	قناتان
+ach.canals.text	اعبر قناتي السويس وبنما في مباراة واحدة.
+ach.nsr.title	رحلة قطبية
+ach.nsr.text	أبحر عبر طريق البحر الشمالي.
+ach.world_tour.title	حول العالم
+ach.world_tour.text	ارسُ في 15 ميناءً مختلفًا في مباراة واحدة.
+ach.tycoon.title	قطب الشحن
+ach.tycoon.text	ارفع قيمة الشركة إلى 10 ملايين $.
+ach.win_game.title	الفوز الأول
+ach.win_game.text	اربح مباراة ضد الكمبيوتر.
+ach.win_record.title	صاحب الرقم القياسي
+ach.win_record.text	اربح مباراة في وضع «الرقم القياسي».
+ach.win_strong.title	خصم عنيد
+ach.win_strong.text	اهزم الكمبيوتر في مستوى «صعب».
+ach.solo_done.title	بجهدك وحدك
+ach.solo_done.text	حقق الهدف في وضع «فردي».
+ach.solo_fast.title	بأقصى سرعة
+ach.solo_fast.text	حقق هدف «فردي» في موعد أقصاه الجولة 25.
+ach.daily_done.title	نوبة اليوم
+ach.daily_done.text	أكمل مباراة اليوم.
+ach.all_scenarios.title	قبطان مخضرم
+ach.all_scenarios.text	أكمل السيناريوهات الأربعة كلها.
+turn.slotFree	فارغ
+port.arrive	الرسو في الميناء
+dice.engine	المحرك
+dice.event	حدث
+camp.title	الحملة
+camp.stars	النجوم: {0} من {1}
+camp.hint	كل مهمة مباراة مستقلة لها هدفها الخاص. كلما بلغت الهدف أسرع، حصلت على نجوم أكثر. نجمة واحدة على الأقل تفتح المهمة التالية.
+camp.lockedPrev	تُفتح عند إكمال المهمة السابقة
+camp.play	العب
+camp.replay	أعِد اللعب
+card.Boost	بأقصى سرعة
+card.Boost.hint	+2 للرمية التالية
+card.Pilot	المرشد
+card.Pilot.hint	العبور التالي: المخاطر لا تضرك، والقنوات مجانية
+card.Rush	شحن عاجل
+card.Rush.hint	في الميناء: طلب عاجل بأجرة مضاعفة
+card.Shield	بوليصة
+card.Shield.hint	تغطي الخسارة التالية في البحر
+card.fx.boost	مفعّلة: +{0} للرمية
+card.fx.pilot	المرشد على متن السفينة
+card.fx.shield	البوليصة سارية
+card.notNow	تُلعب البطاقات قبل رمي النرد أو بعد الحركة
+err.cardActive	هذه البطاقة مفعّلة بالفعل
+err.rushInPort	لا يمكن طلب الشحن العاجل إلا في ميناء مفتوح
+err.terminalInPort	لا يمكن شراء محطة إلا في الميناء
+err.terminalMax	الحد الأقصى للمحطات: {0}
+err.terminalOwned	المحطة هنا ملك شركة {0} بالفعل
+fx.shield	. −{0} تغطيها البوليصة
+goal.Worth	ارفع قيمة الشركة إلى {0} في موعد أقصاه الجولة {1}
+goal.Cargo	سلّم شحنة «{1}» {0} مرات في موعد أقصاه الجولة {2}
+goal.Deliveries	أنجز {0} من التسليمات في موعد أقصاه الجولة {1}
+goal.Terminals	اشترِ محطات في {0} من الموانئ في موعد أقصاه الجولة {1}
+goal.Hot	اقتنص {0} من العقود المربحة في موعد أقصاه الجولة {1}
+goal.Lead	تقدّم على كل منافس بفارق {0} في موعد أقصاه الجولة {1}
+guide.offer.title	الرحلة الأولى
+guide.offer.text	درس قصير: ستريك الأسهم كيف تأخذ شحنة، وترمي النرد، وتختار المسار، وتسلّم الشحنة. يستغرق ذلك دقيقتين تقريبًا.
+guide.offer.yes	ابدأ الدرس
+guide.offer.no	القواعد فقط
+guide.take	خذ هذه الشحنة
+guide.roll	ارمِ النرد
+guide.sail	أبحر إلى هنا — انقر على الحلقة
+guide.sail.touch	أبحر إلى هنا — المس الحلقة
+guide.confirm	اضغط «أبحر»
+guide.end	أنهِ دورك
+guide.deliver	قُد السفينة إلى ميناء الوجهة — تجده على الخريطة معلَّمًا برمز الشحنة. التسليم سيدرّ عليك المال.
+guide.done.title	أول تسليم!
+guide.done.text	أحسنت يا قبطان! صرت تعرف الأساسيات: خذ الشحنات المربحة، وراقب المواعيد، وابتعد عن العواصف. والباقي عليك. الحملة في الشاشة الرئيسية ستعرّفك بالمحطات وبطاقات التكتيك.
+hand.empty	لا بطاقات. تأتي بطاقات التكتيك من التسليمات والأحداث السعيدة.
+hand.title	البطاقات: {0} من {1}
+hot.title	عقود مربحة
+hot.text	أجرها أعلى من المعتاد بمرة ونصف، لكنها لا تنتظر طويلًا — والمنافسون يرونها أيضًا.
+hot.none	لا توجد عقود مربحة الآن.
+hot.tag	مربح
+hot.until	حتى الجولة {0}
+hot.dist	إلى التحميل: {0} عقدة
+hot.watch	تابِع
+hot.unwatch	إلغاء المتابعة
+hot.watchHint	تابِع عقدًا لتعرف أي منافس اقتنصه أولًا.
+hud.hot	العقود: {0}
+hud.cards	  ·  البطاقات: {0}
+hud.terminals	  ·  المحطات: {0}
+hz.Storm	عاصفة
+hz.Ice	جليد
+hz.Pirates	قراصنة
+hz.Storm.title	في قلب العاصفة
+hz.Storm.text	دخلت السفينة العاصفة المعروضة على الخريطة. اضطر الطاقم إلى إعادة تثبيت الشحنة، وتضررت بعض معدات السطح.
+hz.Ice.title	أسيرة الجليد
+hz.Ice.text	هناك جليد في طريق البحر الشمالي. السفينة تنتظر كاسحة الجليد.
+hz.Pirates.title	قراصنة!
+hz.Pirates.text	دخلت السفينة مياهًا ينشط فيها القراصنة وتعرضت للهجوم. اضطررت إلى دفع فدية.
+hz.until	حتى ج{0}
+log.card	{0} تحصل على بطاقة «{1}»
+log.hot	عقد مربح: {0}، {1} ← {2} مقابل {3}. متاح حتى الجولة {4}
+log.hotTaken	{0} تقتنص عقدًا مربحًا ({1}) في ميناء {2} مقابل {3}
+log.ice	جليد في طريق البحر الشمالي: العبور خطير في بداية الموسم ونهايته.
+log.missionDone	أُنجزت مهمة «{0}» في الجولة {1}! النجوم: {2}
+log.missionFail	فشلت مهمة «{0}»
+log.pirates	قراصنة قرب {0}. الخطر قائم حتى الجولة {1}
+log.playCard	{0} تلعب بطاقة «{1}»
+log.sniped	سبقت {1} شركة {0}: ضاع العقد ({2}) في ميناء {3}
+log.storm	عاصفة قرب {0}. تستمر حتى الجولة {1}
+log.terminal	{0} تشتري محطة في ميناء {1} مقابل {2}
+log.terminalFee	{1} تدفع لشركة {0} رسوم المحطة في ميناء {2}: {3}
+log.terminalIncome	{0}: دخل المحطات {1}
+mis.first.title	عمل خاص
+mis.first.text	شركة واحدة بلا منافسين: تعلّم كسب المال.
+mis.reefer.title	سلسلة التبريد
+mis.reefer.text	الشحنات المبردة تدفع جيدًا لكنها لا تحتمل التأخير.
+mis.oil.title	سوق النفط
+mis.oil.text	أنت شركة ناقلات نفط: تخصص السفن مفعّل.
+mis.berths.title	أرصفتنا الخاصة
+mis.berths.text	تدرّ المحطات دخلًا كل جولة وتفرض رسومًا على المنافسين.
+mis.arctic.title	صيف القطب الشمالي
+mis.arctic.text	يبقى طريق البحر الشمالي مفتوحًا طويلًا، لكن الجليد قد يكون خطرًا.
+mis.hot.title	صياد العقود
+mis.hot.text	العقود المربحة من نصيب الأسرع. اسبق منافسيك إليها.
+mis.suez.title	أزمة السويس
+mis.suez.text	القناة مغلقة والطرق أطول. ابتعد عن منافسيك.
+mis.panama.title	جفاف في بنما
+mis.panama.text	قناة بنما تضحل وتغلو. المهم هو عدد الرحلات.
+mis.magnate.title	قطب الشحن
+mis.magnate.text	ثلاثة منافسين أقوياء ومباراة طويلة. الاختبار الأخير.
+mis.progress	التقدم: {0}
+mis.starBy	أنجزها حتى الجولة {0}
+opt.terminals	المحطات
+opt.tactics	بطاقات التكتيك
+opt.hazards	عواصف، جليد، قراصنة
+over.details4	المحطات {0} · دخل المحطات {1} · العقود المربحة {2}
+over.missionDone	أُنجزت مهمة «{0}» في الجولة {1}!
+over.missionFail	فشلت مهمة «{0}»
+over.rankUp	رتبة جديدة: {0}!
+over.starRounds	نجمتان — حتى الجولة {0}، وثلاث — حتى الجولة {1}
+over.xp	+{0} خبرة للقبطان
+rank.0	صبي السفينة
+rank.1	بحّار
+rank.2	رئيس البحّارة
+rank.3	ضابط ثالث
+rank.4	ضابط ثانٍ
+rank.5	كبير الضباط
+rank.6	قبطان
+rank.7	ربّان أعالي البحار
+rank.8	عميد بحري
+rank.9	أميرال
+rank.line	الرتبة: {0}
+rank.xp	الخبرة {0} / {1}
+rank.xpMax	الخبرة {0}
+rep.card	بطاقة جديدة: «{0}»
+rep.cardLost	اليد ممتلئة — ضاعت بطاقة «{0}»
+rep.hazardPassed	اجتزت منطقة الخطر ({0}) دون أضرار
+rep.pilotCanal	عبر بك المرشد القناة مجانًا
+rep.pilotSafe	قادك المرشد بعيدًا عن الخطر ({0})
+rep.ownBerth	محطتك في ميناء {0}: بلا رسوم ميناء
+rep.terminalFee	محطة {0}: −{1}
+rush.tag	عاجل
+setup.campaign	الحملة · النجوم {0}/{1}
+setup.guide	الدرس التعليمي
+sum.hint	انقر للإغلاق
+sum.title	نتائج الجولة {0}
+term.buy	شراء
+term.buyHint	تدرّ {0} كل جولة؛ ويدفع المنافسون {1} عن كل رسو. لديك {2} من {3}.
+term.buyTitle	محطة الميناء: {0}
+term.rival	محطة {0}
+term.rivalHint	الرسو هنا يكلّف {0} تُدفع للمالك
+term.yours	محطتك
+term.yoursHint	تدرّ {0} كل جولة؛ ويدفع لك المنافسون {1}؛ ولا تدفع هنا رسوم الميناء
+tip.hazard	خطر: {0} ({1}%)
+tip.terminal	محطة: {0} (الرسوم {1})
+toast.card	لُعبت البطاقة: {0}
+toast.terminal	تم شراء المحطة! سيدفع لك المنافسون عن الرسو هنا.
+toast.watch	المتابعة مفعّلة: ستعرف إن أخذ منافس هذا العقد
+warn.hazard	خطر على المسار ({0}): احتمال المتاعب {1}%
+warn.hazardPilot	(المرشد سيحميك)

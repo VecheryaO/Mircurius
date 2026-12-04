@@ -32,6 +32,11 @@ namespace Mircurius.View
         /// </summary>
         public System.Func<Vector2> FocusAnchor;
 
+        /// <summary>Фишка, за которой камера следует во время хода; ручное перетаскивание отменяет следование.</summary>
+        public Transform Follow;
+
+        void StopFly() { _flyTarget = null; Follow = null; }
+
         public void FlyTo(Vector2 world, float? size = null)
         {
             world = MapView.NearX(world, transform.position.x);
@@ -83,7 +88,7 @@ namespace Mircurius.View
                     _pinchDist = dist;
                     // Точка под пальцами остаётся на месте.
                     transform.position += _pinchWorld - (Vector3)ScreenToWorld(mid);
-                    _flyTarget = null; _flySize = null;
+                    StopFly(); _flySize = null;
                 }
                 return true;
             }
@@ -121,7 +126,7 @@ namespace Mircurius.View
                     if (DraggedThisPress)
                     {
                         transform.position += _dragOriginWorld - (Vector3)ScreenToWorld(tp);
-                        _flyTarget = null;
+                        StopFly();
                     }
                 }
             }
@@ -148,7 +153,7 @@ namespace Mircurius.View
                     {
                         Vector3 now = ScreenToWorld(mp);
                         transform.position += _dragOriginWorld - now;
-                        _flyTarget = null;
+                        StopFly();
                     }
                 }
 
@@ -173,11 +178,13 @@ namespace Mircurius.View
                 if (dir != Vector2.zero)
                 {
                     transform.position += (Vector3)(dir * PanSpeed * _cam.orthographicSize * Time.unscaledDeltaTime);
-                    _flyTarget = null;
+                    StopFly();
                 }
                 if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Max(MinSize, _cam.orthographicSize * 0.8f);
                 if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Min(MaxZoom, _cam.orthographicSize * 1.25f);
             }
+
+            if (Follow != null) FlyTo(Follow.position);
 
             if (_flyTarget.HasValue)
             {

@@ -611,3 +611,224 @@ over.dailyRecord	今日のゲームの自己ベスト！
 over.soloBest	自己ベスト：ラウンド{0}で目標達成。
 over.details3	負債{0} · 利息{1} · 保険料{2}（保険金{3}）
 stats.line3	「ソロ」自己ベスト：ラウンド{0}で目標達成
+# ── v1.2 ──
+err.fleetMaxFree	3隻目の船は完全版で利用できます
+lock.suffix	 · 完全版
+menu.achievements	実績
+menu.fullVersion	完全版…
+menu.fullOwned	完全版を購入済み
+full.title	完全版
+full.ownedTitle	完全版をアンロックしました
+full.text	一度の購入でずっと遊べます。広告なし、サブスクなし。アンロックされる内容：
+full.ownedText	ありがとうございます！すべてのモード、シナリオ、3隻目の船が、この端末と同じGoogleアカウントの他の端末でアンロックされました。
+full.f1	「ソロ」モードと今日のゲーム
+full.f2	4つのシナリオ：スエズ危機、パナマの干ばつ、北極の夏、コンテナブーム
+full.f3	AI難易度「むずかしい」
+full.f4	船隊の3隻目の船
+full.f5	新しい港やモードの開発への応援
+full.buy	{0}で購入
+full.busy	購入中…
+full.loading	価格を読み込み中…
+full.restore	購入を復元
+full.note	お支払いはGoogle Play経由です。船2隻までのAIとの通常のゲームは引き続き無料です。
+full.deferred	購入は承認待ちです。Google Playが承認するとすぐにアンロックされます。
+full.unavailable	現在Google Playストアを利用できません。インターネット接続を確認して、後でもう一度お試しください。
+full.failed	購入が完了しませんでした。料金は請求されていません。
+full.thanks	完全版をアンロックしました。ありがとうございます！
+toast.achievement	実績解除：{0}
+ach.title	実績
+ach.progress	{1}個中{0}個を解除
+ach.bestSolo	「ソロ」自己ベスト：ラウンド{0}で目標達成
+ach.bestWorth	最高企業価値（「資産」）：{0}
+ach.scenariosProgress	（{0}/{1}）
+ach.playGames	Google Play ゲーム
+ach.showPgs	Play ゲームの実績
+ach.showBoards	リーダーボード
+ach.signIn	Play ゲームにログイン
+ach.signInFailed	Play ゲームにログインできませんでした
+ach.first_delivery.title	初航海
+ach.first_delivery.text	最初の貨物を届ける。
+ach.deliveries_10.title	熟練フォワーダー
+ach.deliveries_10.text	1ゲームで貨物を10件届ける。
+ach.punctual.title	時間厳守
+ach.punctual.text	1ゲームで一度も遅れずに貨物を8件届ける。
+ach.big_delivery.title	大口契約
+ach.big_delivery.text	1回の配達で150万ドル以上を稼ぐ。
+ach.three_ships.title	小艦隊
+ach.three_ships.text	3隻の船を同時に所有する。
+ach.full_upgrade.title	最新鋭
+ach.full_upgrade.text	1隻の船に第3船倉、高速エンジン、LNGエンジンを装備する。
+ach.canals.title	2つの運河
+ach.canals.text	1ゲームでスエズ運河とパナマ運河の両方を通過する。
+ach.nsr.title	極地航海
+ach.nsr.text	北極海航路を航行する。
+ach.world_tour.title	世界一周
+ach.world_tour.text	1ゲームで15の異なる港に寄港する。
+ach.tycoon.title	海運王
+ach.tycoon.text	企業価値を1000万ドルにする。
+ach.win_game.title	初勝利
+ach.win_game.text	AIとのゲームに勝利する。
+ach.win_record.title	記録保持者
+ach.win_record.text	「記録」モードで勝利する。
+ach.win_strong.title	強敵撃破
+ach.win_strong.text	AI難易度「むずかしい」に勝利する。
+ach.solo_done.title	独力で
+ach.solo_done.text	「ソロ」モードで目標を達成する。
+ach.solo_fast.title	全速前進
+ach.solo_fast.text	ラウンド25までに「ソロ」の目標を達成する。
+ach.daily_done.title	今日の当直
+ach.daily_done.text	今日のゲームをクリアする。
+ach.all_scenarios.title	ベテラン船長
+ach.all_scenarios.text	4つのシナリオをすべてクリアする。
+turn.slotFree	空き
+port.arrive	寄港
+dice.engine	エンジン
+dice.event	イベント
+camp.title	キャンペーン
+camp.stars	星：{0} / {1}
+camp.hint	各ミッションは独自の目標を持つ1回のゲームです。早く目標を達成するほど、多くの星がもらえます。星を1つ以上獲得すると次のミッションが解放されます。
+camp.lockedPrev	前のミッションをクリアすると解放されます
+camp.play	プレイ
+camp.replay	再挑戦
+card.Boost	全速前進
+card.Boost.hint	次のサイコロ +2
+card.Pilot	水先人
+card.Pilot.hint	次の航海：危険の影響を受けず、運河も無料
+card.Rush	至急案件
+card.Rush.hint	港で使用：運賃2倍の急ぎの注文
+card.Shield	保険証券
+card.Shield.hint	次の海上での損失を補償
+card.fx.boost	発動中：サイコロ +{0}
+card.fx.pilot	水先人が乗船中
+card.fx.shield	保険証券が有効
+card.notNow	カードはサイコロを振る前か移動の後に使えます
+err.cardActive	このカードはすでに発動中です
+err.rushInPort	至急案件は開いている港でのみ注文できます
+err.terminalInPort	ターミナルは港でのみ購入できます
+err.terminalMax	ターミナルは{0}か所までです
+err.terminalOwned	ここにはすでに{0}のターミナルがあります
+fx.shield	。−{0}は保険証券で補償
+goal.Worth	{1}ラウンド以内に企業価値を{0}にする
+goal.Cargo	{2}ラウンド以内に「{1}」の貨物を{0}回届ける
+goal.Deliveries	{1}ラウンド以内に{0}回配達する
+goal.Terminals	{1}ラウンド以内に{0}つの港でターミナルを購入する
+goal.Hot	{1}ラウンド以内に高額契約を{0}件獲得する
+goal.Lead	{1}ラウンド以内に全ライバルに{0}の差をつける
+guide.offer.title	初航海
+guide.offer.text	短いチュートリアルです：矢印に従って、貨物の受注、サイコロ、ルート選択、配達を体験します。数分で終わります。
+guide.offer.yes	チュートリアルを始める
+guide.offer.no	ルールだけ見る
+guide.take	この貨物を受注しましょう
+guide.roll	サイコロを振りましょう
+guide.sail	ここへ航行——リングをクリック
+guide.sail.touch	ここへ航行——リングをタップ
+guide.confirm	「出航」を押してください
+guide.end	ターンを終了しましょう
+guide.deliver	船を目的港へ向かわせましょう——地図に貨物アイコンで表示されています。配達すると報酬がもらえます。
+guide.done.title	初配達！
+guide.done.text	お見事、船長！基本はもう分かりましたね：割のいい貨物を選び、期限に気を配り、嵐を避けること。あとはあなた次第です。メイン画面のキャンペーンでは、ターミナルと戦術カードが登場します。
+hand.empty	カードがありません。戦術カードは配達や幸運なイベントで手に入ります。
+hand.title	カード：{0} / {1}
+hot.title	高額契約
+hot.text	運賃は通常の1.5倍ですが、長くは待ってくれません——ライバルにも見えています。
+hot.none	現在、高額契約はありません。
+hot.tag	高額
+hot.until	ラウンド{0}まで
+hot.dist	積み込みまで{0}マス
+hot.watch	注目
+hot.unwatch	注目解除
+hot.watchHint	契約に注目しておくと、どのライバルが先に取ったかが分かります。
+hud.hot	高額契約：{0}
+hud.cards	  ·  カード：{0}枚
+hud.terminals	  ·  ターミナル：{0}
+hz.Storm	嵐
+hz.Ice	氷
+hz.Pirates	海賊
+hz.Storm.title	嵐に遭遇
+hz.Storm.text	船が地図に表示された嵐に突入しました。貨物を固定し直すことになり、甲板設備の一部が損傷しました。
+hz.Ice.title	氷に閉ざされて
+hz.Ice.text	北極海航路に氷が張っています。船は砕氷船を待っています。
+hz.Pirates.title	海賊だ！
+hz.Pirates.text	船が海賊の出没する海域に入り、襲撃されました。金を払って切り抜けるしかありませんでした。
+hz.until	R{0}まで
+log.card	{0}がカード「{1}」を獲得
+log.hot	高額契約：{0}、{1} → {2}、運賃{3}。ラウンド{4}まで有効
+log.hotTaken	{0}が{2}で高額契約（{1}）を{3}で獲得
+log.ice	北極海航路に氷：航行シーズンの始めと終わりは通航が危険です。
+log.missionDone	ミッション「{0}」をラウンド{1}で達成！星：{2}
+log.missionFail	ミッション「{0}」は失敗
+log.pirates	{0}付近に海賊。ラウンド{1}まで危険
+log.playCard	{0}がカード「{1}」を使用
+log.sniped	{1}が{0}より先に獲得：{3}の契約（{2}）は消えました
+log.storm	{0}付近で嵐。ラウンド{1}まで続きます
+log.terminal	{0}が{1}のターミナルを{2}で購入
+log.terminalFee	{1}が{0}に{2}のターミナル使用料を支払い：{3}
+log.terminalIncome	{0}：ターミナル収入{1}
+mis.first.title	独立開業
+mis.first.text	ライバルなしの1社だけ：稼ぎ方を覚えましょう。
+mis.reefer.title	コールドチェーン
+mis.reefer.text	冷凍貨物は稼げますが、遅れは許されません。
+mis.oil.title	石油市場
+mis.oil.text	あなたはタンカー会社です：船種の専門化が有効です。
+mis.berths.title	自社バース
+mis.berths.text	ターミナルは毎ラウンド収入を生み、ライバルから使用料を取ります。
+mis.arctic.title	北極の夏
+mis.arctic.text	北極海航路は長く開いていますが、氷の海は危険です。
+mis.hot.title	契約ハンター
+mis.hot.text	高額契約は早い者勝ち。ライバルを出し抜きましょう。
+mis.suez.title	スエズ危機
+mis.suez.text	運河は閉鎖され、航路は長くなりました。ライバルを引き離しましょう。
+mis.panama.title	パナマの干ばつ
+mis.panama.text	パナマ運河は水位が下がり、通航料が高騰しています。航海の回数が勝負です。
+mis.magnate.title	海運王の座
+mis.magnate.text	手ごわいライバル3社との長期戦。最後の試練です。
+mis.progress	進捗：{0}
+mis.starBy	ラウンド{0}までに達成
+opt.terminals	ターミナル
+opt.tactics	戦術カード
+opt.hazards	嵐、氷、海賊
+over.details4	ターミナル{0} · ターミナル収入{1} · 高額契約{2}件
+over.missionDone	ミッション「{0}」をラウンド{1}で達成！
+over.missionFail	ミッション「{0}」は失敗
+over.rankUp	新しい階級：{0}！
+over.starRounds	星2つはラウンド{0}まで、星3つはラウンド{1}まで
+over.xp	船長経験値 +{0}
+rank.0	見習い水夫
+rank.1	甲板員
+rank.2	甲板長
+rank.3	三等航海士
+rank.4	二等航海士
+rank.5	一等航海士
+rank.6	船長
+rank.7	遠洋船長
+rank.8	准将
+rank.9	提督
+rank.line	階級：{0}
+rank.xp	経験値 {0} / {1}
+rank.xpMax	経験値 {0}
+rep.card	新しいカード：「{0}」
+rep.cardLost	手札がいっぱい——カード「{0}」は失われました
+rep.hazardPassed	危険海域（{0}）を無事に通過
+rep.pilotCanal	水先人のおかげで運河を無料で通過
+rep.pilotSafe	水先人が危険（{0}）を回避
+rep.ownBerth	{0}の自社ターミナル：入港料なし
+rep.terminalFee	{0}のターミナル：−{1}
+rush.tag	至急
+setup.campaign	キャンペーン · 星{0}/{1}
+setup.guide	チュートリアル
+sum.hint	タップして閉じる
+sum.title	ラウンド{0}の結果
+term.buy	購入
+term.buyHint	1ラウンドごとに{0}の収入。ライバルは寄港ごとに{1}を支払います。所有：{2}/{3}。
+term.buyTitle	港湾ターミナル：{0}
+term.rival	{0}のターミナル
+term.rivalHint	ここに寄港すると{0}がかかり、所有者に支払われます
+term.yours	自社ターミナル
+term.yoursHint	1ラウンドごとに{0}の収入。ライバルからは{1}を受け取り、ここでは入港料がかかりません
+tip.hazard	危険：{0}（{1}%）
+tip.terminal	ターミナル：{0}（使用料{1}）
+toast.card	カード使用：{0}
+toast.terminal	ターミナルを購入！ライバルは寄港するたびにあなたに支払います。
+toast.watch	注目中：ライバルがこの契約を取ったらお知らせします
+warn.hazard	航路上に危険（{0}）：トラブル発生率{1}%
+warn.hazardPilot	（水先人が守ります）

@@ -25,6 +25,7 @@ namespace Mircurius.UI
         public static Texture2D Port(int port) => Load("Art/Ports/" + WorldData.Ports[port].Id);
         public static Texture2D Ship(ShipClass c) => Load("Art/Ships/" + c);
         public static Texture2D MenuBackground() => Load("Art/Menu/background");
+        public static Texture2D Cargo(CargoType t) => Load("Art/Cargo/" + t);
 
         /// <summary>Картинка по ключу текста события/новости: ev.storm.title → Events/storm, news.panama → News/panama.</summary>
         public static Texture2D ForKey(string key)

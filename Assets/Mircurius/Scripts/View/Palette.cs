@@ -26,6 +26,34 @@ namespace Mircurius.View
             Hex(0x4FD1C5), Hex(0xF687B3), Hex(0x9F7AEA), Hex(0xE2E8F0), Hex(0x68D391), Hex(0x63B3ED)
         };
 
+        /// <summary>Цвет типа груза: рамка карточки, слот трюма, значок на карте.</summary>
+        public static Color Cargo(Core.CargoType t) => t switch
+        {
+            Core.CargoType.Container => Hex(0x4C9BE8),
+            Core.CargoType.Oil => Hex(0xD0884A),
+            Core.CargoType.Bulk => Hex(0xE3C25A),
+            Core.CargoType.RoRo => Hex(0xB48CF0),
+            Core.CargoType.Reefer => Hex(0x7FE3EE),
+            _ => Text
+        };
+
+        /// <summary>Цвет опасности на карте: шторм — фиолетовый, лёд — голубой, пираты — красный.</summary>
+        public static Color Hazard(Core.HazardKind k) => k switch
+        {
+            Core.HazardKind.Storm => Hex(0xA78BFA),
+            Core.HazardKind.Ice => Hex(0xBDEBFF),
+            _ => Hex(0xFF5A5F)
+        };
+
+        /// <summary>Цвет тактической карты.</summary>
+        public static Color Tactic(Core.Tactic t) => t switch
+        {
+            Core.Tactic.Boost => Hex(0xFFB547),
+            Core.Tactic.Pilot => Hex(0x63B3ED),
+            Core.Tactic.Rush => Hex(0xF687B3),
+            _ => Hex(0x68D391)
+        };
+
         public static Color Company(int i) => Companies[((i % Companies.Length) + Companies.Length) % Companies.Length];
 
         public static Color Hex(int rgb) =>

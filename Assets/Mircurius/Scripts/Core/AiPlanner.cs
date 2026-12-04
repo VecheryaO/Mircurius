@@ -25,6 +25,7 @@ namespace Mircurius.Core
             var comp = g.Companies[ship.Owner];
             int level = Level(g, ship);
             if (level >= 2) Finance(g, comp);
+            PlayCards(g, ship);
 
             int port = g.Map.Nodes[ship.Node].Port;
             if (port < 0 || g.PortClosed(port)) return;
@@ -38,6 +39,8 @@ namespace Mircurius.Core
             {
                 StrongFleet(g, comp, ship);
             }
+
+            if (level >= 1) Terminals(g, comp, level);
 
             if (level >= 2) StrongContracts(g, ship);
             else GreedyContracts(g, ship, level == 0);
@@ -53,6 +56,106 @@ namespace Mircurius.Core
                         if (ship.FreeHolds > 0 && g.TakeCost(ship, c, out _) == 0) g.TakeContract(ship, c);
             }
             if (level >= 2) Insurance(g, comp);
+        }
+
+        // ───────────────────────── v1.3: карты и терминалы ─────────────────────────
+
+        /// <summary>
+        /// Карты: «Срочный фрахт» — в порту со свободным трюмом (до выбора грузов); «Полис» — когда в трюмах
+        /// дорогой незастрахованный груз; «Лоцман» — когда путь к цели идёт через опасность или канал;
+        /// «Форсаж» — когда есть груз и до цели далеко.
+        /// </summary>
+        static void PlayCards(Game g, Ship ship)
+        {
+            var comp = g.Companies[ship.Owner];
+            if (!g.Settings.Tactics || comp.Hand.Count == 0) return;
+            // Лёгкий ИИ о картах часто забывает.
+            if (comp.AiLevel == 0 && g.Rng.Next(2) == 0) return;
+            if (comp.Hand.Contains(Tactic.Rush) && ship.FreeHolds > 0 && g.CanPlay(ship, Tactic.Rush, out _))
+                g.PlayCard(ship, Tactic.Rush);
+            if (comp.Hand.Contains(Tactic.Shield) && ship.CargoValue >= 500_000 && !(comp.Insured && g.Settings.Finance) && g.CanPlay(ship, Tactic.Shield, out _))
+                g.PlayCard(ship, Tactic.Shield);
+            if (!ship.HasCargo) return;
+            int target = TargetPort(g, ship);
+            var path = g.Map.ShortestPath(ship.Node, g.Map.PortNode[target], g.EdgeBlocked);
+            if (path == null) return;
+            if (comp.Hand.Contains(Tactic.Pilot) && g.CanPlay(ship, Tactic.Pilot, out _))
+            {
+                // Ближайшие 7 узлов пути — столько судно пройдёт за ход.
+                bool risky = false;
+                for (int i = 1; i < path.Path.Count && i <= 7; i++) if (g.HazardAt(path.Path[i]) != null) risky = true;
+                for (int i = 0; i < path.PathEdges.Count && i < 7; i++)
+                {
+                    var tag = g.Map.Edges[path.PathEdges[i]].Tag;
+                    if (tag == "suez" || tag == "panama") risky = true;
+                }
+                if (risky) g.PlayCard(ship, Tactic.Pilot);
+            }
+            if (comp.Hand.Contains(Tactic.Boost) && path.Path.Count - 1 >= 5 && g.CanPlay(ship, Tactic.Boost, out _))
+                g.PlayCard(ship, Tactic.Boost);
+        }
+
+        /// <summary>
+        /// Задание кампании (ИИ играет за компанию на месте 0 — в симуляции и автотестах): насколько ценнее
+        /// контракт с точки зрения цели. Нужный груз, выгодный фрахт, любая доставка.
+        /// </summary>
+        static long MissionBonus(Game g, Ship ship, Contract c)
+        {
+            var m = Campaign.Of(g);
+            // Выгодный фрахт ценен и без задания: кто взял, тот и обогнал соперников.
+            long hot = c.Hot && Level(g, ship) >= 1 ? c.Pay * 30L / 100 : 0;
+            if (m == null || ship.Owner != 0) return hot;
+            switch (m.Goal)
+            {
+                case GoalKind.Cargo: return c.Cargo == m.Cargo ? 500_000 : 0;
+                case GoalKind.Hot: return c.Hot ? 700_000 : 0;
+                case GoalKind.Deliveries: return 250_000;
+                default: return hot;
+            }
+        }
+
+        /// <summary>
+        /// Задание кампании: со свободным трюмом судно заходит за нужным грузом или выгодным фрахтом,
+        /// если крюк небольшой (до 10 узлов). −1 — крюка нет.
+        /// </summary>
+        static int MissionDetour(Game g, Ship ship)
+        {
+            if (ship.FreeHolds == 0) return -1;
+            int level = Level(g, ship);
+            var m = Campaign.Of(g);
+            bool mine = m != null && ship.Owner == 0 && (m.Goal == GoalKind.Hot || m.Goal == GoalKind.Cargo);
+            // Гонка за выгодным фрахтом: обычный и сильный ИИ сворачивают к нему, если он недалеко.
+            if (!mine && level == 0) return -1;
+            int best = -1, bestD = mine ? 11 : level >= 2 ? 9 : 7;
+            for (int p = 0; p < g.Market.Length; p++)
+            {
+                if (g.PortClosed(p) || g.Map.PortNode[p] == ship.Node) continue;
+                bool want = g.Market[p].Any(c => (mine && m.Goal == GoalKind.Cargo ? c.Cargo == m.Cargo : c.Hot)
+                                                 && (!g.Settings.Specialization || CargoInfo.CanCarry(ship.Class, c.Cargo)));
+                if (!want) continue;
+                int d = Dist(g, p, ship.Node);
+                if (d < bestD) { bestD = d; best = p; }
+            }
+            return best;
+        }
+
+        static bool MissionWantsTerminals(Game g, Company comp) =>
+            comp.Index == 0 && Campaign.Of(g)?.Goal == GoalKind.Terminals;
+
+        /// <summary>Терминал в порту, где стоит судно: окупится ли до конца партии (70% цены остаётся в стоимости)?</summary>
+        static void Terminals(Game g, Company comp, int level)
+        {
+            if (!g.CanBuyTerminal(comp, out _)) return;
+            int port = g.Map.Nodes[g.ActiveShip.Node].Port;
+            long price = Game.TerminalPrice(port);
+            if (MissionWantsTerminals(g, comp)) { if (comp.Money - price >= 150_000) g.BuyTerminal(comp); return; }
+            int left = g.RoundsLeft;
+            long reserve = level >= 2 ? 900_000 : 1_400_000;
+            if (comp.Money - price < reserve || left < 12) return;
+            // Сначала флот: пока можно купить судно, деньги нужнее ему.
+            if (comp.Ships.Count(s => !s.Sunk) < g.MaxShips && comp.Money < Rules.ShipPrice + price + reserve) return;
+            long gain = Game.TerminalIncome(port) * (left - 1) - price * (100 - Rules.TerminalValuePct) / 100;
+            if (gain > (level >= 2 ? 120_000 : 200_000)) g.BuyTerminal(comp);
         }
 
         // ───────────────────────── лёгкий и обычный ─────────────────────────
@@ -97,7 +200,7 @@ namespace Mircurius.Core
         {
             var est = g.EstimateDelivery(ship, c);
             if (est.TooLate) return 0;                       // не успеть до конца партии — груз ничего не стоит
-            float profit = est.Net;
+            float profit = est.Net + MissionBonus(g, ship, c);
             if (est.LikelyLate) profit *= 0.75f;
             float perTurn = profit / (est.Turns + 1f);
             var other = ship.Holds.FirstOrDefault(h => h != null);
@@ -203,6 +306,7 @@ namespace Mircurius.Core
                         if (g.Settings.Specialization && ship.Class == ShipClass.Universal) pay = pay * Rules.UniversalPayPct / 100;
                         // Режим «Рекорд»: доставка в срок даёт очки — ценим её выше.
                         if (g.Settings.Mode == VictoryMode.Record) pay += (late > 0 && g.Settings.Deadlines ? 1 : 2) * 150_000;
+                        pay += MissionBonus(g, ship, c);
                         net += pay;
                     }
                     node = g.Map.PortNode[p];
@@ -236,7 +340,7 @@ namespace Mircurius.Core
 
             // Новое судно: окупится ли до конца партии (с учётом износа и процентов, если брать в долг)?
             int ships = comp.Ships.Count(s => !s.Sunk);
-            if (ships < Rules.MaxShips)
+            if (ships < g.MaxShips)
             {
                 long need = Rules.ShipPrice + ShipReserve - comp.Money;
                 long borrow = need > 0 ? ((need + Rules.LoanStep - 1) / Rules.LoanStep) * Rules.LoanStep : 0;
@@ -291,7 +395,8 @@ namespace Mircurius.Core
             if (moves.Count == 0) return null;
             int level = Level(g, ship);
             var comp = g.Companies[ship.Owner];
-            int target = level >= 2 ? StrongTarget(g, ship) : TargetPort(g, ship);
+            int target = MissionDetour(g, ship);
+            if (target < 0) target = level >= 2 ? StrongTarget(g, ship) : TargetPort(g, ship);
             // Сильный ИИ обходит узлы событий, когда в трюмах дорогой незастрахованный груз.
             float eventPenalty = level >= 2 && !comp.Insured && ship.CargoValue > 800_000 ? 0.6f : 0.2f;
             MapGraph.Move best = null; float bestScore = float.MaxValue;
@@ -305,6 +410,12 @@ namespace Mircurius.Core
                 else if (n.Port >= 0 && ship.Holds.Any(h => h != null && h.To == n.Port)) s -= 50;
                 if (n.Kind == NodeKind.Event) s += eventPenalty;           // чуть избегаем событий
                 if (m.PathEdges.Any(e => g.Map.Edges[e].Tag == "panama" || g.Map.Edges[e].Tag == "suez")) s += 0.3f;
+                // Опасная зона: обычный и сильный ИИ обходят её, если обход не слишком длинный.
+                var hz = ship.Pilot ? null : g.HazardOnPath(m);
+                if (hz != null)
+                    s += level == 0 ? 0.5f
+                       : hz == HazardKind.Pirates ? 1f + ship.CargoValue / 400_000f
+                       : hz == HazardKind.Storm ? 2f : 1.8f;
                 s += (float)g.Rng.NextDouble() * (level == 0 ? 2.5f : 0.1f);
                 if (s < bestScore) { bestScore = s; best = m; }
             }
@@ -355,8 +466,11 @@ namespace Mircurius.Core
                 if (d == int.MaxValue) continue;
                 var usable = g.Market[p].Where(c => !g.Settings.Specialization || CargoInfo.CanCarry(ship.Class, c.Cargo));
                 float market = strong
-                    ? usable.Select(c => (float)(c.Pay - c.Distance * Rules.FuelPerStep) / (c.Distance / Game.AvgNodesPerTurn + 1)).DefaultIfEmpty(0).Max() * 4
-                    : usable.Select(c => (float)c.Pay).DefaultIfEmpty(0).Max();
+                    ? usable.Select(c => (float)(c.Pay + MissionBonus(g, ship, c) - c.Distance * Rules.FuelPerStep) / (c.Distance / Game.AvgNodesPerTurn + 1)).DefaultIfEmpty(0).Max() * 4
+                    : usable.Select(c => (float)(c.Pay + MissionBonus(g, ship, c))).DefaultIfEmpty(0).Max();
+                // Задание «терминалы»: свободный терминал по карману — тоже повод зайти в порт.
+                if (MissionWantsTerminals(g, g.Companies[ship.Owner]) && g.TerminalOwner[p] < 0 && g.Companies[ship.Owner].Money >= Game.TerminalPrice(p) + 150_000)
+                    market += 2_000_000;
                 float s = market / (d + 3f);
                 if (s > bestScore) { bestScore = s; best = p; }
             }

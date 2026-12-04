@@ -610,3 +610,224 @@ over.dailyRecord	Votre meilleur résultat dans la partie du jour !
 over.soloBest	Votre record : objectif à la manche {0}.
 over.details3	Dette {0} · intérêts {1} · assurance {2} (indemnités {3})
 stats.line3	Record « Solo » : objectif à la manche {0}
+# ── v1.2 ──
+err.fleetMaxFree	Le troisième navire fait partie de la version complète
+lock.suffix	 · version complète
+menu.achievements	Succès
+menu.fullVersion	Version complète…
+menu.fullOwned	Version complète achetée
+full.title	Version complète
+full.ownedTitle	Version complète débloquée
+full.text	Un seul achat, pour toujours. Sans publicité ni abonnement. Débloque :
+full.ownedText	Merci ! Tous les modes, les scénarios et le troisième navire sont débloqués sur cet appareil et sur les autres utilisant le même compte Google.
+full.f1	le mode « Solo » et la partie du jour
+full.f2	4 scénarios : crise de Suez, sécheresse à Panama, été arctique, boom des conteneurs
+full.f3	l'IA de niveau « Difficile »
+full.f4	un troisième navire dans votre flotte
+full.f5	le soutien au développement de nouveaux ports et modes
+full.buy	Acheter pour {0}
+full.busy	Achat en cours…
+full.loading	Chargement du prix…
+full.restore	Restaurer l'achat
+full.note	Paiement via Google Play. Les parties classiques contre l'IA, jusqu'à deux navires, restent gratuites.
+full.deferred	L'achat est en attente : il sera débloqué dès que Google Play l'aura validé.
+full.unavailable	Le Google Play Store est indisponible pour le moment. Vérifiez votre connexion et réessayez plus tard.
+full.failed	L'achat n'a pas abouti. Vous n'avez pas été débité.
+full.thanks	Version complète débloquée. Merci !
+toast.achievement	Succès : {0}
+ach.title	Succès
+ach.progress	{0} sur {1} débloqués
+ach.bestSolo	Record « Solo » : objectif à la manche {0}
+ach.bestWorth	Meilleure valeur de compagnie (« Capital ») : {0}
+ach.scenariosProgress	 ({0} sur {1})
+ach.playGames	Google Play Jeux
+ach.showPgs	Succès dans Play Jeux
+ach.showBoards	Classements
+ach.signIn	Se connecter à Play Jeux
+ach.signInFailed	Impossible de se connecter à Play Jeux
+ach.first_delivery.title	Premier voyage
+ach.first_delivery.text	Livrez votre première cargaison.
+ach.deliveries_10.title	Transitaire chevronné
+ach.deliveries_10.text	Livrez 10 cargaisons en une partie.
+ach.punctual.title	Pile à l'heure
+ach.punctual.text	Livrez 8 cargaisons en une partie sans le moindre retard.
+ach.big_delivery.title	Gros contrat
+ach.big_delivery.text	Gagnez 1,5 M$ ou plus en une seule livraison.
+ach.three_ships.title	Flottille
+ach.three_ships.text	Possédez trois navires en même temps.
+ach.full_upgrade.title	Dernier cri
+ach.full_upgrade.text	Équipez un navire d'une troisième cale, d'un moteur rapide et d'un moteur au GNL.
+ach.canals.title	Deux canaux
+ach.canals.text	Franchissez les canaux de Suez et de Panama en une partie.
+ach.nsr.title	Route polaire
+ach.nsr.text	Naviguez sur la Route maritime du Nord.
+ach.world_tour.title	Tour du monde
+ach.world_tour.text	Faites escale dans 15 ports différents en une partie.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Portez la valeur de la compagnie à 10 M$.
+ach.win_game.title	Première victoire
+ach.win_game.text	Gagnez une partie contre l'IA.
+ach.win_record.title	Recordman
+ach.win_record.text	Gagnez une partie en mode « Record ».
+ach.win_strong.title	Coriace
+ach.win_strong.text	Battez l'IA de niveau « Difficile ».
+ach.solo_done.title	Par vos propres moyens
+ach.solo_done.text	Atteignez l'objectif en mode « Solo ».
+ach.solo_fast.title	En avant toute
+ach.solo_fast.text	Atteignez l'objectif « Solo » au plus tard à la manche 25.
+ach.daily_done.title	Quart du jour
+ach.daily_done.text	Terminez la partie du jour.
+ach.all_scenarios.title	Vieux loup de mer
+ach.all_scenarios.text	Terminez les quatre scénarios.
+turn.slotFree	libre
+port.arrive	ESCALE
+dice.engine	moteur
+dice.event	événement
+camp.title	Campagne
+camp.stars	Étoiles : {0} sur {1}
+camp.hint	Chaque mission est une partie à part avec son propre objectif. Plus vite vous l'atteignez, plus vous gagnez d'étoiles. Une seule étoile suffit pour débloquer la mission suivante.
+camp.lockedPrev	Débloquée une fois la mission précédente réussie
+camp.play	Jouer
+camp.replay	Rejouer
+card.Boost	Pleins gaz
+card.Boost.hint	+2 au prochain lancer
+card.Pilot	Pilote
+card.Pilot.hint	Prochain trajet : aucun danger, canaux gratuits
+card.Rush	Fret express
+card.Rush.hint	Au port : commande urgente payée double
+card.Shield	Police
+card.Shield.hint	Couvre la prochaine perte en mer
+card.fx.boost	Actif : +{0} au lancer
+card.fx.pilot	Pilote à bord
+card.fx.shield	Police active
+card.notNow	Les cartes se jouent avant le lancer ou après le déplacement
+err.cardActive	Cette carte est déjà active
+err.rushInPort	Un fret express ne se commande que dans un port ouvert
+err.terminalInPort	Un terminal ne s'achète qu'au port
+err.terminalMax	Pas plus de {0} terminaux
+err.terminalOwned	{0} possède déjà le terminal de ce port
+fx.shield	. −{0} couverts par la police
+goal.Worth	Portez la valeur de la compagnie à {0} en {1} manches
+goal.Cargo	Livrez {0} fois du fret « {1} » en {2} manches
+goal.Deliveries	Effectuez {0} livraisons en {1} manches
+goal.Terminals	Achetez des terminaux dans {0} ports en {1} manches
+goal.Hot	Raflez {0} frets en or en {1} manches
+goal.Lead	Devancez tous vos rivaux de {0} en {1} manches
+guide.offer.title	Première traversée
+guide.offer.text	Un court tutoriel : des flèches vous montreront comment prendre une cargaison, lancer le dé, choisir une route et livrer. Cela ne prend que quelques minutes.
+guide.offer.yes	Lancer le tutoriel
+guide.offer.no	Juste les règles
+guide.take	Prenez cette cargaison
+guide.roll	Lancez le dé
+guide.sail	Allez ici — cliquez sur l'anneau
+guide.sail.touch	Allez ici — touchez l'anneau
+guide.confirm	Appuyez sur « Appareiller »
+guide.end	Finissez votre tour
+guide.deliver	Menez le navire au port de destination — il est marqué sur la carte par l'icône de la cargaison. La livraison vous rapportera de l'argent.
+guide.done.title	Première livraison !
+guide.done.text	Bravo, capitaine ! Vous connaissez l'essentiel : prenez les cargaisons rentables, surveillez les délais et évitez les tempêtes. La suite ne dépend que de vous. La campagne, sur l'écran principal, vous fera découvrir les terminaux et les cartes tactiques.
+hand.empty	Aucune carte. Les cartes tactiques s'obtiennent grâce aux livraisons et aux événements heureux.
+hand.title	Cartes : {0} sur {1}
+hot.title	Frets en or
+hot.text	Ils paient une fois et demie le taux habituel, mais n'attendent pas longtemps — et vos rivaux les voient aussi.
+hot.none	Aucun fret en or pour le moment.
+hot.tag	TOP
+hot.until	jusqu'à la manche {0}
+hot.dist	chargement à {0} cases
+hot.watch	Suivre
+hot.unwatch	Ne plus suivre
+hot.watchHint	Suivez un fret pour savoir quel rival l'a raflé en premier.
+hud.hot	Frets : {0}
+hud.cards	  ·  Cartes : {0}
+hud.terminals	  ·  Terminaux : {0}
+hz.Storm	tempête
+hz.Ice	glaces
+hz.Pirates	pirates
+hz.Storm.title	Pris dans la tempête
+hz.Storm.text	Le navire est entré dans la tempête indiquée sur la carte. Il a fallu réarrimer la cargaison, et une partie de l'équipement de pont est endommagée.
+hz.Ice.title	Prisonnier des glaces
+hz.Ice.text	Les glaces bloquent la Route maritime du Nord. Le navire attend un brise-glace.
+hz.Pirates.title	Pirates !
+hz.Pirates.text	Le navire est entré dans une zone infestée de pirates et a été attaqué. Il a fallu payer une rançon.
+hz.until	jusqu'à M{0}
+log.card	{0} a reçu la carte « {1} »
+log.hot	Fret en or : {0}, {1} → {2} pour {3}. Disponible jusqu'à la manche {4}
+log.hotTaken	{0} a raflé un fret en or ({1}) à {2} pour {3}
+log.ice	Glaces sur la Route maritime du Nord : le passage est dangereux en début et en fin de saison.
+log.missionDone	Mission « {0} » réussie à la manche {1} ! Étoiles : {2}
+log.missionFail	Mission « {0} » échouée
+log.pirates	Pirates dans la zone : {0}. Danger jusqu'à la manche {1}
+log.playCard	{0} a joué la carte « {1} »
+log.sniped	{1} a devancé {0} : le fret ({2}) à {3} est parti
+log.storm	Tempête dans la zone : {0}. Elle durera jusqu'à la manche {1}
+log.terminal	{0} a acheté un terminal à {1} pour {2}
+log.terminalFee	{1} a payé {0} pour le terminal de {2} : {3}
+log.terminalIncome	{0} : revenus des terminaux {1}
+mis.first.title	À son compte
+mis.first.text	Une compagnie, sans rivaux : apprenez à gagner de l'argent.
+mis.reefer.title	Chaîne du froid
+mis.reefer.text	Le frigo paie bien, mais ne tolère aucun retard.
+mis.oil.title	Marché pétrolier
+mis.oil.text	Vous dirigez une compagnie de pétroliers : la spécialisation des navires est activée.
+mis.berths.title	Nos propres quais
+mis.berths.text	Les terminaux rapportent à chaque manche et font payer des droits à vos rivaux.
+mis.arctic.title	Été arctique
+mis.arctic.text	La Route maritime du Nord reste longtemps ouverte, mais les glaces peuvent être dangereuses.
+mis.hot.title	Chasseur de frets
+mis.hot.text	Les frets en or reviennent aux plus rapides. Devancez vos rivaux.
+mis.suez.title	Crise de Suez
+mis.suez.text	Le canal est fermé, les routes s'allongent. Distancez vos rivaux.
+mis.panama.title	Sécheresse à Panama
+mis.panama.text	Le canal de Panama s'assèche et devient plus cher. Seul compte le nombre de voyages.
+mis.magnate.title	Magnat
+mis.magnate.text	Trois rivaux coriaces et une longue partie. L'épreuve finale.
+mis.progress	Progression : {0}
+mis.starBy	à réussir d'ici la manche {0}
+opt.terminals	Terminaux
+opt.tactics	Cartes tactiques
+opt.hazards	Tempêtes, glaces, pirates
+over.details4	Terminaux {0} · revenus des terminaux {1} · frets en or {2}
+over.missionDone	Mission « {0} » réussie à la manche {1} !
+over.missionFail	Mission « {0} » échouée
+over.rankUp	Nouveau grade : {0} !
+over.starRounds	Deux étoiles — d'ici la manche {0}, trois — d'ici la manche {1}
+over.xp	+{0} XP de capitaine
+rank.0	Mousse
+rank.1	Matelot
+rank.2	Maître d'équipage
+rank.3	Troisième officier
+rank.4	Deuxième officier
+rank.5	Second capitaine
+rank.6	Capitaine
+rank.7	Capitaine au long cours
+rank.8	Commodore
+rank.9	Amiral
+rank.line	Grade : {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nouvelle carte : « {0} »
+rep.cardLost	Main pleine — la carte « {0} » est perdue
+rep.hazardPassed	Zone dangereuse ({0}) traversée sans dommage
+rep.pilotCanal	Le pilote vous a fait passer le canal gratuitement
+rep.pilotSafe	Le pilote a évité le danger ({0})
+rep.ownBerth	Votre terminal à {0} : pas de droits de port
+rep.terminalFee	Terminal de {0} : −{1}
+rush.tag	URGENT
+setup.campaign	Campagne · étoiles {0}/{1}
+setup.guide	Tutoriel
+sum.hint	Touchez pour fermer
+sum.title	Bilan de la manche {0}
+term.buy	Acheter
+term.buyHint	Rapporte {0} par manche ; les rivaux paient {1} par escale. Vous en avez {2} sur {3}.
+term.buyTitle	Terminal portuaire : {0}
+term.rival	Terminal de {0}
+term.rivalHint	Une escale ici coûte {0}, versés au propriétaire
+term.yours	Votre terminal
+term.yoursHint	Rapporte {0} par manche ; les rivaux vous paient {1} ; pas de droits de port pour vous ici
+tip.hazard	Danger : {0} ({1}%)
+tip.terminal	Terminal : {0} (droits {1})
+toast.card	Carte jouée : {0}
+toast.terminal	Terminal acheté ! Les rivaux vous paieront chaque escale ici.
+toast.watch	Suivi activé : vous saurez si un rival prend ce fret
+warn.hazard	Danger sur la route ({0}) : {1}% de risque d'incident
+warn.hazardPilot	(le pilote vous protégera)

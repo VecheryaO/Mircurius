@@ -610,3 +610,224 @@ over.dailyRecord	Dein bestes Ergebnis in der heutigen Partie des Tages!
 over.soloBest	Dein Bestwert: Ziel in Runde {0}.
 over.details3	Schulden {0} · Zinsen {1} · Versicherung {2} (ausgezahlt {3})
 stats.line3	Bestwert „Solo“: Ziel in Runde {0}
+# ── v1.2 ──
+err.fleetMaxFree	Das dritte Schiff gibt es in der Vollversion
+lock.suffix	 · Vollversion
+menu.achievements	Erfolge
+menu.fullVersion	Vollversion…
+menu.fullOwned	Vollversion gekauft
+full.title	Vollversion
+full.ownedTitle	Vollversion freigeschaltet
+full.text	Einmal kaufen, für immer. Ohne Werbung und ohne Abo. Schaltet frei:
+full.ownedText	Danke! Alle Modi, Szenarien und das dritte Schiff sind auf diesem Gerät und auf anderen mit demselben Google-Konto freigeschaltet.
+full.f1	Modus „Solo“ und die Partie des Tages
+full.f2	4 Szenarien: Suezkrise, Dürre in Panama, Arktischer Sommer, Containerboom
+full.f3	KI-Stufe „Schwer“
+full.f4	ein drittes Schiff in deiner Flotte
+full.f5	Unterstützung für neue Häfen und Modi
+full.buy	Für {0} kaufen
+full.busy	Kauf läuft…
+full.loading	Preis wird geladen…
+full.restore	Kauf wiederherstellen
+full.note	Bezahlung über Google Play. Normale Partien gegen die KI mit bis zu zwei Schiffen bleiben kostenlos.
+full.deferred	Der Kauf wartet auf Bestätigung – er wird freigeschaltet, sobald Google Play ihn genehmigt.
+full.unavailable	Der Google Play Store ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es später erneut.
+full.failed	Der Kauf ist fehlgeschlagen. Es wurde nichts abgebucht.
+full.thanks	Vollversion freigeschaltet. Danke!
+toast.achievement	Erfolg: {0}
+ach.title	Erfolge
+ach.progress	{0} von {1} freigeschaltet
+ach.bestSolo	Bestwert „Solo“: Ziel in Runde {0}
+ach.bestWorth	Bester Firmenwert („Kapital“): {0}
+ach.scenariosProgress	 ({0} von {1})
+ach.playGames	Google Play Spiele
+ach.showPgs	Erfolge in Play Spiele
+ach.showBoards	Bestenlisten
+ach.signIn	Bei Play Spiele anmelden
+ach.signInFailed	Anmeldung bei Play Spiele fehlgeschlagen
+ach.first_delivery.title	Jungfernfahrt
+ach.first_delivery.text	Liefere deine erste Fracht ab.
+ach.deliveries_10.title	Erfahrener Spediteur
+ach.deliveries_10.text	Liefere 10 Frachten in einer Partie ab.
+ach.punctual.title	Pünktlich wie die Uhr
+ach.punctual.text	Liefere 8 Frachten in einer Partie ohne eine einzige Verspätung ab.
+ach.big_delivery.title	Großauftrag
+ach.big_delivery.text	Verdiene 1,5 Mio. $ oder mehr mit einer einzigen Lieferung.
+ach.three_ships.title	Flottille
+ach.three_ships.text	Besitze drei Schiffe gleichzeitig.
+ach.full_upgrade.title	Stand der Technik
+ach.full_upgrade.text	Rüste ein Schiff mit drittem Laderaum, Hochleistungsmotor und LNG-Motor aus.
+ach.canals.title	Zwei Kanäle
+ach.canals.text	Fahre in einer Partie durch den Suez- und den Panamakanal.
+ach.nsr.title	Polarfahrt
+ach.nsr.text	Befahre den Nördlichen Seeweg.
+ach.world_tour.title	Weltumsegler
+ach.world_tour.text	Laufe in einer Partie 15 verschiedene Häfen an.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Bring den Firmenwert auf 10 Mio. $.
+ach.win_game.title	Erster Sieg
+ach.win_game.text	Gewinne eine Partie gegen die KI.
+ach.win_record.title	Rekordhalter
+ach.win_record.text	Gewinne eine Partie im Modus „Rekord“.
+ach.win_strong.title	Harte Nuss geknackt
+ach.win_strong.text	Besiege die KI auf Stufe „Schwer“.
+ach.solo_done.title	Aus eigener Kraft
+ach.solo_done.text	Erreiche das Ziel im Modus „Solo“.
+ach.solo_fast.title	Volle Kraft voraus
+ach.solo_fast.text	Erreiche das „Solo“-Ziel spätestens in Runde 25.
+ach.daily_done.title	Wache des Tages
+ach.daily_done.text	Schließe die Partie des Tages ab.
+ach.all_scenarios.title	Alter Seebär
+ach.all_scenarios.text	Schließe alle vier Szenarien ab.
+turn.slotFree	frei
+port.arrive	HAFENEINLAUF
+dice.engine	Motor
+dice.event	Ereignis
+camp.title	Kampagne
+camp.stars	Sterne: {0} von {1}
+camp.hint	Jede Mission ist eine eigene Partie mit eigenem Ziel. Je schneller du es erreichst, desto mehr Sterne bekommst du. Schon ein Stern schaltet die nächste Mission frei.
+camp.lockedPrev	Wird freigeschaltet, sobald du die vorige Mission abschließt
+camp.play	Spielen
+camp.replay	Nochmal
+card.Boost	Volle Fahrt
+card.Boost.hint	+2 auf den nächsten Wurf
+card.Pilot	Lotse
+card.Pilot.hint	Nächste Fahrt: keine Gefahren, Kanäle gratis
+card.Rush	Eilcharter
+card.Rush.hint	Im Hafen: Eilauftrag zum doppelten Preis
+card.Shield	Police
+card.Shield.hint	Deckt den nächsten Verlust auf See
+card.fx.boost	Aktiv: +{0} auf den Wurf
+card.fx.pilot	Lotse an Bord
+card.fx.shield	Police aktiv
+card.notNow	Karten spielst du vor dem Wurf oder nach dem Zug
+err.cardActive	Diese Karte ist schon aktiv
+err.rushInPort	Einen Eilcharter gibt es nur in einem offenen Hafen
+err.terminalInPort	Terminals kannst du nur im Hafen kaufen
+err.terminalMax	Höchstens {0} Terminals
+err.terminalOwned	Hier hat {0} schon ein Terminal
+fx.shield	. −{0} von der Police gedeckt
+goal.Worth	Bring den Firmenwert in {1} Runden auf {0}
+goal.Cargo	Liefere {0}-mal Fracht „{1}“ in {2} Runden
+goal.Deliveries	Schaffe {0} Lieferungen in {1} Runden
+goal.Terminals	Kaufe in {1} Runden Terminals in {0} Häfen
+goal.Hot	Schnapp dir in {1} Runden {0} Top-Charter
+goal.Lead	Liege in {1} Runden um {0} vor allen Gegnern
+guide.offer.title	Erste Fahrt
+guide.offer.text	Ein kurzes Tutorial: Pfeile zeigen dir, wie du Fracht annimmst, würfelst, eine Route wählst und lieferst. Das dauert nur ein paar Minuten.
+guide.offer.yes	Tutorial starten
+guide.offer.no	Nur die Regeln
+guide.take	Nimm diese Fracht an
+guide.roll	Würfle
+guide.sail	Hierher fahren – klicke auf den Ring
+guide.sail.touch	Hierher fahren – tippe auf den Ring
+guide.confirm	Drücke „Fahren“
+guide.end	Beende deinen Zug
+guide.deliver	Bring das Schiff in den Zielhafen – er ist auf der Karte mit dem Frachtsymbol markiert. Die Lieferung bringt Geld.
+guide.done.title	Erste Lieferung!
+guide.done.text	Gut gemacht, Kapitän! Das Wichtigste weißt du jetzt: Nimm lohnende Fracht an, achte auf die Fristen und meide Stürme. Der Rest liegt bei dir. Die Kampagne im Hauptbildschirm stellt dir Terminals und Taktikkarten vor.
+hand.empty	Keine Karten. Taktikkarten gibt es für Lieferungen und bei glücklichen Ereignissen.
+hand.title	Karten: {0} von {1}
+hot.title	Top-Charter
+hot.text	Sie zahlen das Anderthalbfache der üblichen Rate, warten aber nicht lange – und deine Gegner sehen sie auch.
+hot.none	Gerade gibt es keine Top-Charter.
+hot.tag	TOP
+hot.until	bis Runde {0}
+hot.dist	{0} Knoten bis zur Ladung
+hot.watch	Beobachten
+hot.unwatch	Nicht beobachten
+hot.watchHint	Beobachte einen Charter, dann erfährst du, welcher Gegner ihn sich zuerst geschnappt hat.
+hud.hot	Charter: {0}
+hud.cards	  ·  Karten: {0}
+hud.terminals	  ·  Terminals: {0}
+hz.Storm	Sturm
+hz.Ice	Eis
+hz.Pirates	Piraten
+hz.Storm.title	Vom Sturm erwischt
+hz.Storm.text	Das Schiff ist in den Sturm geraten, der auf der Karte eingezeichnet ist. Die Ladung musste neu gelascht werden, ein Teil der Decksausrüstung ist beschädigt.
+hz.Ice.title	Im Eis gefangen
+hz.Ice.text	Auf dem Nördlichen Seeweg liegt Eis. Das Schiff wartet auf einen Eisbrecher.
+hz.Pirates.title	Piraten!
+hz.Pirates.text	Das Schiff ist in ein Gebiet geraten, in dem Piraten ihr Unwesen treiben, und wurde angegriffen. Du musstest dich freikaufen.
+hz.until	bis R{0}
+log.card	{0} erhält die Karte „{1}“
+log.hot	Top-Charter: {0}, {1} → {2} für {3}. Offen bis Runde {4}
+log.hotTaken	{0} schnappt sich einen Top-Charter ({1}) in {2} für {3}
+log.ice	Eis auf dem Nördlichen Seeweg: Zu Beginn und am Ende der Saison ist die Passage gefährlich.
+log.missionDone	Mission „{0}“ in Runde {1} erfüllt! Sterne: {2}
+log.missionFail	Mission „{0}“ gescheitert
+log.pirates	Piraten im Gebiet: {0}. Gefährlich bis Runde {1}
+log.playCard	{0} spielt die Karte „{1}“
+log.sniped	{1} kam {0} zuvor: Der Charter ({2}) in {3} ist weg
+log.storm	Sturm im Gebiet: {0}. Er dauert bis Runde {1}
+log.terminal	{0} kauft ein Terminal in {1} für {2}
+log.terminalFee	{1} zahlt {0} für das Terminal in {2}: {3}
+log.terminalIncome	{0}: Terminalerträge {1}
+mis.first.title	Eigene Firma
+mis.first.text	Eine Firma, keine Gegner: Lerne, Geld zu verdienen.
+mis.reefer.title	Kühlkette
+mis.reefer.text	Kühlgut zahlt gut, duldet aber keine Verspätung.
+mis.oil.title	Ölmarkt
+mis.oil.text	Du führst eine Tankerreederei: Die Schiffsspezialisierung ist aktiv.
+mis.berths.title	Eigene Liegeplätze
+mis.berths.text	Terminals bringen jede Runde Erträge und kassieren Gebühren von deinen Gegnern.
+mis.arctic.title	Arktischer Sommer
+mis.arctic.text	Der Nördliche Seeweg ist lange offen, aber im Eis kann es gefährlich werden.
+mis.hot.title	Charterjäger
+mis.hot.text	Top-Charter gehen an die Schnellsten. Komm deinen Gegnern zuvor.
+mis.suez.title	Suezkrise
+mis.suez.text	Der Kanal ist gesperrt, die Wege sind länger. Setz dich von deinen Gegnern ab.
+mis.panama.title	Dürre in Panama
+mis.panama.text	Der Panamakanal wird flacher und teurer. Es zählt die Zahl der Fahrten.
+mis.magnate.title	Magnat
+mis.magnate.text	Drei starke Gegner und eine lange Partie. Die letzte Prüfung.
+mis.progress	Fortschritt: {0}
+mis.starBy	bis Runde {0} erfüllen
+opt.terminals	Terminals
+opt.tactics	Taktikkarten
+opt.hazards	Stürme, Eis, Piraten
+over.details4	Terminals {0} · Terminalerträge {1} · Top-Charter {2}
+over.missionDone	Mission „{0}“ in Runde {1} erfüllt!
+over.missionFail	Mission „{0}“ gescheitert
+over.rankUp	Neuer Rang: {0}!
+over.starRounds	Zwei Sterne – bis Runde {0}, drei – bis Runde {1}
+over.xp	+{0} EP als Kapitän
+rank.0	Schiffsjunge
+rank.1	Matrose
+rank.2	Bootsmann
+rank.3	Dritter Offizier
+rank.4	Zweiter Offizier
+rank.5	Erster Offizier
+rank.6	Kapitän
+rank.7	Kapitän auf großer Fahrt
+rank.8	Kommodore
+rank.9	Admiral
+rank.line	Rang: {0}
+rank.xp	EP {0} / {1}
+rank.xpMax	EP {0}
+rep.card	Neue Karte: „{0}“
+rep.cardLost	Hand voll – die Karte „{0}“ verfällt
+rep.hazardPassed	Gefahrenzone ({0}) ohne Schaden durchquert
+rep.pilotCanal	Der Lotse brachte dich gebührenfrei durch den Kanal
+rep.pilotSafe	Der Lotse umschiffte die Gefahr ({0})
+rep.ownBerth	Eigenes Terminal in {0}: keine Hafengebühr
+rep.terminalFee	Terminal von {0}: −{1}
+rush.tag	EILIG
+setup.campaign	Kampagne · Sterne {0}/{1}
+setup.guide	Tutorial
+sum.hint	Zum Schließen tippen
+sum.title	Bilanz der Runde {0}
+term.buy	Kaufen
+term.buyHint	Bringt {0} pro Runde; Gegner zahlen {1} pro Anlauf. Du hast {2} von {3}.
+term.buyTitle	Hafenterminal: {0}
+term.rival	Terminal von {0}
+term.rivalHint	Ein Anlauf hier kostet {0} – das Geld geht an den Besitzer
+term.yours	Dein Terminal
+term.yoursHint	Bringt {0} pro Runde; Gegner zahlen dir {1}; für dich keine Hafengebühr
+tip.hazard	Gefahr: {0} ({1}%)
+tip.terminal	Terminal: {0} (Gebühr {1})
+toast.card	Karte gespielt: {0}
+toast.terminal	Terminal gekauft! Gegner zahlen dir für jeden Anlauf hier.
+toast.watch	Beobachtet: Du erfährst, wenn ein Gegner diesen Charter schnappt
+warn.hazard	Gefahr auf der Route ({0}): {1}% Risiko eines Zwischenfalls
+warn.hazardPilot	(der Lotse schützt dich)

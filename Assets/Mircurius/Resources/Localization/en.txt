@@ -610,3 +610,224 @@ over.dailyRecord	Your best result in today's daily game!
 over.soloBest	Your best: goal reached in round {0}.
 over.details3	Debt {0} · interest {1} · insurance {2} (paid out {3})
 stats.line3	Solo best: goal in round {0}
+# ── v1.2: full version, achievements, Play Games ──
+err.fleetMaxFree	A third ship is in the full version
+lock.suffix	 · full version
+menu.achievements	Achievements
+menu.fullVersion	Full version…
+menu.fullOwned	Full version owned
+full.title	Full version
+full.ownedTitle	Full version unlocked
+full.text	One purchase, forever. No ads, no subscriptions. Unlocks:
+full.ownedText	Thank you! All modes, scenarios and the third ship are unlocked on this device and on others with the same Google account.
+full.f1	Solo mode and the daily game
+full.f2	4 scenarios: Suez crisis, Panama drought, Arctic summer, container boom
+full.f3	the strong AI
+full.f4	a third ship in your fleet
+full.f5	support for new ports and modes
+full.buy	Buy for {0}
+full.busy	Purchasing…
+full.loading	Loading price…
+full.restore	Restore purchase
+full.note	Payment via Google Play. Regular games against the AI with up to two ships stay free.
+full.deferred	The purchase is pending — it will unlock as soon as Google Play approves it.
+full.unavailable	The Google Play store is unavailable right now. Check your connection and try again later.
+full.failed	The purchase didn't go through. You were not charged.
+full.thanks	Full version unlocked. Thank you!
+toast.achievement	Achievement: {0}
+ach.title	Achievements
+ach.progress	{0} of {1} unlocked
+ach.bestSolo	Solo best: goal in round {0}
+ach.bestWorth	Best company value (Capital): {0}
+ach.scenariosProgress	 ({0} of {1})
+ach.playGames	Google Play Games
+ach.showPgs	Achievements in Play Games
+ach.showBoards	Leaderboards
+ach.signIn	Sign in to Play Games
+ach.signInFailed	Couldn't sign in to Play Games
+ach.first_delivery.title	First voyage
+ach.first_delivery.text	Deliver your first cargo.
+ach.deliveries_10.title	Seasoned forwarder
+ach.deliveries_10.text	Deliver 10 cargoes in one game.
+ach.punctual.title	Right on time
+ach.punctual.text	Deliver 8 cargoes in one game without a single late delivery.
+ach.big_delivery.title	Big contract
+ach.big_delivery.text	Earn $1.5M or more for a single delivery.
+ach.three_ships.title	Flotilla
+ach.three_ships.text	Own three ships at once.
+ach.full_upgrade.title	State of the art
+ach.full_upgrade.text	Fit one ship with a third hold, a fast engine and an LNG engine.
+ach.canals.title	Two canals
+ach.canals.text	Pass through both the Suez and Panama canals in one game.
+ach.nsr.title	Polar run
+ach.nsr.text	Sail the Northern Sea Route.
+ach.world_tour.title	Round the world
+ach.world_tour.text	Call at 15 different ports in one game.
+ach.tycoon.title	Tycoon
+ach.tycoon.text	Grow your company value to $10M.
+ach.win_game.title	First victory
+ach.win_game.text	Win a game against the AI.
+ach.win_record.title	Record holder
+ach.win_record.text	Win a game in Record mode.
+ach.win_strong.title	Too tough to beat
+ach.win_strong.text	Beat the strong AI.
+ach.solo_done.title	On your own
+ach.solo_done.text	Reach the goal in Solo mode.
+ach.solo_fast.title	Full speed ahead
+ach.solo_fast.text	Reach the Solo goal by round 25.
+ach.daily_done.title	Watch of the day
+ach.daily_done.text	Complete the daily game.
+ach.all_scenarios.title	Old salt
+ach.all_scenarios.text	Complete all four scenarios.
+turn.slotFree	free
+port.arrive	PORT OF CALL
+dice.engine	engine
+dice.event	event
+camp.title	Campaign
+camp.stars	Stars: {0} of {1}
+camp.hint	Each mission is a separate game with its own goal. The sooner you reach it, the more stars you get. At least one star unlocks the next mission.
+camp.lockedPrev	Unlocks when you complete the previous mission
+camp.play	Play
+camp.replay	Replay
+card.Boost	Full Ahead
+card.Boost.hint	+2 to the next roll
+card.Pilot	Pilot
+card.Pilot.hint	Next passage: hazards can't hurt you, canals are free
+card.Rush	Rush Charter
+card.Rush.hint	In port: an urgent order at double pay
+card.Shield	Policy
+card.Shield.hint	Covers the next loss at sea
+card.fx.boost	Active: +{0} to the roll
+card.fx.pilot	Pilot on board
+card.fx.shield	Policy active
+card.notNow	Cards are played before the roll or after the move
+err.cardActive	This card is already active
+err.rushInPort	A rush charter can only be ordered in an open port
+err.terminalInPort	You can only buy a terminal in port
+err.terminalMax	No more than {0} terminals
+err.terminalOwned	{0} already owns the terminal here
+fx.shield	. −{0} covered by the policy
+goal.Worth	Grow your net worth to {0} within {1} rounds
+goal.Cargo	Deliver “{1}” cargo {0} times within {2} rounds
+goal.Deliveries	Make {0} deliveries within {1} rounds
+goal.Terminals	Buy terminals in {0} ports within {1} rounds
+goal.Hot	Grab {0} hot charters within {1} rounds
+goal.Lead	Get {0} ahead of every rival within {1} rounds
+guide.offer.title	First voyage
+guide.offer.text	A short tutorial: arrows will show you how to take cargo, roll the die, pick a route and make a delivery. It takes a couple of minutes.
+guide.offer.yes	Start the tutorial
+guide.offer.no	Just the rules
+guide.take	Take this cargo
+guide.roll	Roll the die
+guide.sail	Sail here — click the ring
+guide.sail.touch	Sail here — tap the ring
+guide.confirm	Press Sail
+guide.end	End your turn
+guide.deliver	Take the ship to the destination port — it is marked on the map with the cargo icon. The delivery will earn money.
+guide.done.title	First delivery!
+guide.done.text	Well done, captain! You know the essentials: take profitable cargo, watch the deadlines and steer clear of storms. The rest is up to you. The campaign on the main screen introduces terminals and tactic cards.
+hand.empty	No cards. Tactic cards come from deliveries and lucky events.
+hand.title	Cards: {0} of {1}
+hot.title	Hot charters
+hot.text	They pay one and a half times the usual rate, but they don't wait long — and your rivals see them too.
+hot.none	No hot charters right now.
+hot.tag	HOT
+hot.until	until round {0}
+hot.dist	{0} nodes to loading
+hot.watch	Watch
+hot.unwatch	Unwatch
+hot.watchHint	Watch a charter and you'll find out which rival grabbed it first.
+hud.hot	Charters: {0}
+hud.cards	  ·  Cards: {0}
+hud.terminals	  ·  Terminals: {0}
+hz.Storm	storm
+hz.Ice	ice
+hz.Pirates	pirates
+hz.Storm.title	Caught in the storm
+hz.Storm.text	The ship sailed into the storm shown on the map. The cargo had to be lashed down again and some deck gear is damaged.
+hz.Ice.title	Icebound
+hz.Ice.text	There is ice on the Northern Sea Route. The ship is waiting for an icebreaker.
+hz.Pirates.title	Pirates!
+hz.Pirates.text	The ship entered waters where pirates operate and was attacked. You had to pay them off.
+hz.until	until R{0}
+log.card	{0} gets the card “{1}”
+log.hot	Hot charter: {0}, {1} → {2} for {3}. Open until round {4}
+log.hotTaken	{0} grabs a hot charter ({1}) in {2} for {3}
+log.ice	Ice on the Northern Sea Route: the passage is dangerous at the start and end of the season.
+log.missionDone	Mission “{0}” completed in round {1}! Stars: {2}
+log.missionFail	Mission “{0}” failed
+log.pirates	Pirates near {0}. Dangerous until round {1}
+log.playCard	{0} plays the card “{1}”
+log.sniped	{1} beat {0} to it: the charter ({2}) in {3} is gone
+log.storm	Storm near {0}. It will last until round {1}
+log.terminal	{0} buys a terminal in {1} for {2}
+log.terminalFee	{1} pays {0} for the terminal in {2}: {3}
+log.terminalIncome	{0}: terminal income {1}
+mis.first.title	Own business
+mis.first.text	One company, no rivals: learn to make money.
+mis.reefer.title	Cold chain
+mis.reefer.text	Reefers pay well but don't tolerate delays.
+mis.oil.title	Oil market
+mis.oil.text	You run a tanker company: ship specialization is on.
+mis.berths.title	Our own berths
+mis.berths.text	Terminals earn income every round and charge your rivals a fee.
+mis.arctic.title	Arctic summer
+mis.arctic.text	The Northern Sea Route stays open for long, but the ice can be dangerous.
+mis.hot.title	Charter hunter
+mis.hot.text	Hot charters go to the fastest. Beat your rivals to them.
+mis.suez.title	Suez crisis
+mis.suez.text	The canal is closed and routes are longer. Pull ahead of your rivals.
+mis.panama.title	Panama drought
+mis.panama.text	The Panama Canal is getting shallow and expensive. The number of trips is what counts.
+mis.magnate.title	Magnate
+mis.magnate.text	Three strong rivals and a long game. The final test.
+mis.progress	Progress: {0}
+mis.starBy	complete by round {0}
+opt.terminals	Terminals
+opt.tactics	Tactic cards
+opt.hazards	Storms, ice, pirates
+over.details4	Terminals {0} · terminal income {1} · hot charters {2}
+over.missionDone	Mission “{0}” completed in round {1}!
+over.missionFail	Mission “{0}” failed
+over.rankUp	New rank: {0}!
+over.starRounds	Two stars — by round {0}, three — by round {1}
+over.xp	+{0} captain XP
+rank.0	Ship's boy
+rank.1	Deckhand
+rank.2	Boatswain
+rank.3	Third mate
+rank.4	Second mate
+rank.5	Chief mate
+rank.6	Captain
+rank.7	Master mariner
+rank.8	Commodore
+rank.9	Admiral
+rank.line	Rank: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	New card: “{0}”
+rep.cardLost	Hand is full — the card “{0}” is lost
+rep.hazardPassed	Passed the danger zone ({0}) unharmed
+rep.pilotCanal	The pilot took you through the canal for free
+rep.pilotSafe	The pilot steered clear of the danger ({0})
+rep.ownBerth	Own terminal in {0}: no port fee
+rep.terminalFee	{0}'s terminal: −{1}
+rush.tag	RUSH
+setup.campaign	Campaign · stars {0}/{1}
+setup.guide	Tutorial
+sum.hint	Tap to close
+sum.title	Round {0} results
+term.buy	Buy
+term.buyHint	Earns {0} per round; rivals pay {1} per call. You own {2} of {3}.
+term.buyTitle	Port terminal: {0}
+term.rival	{0}'s terminal
+term.rivalHint	Calling here costs {0}, paid to the owner
+term.yours	Your terminal
+term.yoursHint	Earns {0} per round; rivals pay you {1}; no port fee for you here
+tip.hazard	Danger: {0} ({1}%)
+tip.terminal	Terminal: {0} (fee {1})
+toast.card	Card played: {0}
+toast.terminal	Terminal bought! Rivals will pay you for calling here.
+toast.watch	Watching: you'll know if a rival takes this charter
+warn.hazard	Danger on the route ({0}): {1}% chance of trouble
+warn.hazardPilot	(the pilot will protect you)

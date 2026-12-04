@@ -24,6 +24,26 @@ namespace Mircurius.UI
         public bool InGame;
         public bool Music = true, Glow = true;
         public Action<bool> OnMusic, OnGlow;
+        public bool FullOwned;
+        public Action OnFullVersion, OnAchievements;
+    }
+
+    /// <summary>Окно «Полная версия»: цена из магазина, покупка, восстановление.</summary>
+    public sealed class UpsellModel
+    {
+        public bool Owned, Busy, Ready;
+        public string Price;
+        public Action OnBuy, OnRestore;
+    }
+
+    /// <summary>Окно «Достижения»: локальный список и кнопки Play Games.</summary>
+    public sealed class AchievementsModel
+    {
+        public Func<string, bool> IsUnlocked;
+        public int ScenariosDone, ScenariosTotal;
+        public long BestSolo, BestWorth;
+        public bool GamesAvailable, SignedIn;
+        public Action OnSignIn, OnShowAchievements, OnShowLeaderboards;
     }
 
     /// <summary>Действия окна «Флот и финансы».</summary>
@@ -37,9 +57,13 @@ namespace Mircurius.UI
     }
 
     /// <summary>Весь интерфейс игры на UI Toolkit, собранный из кода. Все тексты — через Loc.</summary>
-    public sealed class GameUI : MonoBehaviour
+    public sealed partial class GameUI : MonoBehaviour
     {
         public event Action OnRoll, OnEndTurn, OnReroll, OnConfirmMove, OnMenu, OnShowResults, OnRematch, OnNewGame, OnFleet;
+        /// <summary>Игрок выбрал то, что есть только в полной версии: показать окно покупки.</summary>
+        public event Action OnUpsell;
+        /// <summary>Куплена ли полная версия (задаёт контроллер).</summary>
+        public Func<bool> FullOwned = () => true;
         public event Action<Contract> OnTake, OnPreviewContract;
         public event Action<string> OnLanguageChanged;
 
@@ -298,7 +322,8 @@ namespace Mircurius.UI
 
         public void CloseAllModals() => _modals.Clear();
 
-        public void ShowMessage(string title, string text, bool bad, string button, Action onClose, Texture2D art = null)
+        /// <summary>Окно сообщения. card — выйти картой из колоды (события и новости).</summary>
+        public void ShowMessage(string title, string text, bool bad, string button, Action onClose, Texture2D art = null, bool card = false)
         {
             var box = Panel("modal");
             var img = Art.Image(art);
@@ -311,10 +336,11 @@ namespace Mircurius.UI
             void Close() { back.RemoveFromHierarchy(); onClose?.Invoke(); }
             box.Add(B(button, Close, "btn-primary"));
             back = AddModal(box, Close);
+            if (card) DealAsCard(box, bad);
         }
 
         /// <summary>Событие с выбором: два варианта, закрыть «Назад» нельзя.</summary>
-        public void ShowChoice(string title, string text, bool bad, string opt0, string opt1, Action<int> onPick, Texture2D art = null)
+        public void ShowChoice(string title, string text, bool bad, string opt0, string opt1, Action<int> onPick, Texture2D art = null, bool card = false)
         {
             var box = Panel("modal");
             var img = Art.Image(art);
@@ -325,6 +351,7 @@ namespace Mircurius.UI
             box.Add(B(opt0, () => { back.RemoveFromHierarchy(); onPick(0); }, "btn-primary"));
             box.Add(B(opt1, () => { back.RemoveFromHierarchy(); onPick(1); }));
             back = AddModal(box, null);
+            if (card) DealAsCard(box, bad);
         }
 
         public void ShowConfirm(string title, string text, string yes, string no, Action onYes)
@@ -391,6 +418,10 @@ namespace Mircurius.UI
                 scroll.Add(L(T("menu.stats"), "h2"));
                 scroll.Add(L(m.Stats, "muted"));
             }
+            if (m.OnAchievements != null)
+                scroll.Add(B(T("menu.achievements"), () => { back.RemoveFromHierarchy(); m.OnAchievements(); }, "gap-top"));
+            if (m.OnFullVersion != null)
+                scroll.Add(B(T(m.FullOwned ? "menu.fullOwned" : "menu.fullVersion"), () => { back.RemoveFromHierarchy(); m.OnFullVersion(); }));
             if (m.OnQuit != null) scroll.Add(B(T("menu.quit"), () => { back.RemoveFromHierarchy(); m.OnQuit(); }, "gap-top"));
             if (!m.InGame) scroll.Add(B(T("btn.close"), Close, "gap-top"));
             back = AddModal(box, Close);
@@ -436,8 +467,10 @@ namespace Mircurius.UI
             public int Mode, Rounds = 26;
             public bool Events = true, Deadlines = true, Broker = true, Fees = true, Spec, PassPorts, Finance = true;
             public int AiLevel = 1, Scenario;
+            // v1.3: модули «Живого моря» — отдельный ключ, чтобы старые сохранённые настройки читались как прежде.
+            public bool Terminals = true, Tactics = true, Hazards = true;
 
-            const string Key = "mircurius.setup3";
+            const string Key = "mircurius.setup3", LivingKey = "mircurius.setup.living";
             const int Header = 11;
 
             public static SetupDraft Load()
@@ -462,6 +495,8 @@ namespace Mircurius.UI
                     catch (FormatException) { d = new SetupDraft(); }
                 }
                 if (d.Rows.Count < 2) { d.Rows.Clear(); d.Rows.Add((null, false, 1)); d.Rows.Add((null, true, 2)); d.Rows.Add((null, true, 3)); }
+                var living = PlayerPrefs.GetString(LivingKey, "111");
+                if (living.Length >= 3) { d.Terminals = living[0] == '1'; d.Tactics = living[1] == '1'; d.Hazards = living[2] == '1'; }
                 return d;
             }
 
@@ -471,6 +506,7 @@ namespace Mircurius.UI
                 var s = $"{Mode}|{Rounds}|{(Events ? 1 : 0)}|{(Deadlines ? 1 : 0)}|{(Broker ? 1 : 0)}|{(Fees ? 1 : 0)}|{(Spec ? 1 : 0)}|{(PassPorts ? 1 : 0)}|{AiLevel}|{Scenario}|{(Finance ? 1 : 0)}";
                 foreach (var r in Rows) s += $"|{Clean(r.name)};{(r.ai ? 1 : 0)};{r.cls}";
                 PlayerPrefs.SetString(Key, s);
+                PlayerPrefs.SetString(LivingKey, $"{(Terminals ? 1 : 0)}{(Tactics ? 1 : 0)}{(Hazards ? 1 : 0)}");
                 PlayerPrefs.Save();
             }
         }
@@ -485,6 +521,7 @@ namespace Mircurius.UI
             foreach (var l in _portLabels.Values) l.RemoveFromHierarchy();
             _portLabels.Clear();
             HotPorts.Clear();
+            ResetVisuals();
             _game = null;
             ApplyDirection();
             _draft ??= SetupDraft.Load();
@@ -525,15 +562,29 @@ namespace Mircurius.UI
 
             // «Партия дня»: одна и та же для всех игроков, «Соло» со сценарием дня.
             TextField firstName = null;
+            bool full = FullOwned();
+            string Lock(string label) => full ? label : label + T("lock.suffix");
             if (onDaily != null)
             {
-                scroll.Add(B(T("setup.daily"), () =>
+                scroll.Add(B(Lock(T("setup.daily")), () =>
                 {
+                    if (!FullOwned()) { OnUpsell?.Invoke(); return; }
                     string n = firstName?.value?.Trim();
                     _modals.Clear();
                     onDaily(string.IsNullOrEmpty(n) ? T("setup.defaultName") : n);
                 }, onContinue == null ? "btn-primary" : "btn"));
                 if (!string.IsNullOrEmpty(dailyInfo)) scroll.Add(L(dailyInfo, "hint", "center"));
+            }
+
+            // Кампания, обучение и ранг капитана.
+            if (CampaignData != null)
+            {
+                string PlayerName() { string n = firstName?.value?.Trim(); return string.IsNullOrEmpty(n) ? T("setup.defaultName") : n; }
+                var camp = Row("btn-row");
+                camp.Add(B(F("setup.campaign", CampaignStarsTotal(), Campaign.MaxStars), () => ShowCampaign(PlayerName()), "grow"));
+                camp.Add(B(T("setup.guide"), () => { _modals.Clear(); CampaignData.OnGuide?.Invoke(PlayerName()); }, "grow", "gap-left"));
+                scroll.Add(camp);
+                scroll.Add(RankBlock(CampaignData.Xp));
             }
 
             var playersHead = L(T("setup.companies"), "h2");
@@ -575,7 +626,20 @@ namespace Mircurius.UI
             scroll.Add(rowBtns);
 
             scroll.Add(L(T("setup.match"), "h2"));
-            var mode = new DropdownField(T("setup.victory"), new List<string> { T("setup.modeCapital"), T("setup.modeRecord"), T("setup.modeSolo") }, Mathf.Clamp(draft.Mode, 0, 2));
+            // Без полной версии сохранённый выбор платного режима сбрасываем на бесплатный.
+            if (!full) { if (draft.Mode == 2) draft.Mode = 0; draft.Scenario = 0; if (draft.AiLevel > 1) draft.AiLevel = 1; }
+            var mode = new DropdownField(T("setup.victory"), new List<string> { T("setup.modeCapital"), T("setup.modeRecord"), Lock(T("setup.modeSolo")) }, Mathf.Clamp(draft.Mode, 0, 2));
+            // Платный вариант без покупки: вернуть прежний выбор и показать окно «Полная версия».
+            void Gate(DropdownField f, Func<int, bool> paid, int fallback)
+            {
+                f.RegisterValueChangedCallback(e =>
+                {
+                    if (FullOwned() || !paid(f.index)) return;
+                    f.SetValueWithoutNotify(f.choices[fallback]);
+                    OnUpsell?.Invoke();
+                });
+            }
+            Gate(mode, i => i == 2, 0);
             scroll.Add(mode);
             string ModeHint(int i) => i == 2 ? F("setup.modeSoloHint", Money.Fmt(Rules.SoloTarget))
                                     : T(i == 1 ? "setup.modeRecordHint" : "setup.modeCapitalHint");
@@ -596,7 +660,8 @@ namespace Mircurius.UI
             scroll.Add(rounds);
 
             var scenarioValues = (Scenario[])Enum.GetValues(typeof(Scenario));
-            var scenario = new DropdownField(T("setup.scenario"), scenarioValues.Select(v => T("scen." + v)).ToList(), Mathf.Clamp(draft.Scenario, 0, scenarioValues.Length - 1));
+            var scenario = new DropdownField(T("setup.scenario"), scenarioValues.Select(v => v == Scenario.None ? T("scen." + v) : Lock(T("scen." + v))).ToList(), Mathf.Clamp(draft.Scenario, 0, scenarioValues.Length - 1));
+            Gate(scenario, i => i > 0, 0);
             scroll.Add(scenario);
             var scenarioHint = L(T("scen." + scenarioValues[scenario.index] + ".hint"), "hint");
             scenario.RegisterValueChangedCallback(e => scenarioHint.text = T("scen." + scenarioValues[Mathf.Max(0, scenario.index)] + ".hint"));
@@ -618,9 +683,14 @@ namespace Mircurius.UI
                 spec = e.newValue;
                 foreach (var r in rows) r.cls.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
             });
+            var tTerm = new Toggle(T("opt.terminals")) { value = draft.Terminals };
+            var tTact = new Toggle(T("opt.tactics")) { value = draft.Tactics };
+            var tHaz = new Toggle(T("opt.hazards")) { value = draft.Hazards };
             opts.Add(tEvents); opts.Add(tDead); opts.Add(tBroker); opts.Add(tFees); opts.Add(tSpec); opts.Add(tPass); opts.Add(tFinance);
+            opts.Add(tTerm); opts.Add(tTact); opts.Add(tHaz);
             scroll.Add(opts);
-            var aiLevel = new DropdownField(T("setup.aiLevel"), new List<string> { T("setup.aiEasy"), T("setup.aiNormal"), T("setup.aiStrong") }, Mathf.Clamp(draft.AiLevel, 0, 2));
+            var aiLevel = new DropdownField(T("setup.aiLevel"), new List<string> { T("setup.aiEasy"), T("setup.aiNormal"), Lock(T("setup.aiStrong")) }, Mathf.Clamp(draft.AiLevel, 0, 2));
+            Gate(aiLevel, i => i == 2, 1);
             scroll.Add(aiLevel);
             scroll.Add(L(T(Touch ? "setup.hint.touch" : "setup.hint.desktop"), "hint"));
 
@@ -638,6 +708,7 @@ namespace Mircurius.UI
                 draft.Events = tEvents.value; draft.Deadlines = tDead.value; draft.Broker = tBroker.value; draft.Fees = tFees.value; draft.Spec = tSpec.value;
                 draft.PassPorts = tPass.value; draft.AiLevel = Mathf.Max(0, aiLevel.index);
                 draft.Scenario = Mathf.Max(0, scenario.index); draft.Finance = tFinance.value;
+                draft.Terminals = tTerm.value; draft.Tactics = tTact.value; draft.Hazards = tHaz.value;
             }
 
             lang.RegisterValueChangedCallback(e =>
@@ -654,13 +725,16 @@ namespace Mircurius.UI
                 Capture();
                 draft.Save();
                 bool solo = mode.index == 2;
+                if (!FullOwned() && (solo || scenario.index > 0 || aiLevel.index == 2)) { OnUpsell?.Invoke(); return; }
                 var s = new GameSettings
                 {
+                    FullVersion = FullOwned(),
                     Mode = solo ? VictoryMode.Solo : mode.index == 1 ? VictoryMode.Record : VictoryMode.Capital,
                     Rounds = rounds.value,
                     Events = tEvents.value, Deadlines = tDead.value, Broker = tBroker.value, Fees = tFees.value,
                     Specialization = tSpec.value, PassPorts = tPass.value, AiLevel = Mathf.Max(0, aiLevel.index),
                     Scenario = scenarioValues[Mathf.Max(0, scenario.index)], Finance = tFinance.value,
+                    Terminals = tTerm.value, Tactics = tTact.value, Hazards = tHaz.value,
                     Seed = Environment.TickCount
                 };
                 foreach (var r in solo ? rows.Take(1) : rows)
@@ -685,6 +759,7 @@ namespace Mircurius.UI
             _modals.Clear();
             _cards.Clear();
             _preview = null;
+            ResetVisuals();
             foreach (var l in _portLabels.Values) l.RemoveFromHierarchy();
             _portLabels.Clear();
             ApplyDirection();
@@ -700,7 +775,11 @@ namespace Mircurius.UI
             _topbar.Add(left);
             _chips = Row("chips");
             _topbar.Add(_chips);
-            _topbar.Add(B(T("hud.log"), () => _logPanel.ToggleInClassList("open"), "btn-small", "log-toggle"));
+            var right = Row("topbar-right");
+            _hotBtn = B("", ShowHotList, "btn-small", "hot-btn");
+            right.Add(_hotBtn);
+            right.Add(B(T("hud.log"), () => _logPanel.ToggleInClassList("open"), "btn-small", "log-toggle"));
+            _topbar.Add(right);
             _hud.Add(_topbar);
 
             _companies = Panel("companies");
@@ -721,7 +800,11 @@ namespace Mircurius.UI
             _turnPanel.Add(_turnFooter);
             _hud.Add(_turnPanel);
 
+            BuildFeed();
+            _replaying = true;
             foreach (var e in g.Log) AppendLog(e);
+            _replaying = false;
+            _log.schedule.Execute(() => _log.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(30);
             g.Logged -= AppendLog;
             g.Logged += AppendLog;
 
@@ -763,7 +846,8 @@ namespace Mircurius.UI
             }
             _log.Add(l);
             while (_log.childCount > 120) _log.RemoveAt(0);
-            _log.schedule.Execute(() => _log.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(30);
+            if (!_replaying) _log.schedule.Execute(() => _log.scrollOffset = new Vector2(0, float.MaxValue)).StartingIn(30);
+            Feed(e);
         }
 
         public void RefreshTop()
@@ -778,8 +862,11 @@ namespace Mircurius.UI
                 bool good = e.Type == GlobalEffect.FuelDrop || e.Type == GlobalEffect.CargoBoom;
                 _chips.Add(L(F("chip.until", e.Title, e.UntilRound), "chip", good ? "chip-good" : "chip-bad"));
             }
-            _chips.Add(L(g.Settings.Mode == VictoryMode.Solo ? F("chip.goalSolo", Money.Fmt(Rules.SoloTarget))
+            var mission = Campaign.Of(g);
+            if (mission != null) _chips.Add(MissionChip(g, mission));
+            else _chips.Add(L(g.Settings.Mode == VictoryMode.Solo ? F("chip.goalSolo", Money.Fmt(Rules.SoloTarget))
                        : T(g.Settings.Mode == VictoryMode.Capital ? "chip.goalCapital" : "chip.goalRecord"), "chip", "chip-goal"));
+            RefreshHotButton();
         }
 
         public void RefreshCompanies()
@@ -797,13 +884,15 @@ namespace Mircurius.UI
                 var info = new VisualElement();
                 info.AddToClassList("company-info");
                 info.Add(L(c.Name + (c.IsAI ? T("hud.aiTag") : ""), "company-name"));
-                string money = g.Settings.Mode == VictoryMode.Record
-                    ? F("hud.recordLine", c.RecordPoints, Money.Fmt(c.Money))
-                    : Money.Fmt(c.Money);
-                info.Add(L(money, "company-money", c.Money < 0 ? "danger" : "accent"));
+                if (g.Settings.Mode == VictoryMode.Record)
+                    info.Add(L(F("hud.recordLine", c.RecordPoints, Money.Fmt(c.Money)), "company-money", c.Money < 0 ? "danger" : "accent"));
+                else info.Add(MoneyLabel(c));
                 string stats = F("hud.stats", c.Delivered);
                 if (c.DeliveredLate > 0) stats += F("hud.statsLate", c.DeliveredLate);
                 stats += F("hud.ships", c.Ships.Count(s => !s.Sunk));
+                int terms = g.Settings.Terminals ? g.TerminalCount(c) : 0;
+                if (terms > 0) stats += F("hud.terminals", terms);
+                if (g.Settings.Tactics && c.Hand.Count > 0) stats += F("hud.cards", c.Hand.Count);
                 info.Add(L(stats, "company-stats"));
                 if (c.Debt > 0 || c.Insured)
                 {
@@ -830,11 +919,13 @@ namespace Mircurius.UI
             _turnBody.Clear();
             _turnFooter.Clear();
             _cards.Clear();
+            _rollBtn = _endBtn = _sailBtn = _guideTakeBtn = null;
             _turnPanel.EnableInClassList("turn-over", phase == TurnPhase.Over);
 
             if (phase == TurnPhase.Over)
             {
                 RenderOverSummary();
+                SetupGuide();
                 return;
             }
 
@@ -867,6 +958,8 @@ namespace Mircurius.UI
                 };
                 if (key != null) _turnBody.Add(L(T(key), "coach"));
             }
+            // Обучение: шаг без кнопки (доплыть до порта назначения) — подсказка в панели.
+            if (GuideStep != null && ship.HasCargo && phase != TurnPhase.Ai) _turnBody.Add(L(T("guide.deliver"), "coach"));
 
             if (report != null && report.Count > 0)
             {
@@ -887,44 +980,64 @@ namespace Mircurius.UI
             if (node.Port >= 0 && (phase == TurnPhase.PreRoll || phase == TurnPhase.PostMove) && !comp.IsAI)
                 RenderMarket(ship, node.Port);
 
+            // Тактические карты на руке (и действующие эффекты карт).
+            if (!comp.IsAI) RenderHand(phase, ship);
+
             // Флот и финансы: модернизация, покупка и продажа судов, кредит, страховка.
             if (!comp.IsAI && (phase == TurnPhase.PreRoll || phase == TurnPhase.PostMove || phase == TurnPhase.Skipped))
                 _turnBody.Add(B(T("fleet.open"), () => OnFleet?.Invoke(), "btn-small", "gap-top"));
 
             RenderFooter(phase, roll, selected);
+            SetupGuide();
         }
 
         void RenderHolds(Ship ship)
         {
             var g = _game;
             int used = ship.Holds.Count(h => h != null);
-            if (used == 0) { _turnBody.Add(L(T("turn.holdsEmpty"), "muted", "holds-empty")); return; }
             _turnBody.Add(L(T("turn.holds"), "h2"));
-            foreach (var h in ship.Holds)
+            // Трюмы — ряд слотов: картинка груза, порт назначения, оплата, шкала срока. Пустой слот — пунктир.
+            var slots = Row("hold-slots");
+            var warnings = new List<VisualElement>();
+            for (int i = 0; i < ship.HoldCount; i++)
             {
-                if (h == null) continue;
-                var box = new VisualElement();
-                box.AddToClassList("hold");
+                var h = ship.Holds[i];
+                var slot = new VisualElement();
+                slot.AddToClassList("hold-slot");
+                if (h == null)
+                {
+                    slot.AddToClassList("hold-slot-empty");
+                    slot.Add(L(T("turn.slotFree"), "muted", "small", "center"));
+                    slots.Add(slot);
+                    continue;
+                }
                 var est = g.EstimateDelivery(ship, h, true);
                 long payNow = g.PayOnDelivery(ship, h);
-                var r1 = Row();
-                r1.Add(L(CargoInfo.Short(h.Cargo), "cargo-tag"));
-                r1.Add(L(Arrow + Game.PortName(h.To), "label", "shrink"));
-                r1.Add(Spacer());
-                r1.Add(L(Money.Fmt(payNow), "contract-pay"));
-                box.Add(r1);
-                string dl = !g.Settings.Deadlines ? T("turn.noDeadline")
-                    : h.IsLate ? F("turn.late", h.TurnsElapsed - h.DeadlineTurns)
-                    : F("turn.left", h.TurnsLeft);
-                var info = L(F("turn.eta", est.Distance == int.MaxValue ? "—" : est.Distance.ToString(Loc.Culture), est.Turns, dl), "muted");
-                box.Add(info);
-                if (h.IsLate && g.Settings.Deadlines) box.Add(L(F("turn.payNow", Money.Fmt(payNow), Money.Fmt(h.Pay)), "warn"));
-                if (est.TooLate) box.Add(L(T("warn.tooLate"), "danger", "small"));
-                box.RegisterCallback<PointerEnterEvent>(_ => { if (!Touch) OnPreviewContract?.Invoke(h); });
-                box.RegisterCallback<PointerLeaveEvent>(_ => { if (!Touch) OnPreviewContract?.Invoke(null); });
-                _turnBody.Add(box);
+                var col = Palette.Cargo(h.Cargo);
+                slot.style.borderTopColor = col; slot.style.borderBottomColor = col;
+                slot.style.borderLeftColor = col; slot.style.borderRightColor = col;
+                var thumb = CargoThumb(h.Cargo, "slot-thumb");
+                slot.Add(thumb);
+                slot.Add(L(Arrow + Game.PortName(h.To), "slot-port"));
+                slot.Add(L(Money.Fmt(payNow), "contract-pay", "slot-pay"));
+                if (g.Settings.Deadlines)
+                {
+                    slot.Add(TimeBar(h.DeadlineTurns, Mathf.Min(h.TurnsElapsed, h.DeadlineTurns), est.Turns));
+                    slot.Add(L(h.IsLate ? F("turn.late", h.TurnsElapsed - h.DeadlineTurns) : F("turn.left", h.TurnsLeft),
+                        h.IsLate || est.TooLate ? "danger" : "muted", "slot-left"));
+                }
+                if (h.IsLate && g.Settings.Deadlines) warnings.Add(L(F("turn.payNow", Money.Fmt(payNow), Money.Fmt(h.Pay)), "warn"));
+                if (est.TooLate) warnings.Add(L(Game.PortName(h.To) + ": " + T("warn.tooLate"), "danger", "small"));
+                slot.RegisterCallback<PointerEnterEvent>(_ => { if (!Touch) OnPreviewContract?.Invoke(h); });
+                slot.RegisterCallback<PointerLeaveEvent>(_ => { if (!Touch) OnPreviewContract?.Invoke(null); });
+                slot.RegisterCallback<ClickEvent>(_ => { if (Touch) SetPreview(_preview == h ? null : h); });
+                FlyIntoSlot(h, thumb);
+                slots.Add(slot);
             }
-            if (used < ship.HoldCount) _turnBody.Add(L(ship.HoldCount - used == 1 ? T("turn.oneFree") : F("turn.freeHolds", ship.HoldCount - used), "muted", "small"));
+            _turnBody.Add(slots);
+            foreach (var w in warnings) _turnBody.Add(w);
+            if (used == 0) _turnBody.Add(L(T("turn.holdsEmpty"), "muted", "holds-empty"));
+            _flyContract = null;
         }
 
         void RenderMarket(Ship ship, int port)
@@ -941,19 +1054,27 @@ namespace Mircurius.UI
             {
                 var card = new VisualElement();
                 card.AddToClassList("contract");
+                var ccol = Palette.Cargo(c.Cargo);
+                card.style.borderLeftColor = ccol;
+                var thumb = CargoThumb(c.Cargo, "card-thumb");
+                card.Add(thumb);
                 var body = new VisualElement();
                 body.AddToClassList("contract-body");
                 var r1 = Row();
-                r1.Add(L(CargoInfo.Short(c.Cargo), "cargo-tag"));
-                r1.Add(L(Arrow + Game.PortName(c.To), "label", "shrink"));
+                r1.Add(CargoTag(c.Cargo));
+                r1.Add(L(CargoInfo.Name(c.Cargo), "muted", "small", "shrink"));
                 r1.Add(Spacer());
                 r1.Add(L(Money.Fmt(c.Pay), "contract-pay"));
                 body.Add(r1);
+                if (c.Hot || c.Rush) body.Add(SpecialTag(c));
+                if (c.Hot) card.AddToClassList("contract-hot");
+                body.Add(L(Arrow + Game.PortName(c.To), "contract-to"));
 
                 var est = g.EstimateDelivery(ship, c);
                 string line = F("market.eta", c.Distance, est.Turns);
                 if (g.Settings.Deadlines) line += F("market.deadline", c.DeadlineTurns);
                 body.Add(L(line, "muted"));
+                if (g.Settings.Deadlines) body.Add(TimeBar(c.DeadlineTurns, 0, est.Turns));
                 var netRow = Row();
                 netRow.Add(L(F("market.net", Money.Fmt(est.Net)), est.Net > 0 ? "good" : "danger", "small"));
                 if (other != null && other.To == c.To) netRow.Add(L(T("market.sameWay"), "tag-good", "gap-left"));
@@ -966,8 +1087,9 @@ namespace Mircurius.UI
                 card.Add(body);
                 if (cost >= 0)
                 {
-                    var take = B(cost == 0 ? T("market.take") : F("market.broker", Money.Fmt(cost)), () => OnTake?.Invoke(c), "take-btn");
+                    var take = B(cost == 0 ? T("market.take") : F("market.broker", Money.Fmt(cost)), () => TakeWithFly(c, thumb), "take-btn");
                     card.Add(take);
+                    if (c == GuideContract) { _guideTakeBtn = take; card.AddToClassList("previewed"); }
                 }
                 else card.AddToClassList("contract-off");
 
@@ -979,7 +1101,7 @@ namespace Mircurius.UI
                 {
                     if ((e.target as VisualElement)?.GetFirstOfType<Button>() != null) return;
                     if (Touch && _preview != c) SetPreview(c);
-                    else if (cost >= 0) OnTake?.Invoke(c);
+                    else if (cost >= 0) TakeWithFly(c, thumb);
                 });
                 if (_preview == c) card.AddToClassList("previewed");
                 _cards[c] = card;
@@ -990,6 +1112,8 @@ namespace Mircurius.UI
 
             if (g.CanReroll(ship))
                 _turnBody.Add(B(F("market.reroll", Money.Fmt(Rules.BrokerFee)), () => OnReroll?.Invoke(), "btn-small"));
+
+            RenderTerminal(ship, port);
         }
 
         // ───────────────────────── флот и финансы ─────────────────────────
@@ -1062,7 +1186,7 @@ namespace Mircurius.UI
                 }
 
                 // Покупка судна.
-                if (comp.Ships.Count(s => !s.Sunk) < Rules.MaxShips)
+                if (comp.Ships.Count(s => !s.Sunk) < g.MaxShips || !g.Settings.FullVersion)
                 {
                     scroll.Add(L(F("market.buy", Money.Fmt(Rules.ShipPrice)), "h2"));
                     if (g.CanBuyShip(comp, out string why))
@@ -1080,7 +1204,12 @@ namespace Mircurius.UI
                         }
                         else scroll.Add(B(F("fleet.buyShip", Money.Fmt(Rules.ShipPrice)), () => Act(() => a.Buy?.Invoke(ShipClass.Universal)), "btn-small"));
                     }
-                    else scroll.Add(L(F("fleet.buyNo", why), "hint"));
+                    else
+                    {
+                        scroll.Add(L(F("fleet.buyNo", why), "hint"));
+                        if (!g.Settings.FullVersion && comp.Ships.Count(s => !s.Sunk) >= g.MaxShips)
+                            scroll.Add(B(T("menu.fullVersion"), () => { Close(); OnUpsell?.Invoke(); }, "btn-small"));
+                    }
                 }
 
                 // Финансы.
@@ -1104,6 +1233,85 @@ namespace Mircurius.UI
             }
 
             Render();
+            box.Add(B(T("btn.close"), Close, "btn-primary", "gap-top"));
+            back = AddModal(box, Close);
+        }
+
+        // ───────────────────────── полная версия и достижения ─────────────────────────
+
+        VisualElement _upsellBack;
+
+        /// <summary>Окно «Полная версия». Повторный вызов обновляет открытое окно (цена пришла, покупка прошла).</summary>
+        public void ShowUpsell(UpsellModel m)
+        {
+            _upsellBack?.RemoveFromHierarchy();
+            var box = Panel("modal");
+            var img = Art.Image(Art.MenuBackground());
+            if (img != null) box.Add(img);
+            box.Add(L(T(m.Owned ? "full.ownedTitle" : "full.title"), "event-title", "accent"));
+            box.Add(L(T(m.Owned ? "full.ownedText" : "full.text"), "event-text"));
+            if (!m.Owned)
+            {
+                foreach (var k in new[] { "full.f1", "full.f2", "full.f3", "full.f4", "full.f5" }) box.Add(L("•  " + T(k), "label"));
+                string price = m.Ready ? F("full.buy", m.Price) : T(m.Busy ? "full.busy" : "full.loading");
+                var buy = B(price, () => m.OnBuy?.Invoke(), "btn-primary", "gap-top");
+                buy.SetEnabled(m.Ready && !m.Busy);
+                box.Add(buy);
+                var restore = B(T("full.restore"), () => m.OnRestore?.Invoke(), "btn-link");
+                restore.SetEnabled(!m.Busy);
+                box.Add(restore);
+                box.Add(L(T("full.note"), "hint"));
+            }
+            VisualElement back = null;
+            void Close() { back.RemoveFromHierarchy(); _upsellBack = null; }
+            box.Add(B(T("btn.close"), Close, m.Owned ? "btn-primary" : "btn", "gap-top"));
+            back = AddModal(box, Close);
+            _upsellBack = back;
+        }
+
+        public bool UpsellOpen => _upsellBack != null && _upsellBack.parent != null;
+
+        public void ShowAchievements(AchievementsModel m)
+        {
+            var box = Panel("modal", "menu");
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("menu-scroll");
+            box.Add(scroll);
+            int got = Achievements.All.Count(id => m.IsUnlocked(id));
+            scroll.Add(L(T("ach.title"), "event-title", "accent"));
+            scroll.Add(L(F("ach.progress", got, Achievements.All.Length), "muted"));
+            if (m.BestSolo > 0) scroll.Add(L(F("ach.bestSolo", m.BestSolo), "label"));
+            if (m.BestWorth > 0) scroll.Add(L(F("ach.bestWorth", Money.Fmt(m.BestWorth)), "label"));
+            foreach (var id in Achievements.All)
+            {
+                bool on = m.IsUnlocked(id);
+                var row = Row("upg-row");
+                var dot = new VisualElement();
+                dot.AddToClassList("ach-dot");
+                if (on) dot.AddToClassList("ach-on");
+                row.Add(dot);
+                var info = new VisualElement(); info.AddToClassList("upg-info");
+                info.Add(L(T("ach." + id + ".title"), on ? "label" : "muted"));
+                string text = T("ach." + id + ".text");
+                if (id == Achievements.AllScenarios && !on) text += F("ach.scenariosProgress", m.ScenariosDone, m.ScenariosTotal);
+                info.Add(L(text, "muted", "small"));
+                row.Add(info);
+                scroll.Add(row);
+            }
+            if (m.GamesAvailable)
+            {
+                scroll.Add(L(T("ach.playGames"), "h2"));
+                if (m.SignedIn)
+                {
+                    var r = Row("btn-row");
+                    r.Add(B(T("ach.showPgs"), () => m.OnShowAchievements?.Invoke(), "btn-small", "grow"));
+                    r.Add(B(T("ach.showBoards"), () => m.OnShowLeaderboards?.Invoke(), "btn-small", "grow", "gap-left"));
+                    scroll.Add(r);
+                }
+                else scroll.Add(B(T("ach.signIn"), () => m.OnSignIn?.Invoke(), "btn-small"));
+            }
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
             box.Add(B(T("btn.close"), Close, "btn-primary", "gap-top"));
             back = AddModal(box, Close);
         }
@@ -1135,7 +1343,8 @@ namespace Mircurius.UI
             if (phase == TurnPhase.PreRoll)
             {
                 var b = B(T("turn.roll"), () => OnRoll?.Invoke(), "btn-primary");
-                if (Coach) b.AddToClassList("pulse");
+                if (Coach || GuideStep == "roll") b.AddToClassList("pulse");
+                _rollBtn = b;
                 col.Add(b);
                 col.Add(L(T(g.Settings.PassPorts ? "turn.rollHint.pass" : "turn.rollHint"), "hint"));
             }
@@ -1144,14 +1353,20 @@ namespace Mircurius.UI
                 if (selected != null)
                 {
                     var target = g.Map.Nodes[selected.End];
-                    col.Add(B(F("turn.sail", target.Name, selected.Path.Count - 1), () => OnConfirmMove?.Invoke(), "btn-primary"));
+                    _sailBtn = B(F("turn.sail", target.Name, selected.Path.Count - 1), () => OnConfirmMove?.Invoke(), "btn-primary");
+                    col.Add(_sailBtn);
+                    string risk = HazardWarning(g, g.ActiveShip, selected);
+                    if (risk != null) col.Add(L(risk, "danger", "small"));
                 }
                 else col.Add(L(T("turn.choose"), "label"));
                 col.Add(L(T(Touch ? "turn.chooseHint.touch" : "turn.chooseHint.desktop"), "hint"));
             }
             else if (phase == TurnPhase.Moving) col.Add(L(T("turn.moving"), "label"));
             else if (phase == TurnPhase.PostMove || phase == TurnPhase.Skipped)
-                col.Add(B(T(phase == TurnPhase.Skipped ? "turn.next" : "turn.end"), () => OnEndTurn?.Invoke(), "btn-primary"));
+            {
+                _endBtn = B(T(phase == TurnPhase.Skipped ? "turn.next" : "turn.end"), () => OnEndTurn?.Invoke(), "btn-primary");
+                col.Add(_endBtn);
+            }
             diceRow.Add(col);
             _turnFooter.Add(diceRow);
         }
@@ -1162,6 +1377,7 @@ namespace Mircurius.UI
             var w = g.Winner();
             _turnBody.Add(L(T("over.title"), "title", "accent"));
             _turnBody.Add(L(SoloOrWinnerLine(), "label"));
+            AddCareer(_turnBody, true);
             int place = 1;
             foreach (var c in g.Standings())
             {
@@ -1185,6 +1401,10 @@ namespace Mircurius.UI
         string SoloOrWinnerLine()
         {
             var g = _game;
+            var m = Campaign.Of(g);
+            if (m != null)
+                return g.MissionRound > 0 ? F("over.missionDone", T("mis." + m.Id + ".title"), g.MissionRound)
+                                          : F("over.missionFail", T("mis." + m.Id + ".title"));
             if (g.Settings.Mode != VictoryMode.Solo) return F("over.winner", g.Winner().Name);
             return g.SoloRound > 0 ? F("over.soloDone", g.SoloRound, Money.Fmt(Rules.SoloTarget))
                                    : F("over.soloFail", Money.Fmt(Rules.SoloTarget), g.Settings.Rounds);
@@ -1206,6 +1426,7 @@ namespace Mircurius.UI
             scroll.Add(L(SoloOrWinnerLine(), "title"));
             scroll.Add(L(T(g.Settings.Mode == VictoryMode.Capital ? "over.capital" : g.Settings.Mode == VictoryMode.Solo ? "over.solo" : "over.record"), "muted"));
             if (!string.IsNullOrEmpty(SoloRecordLine)) scroll.Add(L(SoloRecordLine, "accent"));
+            AddCareer(scroll, false);
             int place = 1;
             foreach (var c in g.Standings())
             {
@@ -1222,6 +1443,8 @@ namespace Mircurius.UI
                 row.Add(L(F("over.details2", Money.Fmt(c.Revenue), Money.Fmt(c.Expenses), Money.Fmt(c.BestDelivery)), "muted"));
                 if (c.Debt > 0 || c.InterestPaid > 0 || c.PremiumsPaid > 0)
                     row.Add(L(F("over.details3", Money.Fmt(c.Debt), Money.Fmt(c.InterestPaid), Money.Fmt(c.PremiumsPaid), Money.Fmt(c.InsurancePaidOut)), "muted"));
+                if (g.TerminalCount(c) > 0 || c.TerminalIncome > 0 || c.HotTaken > 0)
+                    row.Add(L(F("over.details4", g.TerminalCount(c), Money.Fmt(c.TerminalIncome), c.HotTaken), "muted"));
                 if (cargo > 0) row.Add(L(F("over.undelivered", Money.Fmt(cargo)), "warn", "small"));
                 scroll.Add(row);
             }
@@ -1250,6 +1473,10 @@ namespace Mircurius.UI
         {
             if (_game == null || _root.panel == null) { if (_tooltip != null) _tooltip.style.display = DisplayStyle.None; return; }
             float size = cam.orthographicSize;
+            UpdateHazardIcons(cam);
+            UpdateShipOverlay(cam);
+            UpdatePortMarkers(cam);
+            UpdateGuide(cam);
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
                 if (!_portLabels.TryGetValue(p, out var lab)) continue;

@@ -330,8 +330,8 @@ namespace Mircurius.CoreCheck
             var g = new Game(AiDriver.Settings(3, 1));
             string s = g.Serialize();
             Check.True(Game.Deserialize(s.Substring(0, s.Length / 2)) == null, "обрезанный файл");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n3\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n3\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n5\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n5\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
         }
 
         // ───────────────────────── целые партии ─────────────────────────
@@ -416,7 +416,25 @@ namespace Mircurius.CoreCheck
             for (int p = 0; p < WorldData.Ports.Length; p++) keys.Add("port." + WorldData.Ports[p].Id);
             foreach (var n in new MapGraph().Nodes) keys.Add(n.NameKey);
             foreach (var k in ExtraUiKeys) keys.Add(k);
+            // v1.2: ключи, которые код собирает из частей.
+            foreach (var id in Achievements.All) { keys.Add("ach." + id + ".title"); keys.Add("ach." + id + ".text"); }
+            foreach (var k in new[] { "err.fleetMaxFree", "full.deferred", "full.unavailable", "full.failed", "full.f1", "full.f2", "full.f3", "full.f4", "full.f5",
+                                      "full.title", "full.ownedTitle", "full.text", "full.ownedText", "menu.fullVersion", "menu.fullOwned" }) keys.Add(k);
             for (int i = 0; i < Game.ShipNameCount; i++) keys.Add("ship." + i);
+            // v1.3: ключи «Живого моря», собранные из частей.
+            foreach (var t in Game.AllTactics) { keys.Add("card." + t); keys.Add("card." + t + ".hint"); }
+            foreach (HazardKind h in Enum.GetValues(typeof(HazardKind))) { keys.Add("hz." + h); keys.Add("hz." + h + ".title"); keys.Add("hz." + h + ".text"); }
+            foreach (var m in Campaign.Missions) { keys.Add("mis." + m.Id + ".title"); keys.Add("mis." + m.Id + ".text"); Collect(Campaign.GoalText(m), keys); }
+            for (int i = 0; i < Captain.RankCount; i++) keys.Add("rank." + i);
+            foreach (var k in new[] { "rep.cardLost", "rep.ownBerth", "rep.terminalFee", "hot.watch", "hot.unwatch", "camp.play", "camp.replay",
+                                      "guide.take", "guide.roll", "guide.sail", "guide.sail.touch", "guide.confirm", "guide.end", "guide.deliver" }) keys.Add(k);
+            // Полный список недостающих ключей для одного языка: переменная окружения MIRCURIUS_MISSING=ru.
+            string dumpLang = Environment.GetEnvironmentVariable("MIRCURIUS_MISSING");
+            if (!string.IsNullOrEmpty(dumpLang))
+            {
+                var table = Loc.Table(dumpLang);
+                foreach (var k in keys.OrderBy(x => x)) if (!table.ContainsKey(k)) Console.WriteLine("MISSING\t" + k);
+            }
 
             var missing = new List<string>();
             foreach (var lang in Loc.Languages)

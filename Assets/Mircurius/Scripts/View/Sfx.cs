@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Mircurius.View
 {
-    public enum SfxKind { Click, Dice, Coins, Bad, News, Horn, Take }
+    public enum SfxKind { Click, Dice, Coins, Bad, News, Horn, Take, Step, Land }
 
     /// <summary>
     /// Звук без ассетов: короткие эффекты и тихий «шум моря» синтезируются при запуске.
@@ -67,6 +67,15 @@ namespace Mircurius.View
                 }
                 return s * 0.7f;
             });
+            // Шаг фишки по карте: мягкий «бульк» (низкий тон со спадом частоты).
+            _clips[SfxKind.Step] = Make("step", 0.12f, t =>
+            {
+                float f = 520f - 1800f * t;
+                return Mathf.Sin(2 * Mathf.PI * f * t) * Mathf.Exp(-t * 38f) * 0.32f;
+            });
+            // Кубик лёг на стол: глухой стук.
+            _clips[SfxKind.Land] = Make("land", 0.14f, t =>
+                (Mathf.Sin(2 * Mathf.PI * 140 * t) * 0.8f + (float)(rnd.NextDouble() * 2 - 1) * 0.25f) * Mathf.Exp(-t * 45f) * 0.5f);
             _clips[SfxKind.Coins] = Make("coins", 0.6f, t =>
                 (Tone(t, 1568, 0.35f) + Tone(t - 0.09f, 2093, 0.4f) + Tone(t - 0.18f, 2637, 0.4f)) * 0.22f);
             _clips[SfxKind.Bad] = Make("bad", 0.55f, t => (Tone(t, 196, 0.55f) + Tone(t, 207, 0.55f)) * 0.3f);

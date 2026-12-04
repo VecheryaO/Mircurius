@@ -17,7 +17,9 @@ namespace Mircurius.View
 
         Game _game;
         Material _base, _glow;
-        Layer _highlight, _portState, _routes;
+        Layer _highlight, _portState, _routes, _hazards;
+        /// <summary>Опасность в узле (задаёт контроллер): для отметки рискованных ходов.</summary>
+        public System.Func<int, HazardKind?> HazardAt;
         readonly MeshBuilder _mb = new MeshBuilder();
 
         /// <summary>Набор из трёх копий слоя (−360°, 0, +360°), у всех один и тот же меш.</summary>
@@ -69,6 +71,7 @@ namespace Mircurius.View
             BuildRoutes();
             BuildNodes();
             BuildPorts();
+            _hazards = MakeLayer("Hazards", 3, _base);
             _portState = MakeLayer("PortState", 6, _glow);
             _routes = MakeLayer("CargoRoutes", 6, _glow);
             _highlight = MakeLayer("Highlight", 7, _glow);
@@ -234,19 +237,65 @@ namespace Mircurius.View
             Commit("Ports", 5, _glow);
         }
 
-        /// <summary>Закрытые порты — красное кольцо.</summary>
+        /// <summary>Закрытые порты — красное кольцо; порты с терминалом — кольцо цвета владельца.</summary>
         public void RefreshPortState()
         {
             if (_portState == null) return;
             _mb.Clear();
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
-                if (!_game.PortClosed(p)) continue;
                 var pos = NodePos(_game.Map.PortNode[p]);
+                int owner = _game.Settings.Terminals ? _game.TerminalOwner[p] : -1;
+                if (owner >= 0)
+                {
+                    var col = Palette.Company(owner);
+                    _mb.Ring(pos, 0.36f, 0.075f, col, 28);
+                    // Четыре «причала» вокруг кольца — терминал заметен и при мелком масштабе.
+                    for (int i = 0; i < 4; i++)
+                    {
+                        float a = Mathf.PI * 0.25f + i * Mathf.PI * 0.5f;
+                        _mb.Circle(pos + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 0.36f, 0.07f, col, 10);
+                    }
+                }
+                if (!_game.PortClosed(p)) continue;
                 _mb.Ring(pos, 0.3f, 0.05f, Palette.Danger);
                 _mb.Line(pos + new Vector2(-0.18f, -0.18f), pos + new Vector2(0.18f, 0.18f), 0.05f, Palette.Danger);
             }
             Flush(_portState);
+            RefreshHazards();
+        }
+
+        /// <summary>Опасные зоны: полупрозрачные пятна над узлами шторма, льда и пиратов.</summary>
+        public void RefreshHazards()
+        {
+            if (_hazards == null) return;
+            _mb.Clear();
+            if (_game.Settings.Hazards)
+            {
+                foreach (var h in _game.Hazards)
+                    DrawZone(h.Nodes, Palette.Hazard(h.Kind));
+                if (_game.IceSeason) DrawZone(_game.NsrNodes, Palette.Hazard(HazardKind.Ice));
+            }
+            Flush(_hazards);
+        }
+
+        void DrawZone(IEnumerable<int> nodes, Color col)
+        {
+            var set = new HashSet<int>(nodes);
+            // Связи между узлами зоны — широкая полоса, чтобы зона читалась пятном, а не горошинами.
+            foreach (var e in _game.Map.Edges)
+            {
+                if (!set.Contains(e.A) || !set.Contains(e.B)) continue;
+                var a = _game.Map.Nodes[e.A]; var b = _game.Map.Nodes[e.B];
+                foreach (var (p, q) in WrappedSegment(a.Lon, a.Lat, b.Lon, b.Lat))
+                    _mb.Line(p, q, 0.34f, Palette.WithA(col, 0.16f));
+            }
+            foreach (int n in set)
+            {
+                var p = NodePos(n);
+                _mb.Circle(p, 0.34f, Palette.WithA(col, 0.2f), 20);
+                _mb.Ring(p, 0.34f, 0.025f, Palette.WithA(col, 0.55f), 24);
+            }
         }
 
         void DrawPath(MapGraph.Move m, float width, Color color, bool dashed)
@@ -300,17 +349,36 @@ namespace Mircurius.View
                     bool sel = preview != null && preview.End == m.End;
                     _mb.Ring(p, ((sel ? 0.26f : 0.2f) + pulse * 0.03f) * scale, (sel ? 0.06f : 0.04f) * scale, color);
                     if (!sel) _mb.Circle(p, 0.05f * scale, Palette.WithA(color, 0.8f), 10);
+                    // Путь через опасную зону: второе кольцо цвета опасности.
+                    var hz = PathHazard(m);
+                    if (hz != null) _mb.Ring(p, ((sel ? 0.34f : 0.28f) + pulse * 0.03f) * scale, 0.03f * scale, Palette.Hazard(hz.Value));
                 }
             }
             if (preview != null)
             {
                 DrawPath(preview, 0.06f, Palette.WithA(color, 0.85f), false);
-                foreach (int n in preview.Path) _mb.Circle(NodePos(n), 0.06f, color, 10);
+                foreach (int n in preview.Path)
+                {
+                    var hz = n == preview.Path[0] ? null : HazardAt?.Invoke(n);
+                    if (hz != null) _mb.Circle(NodePos(n), 0.1f, Palette.Hazard(hz.Value), 12);
+                    else _mb.Circle(NodePos(n), 0.06f, color, 10);
+                }
             }
             Flush(_highlight);
         }
 
         public void ClearMoves() => ShowMoves(null, null, Color.clear, 0);
+
+        HazardKind? PathHazard(MapGraph.Move m)
+        {
+            if (HazardAt == null) return null;
+            for (int i = 1; i < m.Path.Count; i++)
+            {
+                var h = HazardAt(m.Path[i]);
+                if (h != null) return h;
+            }
+            return null;
+        }
 
         /// <summary>Ближайший к точке узел из списка ходов (или null). Учитывает копии карты.</summary>
         public MapGraph.Move PickMove(Vector2 world, IList<MapGraph.Move> moves, float radius = 0.4f)

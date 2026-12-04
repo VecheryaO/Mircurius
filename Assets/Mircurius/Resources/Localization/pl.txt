@@ -610,3 +610,224 @@ over.dailyRecord	Twój najlepszy wynik w dzisiejszej partii dnia!
 over.soloBest	Twój rekord: cel w rundzie {0}.
 over.details3	Dług {0} · odsetki {1} · ubezpieczenie {2} (wypłacono {3})
 stats.line3	Rekord „Solo”: cel w rundzie {0}
+# ── v1.2 ──
+err.fleetMaxFree	Trzeci statek jest w pełnej wersji
+lock.suffix	 · pełna wersja
+menu.achievements	Osiągnięcia
+menu.fullVersion	Pełna wersja…
+menu.fullOwned	Pełna wersja kupiona
+full.title	Pełna wersja
+full.ownedTitle	Pełna wersja odblokowana
+full.text	Jeden zakup na zawsze. Bez reklam i subskrypcji. Odblokowuje:
+full.ownedText	Dziękujemy! Wszystkie tryby, scenariusze i trzeci statek są odblokowane na tym urządzeniu i na innych z tym samym kontem Google.
+full.f1	tryb „Solo” i partię dnia
+full.f2	4 scenariusze: kryzys sueski, susza w Panamie, arktyczne lato, boom kontenerowy
+full.f3	poziom SI „Trudny”
+full.f4	trzeci statek we flocie
+full.f5	wsparcie rozwoju nowych portów i trybów
+full.buy	Kup za {0}
+full.busy	Kupowanie…
+full.loading	Wczytywanie ceny…
+full.restore	Przywróć zakup
+full.note	Płatność przez Google Play. Zwykłe partie z SI, do dwóch statków, pozostają bezpłatne.
+full.deferred	Zakup czeka na potwierdzenie — odblokuje się, gdy tylko Google Play go zatwierdzi.
+full.unavailable	Sklep Google Play jest teraz niedostępny. Sprawdź połączenie z internetem i spróbuj później.
+full.failed	Zakup się nie powiódł. Nie pobrano żadnych pieniędzy.
+full.thanks	Pełna wersja odblokowana. Dziękujemy!
+toast.achievement	Osiągnięcie: {0}
+ach.title	Osiągnięcia
+ach.progress	Odblokowano {0} z {1}
+ach.bestSolo	Rekord „Solo”: cel w rundzie {0}
+ach.bestWorth	Najwyższa wartość firmy („Kapitał”): {0}
+ach.scenariosProgress	 ({0} z {1})
+ach.playGames	Gry Google Play
+ach.showPgs	Osiągnięcia w Grach Play
+ach.showBoards	Tabele wyników
+ach.signIn	Zaloguj się w Grach Play
+ach.signInFailed	Nie udało się zalogować w Grach Play
+ach.first_delivery.title	Pierwszy rejs
+ach.first_delivery.text	Dostarcz pierwszy ładunek.
+ach.deliveries_10.title	Doświadczony spedytor
+ach.deliveries_10.text	Dostarcz 10 ładunków w jednej partii.
+ach.punctual.title	Co do minuty
+ach.punctual.text	Dostarcz 8 ładunków w jednej partii bez ani jednego spóźnienia.
+ach.big_delivery.title	Duży kontrakt
+ach.big_delivery.text	Zarób 1,5 mln $ lub więcej na jednej dostawie.
+ach.three_ships.title	Flotylla
+ach.three_ships.text	Miej jednocześnie trzy statki.
+ach.full_upgrade.title	Najnowsza technika
+ach.full_upgrade.text	Wyposaż jeden statek w trzecią ładownię, szybki silnik i silnik na LNG.
+ach.canals.title	Dwa kanały
+ach.canals.text	Przepłyń Kanał Sueski i Kanał Panamski w jednej partii.
+ach.nsr.title	Rejs polarny
+ach.nsr.text	Przepłyń Północną Drogą Morską.
+ach.world_tour.title	Dookoła świata
+ach.world_tour.text	Zawiń do 15 różnych portów w jednej partii.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Doprowadź wartość firmy do 10 mln $.
+ach.win_game.title	Pierwsze zwycięstwo
+ach.win_game.text	Wygraj partię z SI.
+ach.win_record.title	Rekordzista
+ach.win_record.text	Wygraj partię w trybie „Rekord”.
+ach.win_strong.title	Twardy orzech
+ach.win_strong.text	Pokonaj SI na poziomie „Trudny”.
+ach.solo_done.title	Własnymi siłami
+ach.solo_done.text	Osiągnij cel w trybie „Solo”.
+ach.solo_fast.title	Cała naprzód
+ach.solo_fast.text	Osiągnij cel „Solo” najpóźniej w 25. rundzie.
+ach.daily_done.title	Wachta dnia
+ach.daily_done.text	Ukończ partię dnia.
+ach.all_scenarios.title	Stary wilk morski
+ach.all_scenarios.text	Ukończ wszystkie cztery scenariusze.
+turn.slotFree	wolne
+port.arrive	ZAWINIĘCIE DO PORTU
+dice.engine	silnik
+dice.event	zdarzenie
+camp.title	Kampania
+camp.stars	Gwiazdki: {0} z {1}
+camp.hint	Każda misja to osobna partia z własnym celem. Im szybciej go osiągniesz, tym więcej gwiazdek zdobędziesz. Co najmniej jedna gwiazdka odblokowuje następną misję.
+camp.lockedPrev	Odblokuje się po ukończeniu poprzedniej misji
+camp.play	Graj
+camp.replay	Jeszcze raz
+card.Boost	Cała naprzód
+card.Boost.hint	+2 do następnego rzutu
+card.Pilot	Pilot
+card.Pilot.hint	Następne przejście: zagrożenia niegroźne, kanały bez opłat
+card.Rush	Pilny fracht
+card.Rush.hint	W porcie: pilne zlecenie za podwójną stawkę
+card.Shield	Polisa
+card.Shield.hint	Pokrywa następną stratę na morzu
+card.fx.boost	Działa: +{0} do rzutu
+card.fx.pilot	Pilot na pokładzie
+card.fx.shield	Polisa aktywna
+card.notNow	Karty zagrywa się przed rzutem lub po ruchu
+err.cardActive	Ta karta już działa
+err.rushInPort	Pilny fracht można zamówić tylko w otwartym porcie
+err.terminalInPort	Terminal można kupić tylko w porcie
+err.terminalMax	Limit terminali: {0}
+err.terminalOwned	Tu jest już terminal firmy {0}
+fx.shield	. −{0} pokrywa polisa
+goal.Worth	Doprowadź wartość firmy do {0} w ciągu {1} rund
+goal.Cargo	Dostarcz ładunek „{1}” {0} razy w ciągu {2} rund
+goal.Deliveries	Dostarcz ładunki {0} razy w ciągu {1} rund
+goal.Terminals	Kup terminale w {0} portach w ciągu {1} rund
+goal.Hot	Przejmij gorący fracht {0} razy w ciągu {1} rund
+goal.Lead	Wyprzedź każdego rywala o {0} w ciągu {1} rund
+guide.offer.title	Pierwszy rejs
+guide.offer.text	Krótki samouczek: strzałki pokażą, jak wziąć ładunek, rzucić kostką, wybrać trasę i dostarczyć ładunek. To zajmie kilka minut.
+guide.offer.yes	Rozpocznij samouczek
+guide.offer.no	Tylko zasady
+guide.take	Weź ten ładunek
+guide.roll	Rzuć kostką
+guide.sail	Płyń tutaj — kliknij pierścień
+guide.sail.touch	Płyń tutaj — dotknij pierścienia
+guide.confirm	Naciśnij „Płyń”
+guide.end	Zakończ turę
+guide.deliver	Doprowadź statek do portu docelowego — jest oznaczony na mapie ikoną ładunku. Dostawa przyniesie pieniądze.
+guide.done.title	Pierwsza dostawa!
+guide.done.text	Świetnie, kapitanie! Najważniejsze już wiesz: bierz opłacalne ładunki, pilnuj terminów i omijaj sztormy. Dalej radzisz sobie sam. Kampania na ekranie głównym zapozna cię z terminalami i kartami taktycznymi.
+hand.empty	Brak kart. Karty taktyczne zdobywa się za dostawy i szczęśliwe zdarzenia.
+hand.title	Karty: {0} z {1}
+hot.title	Gorące frachty
+hot.text	Płacą półtora raza więcej niż zwykle, ale długo nie czekają — a rywale też je widzą.
+hot.none	Na razie brak gorących frachtów.
+hot.tag	GORĄCY
+hot.until	do rundy {0}
+hot.dist	{0} węzł. do załadunku
+hot.watch	Obserwuj
+hot.unwatch	Nie obserwuj
+hot.watchHint	Obserwując fracht, dowiesz się, który rywal przejął go pierwszy.
+hud.hot	Frachty: {0}
+hud.cards	  ·  Karty: {0}
+hud.terminals	  ·  Terminale: {0}
+hz.Storm	sztorm
+hz.Ice	lód
+hz.Pirates	piraci
+hz.Storm.title	Statek w sztormie
+hz.Storm.text	Statek wpłynął w sztorm zaznaczony na mapie. Ładunek trzeba było ponownie zabezpieczyć, a część wyposażenia pokładowego jest uszkodzona.
+hz.Ice.title	W okowach lodu
+hz.Ice.text	Na Północnej Drodze Morskiej jest lód. Statek czeka na lodołamacz.
+hz.Pirates.title	Piraci!
+hz.Pirates.text	Statek wpłynął w rejon, gdzie grasują piraci, i został zaatakowany. Trzeba było zapłacić okup.
+hz.until	do R{0}
+log.card	{0} dostaje kartę „{1}”
+log.hot	Gorący fracht: {0}, {1} → {2} za {3}. Czeka do rundy {4}
+log.hotTaken	{0} przejmuje gorący fracht ({1}) w porcie {2} za {3}
+log.ice	Lód na Północnej Drodze Morskiej: na początku i pod koniec sezonu przejście jest niebezpieczne.
+log.missionDone	Misja „{0}” ukończona w rundzie {1}! Gwiazdki: {2}
+log.missionFail	Misja „{0}” nieukończona
+log.pirates	Piraci w rejonie: {0}. Niebezpiecznie do rundy {1}
+log.playCard	{0} zagrywa kartę „{1}”
+log.sniped	{1} uprzedza {0}: fracht ({2}) w porcie {3} przepadł
+log.storm	Sztorm w rejonie: {0}. Potrwa do rundy {1}
+log.terminal	{0} kupuje terminal w porcie {1} za {2}
+log.terminalFee	{1} płaci firmie {0} za terminal w porcie {2}: {3}
+log.terminalIncome	{0}: dochód z terminali {1}
+mis.first.title	Własny biznes
+mis.first.text	Jedna firma, bez rywali: naucz się zarabiać.
+mis.reefer.title	Łańcuch chłodniczy
+mis.reefer.text	Ładunki chłodzone dobrze płacą, ale nie znoszą spóźnień.
+mis.oil.title	Rynek ropy
+mis.oil.text	Prowadzisz firmę tankowcową: specjalizacja statków jest włączona.
+mis.berths.title	Własne nabrzeża
+mis.berths.text	Terminale przynoszą dochód co rundę i pobierają opłatę od rywali.
+mis.arctic.title	Arktyczne lato
+mis.arctic.text	Północna Droga Morska jest długo otwarta, ale w lodach bywa niebezpiecznie.
+mis.hot.title	Łowca frachtów
+mis.hot.text	Gorące frachty trafiają do najszybszych. Uprzedź rywali.
+mis.suez.title	Kryzys sueski
+mis.suez.text	Kanał jest zamknięty, trasy się wydłużyły. Odskocz rywalom.
+mis.panama.title	Susza w Panamie
+mis.panama.text	Kanał Panamski płycieje i drożeje. Liczy się liczba rejsów.
+mis.magnate.title	Magnat
+mis.magnate.text	Trzech silnych rywali i długa partia. Ostateczna próba.
+mis.progress	Postęp: {0}
+mis.starBy	ukończ do rundy {0}
+opt.terminals	Terminale
+opt.tactics	Karty taktyczne
+opt.hazards	Sztormy, lód, piraci
+over.details4	Terminale: {0} · dochód z terminali {1} · gorące frachty: {2}
+over.missionDone	Misja „{0}” ukończona w rundzie {1}!
+over.missionFail	Misja „{0}” nieukończona
+over.rankUp	Nowy stopień: {0}!
+over.starRounds	Dwie gwiazdki — do rundy {0}, trzy — do rundy {1}
+over.xp	+{0} PD kapitana
+rank.0	Junga
+rank.1	Marynarz
+rank.2	Bosman
+rank.3	Trzeci oficer
+rank.4	Drugi oficer
+rank.5	Starszy oficer
+rank.6	Kapitan
+rank.7	Kapitan żeglugi wielkiej
+rank.8	Komodor
+rank.9	Admirał
+rank.line	Stopień: {0}
+rank.xp	PD {0} / {1}
+rank.xpMax	PD {0}
+rep.card	Nowa karta: „{0}”
+rep.cardLost	Ręka pełna — karta „{0}” przepada
+rep.hazardPassed	Strefa zagrożenia ({0}) pokonana bez strat
+rep.pilotCanal	Pilot przeprowadził statek przez kanał bez opłaty
+rep.pilotSafe	Pilot ominął zagrożenie ({0})
+rep.ownBerth	Własny terminal w porcie {0}: bez opłaty portowej
+rep.terminalFee	Terminal firmy {0}: −{1}
+rush.tag	PILNE
+setup.campaign	Kampania · gwiazdki {0}/{1}
+setup.guide	Samouczek
+sum.hint	Dotknij, aby zamknąć
+sum.title	Wyniki rundy {0}
+term.buy	Kup
+term.buyHint	Dochód {0} na rundę; rywale płacą {1} za zawinięcie. Masz {2} z {3}.
+term.buyTitle	Terminal portowy: {0}
+term.rival	Terminal firmy {0}
+term.rivalHint	Zawinięcie tutaj kosztuje {0} na rzecz właściciela
+term.yours	Twój terminal
+term.yoursHint	Dochód {0} na rundę; rywale płacą ci {1}; tu nie płacisz opłaty portowej
+tip.hazard	Zagrożenie: {0} ({1}%)
+tip.terminal	Terminal: {0} (opłata {1})
+toast.card	Zagrano kartę: {0}
+toast.terminal	Terminal kupiony! Rywale będą ci płacić za zawinięcie.
+toast.watch	Obserwujesz: dowiesz się, jeśli rywal przejmie ten fracht
+warn.hazard	Zagrożenie na trasie ({0}): {1}% szans na kłopoty
+warn.hazardPilot	(pilot cię ochroni)

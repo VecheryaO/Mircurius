@@ -15,6 +15,26 @@ namespace Mircurius.Core
     [Flags]
     public enum Upgrade { None = 0, ExtraHold = 1, FastEngine = 2, EcoEngine = 4 }
 
+    /// <summary>
+    /// Тактическая карта (v1.3). Форсаж — +2 к следующему броску; Лоцман — один переход без опасностей,
+    /// канальных сборов и страховки Красного моря; Срочный фрахт — контракт с двойной оплатой и коротким сроком;
+    /// Полис — следующий денежный ущерб от моря не списывается.
+    /// </summary>
+    public enum Tactic { Boost, Pilot, Rush, Shield }
+
+    /// <summary>Опасность на карте (v1.3): шторм дрейфует, лёд на СМП в июле и октябре, пираты у Африки.</summary>
+    public enum HazardKind { Storm, Ice, Pirates }
+
+    public sealed class Hazard
+    {
+        public HazardKind Kind;
+        public int Center;          // узел карты
+        public int Radius = 1;      // в узлах
+        public int UntilRound;      // включительно
+        /// <summary>Узлы зоны (считает Game по центру и радиусу).</summary>
+        public readonly HashSet<int> Nodes = new HashSet<int>();
+    }
+
     public static class CargoInfo
     {
         public static readonly CargoType[] All =
@@ -76,6 +96,14 @@ namespace Mircurius.Core
         public Scenario Scenario = Scenario.None;
         public bool Finance = true;         // кредиты и страховка
         public bool Daily;                  // «Партия дня»: общий для всех seed по дате
+        /// <summary>Полная версия (разовая покупка): третье судно. Остальные платные режимы закрывает экран настройки.</summary>
+        public bool FullVersion = true;
+        // v1.3
+        public bool Terminals = true;       // терминалы в портах: сбор с соперников и доход причала
+        public bool Tactics = true;         // тактические карты
+        public bool Hazards = true;         // шторма, лёд и пираты на карте
+        /// <summary>Задание кампании (индекс в Campaign.Missions), −1 — обычная партия.</summary>
+        public int Mission = -1;
     }
 
     public sealed class Contract
@@ -87,6 +115,11 @@ namespace Mircurius.Core
         public int Distance;          // в узлах по кратчайшему пути
         public int DeadlineTurns;     // ходов компании на доставку
         public int TurnsElapsed;      // с момента погрузки
+        /// <summary>Выгодный фрахт (v1.3): +50% к ставке, лежит на бирже до ExpiresRound — кто первым придёт, тот и возьмёт.</summary>
+        public bool Hot;
+        public int ExpiresRound;
+        /// <summary>Срочный фрахт с тактической карты: двойная оплата, короткий срок.</summary>
+        public bool Rush;
 
         public int TurnsLeft => DeadlineTurns - TurnsElapsed;
         public bool IsLate => TurnsElapsed > DeadlineTurns;
@@ -109,6 +142,8 @@ namespace Mircurius.Core
         public int BoughtRound;       // 0 — стартовое судно (в стоимость компании не входит)
         public Upgrade Upgrades;
         public long UpgradeSpent;     // сколько вложено в модернизацию (в стоимость компании идёт половина)
+        public bool Pilot;            // карта «Лоцман» на следующий переход
+        public bool Shield;           // карта «Полис»: следующий денежный ущерб покрыт
 
         public bool Has(Upgrade u) => (Upgrades & u) != 0;
         public int HoldCount => Has(Upgrade.ExtraHold) ? 3 : 2;
@@ -133,9 +168,19 @@ namespace Mircurius.Core
         public bool Insured;          // страховка грузов и судов (взнос каждый раунд)
         public long InterestPaid, PremiumsPaid, InsurancePaidOut;
         public long ShipSales;        // выручено за проданные суда (не доход от перевозок)
+        // Для достижений: где компания побывала и какими путями ходила.
+        public readonly HashSet<int> PortsVisited = new HashSet<int>();
+        public bool UsedSuez, UsedPanama, UsedNsr;
         public int AiLevel = 1;       // для компаний под управлением ИИ
         public readonly List<Ship> Ships = new List<Ship>();
-        public long NetWorth => Money + FleetValue - Debt;
+        // v1.3
+        public readonly List<Tactic> Hand = new List<Tactic>();   // тактические карты на руке
+        public int WatchId;           // контракт, за которым следит игрок (0 — нет)
+        public long TerminalValue;    // остаточная стоимость терминалов (считает Game)
+        public long TerminalIncome;   // заработано терминалами за партию
+        public int HotTaken;          // взято выгодных фрахтов
+        public readonly int[] DeliveredCargo = new int[5];        // доставок по типам груза
+        public long NetWorth => Money + FleetValue + TerminalValue - Debt;
         /// <summary>Очки режима «Рекорд»: доставка в срок — 2, с опозданием — 1.</summary>
         public int RecordPoints => Delivered * 2 + DeliveredLate;
     }

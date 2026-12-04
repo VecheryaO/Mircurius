@@ -14,8 +14,8 @@ namespace Mircurius.EditorTools
     public static class MircuriusBuild
     {
         public const string PackageName = "com.vecheryao.mircurius";
-        public const string Version = "1.1.0";
-        public const int VersionCode = 2;
+        public const string Version = "1.3.0";
+        public const int VersionCode = 4;
 
         [MenuItem("Mircurius/Android/Настроить проект")]
         public static void ConfigureAndroid()

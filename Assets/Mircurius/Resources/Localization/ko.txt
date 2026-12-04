@@ -611,3 +611,224 @@ over.dailyRecord	오늘의 게임 최고 기록!
 over.soloBest	내 최고 기록: {0}라운드에 목표 달성.
 over.details3	부채 {0} · 이자 {1} · 보험료 {2} (보험금 {3})
 stats.line3	‘솔로’ 최고 기록: {0}라운드에 목표 달성
+# ── v1.2 ──
+err.fleetMaxFree	세 번째 선박은 정식 버전에서 쓸 수 있어요
+lock.suffix	 · 정식 버전
+menu.achievements	업적
+menu.fullVersion	정식 버전…
+menu.fullOwned	정식 버전 구매 완료
+full.title	정식 버전
+full.ownedTitle	정식 버전 잠금 해제됨
+full.text	한 번 구매로 계속 즐기세요. 광고도 구독도 없어요. 잠금 해제:
+full.ownedText	감사해요! 모든 모드, 시나리오, 세 번째 선박이 이 기기와 같은 Google 계정을 쓰는 다른 기기에서 잠금 해제됐어요.
+full.f1	‘솔로’ 모드와 오늘의 게임
+full.f2	시나리오 4개: 수에즈 위기, 파나마 가뭄, 북극의 여름, 컨테이너 호황
+full.f3	AI 난이도 ‘어려움’
+full.f4	선단의 세 번째 선박
+full.f5	새 항구와 모드 개발 지원
+full.buy	{0}에 구매
+full.busy	구매 중…
+full.loading	가격 불러오는 중…
+full.restore	구매 복원
+full.note	Google Play로 결제돼요. 선박 두 척까지의 AI 상대 일반 게임은 계속 무료예요.
+full.deferred	구매 승인을 기다리는 중이에요. Google Play가 승인하면 바로 잠금 해제돼요.
+full.unavailable	지금은 Google Play 스토어를 이용할 수 없어요. 인터넷 연결을 확인하고 나중에 다시 시도하세요.
+full.failed	구매가 완료되지 않았어요. 요금은 청구되지 않았어요.
+full.thanks	정식 버전이 잠금 해제됐어요. 감사해요!
+toast.achievement	업적: {0}
+ach.title	업적
+ach.progress	{1}개 중 {0}개 달성
+ach.bestSolo	‘솔로’ 최고 기록: {0}라운드에 목표 달성
+ach.bestWorth	최고 회사 가치(‘자본’): {0}
+ach.scenariosProgress	 ({0}/{1})
+ach.playGames	Google Play 게임즈
+ach.showPgs	Play 게임즈 업적
+ach.showBoards	리더보드
+ach.signIn	Play 게임즈 로그인
+ach.signInFailed	Play 게임즈에 로그인하지 못했어요
+ach.first_delivery.title	첫 항해
+ach.first_delivery.text	첫 화물을 배송하세요.
+ach.deliveries_10.title	노련한 포워더
+ach.deliveries_10.text	한 게임에서 화물 10건을 배송하세요.
+ach.punctual.title	칼 같은 시간 엄수
+ach.punctual.text	한 게임에서 한 번도 늦지 않고 화물 8건을 배송하세요.
+ach.big_delivery.title	대형 계약
+ach.big_delivery.text	한 번의 배송으로 150만 달러 이상을 버세요.
+ach.three_ships.title	소함대
+ach.three_ships.text	선박 세 척을 동시에 보유하세요.
+ach.full_upgrade.title	최첨단
+ach.full_upgrade.text	한 선박에 세 번째 화물창, 고속 엔진, LNG 엔진을 모두 설치하세요.
+ach.canals.title	두 운하
+ach.canals.text	한 게임에서 수에즈 운하와 파나마 운하를 모두 통과하세요.
+ach.nsr.title	극지 항해
+ach.nsr.text	북극항로를 항해하세요.
+ach.world_tour.title	세계 일주
+ach.world_tour.text	한 게임에서 서로 다른 항구 15곳에 기항하세요.
+ach.tycoon.title	해운왕
+ach.tycoon.text	회사 가치 1,000만 달러를 달성하세요.
+ach.win_game.title	첫 승리
+ach.win_game.text	AI와의 게임에서 승리하세요.
+ach.win_record.title	기록 보유자
+ach.win_record.text	‘기록’ 모드에서 승리하세요.
+ach.win_strong.title	강적 격파
+ach.win_strong.text	AI 난이도 ‘어려움’을 이기세요.
+ach.solo_done.title	홀로서기
+ach.solo_done.text	‘솔로’ 모드에서 목표를 달성하세요.
+ach.solo_fast.title	전속력 전진
+ach.solo_fast.text	25라운드 안에 ‘솔로’ 목표를 달성하세요.
+ach.daily_done.title	오늘의 당직
+ach.daily_done.text	오늘의 게임을 완료하세요.
+ach.all_scenarios.title	노련한 선장
+ach.all_scenarios.text	시나리오 4개를 모두 완료하세요.
+turn.slotFree	비어 있음
+port.arrive	입항
+dice.engine	엔진
+dice.event	이벤트
+camp.title	캠페인
+camp.stars	별: {0}/{1}
+camp.hint	각 임무는 고유한 목표가 있는 별도의 게임이에요. 목표를 빨리 달성할수록 별을 더 많이 받아요. 별을 하나라도 얻으면 다음 임무가 열려요.
+camp.lockedPrev	이전 임무를 완료하면 열려요
+camp.play	플레이
+camp.replay	다시 하기
+card.Boost	전속력
+card.Boost.hint	다음 주사위 +2
+card.Pilot	도선사
+card.Pilot.hint	다음 항해: 위험 무시, 운하 통행료 면제
+card.Rush	긴급 계약
+card.Rush.hint	항구에서: 운임 두 배의 긴급 주문
+card.Shield	보험증권
+card.Shield.hint	다음 해상 손실을 보상해요
+card.fx.boost	적용 중: 주사위 +{0}
+card.fx.pilot	도선사 승선 중
+card.fx.shield	보험증권 적용 중
+card.notNow	카드는 주사위를 굴리기 전이나 이동한 후에 쓸 수 있어요
+err.cardActive	이 카드는 이미 적용 중이에요
+err.rushInPort	긴급 계약은 열린 항구에서만 주문할 수 있어요
+err.terminalInPort	터미널은 항구에서만 살 수 있어요
+err.terminalMax	터미널은 최대 {0}곳까지예요
+err.terminalOwned	이곳에는 이미 {0}의 터미널이 있어요
+fx.shield	. −{0} 보험증권으로 보상
+goal.Worth	{1}라운드 안에 회사 가치 {0} 달성
+goal.Cargo	{2}라운드 안에 ‘{1}’ 화물 {0}회 배송
+goal.Deliveries	{1}라운드 안에 {0}회 배송
+goal.Terminals	{1}라운드 안에 항구 {0}곳에 터미널 구매
+goal.Hot	{1}라운드 안에 고수익 계약 {0}건 확보
+goal.Lead	{1}라운드 안에 모든 경쟁사보다 {0} 앞서기
+guide.offer.title	첫 항해
+guide.offer.text	짧은 튜토리얼: 화살표를 따라 화물 수주, 주사위 굴리기, 경로 선택, 배송까지 해 봐요. 몇 분이면 끝나요.
+guide.offer.yes	튜토리얼 시작
+guide.offer.no	규칙만 보기
+guide.take	이 화물을 수주하세요
+guide.roll	주사위를 굴리세요
+guide.sail	여기로 항해 — 고리를 클릭하세요
+guide.sail.touch	여기로 항해 — 고리를 탭하세요
+guide.confirm	‘출항’을 누르세요
+guide.end	턴을 종료하세요
+guide.deliver	선박을 목적 항구로 보내세요 — 지도에 화물 아이콘으로 표시돼 있어요. 배송하면 돈을 벌어요.
+guide.done.title	첫 배송!
+guide.done.text	잘했어요, 선장님! 핵심은 다 아셨어요: 수익성 좋은 화물을 고르고, 기한을 지키고, 폭풍을 피하세요. 나머지는 선장님 몫이에요. 메인 화면의 캠페인에서 터미널과 전술 카드를 만날 수 있어요.
+hand.empty	카드가 없어요. 전술 카드는 배송과 행운의 이벤트로 얻어요.
+hand.title	카드: {0}/{1}
+hot.title	고수익 계약
+hot.text	운임이 평소의 1.5배지만 오래 기다려 주지 않아요 — 경쟁사도 보고 있어요.
+hot.none	지금은 고수익 계약이 없어요.
+hot.tag	고수익
+hot.until	{0}라운드까지
+hot.dist	선적지까지 {0}칸
+hot.watch	주시
+hot.unwatch	주시 해제
+hot.watchHint	계약을 주시하면 어느 경쟁사가 먼저 가져갔는지 알 수 있어요.
+hud.hot	고수익 계약: {0}
+hud.cards	  ·  카드: {0}장
+hud.terminals	  ·  터미널: {0}곳
+hz.Storm	폭풍
+hz.Ice	얼음
+hz.Pirates	해적
+hz.Storm.title	폭풍에 휘말림
+hz.Storm.text	선박이 지도에 표시된 폭풍 속으로 들어갔어요. 화물을 다시 고정해야 했고, 갑판 장비 일부가 파손됐어요.
+hz.Ice.title	얼음에 갇힘
+hz.Ice.text	북극항로에 얼음이 꼈어요. 선박이 쇄빙선을 기다리고 있어요.
+hz.Pirates.title	해적이다!
+hz.Pirates.text	선박이 해적 출몰 해역에 들어갔다가 습격을 당했어요. 돈을 주고 풀려나야 했어요.
+hz.until	R{0}까지
+log.card	{0}: 카드 ‘{1}’ 획득
+log.hot	고수익 계약: {0}, {1} → {2}, 운임 {3}. {4}라운드까지 유효
+log.hotTaken	{0}: {2}에서 고수익 계약({1}) 확보, 운임 {3}
+log.ice	북극항로 결빙: 항해철 초반과 막바지에는 통과가 위험해요.
+log.missionDone	임무 ‘{0}’ {1}라운드에 완료! 별: {2}
+log.missionFail	임무 ‘{0}’ 실패
+log.pirates	{0} 부근에 해적 출몰. {1}라운드까지 위험
+log.playCard	{0}: 카드 ‘{1}’ 사용
+log.sniped	{0}: {1}에게 선수를 빼앗김 — {3}의 계약({2})이 사라졌어요
+log.storm	{0} 부근에 폭풍. {1}라운드까지 계속돼요
+log.terminal	{0}: {1} 터미널 구매, {2}
+log.terminalFee	{1}: {0}의 {2} 터미널 사용료 지불 {3}
+log.terminalIncome	{0}: 터미널 수입 {1}
+mis.first.title	나만의 사업
+mis.first.text	경쟁자 없는 회사 하나: 돈 버는 법을 익히세요.
+mis.reefer.title	콜드 체인
+mis.reefer.text	냉동 화물은 운임이 좋지만 지연을 용납하지 않아요.
+mis.oil.title	석유 시장
+mis.oil.text	유조선 회사를 운영해요: 선박 전문화가 켜져 있어요.
+mis.berths.title	우리만의 부두
+mis.berths.text	터미널은 매 라운드 수입을 내고 경쟁사에게 사용료를 받아요.
+mis.arctic.title	북극의 여름
+mis.arctic.text	북극항로가 오래 열려 있지만, 얼음은 위험할 수 있어요.
+mis.hot.title	계약 사냥꾼
+mis.hot.text	고수익 계약은 가장 빠른 자의 몫. 경쟁사보다 먼저 잡으세요.
+mis.suez.title	수에즈 위기
+mis.suez.text	운하가 막혀 항로가 길어졌어요. 경쟁사를 따돌리세요.
+mis.panama.title	파나마 가뭄
+mis.panama.text	파나마 운하가 얕아지고 비싸지고 있어요. 관건은 항해 횟수예요.
+mis.magnate.title	해운 거물
+mis.magnate.text	강력한 경쟁사 셋과의 긴 게임. 마지막 시험이에요.
+mis.progress	진행: {0}
+mis.starBy	{0}라운드까지 완료
+opt.terminals	터미널
+opt.tactics	전술 카드
+opt.hazards	폭풍, 얼음, 해적
+over.details4	터미널 {0} · 터미널 수입 {1} · 고수익 계약 {2}건
+over.missionDone	임무 ‘{0}’ {1}라운드에 완료!
+over.missionFail	임무 ‘{0}’ 실패
+over.rankUp	새 계급: {0}!
+over.starRounds	별 두 개 — {0}라운드까지, 별 세 개 — {1}라운드까지
+over.xp	선장 경험치 +{0}
+rank.0	견습 선원
+rank.1	갑판원
+rank.2	갑판장
+rank.3	3등 항해사
+rank.4	2등 항해사
+rank.5	1등 항해사
+rank.6	선장
+rank.7	원양 선장
+rank.8	준장
+rank.9	제독
+rank.line	계급: {0}
+rank.xp	경험치 {0} / {1}
+rank.xpMax	경험치 {0}
+rep.card	새 카드: ‘{0}’
+rep.cardLost	손패가 가득 참 — 카드 ‘{0}’ 소멸
+rep.hazardPassed	위험 구역({0})을 무사히 통과
+rep.pilotCanal	도선사 덕분에 운하를 무료로 통과
+rep.pilotSafe	도선사가 위험({0})을 피해 갔어요
+rep.ownBerth	{0}의 자사 터미널: 항만 사용료 없음
+rep.terminalFee	{0}의 터미널: −{1}
+rush.tag	긴급
+setup.campaign	캠페인 · 별 {0}/{1}
+setup.guide	튜토리얼
+sum.hint	탭하여 닫기
+sum.title	{0}라운드 결과
+term.buy	구매
+term.buyHint	라운드당 수입 {0}, 경쟁사 기항료 {1}. 보유: {2}/{3}.
+term.buyTitle	항만 터미널: {0}
+term.rival	{0}의 터미널
+term.rivalHint	이곳 기항 비용 {0}, 소유주에게 지급돼요
+term.yours	내 터미널
+term.yoursHint	라운드당 수입 {0}, 경쟁사가 내게 {1} 지불, 여기서는 항만 사용료 면제
+tip.hazard	위험: {0} ({1}%)
+tip.terminal	터미널: {0} (사용료 {1})
+toast.card	카드 사용: {0}
+toast.terminal	터미널 구매 완료! 경쟁사가 이곳에 기항하면 사용료를 내요.
+toast.watch	주시 중: 경쟁사가 이 계약을 가져가면 알려 드려요
+warn.hazard	항로상 위험({0}): 사고 확률 {1}%
+warn.hazardPilot	(도선사가 지켜 줘요)

@@ -10,7 +10,7 @@ param(
     [string]$PassEnv = ''   # имя переменной окружения с паролем (пусто — jarsigner спросит сам)
 )
 $ErrorActionPreference = 'Stop'
-$bin = 'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin'
+$bin = 'C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin'
 if (-not $Out) { $Out = $Aab -replace '\.aab$', '-upload.aab' }
 if (-not (Test-Path $Aab)) { throw "AAB not found: $Aab" }
 if (-not $StripOnly -and -not (Test-Path $Keystore)) { throw "Keystore not found: $Keystore" }

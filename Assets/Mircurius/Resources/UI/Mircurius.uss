@@ -334,3 +334,179 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .mobile .ship-thumb { width: 54px; height: 30px; }
 .rtl .ship-thumb { margin: 0 0 0 8px; }
 .rtl .fleet-ship, .rtl .upg-row { flex-direction: row-reverse; }
+/* ── v1.2: достижения ── */
+.ach-dot { width: 14px; height: 14px; border-radius: 7px; margin-right: 10px; flex-shrink: 0; border-width: 2px; border-color: #5F7785; }
+.ach-on { background-color: #FFB547; border-color: #FFB547; }
+.rtl .ach-dot { margin-right: 0; margin-left: 10px; }
+
+/* ── v1.2, блок А: кубик, грузы-карточки, трюмы-слоты, значки на карте ── */
+.cargo-thumb {
+    width: 52px; height: 52px; border-radius: 8px; border-width: 2px; flex-shrink: 0;
+    -unity-background-scale-mode: scale-and-crop; background-color: var(--ocean-deep);
+}
+.card-thumb { margin-right: 8px; }
+.rtl .card-thumb { margin-right: 0; margin-left: 8px; }
+.contract { border-left-width: 4px; }
+.contract-to { font-size: 15px; -unity-font-style: bold; color: var(--text); margin: 1px 0; }
+.time-bar { flex-direction: row; height: 6px; margin: 3px 0 2px 0; }
+.time-seg { flex-grow: 1; margin-right: 2px; border-radius: 2px; background-color: rgba(143, 166, 178, 0.22); }
+.time-used { background-color: rgba(143, 166, 178, 0.6); }
+.time-need { background-color: #68D391; }
+.time-late { background-color: #E5484D; }
+.hold-slots { flex-direction: row; align-items: stretch; margin: 2px 0 4px 0; }
+.hold-slot {
+    flex-grow: 1; flex-basis: 0; margin: 0 3px; padding: 4px; border-width: 2px; border-radius: 8px;
+    border-color: #2A4252; background-color: rgba(8, 26, 38, 0.6); min-height: 112px;
+}
+.hold-slot-empty { border-color: rgba(143, 166, 178, 0.3); background-color: rgba(8, 26, 38, 0.25); justify-content: center; }
+.slot-thumb { width: auto; height: 50px; align-self: stretch; margin-bottom: 3px; border-width: 0; border-radius: 5px; }
+.slot-port { font-size: 13px; -unity-font-style: bold; white-space: normal; }
+.slot-pay { font-size: 13px; }
+.slot-left { font-size: 11px; }
+.cargo-mini { width: 20px; height: 20px; border-radius: 10px; border-width: 2px; margin: 0 1px; }
+.ship-cargo, .port-marker { position: absolute; translate: -50% -100%; flex-direction: row; }
+.step-badge {
+    position: absolute; translate: -50% -100%; min-width: 32px; height: 32px; border-radius: 16px; padding: 0 6px;
+    background-color: #FFB547; color: #0B1A24; font-size: 19px; -unity-font-style: bold; -unity-text-align: middle-center;
+    border-width: 2px; border-color: #FFF4DE;
+}
+.dice-stage { position: absolute; translate: -50% -50%; align-items: center; }
+.big-die {
+    width: 112px; height: 112px; border-radius: 22px; background-color: #F4F7F9; border-width: 4px; padding: 10px;
+}
+.pip-row { flex-direction: row; flex-grow: 1; }
+.pip-cell { flex-grow: 1; align-items: center; justify-content: center; }
+.pip { width: 20px; height: 20px; border-radius: 10px; background-color: #0B1A24; }
+.dice-chips { margin-top: 12px; flex-direction: row; justify-content: center; }
+.dice-chip {
+    font-size: 16px; -unity-font-style: bold; padding: 3px 10px; border-radius: 12px; border-width: 1px;
+    background-color: rgba(19, 32, 43, 0.95); margin: 0 4px;
+}
+.dice-total { font-size: 34px; -unity-font-style: bold; color: #FFB547; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9); margin-top: 4px; }
+.port-banner {
+    position: absolute; translate: -50% 0; width: 340px; height: 92px; border-radius: 10px; overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop; border-width: 2px; border-color: #FFB547; background-color: #13202B;
+}
+.port-banner-shade { flex-grow: 1; justify-content: flex-end; padding: 6px 12px; background-color: rgba(4, 12, 18, 0.45); }
+.port-banner-sub { font-size: 12px; color: #FFB547; letter-spacing: 2px; }
+.port-banner-name { font-size: 24px; -unity-font-style: bold; color: #FFF4DE; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9); }
+.cargo-ghost { width: 52px; height: 52px; }
+.cargo-pop { width: 48px; height: 48px; border-radius: 24px; translate: -50% -50%; }
+.money-up { color: #68D391; }
+.money-down { color: #E5484D; }
+.mobile .card-thumb { width: 48px; height: 48px; }
+.mobile .hold-slot { min-height: 104px; }
+.mobile .slot-port, .mobile .slot-pay { font-size: 14px; }
+.mobile .slot-left { font-size: 12px; }
+.mobile .big-die { width: 96px; height: 96px; border-radius: 18px; padding: 8px; }
+.mobile .pip { width: 17px; height: 17px; border-radius: 9px; }
+.mobile .port-banner { width: 300px; height: 80px; }
+.mobile .port-banner-name { font-size: 21px; }
+
+/* ── v1.3 «Живое море» ── */
+.icon { -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+.topbar-right { flex-direction: row; align-items: center; flex-shrink: 0; }
+.hot-btn { margin-left: 8px; border-color: #FFB547; color: #FFE7C2; }
+/* Лента событий внизу карты */
+.feed { position: absolute; bottom: 14px; width: 420px; translate: -50% 0; flex-direction: column; justify-content: flex-end; }
+.feed-item {
+    flex-direction: row; align-items: center; margin-top: 4px; padding: 4px 10px 4px 6px; border-radius: 8px;
+    background-color: rgba(8, 26, 38, 0.9); border-left-width: 4px; border-color: #2A4252;
+}
+.feed-text { font-size: 13px; flex-shrink: 1; white-space: normal; }
+.feed-icon { width: 26px; height: 26px; margin-right: 8px; }
+.feed-cargo { width: 30px; height: 30px; border-radius: 6px; margin-right: 8px; }
+.feed-hot { border-color: #FFB547; }
+/* Итоги раунда */
+.round-summary { position: absolute; translate: -50% 0; width: 400px; background-color: rgba(19, 32, 43, 0.97); border-color: #FFB547; }
+.sum-row { padding: 2px 0; }
+.sum-place { width: 22px; color: #FFB547; -unity-font-style: bold; }
+.sum-name { font-size: 14px; }
+.sum-worth { font-size: 14px; margin: 0 6px; }
+.sum-arrow { width: 14px; height: 14px; margin-right: 2px; }
+.sum-delta { font-size: 13px; min-width: 76px; -unity-text-align: middle-right; }
+/* Карты на руке */
+.hand { flex-direction: row; align-items: stretch; margin: 2px 0 4px 0; }
+.tactic {
+    flex-grow: 1; flex-basis: 0; margin: 0 3px; padding: 6px 5px; border-width: 2px; border-radius: 8px;
+    background-color: rgba(26, 43, 56, 0.9); align-items: center; min-height: 104px;
+    transition-duration: 0.12s; transition-property: scale, background-color;
+}
+.tactic:hover { scale: 1.04 1.04; background-color: rgba(35, 57, 74, 0.95); }
+.tactic-off { opacity: 0.45; }
+.tactic-icon { width: 30px; height: 30px; margin-bottom: 3px; }
+.tactic-name { font-size: 14px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.tactic-hint { font-size: 11px; color: #8FA6B2; -unity-text-align: middle-center; white-space: normal; }
+.tag-active { font-size: 12px; color: #0B1A24; background-color: #68D391; border-radius: 4px; padding: 1px 6px; margin: 2px 0; align-self: flex-start; }
+/* Терминал в порту */
+.terminal-box { margin: 6px 0 2px 0; padding: 6px 8px; border-width: 1px; border-radius: 6px; border-color: #2A4252; background-color: rgba(8, 26, 38, 0.6); }
+.terminal-icon { width: 34px; height: 34px; margin-right: 8px; }
+/* Выгодный и срочный фрахт */
+.contract-hot { border-color: #FFB547; background-color: rgba(255, 181, 71, 0.08); }
+.special-row { flex-direction: row; align-items: center; margin: 1px 0; }
+.tag-hot { font-size: 11px; -unity-font-style: bold; color: #0B1A24; background-color: #FFB547; border-radius: 4px; padding: 0 5px; }
+.tag-rush { font-size: 11px; -unity-font-style: bold; color: #0B1A24; background-color: #F687B3; border-radius: 4px; padding: 0 5px; }
+.watch-star { width: 16px; height: 16px; }
+.watching { border-color: #FFB547; color: #FFB547; }
+/* Опасности на карте */
+.hazard-mark { position: absolute; translate: -50% -50%; align-items: center; }
+.hazard-icon { width: 30px; height: 30px; }
+.hazard-until { font-size: 11px; -unity-font-style: bold; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.95); -unity-text-align: middle-center; }
+/* Задание кампании, звёзды, ранг */
+.chip-mission { flex-direction: row; align-items: center; border-color: #FFB547; }
+.chip-icon { width: 14px; height: 14px; margin-right: 4px; }
+.chip-text { font-size: 12px; }
+.stars { flex-direction: row; align-items: center; flex-shrink: 0; }
+.star { width: 18px; height: 18px; margin: 0 1px; }
+.star-big { width: 34px; height: 34px; margin: 0 3px; }
+.career-row { justify-content: center; margin: 6px 0; }
+.rank { margin: 8px 0 4px 0; padding: 6px 8px; border-radius: 6px; background-color: rgba(8, 26, 38, 0.6); border-width: 1px; border-color: #2A4252; }
+.rank-icon { width: 20px; height: 20px; margin-right: 6px; }
+.rank-bar { height: 6px; border-radius: 3px; background-color: rgba(143, 166, 178, 0.22); margin-top: 4px; overflow: hidden; }
+.rank-fill { height: 6px; border-radius: 3px; background-color: #FFB547; }
+.campaign { width: 640px; }
+.mission { padding: 8px; margin: 4px 0; border-width: 1px; border-radius: 6px; border-color: #2A4252; background-color: rgba(26, 43, 56, 0.8); }
+.mission-locked { opacity: 0.5; }
+.mission-num { width: 30px; font-size: 20px; -unity-font-style: bold; color: #FFB547; }
+.mission-title { -unity-font-style: bold; }
+/* Обучение: стрелка с подсказкой */
+.guide { position: absolute; align-items: center; }
+.guide-text {
+    max-width: 240px; font-size: 15px; -unity-font-style: bold; color: #0B1A24; background-color: #FFE7C2;
+    border-radius: 8px; padding: 6px 10px; border-width: 2px; border-color: #FFB547; white-space: normal;
+}
+.guide-icon { width: 34px; height: 34px; -unity-background-image-tint-color: #FFB547; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; }
+/* Телефон */
+.mobile .feed { width: 400px; bottom: 8px; }
+.mobile .feed-text { font-size: 14px; }
+.mobile .round-summary { width: 380px; }
+.mobile .tactic { min-height: 96px; }
+.mobile .tactic-name { font-size: 15px; }
+.mobile .tactic-hint { font-size: 12px; }
+.mobile .hot-btn { min-height: 40px; margin: 0 0 0 6px; }
+.mobile .campaign { width: 92%; }
+.mobile .guide-text { font-size: 16px; max-width: 220px; }
+.mobile .hazard-icon { width: 34px; height: 34px; }
+.mobile .tag-hot, .mobile .tag-rush { font-size: 13px; }
+.rtl .feed-icon, .rtl .feed-cargo, .rtl .terminal-icon, .rtl .rank-icon, .rtl .chip-icon { margin-right: 0; margin-left: 8px; }
+.rtl .feed-item { border-left-width: 0; border-right-width: 4px; }
+.rtl .topbar-right, .rtl .hand, .rtl .special-row, .rtl .chip-mission, .rtl .stars { flex-direction: row-reverse; }
+
+/* ── v1.3 полировка: монеты доставки и карта события ── */
+.coin {
+    position: absolute; width: 18px; height: 18px; border-radius: 9px; translate: -50% -50%;
+    background-color: #FFC94D; border-width: 2px; border-color: #B7791F;
+}
+.mobile .coin { width: 22px; height: 22px; border-radius: 11px; }
+.card-back {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    border-radius: 7px; background-color: rgb(12, 38, 54);
+}
+.card-back-frame {
+    position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px;
+    border-width: 2px; border-radius: 6px; border-color: rgba(255, 181, 71, 0.6);
+    background-color: rgba(255, 181, 71, 0.05);
+    align-items: center; justify-content: center;
+}
+.card-back-bad .card-back-frame { border-color: rgba(229, 72, 77, 0.7); background-color: rgba(229, 72, 77, 0.06); }
+.card-back-emblem { width: 84px; height: 84px; }

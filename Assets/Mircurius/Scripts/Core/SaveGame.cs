@@ -13,7 +13,9 @@ namespace Mircurius.Core
     {
         const string SaveMagic = "MIRCURIUS-SAVE";
         /// <summary>v3 (игра 1.1): 37 портов — номера узлов карты сдвинулись, сохранения v1–v2 не читаются.</summary>
-        const int SaveVersion = 3;
+        // v4 (1.2): полная версия, посещённые порты и пройденные каналы для достижений.
+        // v5 (1.3): терминалы, выгодные фрахты, тактические карты, опасности, кампания.
+        const int SaveVersion = 5;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -26,21 +28,31 @@ namespace Mircurius.Core
             w.I(s.Players.Count);
             foreach (var p in s.Players) { w.S(p.Name); w.B(p.IsAI); w.I((int)p.StartClass); w.I(p.AiLevel); }
             w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed); w.B(s.PassPorts); w.I(s.AiLevel);
-            w.I((int)s.Scenario); w.B(s.Finance); w.B(s.Daily);
+            w.I((int)s.Scenario); w.B(s.Finance); w.B(s.Daily); w.B(s.FullVersion);
+            w.B(s.Terminals); w.B(s.Tactics); w.B(s.Hazards); w.I(s.Mission);
 
             w.U(Rng.State);
             w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll); w.I(SoloRound);
             w.I(_nextContractId); w.I(_nextShipId);
+            w.I(MissionRound);
+            foreach (int o in TerminalOwner) w.I(o);
+            w.I(Hazards.Count);
+            foreach (var h in Hazards) { w.I((int)h.Kind); w.I(h.Center); w.I(h.Radius); w.I(h.UntilRound); }
 
             foreach (var c in Companies)
             {
                 w.L(c.Money); w.I(c.Delivered); w.I(c.DeliveredLate); w.L(c.Revenue); w.L(c.Expenses); w.L(c.BestDelivery);
                 w.L(c.Debt); w.B(c.Insured); w.L(c.InterestPaid); w.L(c.PremiumsPaid); w.L(c.InsurancePaidOut); w.L(c.ShipSales); w.I(c.AiLevel);
+                w.B(c.UsedSuez); w.B(c.UsedPanama); w.B(c.UsedNsr); w.I(c.PortsVisited.Count); foreach (var p in c.PortsVisited) w.I(p);
+                w.I(c.Hand.Count); foreach (var t in c.Hand) w.I((int)t);
+                w.I(c.WatchId); w.L(c.TerminalIncome); w.I(c.HotTaken);
+                foreach (int n in c.DeliveredCargo) w.I(n);
                 w.I(c.Ships.Count);
                 foreach (var sh in c.Ships)
                 {
                     w.I(sh.Id); w.I(sh.NameIndex); w.I((int)sh.Class); w.I(sh.Node); w.I(sh.SkipTurns); w.I(sh.RollBonus);
                     w.B(sh.Sunk); w.I(sh.BoughtRound); w.I((int)sh.Upgrades); w.L(sh.UpgradeSpent);
+                    w.B(sh.Pilot); w.B(sh.Shield);
                     foreach (var h in sh.Holds) { w.B(h != null); if (h != null) WriteContract(w, h); }
                 }
             }
@@ -77,17 +89,42 @@ namespace Mircurius.Core
                 s.Broker = r.B(); s.Fees = r.B(); s.Seed = r.I();
                 s.PassPorts = r.B(); s.AiLevel = r.I();
                 s.Scenario = (Scenario)r.I(); s.Finance = r.B(); s.Daily = r.B();
+                if (version >= 4) s.FullVersion = r.B();
+                // Партии 1.2 продолжаются по старым правилам: без терминалов, карт и опасностей.
+                if (version >= 5) { s.Terminals = r.B(); s.Tactics = r.B(); s.Hazards = r.B(); s.Mission = r.I(); }
+                else { s.Terminals = false; s.Tactics = false; s.Hazards = false; s.Mission = -1; }
 
                 var g = new Game(s, false);
                 g.Rng.State = r.U();
                 g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I(); g.SoloRound = r.I();
                 g._nextContractId = r.I(); g._nextShipId = r.I();
+                if (version >= 5)
+                {
+                    g.MissionRound = r.I();
+                    for (int p = 0; p < g.TerminalOwner.Length; p++) { g.TerminalOwner[p] = r.I(); if (g.TerminalOwner[p] < -1 || g.TerminalOwner[p] >= players) return null; }
+                    int hz = r.I();
+                    for (int k = 0; k < hz; k++)
+                    {
+                        var h = new Hazard { Kind = (HazardKind)r.I(), Center = r.I(), Radius = r.I(), UntilRound = r.I() };
+                        if (h.Center < 0 || h.Center >= g.Map.Nodes.Count) return null;
+                        g.RebuildHazard(h);
+                        g.Hazards.Add(h);
+                    }
+                }
 
                 for (int i = 0; i < players; i++)
                 {
                     var c = new Company { Index = i, Name = s.Players[i].Name, IsAI = s.Players[i].IsAI };
                     c.Money = r.L(); c.Delivered = r.I(); c.DeliveredLate = r.I(); c.Revenue = r.L(); c.Expenses = r.L(); c.BestDelivery = r.L();
                     c.Debt = r.L(); c.Insured = r.B(); c.InterestPaid = r.L(); c.PremiumsPaid = r.L(); c.InsurancePaidOut = r.L(); c.ShipSales = r.L(); c.AiLevel = r.I();
+                    if (version >= 4) { c.UsedSuez = r.B(); c.UsedPanama = r.B(); c.UsedNsr = r.B(); int pv = r.I(); for (int k = 0; k < pv; k++) c.PortsVisited.Add(r.I()); }
+                    if (version >= 5)
+                    {
+                        int hand = r.I();
+                        for (int k = 0; k < hand; k++) c.Hand.Add((Tactic)r.I());
+                        c.WatchId = r.I(); c.TerminalIncome = r.L(); c.HotTaken = r.I();
+                        for (int k = 0; k < c.DeliveredCargo.Length; k++) c.DeliveredCargo[k] = r.I();
+                    }
                     int ships = r.I();
                     for (int k = 0; k < ships; k++)
                     {
@@ -96,13 +133,14 @@ namespace Mircurius.Core
                             Id = r.I(), NameIndex = r.I(), Class = (ShipClass)r.I(), Node = r.I(), SkipTurns = r.I(), RollBonus = r.I(),
                             Sunk = r.B(), BoughtRound = r.I(), Upgrades = (Upgrade)r.I(), UpgradeSpent = r.L(), Owner = i
                         };
-                        for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r) : null;
+                        if (version >= 5) { sh.Pilot = r.B(); sh.Shield = r.B(); }
+                        for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
                         c.Ships.Add(sh);
                     }
                     g.Companies.Add(c);
                 }
 
-                foreach (var list in g.Market) { int n = r.I(); for (int k = 0; k < n; k++) list.Add(ReadContract(r)); }
+                foreach (var list in g.Market) { int n = r.I(); for (int k = 0; k < n; k++) list.Add(ReadContract(r, version)); }
                 foreach (var list in g.Market) foreach (var ct in list) if (ct.From < 0 || ct.To < 0 || ct.To >= WorldData.Ports.Length) return null;
 
                 int fx = r.I();
@@ -129,12 +167,18 @@ namespace Mircurius.Core
         static void WriteContract(SaveWriter w, Contract c)
         {
             w.I(c.Id); w.I((int)c.Cargo); w.I(c.From); w.I(c.To); w.I(c.Pay); w.I(c.Distance); w.I(c.DeadlineTurns); w.I(c.TurnsElapsed);
+            w.B(c.Hot); w.I(c.ExpiresRound); w.B(c.Rush);
         }
 
-        static Contract ReadContract(SaveReader r) => new Contract
+        static Contract ReadContract(SaveReader r, int version)
         {
-            Id = r.I(), Cargo = (CargoType)r.I(), From = r.I(), To = r.I(), Pay = r.I(), Distance = r.I(), DeadlineTurns = r.I(), TurnsElapsed = r.I()
-        };
+            var c = new Contract
+            {
+                Id = r.I(), Cargo = (CargoType)r.I(), From = r.I(), To = r.I(), Pay = r.I(), Distance = r.I(), DeadlineTurns = r.I(), TurnsElapsed = r.I()
+            };
+            if (version >= 5) { c.Hot = r.B(); c.ExpiresRound = r.I(); c.Rush = r.B(); }
+            return c;
+        }
 
         // LocText: n — null, r — готовая строка, c — склейка частей, k — ключ с аргументами.
         static void WriteText(SaveWriter w, LocText t)

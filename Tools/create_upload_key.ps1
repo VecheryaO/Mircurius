@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $host.UI.RawUI.WindowTitle = 'Mircurius: upload key'
-$bin = 'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin'
+$bin = 'C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin'
 
 function Get-Plain([Security.SecureString]$s) {
     $p = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)

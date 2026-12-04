@@ -610,3 +610,224 @@ over.dailyRecord	Seu melhor resultado na partida do dia de hoje!
 over.soloBest	Seu recorde: meta na rodada {0}.
 over.details3	Dívida {0} · juros {1} · seguro {2} (indenizado {3})
 stats.line3	Recorde “Solo”: meta na rodada {0}
+# ── v1.2 ──
+err.fleetMaxFree	O terceiro navio está na versão completa
+lock.suffix	 · versão completa
+menu.achievements	Conquistas
+menu.fullVersion	Versão completa…
+menu.fullOwned	Versão completa comprada
+full.title	Versão completa
+full.ownedTitle	Versão completa desbloqueada
+full.text	Uma compra só, para sempre. Sem anúncios nem assinaturas. Desbloqueia:
+full.ownedText	Obrigado! Todos os modos, cenários e o terceiro navio estão desbloqueados neste aparelho e em outros com a mesma conta do Google.
+full.f1	o modo “Solo” e a partida do dia
+full.f2	4 cenários: crise de Suez, seca no Panamá, verão ártico, boom dos contêineres
+full.f3	a IA no nível “Difícil”
+full.f4	um terceiro navio na sua frota
+full.f5	apoio ao desenvolvimento de novos portos e modos
+full.buy	Comprar por {0}
+full.busy	Comprando…
+full.loading	Carregando preço…
+full.restore	Restaurar compra
+full.note	Pagamento pelo Google Play. Partidas normais contra a IA, com até dois navios, continuam grátis.
+full.deferred	A compra está pendente — será desbloqueada assim que o Google Play aprovar.
+full.unavailable	A Google Play Store está indisponível no momento. Verifique sua conexão e tente de novo mais tarde.
+full.failed	A compra não foi concluída. Nada foi cobrado.
+full.thanks	Versão completa desbloqueada. Obrigado!
+toast.achievement	Conquista: {0}
+ach.title	Conquistas
+ach.progress	{0} de {1} desbloqueadas
+ach.bestSolo	Recorde “Solo”: meta na rodada {0}
+ach.bestWorth	Maior valor da empresa (“Capital”): {0}
+ach.scenariosProgress	 ({0} de {1})
+ach.playGames	Google Play Games
+ach.showPgs	Conquistas no Play Games
+ach.showBoards	Placares
+ach.signIn	Entrar no Play Games
+ach.signInFailed	Não foi possível entrar no Play Games
+ach.first_delivery.title	Primeira viagem
+ach.first_delivery.text	Entregue sua primeira carga.
+ach.deliveries_10.title	Despachante experiente
+ach.deliveries_10.text	Entregue 10 cargas em uma partida.
+ach.punctual.title	Na hora certa
+ach.punctual.text	Entregue 8 cargas em uma partida sem nenhum atraso.
+ach.big_delivery.title	Grande contrato
+ach.big_delivery.text	Receba US$ 1,5 mi ou mais por uma única entrega.
+ach.three_ships.title	Flotilha
+ach.three_ships.text	Tenha três navios ao mesmo tempo.
+ach.full_upgrade.title	Tecnologia de ponta
+ach.full_upgrade.text	Equipe um navio com terceiro porão, motor veloz e motor a GNL.
+ach.canals.title	Dois canais
+ach.canals.text	Passe pelos canais de Suez e do Panamá em uma partida.
+ach.nsr.title	Rota polar
+ach.nsr.text	Navegue pela Rota do Mar do Norte.
+ach.world_tour.title	Volta ao mundo
+ach.world_tour.text	Passe por 15 portos diferentes em uma partida.
+ach.tycoon.title	Magnata
+ach.tycoon.text	Leve o valor da empresa a US$ 10 mi.
+ach.win_game.title	Primeira vitória
+ach.win_game.text	Vença uma partida contra a IA.
+ach.win_record.title	Recordista
+ach.win_record.text	Vença uma partida no modo “Recorde”.
+ach.win_strong.title	Osso duro de roer
+ach.win_strong.text	Vença a IA no nível “Difícil”.
+ach.solo_done.title	Por conta própria
+ach.solo_done.text	Atinja a meta no modo “Solo”.
+ach.solo_fast.title	A todo vapor
+ach.solo_fast.text	Atinja a meta do “Solo” até a rodada 25.
+ach.daily_done.title	Vigia do dia
+ach.daily_done.text	Conclua a partida do dia.
+ach.all_scenarios.title	Lobo do mar
+ach.all_scenarios.text	Conclua os quatro cenários.
+turn.slotFree	livre
+port.arrive	ESCALA NO PORTO
+dice.engine	motor
+dice.event	evento
+camp.title	Campanha
+camp.stars	Estrelas: {0} de {1}
+camp.hint	Cada missão é uma partida à parte, com objetivo próprio. Quanto antes você cumprir, mais estrelas ganha. Uma estrela já libera a próxima missão.
+camp.lockedPrev	Libera quando você concluir a missão anterior
+camp.play	Jogar
+camp.replay	Jogar de novo
+card.Boost	Força total
+card.Boost.hint	+2 no próximo lançamento
+card.Pilot	Prático
+card.Pilot.hint	Próxima travessia: perigos não afetam, canais grátis
+card.Rush	Frete urgente
+card.Rush.hint	No porto: pedido urgente com pagamento em dobro
+card.Shield	Apólice
+card.Shield.hint	Cobre a próxima perda no mar
+card.fx.boost	Ativo: +{0} no lançamento
+card.fx.pilot	Prático a bordo
+card.fx.shield	Apólice ativa
+card.notNow	As cartas são jogadas antes de rolar o dado ou depois do movimento
+err.cardActive	Esta carta já está ativa
+err.rushInPort	Frete urgente só pode ser pedido em porto aberto
+err.terminalInPort	Só é possível comprar terminal no porto
+err.terminalMax	No máximo {0} terminais
+err.terminalOwned	{0} já tem o terminal deste porto
+fx.shield	. −{0} coberto pela apólice
+goal.Worth	Leve o valor da empresa a {0} em {1} rodadas
+goal.Cargo	Entregue carga “{1}” {0} vezes em {2} rodadas
+goal.Deliveries	Faça {0} entregas em {1} rodadas
+goal.Terminals	Compre terminais em {0} portos em {1} rodadas
+goal.Hot	Pegue {0} fretes de ouro em {1} rodadas
+goal.Lead	Abra {0} de vantagem sobre todos os rivais em {1} rodadas
+guide.offer.title	Primeira travessia
+guide.offer.text	Um tutorial rápido: setas vão mostrar como pegar carga, rolar o dado, escolher a rota e fazer uma entrega. Leva só alguns minutos.
+guide.offer.yes	Começar o tutorial
+guide.offer.no	Só as regras
+guide.take	Pegue esta carga
+guide.roll	Role o dado
+guide.sail	Navegue até aqui — clique no anel
+guide.sail.touch	Navegue até aqui — toque no anel
+guide.confirm	Aperte “Navegar”
+guide.end	Encerre o turno
+guide.deliver	Leve o navio ao porto de destino — ele está marcado no mapa com o ícone da carga. A entrega rende dinheiro.
+guide.done.title	Primeira entrega!
+guide.done.text	Muito bem, capitão! O essencial você já sabe: pegue cargas lucrativas, fique de olho nos prazos e desvie das tempestades. O resto é com você. A campanha na tela principal apresenta os terminais e as cartas táticas.
+hand.empty	Sem cartas. Cartas táticas vêm de entregas e de eventos de sorte.
+hand.title	Cartas: {0} de {1}
+hot.title	Fretes de ouro
+hot.text	Pagam uma vez e meia o valor normal, mas não esperam muito — e os rivais também os veem.
+hot.none	Nenhum frete de ouro no momento.
+hot.tag	TOP
+hot.until	até a rodada {0}
+hot.dist	{0} casas até o embarque
+hot.watch	Acompanhar
+hot.unwatch	Deixar de acompanhar
+hot.watchHint	Acompanhe um frete para saber qual rival o pegou primeiro.
+hud.hot	Fretes: {0}
+hud.cards	  ·  Cartas: {0}
+hud.terminals	  ·  Terminais: {0}
+hz.Storm	tempestade
+hz.Ice	gelo
+hz.Pirates	piratas
+hz.Storm.title	Pego pela tempestade
+hz.Storm.text	O navio entrou na tempestade marcada no mapa. Foi preciso amarrar a carga de novo, e parte do equipamento de convés foi danificada.
+hz.Ice.title	Preso no gelo
+hz.Ice.text	Há gelo na Rota do Mar do Norte. O navio está esperando um quebra-gelo.
+hz.Pirates.title	Piratas!
+hz.Pirates.text	O navio entrou em águas onde atuam piratas e foi atacado. Foi preciso pagar um resgate.
+hz.until	até R{0}
+log.card	{0} recebeu a carta “{1}”
+log.hot	Frete de ouro: {0}, {1} → {2} por {3}. Disponível até a rodada {4}
+log.hotTaken	{0} pegou um frete de ouro ({1}) no porto de {2} por {3}
+log.ice	Gelo na Rota do Mar do Norte: a passagem é perigosa no início e no fim da temporada.
+log.missionDone	Missão “{0}” cumprida na rodada {1}! Estrelas: {2}
+log.missionFail	Missão “{0}” fracassada
+log.pirates	Piratas na região: {0}. Perigo até a rodada {1}
+log.playCard	{0} jogou a carta “{1}”
+log.sniped	{1} chegou antes de {0}: o frete ({2}) no porto de {3} já era
+log.storm	Tempestade na região: {0}. Vai durar até a rodada {1}
+log.terminal	{0} comprou um terminal no porto de {1} por {2}
+log.terminalFee	{1} pagou a {0} pelo terminal no porto de {2}: {3}
+log.terminalIncome	{0}: receita dos terminais {1}
+mis.first.title	Negócio próprio
+mis.first.text	Uma empresa, sem rivais: aprenda a ganhar dinheiro.
+mis.reefer.title	Cadeia do frio
+mis.reefer.text	Carga refrigerada paga bem, mas não tolera atrasos.
+mis.oil.title	Mercado de petróleo
+mis.oil.text	Você comanda uma empresa de petroleiros: a especialização dos navios está ativada.
+mis.berths.title	Cais próprios
+mis.berths.text	Terminais rendem a cada rodada e cobram taxa dos rivais.
+mis.arctic.title	Verão ártico
+mis.arctic.text	A Rota do Mar do Norte fica aberta por muito tempo, mas o gelo pode ser perigoso.
+mis.hot.title	Caçador de fretes
+mis.hot.text	Fretes de ouro ficam com os mais rápidos. Chegue antes dos rivais.
+mis.suez.title	Crise de Suez
+mis.suez.text	O canal está fechado e as rotas ficaram mais longas. Dispare na frente dos rivais.
+mis.panama.title	Seca no Panamá
+mis.panama.text	O Canal do Panamá está ficando raso e caro. O que conta é o número de viagens.
+mis.magnate.title	Magnata
+mis.magnate.text	Três rivais fortes e uma partida longa. O teste final.
+mis.progress	Progresso: {0}
+mis.starBy	concluir até a rodada {0}
+opt.terminals	Terminais
+opt.tactics	Cartas táticas
+opt.hazards	Tempestades, gelo, piratas
+over.details4	Terminais {0} · receita dos terminais {1} · fretes de ouro {2}
+over.missionDone	Missão “{0}” cumprida na rodada {1}!
+over.missionFail	Missão “{0}” fracassada
+over.rankUp	Nova patente: {0}!
+over.starRounds	Duas estrelas — até a rodada {0}, três — até a rodada {1}
+over.xp	+{0} XP de capitão
+rank.0	Grumete
+rank.1	Marinheiro
+rank.2	Contramestre
+rank.3	Terceiro oficial
+rank.4	Segundo oficial
+rank.5	Imediato
+rank.6	Capitão
+rank.7	Capitão de longo curso
+rank.8	Comodoro
+rank.9	Almirante
+rank.line	Patente: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nova carta: “{0}”
+rep.cardLost	Mão cheia — a carta “{0}” foi perdida
+rep.hazardPassed	Zona de perigo ({0}) atravessada sem danos
+rep.pilotCanal	O prático levou você pelo canal de graça
+rep.pilotSafe	O prático desviou do perigo ({0})
+rep.ownBerth	Terminal próprio no porto de {0}: sem taxa portuária
+rep.terminalFee	Terminal da empresa {0}: −{1}
+rush.tag	URGENTE
+setup.campaign	Campanha · estrelas {0}/{1}
+setup.guide	Tutorial
+sum.hint	Toque para fechar
+sum.title	Resultados da rodada {0}
+term.buy	Comprar
+term.buyHint	Rende {0} por rodada; os rivais pagam {1} por escala. Você tem {2} de {3}.
+term.buyTitle	Terminal portuário: {0}
+term.rival	Terminal da empresa {0}
+term.rivalHint	Fazer escala aqui custa {0}, pagos ao dono
+term.yours	Seu terminal
+term.yoursHint	Rende {0} por rodada; os rivais pagam {1} a você; aqui você não paga taxa portuária
+tip.hazard	Perigo: {0} ({1}%)
+tip.terminal	Terminal: {0} (taxa {1})
+toast.card	Carta jogada: {0}
+toast.terminal	Terminal comprado! Os rivais vão pagar a você para fazer escala aqui.
+toast.watch	Acompanhando: você vai saber se um rival pegar este frete
+warn.hazard	Perigo na rota ({0}): {1}% de chance de problemas
+warn.hazardPilot	(o prático vai proteger você)

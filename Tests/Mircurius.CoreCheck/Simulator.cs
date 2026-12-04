@@ -67,6 +67,41 @@ namespace Mircurius.CoreCheck
             return 0;
         }
 
+        /// <summary>
+        /// Кампания: за игрока играет ИИ (обычный и сильный). Доля выполненных заданий и раунд выполнения —
+        /// по ним подбираются раунды звёзд (★★ — около медианы обычного ИИ, ★★★ — около медианы сильного).
+        /// </summary>
+        public static int Missions(int games)
+        {
+            Console.WriteLine($"Кампания, {games} партий на задание и уровень:");
+            for (int i = 0; i < Mircurius.Core.Campaign.Missions.Length; i++)
+            {
+                var m = Mircurius.Core.Campaign.Missions[i];
+                foreach (int level in new[] { 1, 2 })
+                {
+                    var rounds = new int[games];
+                    var stars = new int[games];
+                    var progress = new double[games];
+                    Parallel.For(0, games, k =>
+                    {
+                        var s = m.Build("P", 5000 + k, i);
+                        s.Players[0].IsAI = true; s.Players[0].AiLevel = level;
+                        var g = new Game(s);
+                        AiDriver.PlayToEnd(g);
+                        rounds[k] = g.MissionRound;
+                        stars[k] = Mircurius.Core.Campaign.Stars(m, g.MissionRound);
+                        progress[k] = Mircurius.Core.Campaign.Progress(g, g.Companies[0]);
+                    });
+                    Console.WriteLine($"    прогресс к концу: медиана {Pct(progress, 0.5):0.#}, p75 {Pct(progress, 0.75):0.#} из {m.Target}");
+                    var done = rounds.Where(r => r > 0).Select(r => (double)r).ToList();
+                    string pct = done.Count == 0 ? "—" : $"p25 {Pct(done, 0.25):0} · медиана {Pct(done, 0.5):0} · p75 {Pct(done, 0.75):0}";
+                    Console.WriteLine($"  {m.Id,-8} ИИ {level}: выполнено {P(done.Count / (double)games),6} ({pct}); звёзды 1/2/3: " +
+                                      $"{stars.Count(x => x == 1)}/{stars.Count(x => x == 2)}/{stars.Count(x => x == 3)}  [★★ ≤{m.Star2}, ★★★ ≤{m.Star3}, всего {m.Rounds}]");
+                }
+            }
+            return 0;
+        }
+
         static readonly ShipClass[] SpecClasses = { ShipClass.Container, ShipClass.Tanker, ShipClass.Bulker, ShipClass.RoRo, ShipClass.Universal };
 
         /// <summary>Уровни ИИ по местам; место «сильного/лёгкого» сдвигается от партии к партии.</summary>

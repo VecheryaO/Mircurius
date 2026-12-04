@@ -610,3 +610,224 @@ over.dailyRecord	आज के मैच में आपका सबसे अ
 over.soloBest	आपका रिकॉर्ड: राउंड {0} में लक्ष्य।
 over.details3	कर्ज़ {0} · ब्याज {1} · बीमा {2} (भुगतान मिला {3})
 stats.line3	“सोलो” रिकॉर्ड: राउंड {0} में लक्ष्य
+# ── v1.2 ──
+err.fleetMaxFree	तीसरा जहाज़ पूर्ण संस्करण में है
+lock.suffix	 · पूर्ण संस्करण
+menu.achievements	उपलब्धियाँ
+menu.fullVersion	पूर्ण संस्करण…
+menu.fullOwned	पूर्ण संस्करण ख़रीदा गया
+full.title	पूर्ण संस्करण
+full.ownedTitle	पूर्ण संस्करण अनलॉक
+full.text	एक बार ख़रीदें, हमेशा के लिए। न विज्ञापन, न सब्सक्रिप्शन। अनलॉक होता है:
+full.ownedText	धन्यवाद! सभी मोड, परिदृश्य और तीसरा जहाज़ इस डिवाइस पर और उसी Google खाते वाले दूसरे डिवाइस पर अनलॉक हो गए हैं।
+full.f1	“सोलो” मोड और आज का मैच
+full.f2	4 परिदृश्य: स्वेज़ संकट, पनामा में सूखा, आर्कटिक गर्मी, कंटेनर बूम
+full.f3	“कठिन” AI
+full.f4	बेड़े में तीसरा जहाज़
+full.f5	नए बंदरगाहों और मोड के विकास में सहयोग
+full.buy	{0} में ख़रीदें
+full.busy	ख़रीदारी हो रही है…
+full.loading	कीमत लोड हो रही है…
+full.restore	ख़रीदारी बहाल करें
+full.note	भुगतान Google Play से। AI के ख़िलाफ़ दो जहाज़ों तक वाले सामान्य मैच मुफ़्त रहेंगे।
+full.deferred	ख़रीदारी पुष्टि की प्रतीक्षा में है — Google Play की मंज़ूरी मिलते ही अनलॉक हो जाएगी।
+full.unavailable	Google Play Store अभी उपलब्ध नहीं है। इंटरनेट कनेक्शन जाँचें और बाद में फिर कोशिश करें।
+full.failed	ख़रीदारी पूरी नहीं हुई। कोई पैसा नहीं कटा।
+full.thanks	पूर्ण संस्करण अनलॉक हो गया। धन्यवाद!
+toast.achievement	उपलब्धि: {0}
+ach.title	उपलब्धियाँ
+ach.progress	{1} में से {0} अनलॉक
+ach.bestSolo	“सोलो” रिकॉर्ड: राउंड {0} में लक्ष्य
+ach.bestWorth	कंपनी का सर्वोच्च मूल्य (“पूँजी”): {0}
+ach.scenariosProgress	 ({1} में से {0})
+ach.playGames	Google Play Games
+ach.showPgs	Play Games में उपलब्धियाँ
+ach.showBoards	लीडरबोर्ड
+ach.signIn	Play Games में साइन इन करें
+ach.signInFailed	Play Games में साइन इन नहीं हो सका
+ach.first_delivery.title	पहली यात्रा
+ach.first_delivery.text	अपना पहला माल पहुँचाएँ।
+ach.deliveries_10.title	अनुभवी फ़ॉरवर्डर
+ach.deliveries_10.text	एक मैच में 10 माल पहुँचाएँ।
+ach.punctual.title	बिल्कुल समय पर
+ach.punctual.text	एक मैच में बिना किसी देरी के 8 माल पहुँचाएँ।
+ach.big_delivery.title	बड़ा अनुबंध
+ach.big_delivery.text	एक ही डिलीवरी से $1.5 मिलियन या ज़्यादा कमाएँ।
+ach.three_ships.title	छोटा बेड़ा
+ach.three_ships.text	एक साथ तीन जहाज़ों के मालिक बनें।
+ach.full_upgrade.title	अत्याधुनिक
+ach.full_upgrade.text	एक जहाज़ में तीसरा होल्ड, तेज़ इंजन और LNG इंजन लगाएँ।
+ach.canals.title	दो नहरें
+ach.canals.text	एक मैच में स्वेज़ और पनामा दोनों नहरें पार करें।
+ach.nsr.title	ध्रुवीय यात्रा
+ach.nsr.text	उत्तरी समुद्री मार्ग से गुज़रें।
+ach.world_tour.title	दुनिया की सैर
+ach.world_tour.text	एक मैच में 15 अलग-अलग बंदरगाहों पर रुकें।
+ach.tycoon.title	शिपिंग सम्राट
+ach.tycoon.text	कंपनी का मूल्य $10 मिलियन तक पहुँचाएँ।
+ach.win_game.title	पहली जीत
+ach.win_game.text	AI के ख़िलाफ़ एक मैच जीतें।
+ach.win_record.title	रिकॉर्डधारी
+ach.win_record.text	“रिकॉर्ड” मोड में एक मैच जीतें।
+ach.win_strong.title	लोहे के चने
+ach.win_strong.text	“कठिन” AI को हराएँ।
+ach.solo_done.title	अपने दम पर
+ach.solo_done.text	“सोलो” मोड में लक्ष्य हासिल करें।
+ach.solo_fast.title	पूरी रफ़्तार आगे
+ach.solo_fast.text	राउंड 25 तक “सोलो” लक्ष्य हासिल करें।
+ach.daily_done.title	आज की पहरेदारी
+ach.daily_done.text	आज का मैच पूरा करें।
+ach.all_scenarios.title	मंझा हुआ कप्तान
+ach.all_scenarios.text	चारों परिदृश्य पूरे करें।
+turn.slotFree	खाली
+port.arrive	बंदरगाह पर आगमन
+dice.engine	इंजन
+dice.event	घटना
+camp.title	अभियान
+camp.stars	सितारे: {1} में से {0}
+camp.hint	हर मिशन अपने लक्ष्य वाला एक अलग मैच है। लक्ष्य जितनी जल्दी पूरा होगा, उतने ज़्यादा सितारे मिलेंगे। कम से कम एक सितारा अगला मिशन अनलॉक करता है।
+camp.lockedPrev	पिछला मिशन पूरा करने पर अनलॉक होगा
+camp.play	खेलें
+camp.replay	फिर खेलें
+card.Boost	पूरी रफ़्तार
+card.Boost.hint	अगले पासे पर +2
+card.Pilot	पायलट
+card.Pilot.hint	अगला सफ़र: ख़तरे बेअसर, नहरें मुफ़्त
+card.Rush	तत्काल अनुबंध
+card.Rush.hint	बंदरगाह में: दोगुने भुगतान वाला तत्काल ऑर्डर
+card.Shield	पॉलिसी
+card.Shield.hint	समुद्र में अगले नुकसान की भरपाई
+card.fx.boost	सक्रिय: पासे पर +{0}
+card.fx.pilot	पायलट जहाज़ पर
+card.fx.shield	पॉलिसी सक्रिय
+card.notNow	कार्ड पासा फेंकने से पहले या चाल के बाद खेले जाते हैं
+err.cardActive	यह कार्ड पहले से सक्रिय है
+err.rushInPort	तत्काल अनुबंध केवल खुले बंदरगाह में लिया जा सकता है
+err.terminalInPort	टर्मिनल केवल बंदरगाह में ख़रीदा जा सकता है
+err.terminalMax	{0} से ज़्यादा टर्मिनल नहीं
+err.terminalOwned	यहाँ पहले से {0} का टर्मिनल है
+fx.shield	। −{0} की भरपाई पॉलिसी से
+goal.Worth	{1} राउंड में कंपनी का मूल्य {0} तक पहुँचाएँ
+goal.Cargo	{2} राउंड में “{1}” माल {0} बार पहुँचाएँ
+goal.Deliveries	{1} राउंड में {0} डिलीवरी करें
+goal.Terminals	{1} राउंड में {0} बंदरगाहों में टर्मिनल ख़रीदें
+goal.Hot	{1} राउंड में {0} हॉट अनुबंध झपटें
+goal.Lead	{1} राउंड में हर प्रतिद्वंद्वी से {0} आगे निकलें
+guide.offer.title	पहली यात्रा
+guide.offer.text	छोटा ट्यूटोरियल: तीर दिखाएँगे कि माल कैसे लें, पासा कैसे फेंकें, रास्ता कैसे चुनें और डिलीवरी कैसे करें। इसमें बस दो-एक मिनट लगेंगे।
+guide.offer.yes	ट्यूटोरियल शुरू करें
+guide.offer.no	बस नियम
+guide.take	यह माल लें
+guide.roll	पासा फेंकें
+guide.sail	यहाँ चलें — रिंग पर क्लिक करें
+guide.sail.touch	यहाँ चलें — रिंग पर टैप करें
+guide.confirm	“चलें” दबाएँ
+guide.end	चाल ख़त्म करें
+guide.deliver	जहाज़ को गंतव्य बंदरगाह तक ले जाएँ — नक्शे पर वह माल के आइकन से चिह्नित है। डिलीवरी से पैसा मिलेगा।
+guide.done.title	पहली डिलीवरी!
+guide.done.text	शाबाश, कप्तान! ज़रूरी बातें आप जान गए हैं: फ़ायदेमंद माल लें, समय-सीमा पर नज़र रखें और तूफ़ानों से बचें। आगे सब आप पर है। मुख्य स्क्रीन पर अभियान आपको टर्मिनलों और टैक्टिक कार्डों से परिचित कराएगा।
+hand.empty	कोई कार्ड नहीं। टैक्टिक कार्ड डिलीवरी और अच्छी घटनाओं से मिलते हैं।
+hand.title	कार्ड: {1} में से {0}
+hot.title	हॉट अनुबंध
+hot.text	ये सामान्य दर से डेढ़ गुना ज़्यादा देते हैं, पर ज़्यादा देर इंतज़ार नहीं करते — और प्रतिद्वंद्वी भी इन्हें देखते हैं।
+hot.none	अभी कोई हॉट अनुबंध नहीं।
+hot.tag	हॉट
+hot.until	राउंड {0} तक
+hot.dist	लदान तक {0} नोड
+hot.watch	नज़र रखें
+hot.unwatch	नज़र हटाएँ
+hot.watchHint	अनुबंध पर नज़र रखें, तो पता चलेगा कि किस प्रतिद्वंद्वी ने उसे पहले झपटा।
+hud.hot	अनुबंध: {0}
+hud.cards	  ·  कार्ड: {0}
+hud.terminals	  ·  टर्मिनल: {0}
+hz.Storm	तूफ़ान
+hz.Ice	बर्फ़
+hz.Pirates	समुद्री डाकू
+hz.Storm.title	तूफ़ान में फँसे
+hz.Storm.text	जहाज़ नक्शे पर दिखाए गए तूफ़ान में घुस गया। माल फिर से बाँधना पड़ा और डेक का कुछ सामान टूट गया।
+hz.Ice.title	बर्फ़ में क़ैद
+hz.Ice.text	उत्तरी समुद्री मार्ग पर बर्फ़ है। जहाज़ आइसब्रेकर का इंतज़ार कर रहा है।
+hz.Pirates.title	समुद्री डाकू!
+hz.Pirates.text	जहाज़ उस इलाक़े में घुसा जहाँ समुद्री डाकू सक्रिय हैं, और उस पर हमला हुआ। उन्हें पैसे देकर पीछा छुड़ाना पड़ा।
+hz.until	R{0} तक
+log.card	{0} को कार्ड “{1}” मिला
+log.hot	हॉट अनुबंध: {0}, {1} → {2}, {3} में। राउंड {4} तक खुला
+log.hotTaken	{0} ने {2} में हॉट अनुबंध ({1}) {3} में झपटा
+log.ice	उत्तरी समुद्री मार्ग पर बर्फ़: सीज़न की शुरुआत और अंत में रास्ता ख़तरनाक है।
+log.missionDone	मिशन “{0}” राउंड {1} में पूरा! सितारे: {2}
+log.missionFail	मिशन “{0}” विफल
+log.pirates	{0} के पास समुद्री डाकू। राउंड {1} तक ख़तरा
+log.playCard	{0} ने कार्ड “{1}” खेला
+log.sniped	{1} ने {0} को पछाड़ा: {3} में अनुबंध ({2}) हाथ से निकल गया
+log.storm	{0} के पास तूफ़ान। राउंड {1} तक रहेगा
+log.terminal	{0} ने {1} बंदरगाह में टर्मिनल ख़रीदा, कीमत {2}
+log.terminalFee	{1} ने {2} में टर्मिनल के लिए {0} को {3} चुकाए
+log.terminalIncome	{0}: टर्मिनल आय {1}
+mis.first.title	अपना कारोबार
+mis.first.text	एक कंपनी, कोई प्रतिद्वंद्वी नहीं: कमाना सीखें।
+mis.reefer.title	कोल्ड चेन
+mis.reefer.text	रीफ़र माल अच्छा भुगतान देता है, पर देरी बर्दाश्त नहीं करता।
+mis.oil.title	तेल बाज़ार
+mis.oil.text	आप एक टैंकर कंपनी हैं: जहाज़ों की विशेषज्ञता चालू है।
+mis.berths.title	अपने घाट
+mis.berths.text	टर्मिनल हर राउंड आय देते हैं और प्रतिद्वंद्वियों से शुल्क लेते हैं।
+mis.arctic.title	आर्कटिक गर्मी
+mis.arctic.text	उत्तरी समुद्री मार्ग लंबे समय तक खुला रहता है, पर बर्फ़ ख़तरनाक हो सकती है।
+mis.hot.title	अनुबंध शिकारी
+mis.hot.text	हॉट अनुबंध सबसे तेज़ को मिलते हैं। प्रतिद्वंद्वियों से पहले पहुँचें।
+mis.suez.title	स्वेज़ संकट
+mis.suez.text	नहर बंद है और रास्ते लंबे हो गए हैं। प्रतिद्वंद्वियों से आगे निकलें।
+mis.panama.title	पनामा में सूखा
+mis.panama.text	पनामा नहर उथली और महँगी हो रही है। यात्राओं की संख्या ही मायने रखती है।
+mis.magnate.title	शिपिंग सम्राट
+mis.magnate.text	तीन मज़बूत प्रतिद्वंद्वी और लंबा मैच। आख़िरी इम्तिहान।
+mis.progress	प्रगति: {0}
+mis.starBy	राउंड {0} तक पूरा करें
+opt.terminals	टर्मिनल
+opt.tactics	टैक्टिक कार्ड
+opt.hazards	तूफ़ान, बर्फ़, समुद्री डाकू
+over.details4	टर्मिनल {0} · टर्मिनल आय {1} · हॉट अनुबंध {2}
+over.missionDone	मिशन “{0}” राउंड {1} में पूरा!
+over.missionFail	मिशन “{0}” विफल
+over.rankUp	नया पद: {0}!
+over.starRounds	दो सितारे — राउंड {0} तक, तीन — राउंड {1} तक
+over.xp	+{0} कप्तान XP
+rank.0	जहाज़ी लड़का
+rank.1	खलासी
+rank.2	बोसुन
+rank.3	थर्ड मेट
+rank.4	सेकंड मेट
+rank.5	चीफ़ मेट
+rank.6	कप्तान
+rank.7	मास्टर मेरिनर
+rank.8	कमोडोर
+rank.9	एडमिरल
+rank.line	पद: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	नया कार्ड: “{0}”
+rep.cardLost	हाथ भरा है — कार्ड “{0}” गया
+rep.hazardPassed	ख़तरे का क्षेत्र ({0}) बिना नुकसान पार किया
+rep.pilotCanal	पायलट ने नहर मुफ़्त में पार कराई
+rep.pilotSafe	पायलट ने ख़तरे ({0}) से बचा लिया
+rep.ownBerth	{0} में अपना टर्मिनल: बंदरगाह शुल्क नहीं
+rep.terminalFee	{0} का टर्मिनल: −{1}
+rush.tag	तत्काल
+setup.campaign	अभियान · सितारे {0}/{1}
+setup.guide	ट्यूटोरियल
+sum.hint	बंद करने के लिए टैप करें
+sum.title	राउंड {0} के नतीजे
+term.buy	ख़रीदें
+term.buyHint	हर राउंड {0} कमाता है; प्रतिद्वंद्वी हर पड़ाव पर {1} देते हैं। आपके पास {3} में से {2}।
+term.buyTitle	बंदरगाह टर्मिनल: {0}
+term.rival	{0} का टर्मिनल
+term.rivalHint	यहाँ रुकने पर {0} लगते हैं, जो मालिक को मिलते हैं
+term.yours	आपका टर्मिनल
+term.yoursHint	हर राउंड {0} कमाता है; प्रतिद्वंद्वी आपको {1} देते हैं; यहाँ आपको बंदरगाह शुल्क नहीं देना पड़ता
+tip.hazard	ख़तरा: {0} ({1}%)
+tip.terminal	टर्मिनल: {0} (शुल्क {1})
+toast.card	कार्ड खेला गया: {0}
+toast.terminal	टर्मिनल ख़रीदा गया! यहाँ रुकने पर प्रतिद्वंद्वी आपको भुगतान करेंगे।
+toast.watch	नज़र रखी जा रही है: कोई प्रतिद्वंद्वी यह अनुबंध ले तो आपको पता चलेगा
+warn.hazard	रास्ते में ख़तरा ({0}): मुसीबत की {1}% संभावना
+warn.hazardPilot	(पायलट बचा लेगा)

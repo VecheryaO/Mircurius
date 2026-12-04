@@ -20,6 +20,8 @@ namespace Mircurius.CoreCheck
                         string outFile = args.Length > 3 ? args[3] : null;
                         return Simulator.Run(games, filter, outFile);
                     }
+                case "missions":
+                    return Simulator.Missions(args.Length > 1 ? int.Parse(args[1]) : 200);
                 case "value":
                     return Simulator.ValueExperiment(args.Length > 1 ? int.Parse(args[1]) : 4000);
                 default:

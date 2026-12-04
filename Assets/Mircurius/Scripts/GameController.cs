@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Mircurius.Core;
+using Mircurius.Services;
 using Mircurius.UI;
 using Mircurius.View;
 using UnityEngine;
@@ -15,11 +16,14 @@ namespace Mircurius
     public sealed class GameController : MonoBehaviour
     {
         [SerializeField] float _aiStepDelay = 0.45f;
-        [SerializeField] float _secondsPerNode = 0.16f;
+        // Шаг фишки по карте: человек видит каждый шаг (со звуком и счётчиком), ИИ — быстрее.
+        const float HumanStepSeconds = 0.3f, AiStepSeconds = 0.2f;
 
         const string PrefAiSpeed = "mircurius.aiSpeed", PrefAutoEnd = "mircurius.autoEnd",
             PrefTutorial = "mircurius.tutorialSeen", PrefCoachDone = "mircurius.coachDone",
-            PrefVibrate = "mircurius.vibrate";
+            PrefVibrate = "mircurius.vibrate", PrefXp = "mircurius.xp", PrefGuideDone = "mircurius.guideDone";
+        static string MissionPref(int i) => "mircurius.mission." + Campaign.Missions[i].Id;
+        static int MissionStars(int i) => i >= 0 && i < Campaign.Missions.Length ? Mathf.Clamp(PlayerPrefs.GetInt(MissionPref(i), 0), 0, 3) : 0;
         // Статистика за всё время (только на этом устройстве).
         const string StGames = "mircurius.stats.games", StWins = "mircurius.stats.wins",
             StBest = "mircurius.stats.best", StDeliv = "mircurius.stats.deliveries",
@@ -71,6 +75,9 @@ namespace Mircurius
             _ui.Init(IsTouchDevice);
             _cam.PointerOverUI = () => Pointer.current != null && (_ui.IsPointerOverUI(Pointer.current.position.ReadValue()) || _ui.ModalOpen);
             _cam.FocusAnchor = _ui.FreeAreaAnchor;
+            _ui.ActiveShipPos = () =>
+                _game != null && !_game.IsOver && _ships.TryGetValue(_game.ActiveShip, out var sv) && sv != null && sv.gameObject.activeSelf
+                    ? (Vector2)sv.transform.position : (Vector2?)null;
 
             _ui.OnRoll += HumanRoll;
             _ui.OnEndTurn += () => _endRequested = true;
@@ -78,10 +85,63 @@ namespace Mircurius
             _ui.OnTake += c =>
             {
                 if (_game == null || _game.Active.IsAI || (_phase != TurnPhase.PreRoll && _phase != TurnPhase.PostMove)) return;
-                if (_game.TakeContract(_game.ActiveShip, c)) { Sfx.Play(SfxKind.Take); _ui.ClearPreview(); RefreshAll(); }
+                if (_game.TakeContract(_game.ActiveShip, c))
+                {
+                    Sfx.Play(SfxKind.Take);
+                    _ui.ClearPreview();
+                    if (_guide && _ui.GuideStep == "take") GuideAfterTake();
+                    RefreshAll();
+                }
             };
             _ui.OnReroll += () => { _game.BrokerReroll(_game.ActiveShip); _ui.ClearPreview(); RefreshAll(); };
             _ui.OnFleet += OpenFleet;
+
+            // v1.3 «Живое море»: карты, терминалы, слежка за выгодным фрахтом, опасности на карте.
+            _ui.OnPlayCard += t =>
+            {
+                if (!HumanCanAct()) return;
+                if (_game.PlayCard(_game.ActiveShip, t))
+                {
+                    Sfx.Play(SfxKind.Take);
+                    _ui.Toast(Loc.F("toast.card", Loc.T("card." + t)));
+                    RefreshAll();
+                }
+            };
+            _ui.OnBuyTerminal += () =>
+            {
+                if (!HumanCanAct()) return;
+                if (_game.BuyTerminal(_game.Active))
+                {
+                    Sfx.Play(SfxKind.Coins);
+                    _ui.Toast(Loc.T("toast.terminal"), 3f);
+                    RefreshAll();
+                    Games.Check(_game);
+                }
+            };
+            _ui.OnWatch += c =>
+            {
+                var me = _ui.HumanCompany;
+                if (_game == null || me == null) return;
+                _game.ToggleWatch(me, c);
+                if (me.WatchId == c.Id) _ui.Toast(Loc.T("toast.watch"));
+                RefreshAll();
+            };
+            _map.HazardAt = n => _game?.HazardAt(n);
+            _ui.GuideWorld = () => _guideTarget;
+
+            // v1.2: полная версия (Google Play Billing) и достижения (на устройстве + Play Games).
+            _ui.FullOwned = () => FullVersion.Owned;
+            _ui.OnUpsell += ShowUpsell;
+            FullVersion.Changed += OnFullVersionChanged;
+            FullVersion.Failed += code => _ui.Toast(Loc.T(code == "deferred" ? "full.deferred" : code == "unavailable" ? "full.unavailable" : "full.failed"), 3f);
+            Games.Unlocked += id =>
+            {
+                Sfx.Play(SfxKind.Coins, 0.7f);
+                _ui.Toast(Loc.F("toast.achievement", Loc.T("ach." + id + ".title")), 3f);
+            };
+            _wasOwned = FullVersion.Owned;
+            FullVersion.Init();
+            Games.Init();
             _ui.OnPreviewContract += c => UpdateRoutes(c);
             _ui.OnMenu += OpenMenu;
             _ui.OnShowResults += () => _ui.ShowGameOver(Rematch, ShowSetupScreen);
@@ -98,7 +158,15 @@ namespace Mircurius
             _camera.orthographicSize = IsTouchDevice ? 6.5f : 7.5f;
             _camera.transform.position = new Vector3(4f, 1.5f, -10f);
             ShowSetupScreen();
-            if (PlayerPrefs.GetInt(PrefTutorial, 0) == 0) ShowRules();
+            // Первый запуск: предложить обучение «Первый рейс» (или карточки правил).
+            if (PlayerPrefs.GetInt(PrefTutorial, 0) == 0)
+                _ui.ShowChoice(Loc.T("guide.offer.title"), Loc.T("guide.offer.text"), false, Loc.T("guide.offer.yes"), Loc.T("guide.offer.no"), pick =>
+                {
+                    PlayerPrefs.SetInt(PrefTutorial, 1);
+                    PlayerPrefs.Save();
+                    if (pick == 0) StartGuide(Loc.T("setup.defaultName"));
+                    else ShowRules();
+                }, Art.MenuBackground());
         }
 
         // ───────────────────────── экраны и меню ─────────────────────────
@@ -107,8 +175,52 @@ namespace Mircurius
         {
             StopGame();
             Music.PlayMenu();
+            _ui.CampaignData = new CampaignInfo
+            {
+                StarsOf = MissionStars,
+                Xp = PlayerPrefs.GetInt(PrefXp, 0),
+                OnPlay = StartMission,
+                OnGuide = StartGuide,
+            };
             _ui.ShowSetup(StartGame, File.Exists(SavePath) ? ContinueGame : (Action)null, ShowRules, OpenMenu, StartDaily, DailyInfo());
         }
+
+        // ───────────────────────── полная версия и достижения ─────────────────────────
+
+        bool _wasOwned;   // задаётся в Awake (PlayerPrefs нельзя читать в инициализаторе поля MonoBehaviour)
+
+        void OnFullVersionChanged()
+        {
+            if (_ui.UpsellOpen) ShowUpsell();
+            bool owned = FullVersion.Owned;
+            if (owned && _game != null) _game.Settings.FullVersion = true;   // купили посреди партии — третье судно сразу
+            if (owned != _wasOwned)
+            {
+                _wasOwned = owned;
+                if (owned) _ui.Toast(Loc.T("full.thanks"), 3f);
+                if (_game == null && !_ui.UpsellOpen) ShowSetupScreen();      // снять замки на экране настройки
+            }
+        }
+
+        void ShowUpsell() => _ui.ShowUpsell(new UpsellModel
+        {
+            Owned = FullVersion.Owned, Busy = FullVersion.Busy, Ready = FullVersion.Ready, Price = FullVersion.Price,
+            OnBuy = FullVersion.Buy, OnRestore = FullVersion.Restore,
+        });
+
+        void ShowAchievements() => _ui.ShowAchievements(new AchievementsModel
+        {
+            IsUnlocked = Games.IsUnlocked,
+            ScenariosDone = Games.ScenariosCompleted,
+            ScenariosTotal = Enum.GetValues(typeof(Scenario)).Length - 1,
+            BestSolo = Games.BestScore(Achievements.BoardSolo),
+            BestWorth = Games.BestScore(Achievements.BoardWorth),
+            GamesAvailable = Games.Available,
+            SignedIn = Games.SignedIn,
+            OnSignIn = () => Games.SignIn(ok => { if (ok) ShowAchievements(); else _ui.Toast(Loc.T("ach.signInFailed"), 3f); }),
+            OnShowAchievements = Games.ShowAchievements,
+            OnShowLeaderboards = Games.ShowLeaderboards,
+        });
 
         /// <summary>«Партия дня»: «Соло» с общим для всех seed и сценарием по дате.</summary>
         void StartDaily(string playerName) => StartGame(Game.DailySettings(DateTime.Today, playerName));
@@ -131,7 +243,7 @@ namespace Mircurius
             {
                 Upgrade = u =>
                 {
-                    if (_game.BuyUpgrade(_game.ActiveShip, u)) { Sfx.Play(SfxKind.Take); RefreshAll(); _ui.Toast(Loc.F("toast.upgrade", Loc.T("upg." + u))); }
+                    if (_game.BuyUpgrade(_game.ActiveShip, u)) { Sfx.Play(SfxKind.Take); RefreshAll(); Games.Check(_game); _ui.Toast(Loc.F("toast.upgrade", Loc.T("upg." + u))); }
                 },
                 Sell = s =>
                 {
@@ -142,7 +254,7 @@ namespace Mircurius
                 Buy = cls =>
                 {
                     var s = _game.BuyShip(_game.Active, cls);
-                    if (s != null) { SpawnShipView(s); SettleSlots(); RefreshAll(); Sfx.Play(SfxKind.Horn, 0.6f); _ui.Toast(Loc.F("toast.newShip", s.Name)); }
+                    if (s != null) { SpawnShipView(s); SettleSlots(); RefreshAll(); Games.Check(_game); Sfx.Play(SfxKind.Horn, 0.6f); _ui.Toast(Loc.F("toast.newShip", s.Name)); }
                 },
                 Borrow = () => { _game.Borrow(_game.Active); Sfx.Play(SfxKind.Coins); RefreshAll(); },
                 Repay = () => { _game.Repay(_game.Active); RefreshAll(); },
@@ -175,6 +287,9 @@ namespace Mircurius
                 OnMusic = on => Music.Enabled = on,
                 Glow = PostFx.Enabled,
                 OnGlow = on => PostFx.Enabled = on,
+                FullOwned = FullVersion.Owned,
+                OnFullVersion = ShowUpsell,
+                OnAchievements = ShowAchievements,
                 OnNewGame = () => _ui.ShowConfirm(Loc.T("menu.newGame"), Loc.T("menu.newGameConfirm"), Loc.T("btn.yes"), Loc.T("btn.no"), ShowSetupScreen),
             };
             // Выход из приложения есть только там, где он уместен (Android, ПК-сборка).
@@ -200,11 +315,95 @@ namespace Mircurius
             _ships.Clear();
             _ui.Unbind();
             _game = null;
+            _guide = false;
+            _guideTarget = null;
+            _ui.GuideStep = null;
+            _ui.GuideContract = null;
+            _ui.Career = null;
             if (_map != null) _map.ClearMoves();
+        }
+
+        bool HumanCanAct() => _game != null && !_game.IsOver && !_game.Active.IsAI
+            && (_phase == TurnPhase.PreRoll || _phase == TurnPhase.PostMove || _phase == TurnPhase.Skipped);
+
+        // ───────────────────────── кампания и обучение ─────────────────────────
+
+        void StartMission(int index, string playerName)
+        {
+            if (index < 0 || index >= Campaign.Missions.Length) return;
+            var m = Campaign.Missions[index];
+            if (!m.Free && !FullVersion.Owned) { ShowUpsell(); return; }
+            StartGame(m.Build(string.IsNullOrEmpty(playerName) ? Loc.T("setup.defaultName") : playerName, Environment.TickCount, index));
+        }
+
+        bool _guide, _guidePending;
+        Vector2? _guideTarget;
+        int _guideTurns;
+
+        /// <summary>
+        /// Обучение «Первый рейс»: короткая партия против лёгкого соперника, стрелки ведут по первому
+        /// рейсу — взять груз, бросить кубик, выбрать ход, завершить ход — до первой доставки.
+        /// </summary>
+        void StartGuide(string playerName)
+        {
+            var s = new GameSettings
+            {
+                Mode = VictoryMode.Capital, Rounds = 20, Events = true, Deadlines = true, Broker = false, Fees = true,
+                Finance = false, Specialization = false, AiLevel = 0, Terminals = true, Tactics = true, Hazards = true,
+                Seed = 20261203,
+            };
+            s.Players.Add(new PlayerSetup { Name = string.IsNullOrEmpty(playerName) ? Loc.T("setup.defaultName") : playerName, IsAI = false });
+            s.Players.Add(new PlayerSetup { Name = Loc.T("co.1"), IsAI = true, AiLevel = 0 });
+            _guidePending = true;
+            StartGame(s);
+        }
+
+        /// <summary>Лучший для обучения контракт в порту судна (наибольшая чистая выгода, который можно взять).</summary>
+        Contract GuideBestContract(Ship ship)
+        {
+            int port = _game.Map.Nodes[ship.Node].Port;
+            if (port < 0 || _game.PortClosed(port) || ship.FreeHolds == 0) return null;
+            Contract best = null; long bestNet = long.MinValue;
+            foreach (var c in _game.Market[port])
+            {
+                if (_game.TakeCost(ship, c, out _) != 0) continue;
+                var est = _game.EstimateDelivery(ship, c);
+                if (est.TooLate) continue;
+                if (est.Net > bestNet) { bestNet = est.Net; best = c; }
+            }
+            return best;
+        }
+
+        /// <summary>Шаг обучения в порту: предложить груз, если есть что взять, иначе — следующий шаг.</summary>
+        void GuidePortStep(Ship ship, string otherwise)
+        {
+            var c = ship.HasCargo && ship.FreeHolds == 0 ? null : GuideBestContract(ship);
+            // Один груз уже взят — дальше не настаиваем, чтобы не забить трюмы попутными грузами.
+            if (c != null && !ship.HasCargo) { _ui.GuideContract = c; _ui.GuideStep = "take"; }
+            else { _ui.GuideContract = null; _ui.GuideStep = otherwise; }
+        }
+
+        void GuideAfterTake()
+        {
+            _ui.GuideContract = null;
+            _ui.GuideStep = _phase == TurnPhase.PreRoll ? "roll" : "end";
+        }
+
+        void GuideFinish(bool delivered)
+        {
+            _guide = false;
+            _guideTarget = null;
+            _ui.GuideStep = null;
+            _ui.GuideContract = null;
+            PlayerPrefs.SetInt(PrefGuideDone, 1);
+            PlayerPrefs.SetInt(PrefCoachDone, 1);
+            PlayerPrefs.Save();
+            if (delivered) _ui.ShowMessage(Loc.T("guide.done.title"), Loc.T("guide.done.text"), false, Loc.T("btn.ok"), null);
         }
 
         void StartGame(GameSettings settings)
         {
+            settings.FullVersion = FullVersion.Owned;
             DeleteSave();
             _lastSettings = settings;
             Begin(new Game(settings));
@@ -230,6 +429,8 @@ namespace Mircurius
         {
             var s = _lastSettings ?? _game?.Settings;
             if (s == null) { ShowSetupScreen(); return; }
+            // Задание кампании переигрывается тем же заданием (с новой раскладкой).
+            if (s.Mission >= 0 && s.Players.Count > 0) { StartMission(s.Mission, s.Players[0].Name); return; }
             var copy = new GameSettings
             {
                 Mode = s.Mode, Rounds = s.Rounds, Events = s.Events, Specialization = s.Specialization,
@@ -237,6 +438,7 @@ namespace Mircurius
                 // «Партия дня» переигрывается той же самой раскладкой — можно улучшить свой результат.
                 Seed = s.Daily ? s.Seed : Environment.TickCount, Daily = s.Daily,
                 PassPorts = s.PassPorts, AiLevel = s.AiLevel, Scenario = s.Scenario, Finance = s.Finance,
+                Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards,
                 Players = s.Players.Select(p => new PlayerSetup { Name = p.Name, IsAI = p.IsAI, StartClass = p.StartClass, AiLevel = p.AiLevel }).ToList()
             };
             StopGame();
@@ -256,7 +458,10 @@ namespace Mircurius
             _ui.BindGame(_game);
             _ui.SoloRecordLine = null;
             Music.PlaySea();
-            _ui.Coach = PlayerPrefs.GetInt(PrefCoachDone, 0) == 0 && _game.Companies.Any(c => !c.IsAI);
+            _guide = _guidePending && !g.IsOver;
+            _guidePending = false;
+            _guideTurns = 0;
+            _ui.Coach = !_guide && PlayerPrefs.GetInt(PrefCoachDone, 0) == 0 && _game.Companies.Any(c => !c.IsAI);
             Debug.Log($"[Mircurius] Game: {g.Companies.Count} companies, round {g.Round}/{g.Settings.Rounds}, lang={Loc.Current}, touch={IsTouchDevice}");
             _loop = StartCoroutine(GameLoop());
         }
@@ -323,10 +528,13 @@ namespace Mircurius
         {
             int lastRound = _game.Round;
             int newsSeen = _game.Log.Count;
+            bool humans = _game.Companies.Any(c => !c.IsAI);
+            long[] worthAtRound = _game.Companies.Select(c => c.NetWorth).ToArray();
             while (!_game.IsOver)
             {
                 var comp = _game.Active;
                 var ship = _game.ActiveShip;
+                if (comp.IsAI) _ui.GuideStep = null;
                 foreach (var kv in _ships) kv.Value.SetSelected(kv.Key == ship);
                 _report.Clear();
                 _roll = 0;
@@ -343,17 +551,22 @@ namespace Mircurius
 
                 if (_game.Round != lastRound)
                 {
+                    int finished = lastRound;
                     lastRound = _game.Round;
-                    var newsEntries = _game.Log.Skip(newsSeen).Where(e => e.Company == -1).ToList();
+                    // В окно новостей — только новости; шторма, пираты и выгодные фрахты идут в ленту внизу карты.
+                    var newsEntries = _game.Log.Skip(newsSeen).Where(e => e.Company == -1 && e.Kind == LogKind.News).ToList();
                     var news = newsEntries.Select(e => e.Text.ToString()).ToList();
-                    if (news.Count > 0 && _game.Companies.Any(c => !c.IsAI))
+                    if (news.Count > 0 && humans)
                     {
                         bool closed = false;
                         Sfx.Play(SfxKind.News);
                         var art = newsEntries.Select(e => Art.ForKey(e.Text.Key)).FirstOrDefault(t => t != null);
-                        _ui.ShowMessage(Loc.F("news.window", _game.DateLabel), string.Join("\n\n", news), false, Loc.T("btn.ok"), () => closed = true, art);
+                        _ui.ShowMessage(Loc.F("news.window", _game.DateLabel), string.Join("\n\n", news), false, Loc.T("btn.ok"), () => closed = true, art, card: true);
                         while (!closed) yield return null;
                     }
+                    // Итоги раунда: кто сколько заработал.
+                    if (humans) _ui.ShowRoundSummary(finished, worthAtRound);
+                    worthAtRound = _game.Companies.Select(c => c.NetWorth).ToArray();
                 }
                 newsSeen = _game.Log.Count;
 
@@ -362,10 +575,11 @@ namespace Mircurius
                 bool canAct = _game.BeginShipTurn(begin);
                 _report.AddRange(begin.Lines);
                 RefreshPhase(comp.IsAI ? TurnPhase.Ai : TurnPhase.PreRoll);
-                ShowDeliveries(ship, begin);   // порт назначения открылся, пока судно ждало в нём
+                ShowDeliveries(ship, begin, !comp.IsAI || AiSpeed == 1);   // порт назначения открылся, пока судно ждало в нём
 
                 if (!canAct)
                 {
+                    if (_guide && !comp.IsAI) _ui.GuideStep = "end";
                     RefreshPhase(comp.IsAI ? TurnPhase.Ai : TurnPhase.Skipped);
                     if (comp.IsAI) yield return new WaitForSeconds(_aiStepDelay * 2 / AiSpeed);
                     else yield return WaitEnd();
@@ -379,6 +593,8 @@ namespace Mircurius
 
             DeleteSave();
             RecordStats();
+            Games.Check(_game);
+            Games.SubmitScores(_game);
             _phase = TurnPhase.Over;
             _report.Clear();
             foreach (var v in _ships.Values) v.SetSelected(false);
@@ -407,20 +623,35 @@ namespace Mircurius
             if (_game.Companies.Count(c => !c.IsAI) > 1)
                 _ui.Toast(Loc.F("toast.turn", comp.Name));
 
+            if (_guide)
+            {
+                _guideTurns++;
+                GuidePortStep(ship, "roll");
+                RefreshAll();
+            }
+
             _rollRequested = false;
             while (!_rollRequested) yield return null;
 
             _ui.ClearPreview();
-            Sfx.Play(SfxKind.Dice);
-            yield return AnimateDice();
+            if (_guide) { _ui.GuideStep = null; _ui.GuideContract = null; }
             _roll = _game.RollDice();
+            yield return AnimateDice(Palette.Company(comp.Index), false);
             _moves = _game.Destinations(ship, _roll);
             if (_moves.Count == 0)
             {
                 _report.Add(new LocText("rep.noMoves"));
+                if (_guide) _ui.GuideStep = "end";
                 RefreshPhase(TurnPhase.PostMove);
                 yield return WaitEnd();
                 yield break;
+            }
+            if (_guide)
+            {
+                // Стрелка над лучшим ходом — тем, что выбрал бы ИИ.
+                var best = AiPlanner.ChooseMove(_game, ship, _moves);
+                _guideTarget = best != null ? _map.NodePos(best.End) : (Vector2?)null;
+                _ui.GuideStep = "sail";
             }
             RefreshPhase(TurnPhase.Choose);
             // Показываем все варианты хода: камера отдаляется, чтобы кольца не прятались под фишкой.
@@ -475,9 +706,17 @@ namespace Mircurius
             }
             _selected = null;
             _map.ClearMoves();
+            if (_guide) { _ui.GuideStep = null; _guideTarget = null; }
             yield return DoMove(ship, chosen, false);
 
             bool inPort = _game.Map.Nodes[ship.Node].Port >= 0;
+            if (_guide)
+            {
+                if (comp.Delivered + comp.DeliveredLate > 0) GuideFinish(true);
+                else if (_guideTurns >= 12) GuideFinish(false);
+                else if (inPort) GuidePortStep(ship, "end");
+                else _ui.GuideStep = AutoEnd ? null : "end";
+            }
             if (comp.Delivered + comp.DeliveredLate > 0 && _ui.Coach)
             {
                 _ui.Coach = false;
@@ -547,13 +786,35 @@ namespace Mircurius
             RefreshPhase(TurnPhase.Moving);
             var view = _ships[ship];
             view.SetOffsetSlot(0);
-            yield return view.MoveAlong(_map, _game, move.Path, _secondsPerNode / (ai ? AiSpeed : 1));
+            // Камера ведёт фишку; ход человека — ещё и с приближением, чтобы было видно каждый шаг.
+            bool watched = !ai || (AiSpeed == 1 && _game.Companies.Any(c => !c.IsAI));
+            _cam.Follow = view.transform;
+            if (!ai) _cam.FlyTo(view.transform.position, Mathf.Clamp(_camera.orthographicSize * 0.8f, _cam.MinSize + 0.5f, _ui.Touch ? 3.2f : 2.8f));
+            var before = ship.Holds.Where(h => h != null).ToList();
+            float perStep = ai ? AiStepSeconds / AiSpeed : HumanStepSeconds;
+            yield return view.MoveAlong(_map, _game, move.Path, perStep, left =>
+            {
+                _ui.StepsLeft = left;
+                if (left > 0 && watched) Sfx.Play(SfxKind.Step, 0.45f);
+            });
+            _ui.StepsLeft = 0;
+            if (_cam.Follow == view.transform) _cam.Follow = null;
             var rep = _game.ApplyMove(ship, move);
             _report.AddRange(rep.Lines);
+            Games.Check(_game);
+            // Сумма компании докрутится, когда к ней долетят монеты доставки.
+            if (watched && DeliveredLines(rep).Count > 0) _ui.HoldMoney(ship.Owner, 1.2f);
             SettleSlots();
             RefreshAll();
             bool human = HumanWatching();
-            if (!ShowDeliveries(ship, rep) && _game.Map.Nodes[ship.Node].Port >= 0 && human) Sfx.Play(SfxKind.Horn, 0.5f);
+            // Доставленные грузы «выпрыгивают» из фишки над портом.
+            int popped = 0;
+            if (watched)
+                foreach (var h in before)
+                    if (Array.IndexOf(ship.Holds, h) < 0) _ui.CargoPop(_map.NodePos(ship.Node), _camera, h.Cargo, popped++);
+            int arrived = _game.Map.Nodes[ship.Node].Port;
+            if (arrived >= 0 && human) _ui.ShowPortBanner(arrived);
+            if (!ShowDeliveries(ship, rep, watched) && arrived >= 0 && human) Sfx.Play(SfxKind.Horn, 0.5f);
             if (rep.EventIsBad && human) Vibrate();
 
             if (rep.Choice != null)
@@ -564,7 +825,7 @@ namespace Mircurius
                     Sfx.Play(rep.EventIsBad ? SfxKind.Bad : SfxKind.News);
                     var id = rep.Choice.Id;
                     _ui.ShowChoice(rep.EventTitle.ToString(), rep.EventText.ToString(), rep.EventIsBad,
-                        Loc.T($"ev.{id}.opt0"), Loc.T($"ev.{id}.opt1"), i => pick = i, Art.Event(id));
+                        Loc.T($"ev.{id}.opt0"), Loc.T($"ev.{id}.opt1"), i => pick = i, Art.Event(id), card: true);
                     while (pick < 0) yield return null;
                 }
                 else pick = _game.AiChoice(ship, rep.Choice);
@@ -587,7 +848,7 @@ namespace Mircurius
                 {
                     Sfx.Play(rep.EventIsBad ? SfxKind.Bad : SfxKind.News);
                     _ui.ShowMessage(rep.EventTitle.ToString(), $"{rep.EventText}\n\n<color=#8FA6B2>{rep.Lines.LastOrDefault()}</color>",
-                        rep.EventIsBad, Loc.T("btn.accept"), () => closed = true, Art.ForKey(rep.EventTitle.Key));
+                        rep.EventIsBad, Loc.T("btn.accept"), () => closed = true, Art.ForKey(rep.EventTitle.Key), card: true);
                 }
                 while (!closed) yield return null;
             }
@@ -596,33 +857,77 @@ namespace Mircurius
 
         /// <summary>
         /// Доставка (в том числе с опозданием — тогда строка склеена из частей): «+N $» над портом и звон монет.
+        /// Если ход видно — монеты летят от порта к деньгам компании; у игрока ещё и короткая вибрация.
         /// Возвращает true, если что-то доставлено.
         /// </summary>
-        bool ShowDeliveries(Ship ship, StepReport rep)
+        bool ShowDeliveries(Ship ship, StepReport rep, bool watched)
         {
-            var delivered = rep.Lines.Select(l => l.Key == "rep.delivered" ? l : l.Parts?.FirstOrDefault(p => p?.Key == "rep.delivered"))
-                .Where(l => l != null).ToList();
+            var delivered = DeliveredLines(rep);
             foreach (var l in delivered)
                 if (l.Args != null && l.Args.Length > 2 && l.Args[2] is Cash pay)
                     _ui.FloatText(_map.NodePos(ship.Node), _camera, "+" + pay, Palette.Accent);
-            if (delivered.Count > 0) Sfx.Play(SfxKind.Coins);
+            if (delivered.Count > 0)
+            {
+                Sfx.Play(SfxKind.Coins);
+                if (watched) _ui.CoinsFly(_map.NodePos(ship.Node), _camera, ship.Owner, Mathf.Clamp(4 + 2 * delivered.Count, 6, 10));
+                if (HumanWatching()) Haptic(70, 200);
+            }
             return delivered.Count > 0;
         }
 
+        static List<LocText> DeliveredLines(StepReport rep) =>
+            rep.Lines.Select(l => l.Key == "rep.delivered" ? l : l.Parts?.FirstOrDefault(p => p?.Key == "rep.delivered"))
+                .Where(l => l != null).ToList();
+
         bool HumanWatching() => !_game.Active.IsAI;
 
-        /// <summary>Кубик «катится» полсекунды: грани мелькают и замедляются.</summary>
-        IEnumerator AnimateDice()
+        /// <summary>
+        /// Бросок уже сделан (_game.LastDie и бонусы известны). Большой кубик посреди карты катится,
+        /// подпрыгивает, грани мелькают и замедляются; ложится на выпавшую грань; затем фишки-бонусы
+        /// («+1 двигатель», «+1 событие») и итог. ИИ — короче.
+        /// </summary>
+        IEnumerator AnimateDice(Color tint, bool fast)
         {
-            float[] waits = { 0.05f, 0.05f, 0.06f, 0.07f, 0.08f, 0.1f, 0.12f };
-            int last = 0;
-            foreach (var w in waits)
+            int die = _game.LastDie, engine = _game.LastEngineBonus, bonus = _game.LastEventBonus;
+            Sfx.Play(SfxKind.Dice);
+            _ui.DiceShow(tint);
+            float dur = fast ? 0.5f : 0.85f;
+            float t = 0, nextFace = 0, faceStep = 0.04f;
+            int face = UnityEngine.Random.Range(1, 7);
+            while (t < dur)
             {
-                int face; do { face = UnityEngine.Random.Range(1, 7); } while (face == last);
-                last = face;
+                float p = t / dur;
+                if (t >= nextFace)
+                {
+                    int f; do { f = UnityEngine.Random.Range(1, 7); } while (f == face);
+                    face = f;
+                    nextFace = t + faceStep;
+                    faceStep *= 1.18f;   // грани сменяются всё реже — кубик «замедляется»
+                }
+                float bounce = Mathf.Abs(Mathf.Sin(p * Mathf.PI * 3f)) * (1f - p);
+                _ui.DiceFrame(face, (1f - p) * (1f - p) * 540f, 1f + 0.18f * bounce, 70f * bounce);
                 _ui.SetDiceFace(face, true);
-                yield return new WaitForSeconds(w);
+                t += Time.deltaTime;
+                yield return null;
             }
+            Sfx.Play(SfxKind.Land);
+            if (!fast && HumanWatching()) Haptic(30, 150);   // кубик «стукнул» о стол
+            for (float k = 0; k < 0.18f; k += Time.deltaTime)
+            {
+                _ui.DiceFrame(die, 0, Mathf.Lerp(1.25f, 1f, k / 0.18f), 0);
+                yield return null;
+            }
+            _ui.DiceFrame(die, 0, 1f, 0);
+            _ui.SetDiceFace(_roll, false);
+            if (engine != 0 || bonus != 0)
+            {
+                yield return new WaitForSeconds(fast ? 0.1f : 0.2f);
+                if (engine != 0) { _ui.DiceChip(engine, Loc.T("dice.engine")); Sfx.Play(SfxKind.Take, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
+                if (bonus != 0) { _ui.DiceChip(bonus, Loc.T("dice.event")); Sfx.Play(bonus > 0 ? SfxKind.Take : SfxKind.Bad, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
+                _ui.DiceTotal(_roll);
+            }
+            yield return new WaitForSeconds(fast ? 0.3f : 0.55f);
+            _ui.DiceHide();
         }
 
         void Vibrate()
@@ -632,12 +937,66 @@ namespace Mircurius
 #endif
         }
 
+#if UNITY_ANDROID && !UNITY_EDITOR
+        AndroidJavaObject _vibrator;
+        bool _hapticsBroken;
+#endif
+
+        /// <summary>
+        /// Короткий тактильный отклик (бросок кубика, доставка): ms миллисекунд, сила 1–255.
+        /// Обычная Handheld.Vibrate слишком длинная для этого; на Android — VibrationEffect (API 26+).
+        /// </summary>
+        void Haptic(long ms, int amplitude)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (_hapticsBroken || !Application.isMobilePlatform || PlayerPrefs.GetInt(PrefVibrate, 1) != 1) return;
+            try
+            {
+                if (_vibrator == null)
+                {
+                    using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                    using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+                    _vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+                }
+                if (_vibrator == null) { _hapticsBroken = true; return; }
+                using var effects = new AndroidJavaClass("android.os.VibrationEffect");
+                using var effect = effects.CallStatic<AndroidJavaObject>("createOneShot", ms, Mathf.Clamp(amplitude, 1, 255));
+                _vibrator.Call("vibrate", effect);
+            }
+            catch (Exception e)
+            {
+                _hapticsBroken = true;
+                Debug.LogWarning("[Mircurius] Haptics unavailable: " + e.Message);
+            }
+#endif
+        }
+
         /// <summary>Итоги партии в статистику за всё время (учитываются партии, где играл человек).</summary>
         void RecordStats()
         {
             var humans = _game.Companies.Where(c => !c.IsAI).ToList();
+            _ui.Career = null;
             if (humans.Count == 0) return;
             PlayerPrefs.SetInt(StGames, PlayerPrefs.GetInt(StGames, 0) + 1);
+
+            // Карьера капитана: опыт за партию, звёзды задания кампании (лучший результат).
+            var mission = Campaign.Of(_game);
+            int stars = mission != null ? Campaign.Stars(mission, _game.MissionRound) : 0;
+            int xpBefore = PlayerPrefs.GetInt(PrefXp, 0);
+            int gained = Captain.GameXp(_game, stars);
+            int xpAfter = xpBefore + gained;
+            PlayerPrefs.SetInt(PrefXp, xpAfter);
+            int bestStars = 0;
+            if (mission != null)
+            {
+                bestStars = Math.Max(MissionStars(_game.Settings.Mission), stars);
+                PlayerPrefs.SetInt(MissionPref(_game.Settings.Mission), bestStars);
+            }
+            _ui.Career = new CareerResult
+            {
+                XpGained = gained, XpTotal = xpAfter, RankBefore = Captain.Rank(xpBefore), RankAfter = Captain.Rank(xpAfter),
+                Stars = mission != null ? stars : -1, BestStars = bestStars,
+            };
             if (!_game.Winner().IsAI) PlayerPrefs.SetInt(StWins, PlayerPrefs.GetInt(StWins, 0) + 1);
             long best = long.TryParse(PlayerPrefs.GetString(StBest, "0"), out var b) ? b : 0;
             best = Math.Max(best, humans.Max(c => c.NetWorth));
@@ -694,8 +1053,8 @@ namespace Mircurius
             RefreshAll();
             yield return new WaitForSeconds(d);
 
-            if (AiSpeed == 1 && _game.Companies.Any(c => !c.IsAI)) yield return AnimateDice();
             _roll = _game.RollDice();
+            if (AiSpeed == 1 && _game.Companies.Any(c => !c.IsAI)) yield return AnimateDice(Palette.Company(ship.Owner), true);
             var moves = _game.Destinations(ship, _roll);
             RefreshAll();
             var move = AiPlanner.ChooseMove(_game, ship, moves);
@@ -747,7 +1106,11 @@ namespace Mircurius
             {
                 var w = _cam.ScreenToWorld(mp);
                 if (_phase == TurnPhase.Choose && _hover != null)
+                {
                     tip = NodeTip(_hover.End) + "\n" + Loc.F("tip.moveHere", _hover.Path.Count - 1);
+                    string risk = GameUI.HazardWarning(_game, _game.ActiveShip, _hover);
+                    if (risk != null) tip += "\n" + risk;
+                }
                 else
                 {
                     int n = _map.PickNode(w, 0.2f * Mathf.Max(1f, _camera.orthographicSize / 4f));
@@ -780,7 +1143,11 @@ namespace Mircurius
                 var pd = WorldData.Ports[n.Port];
                 s += "\n" + Loc.F("tip.fee", Money.Fmt(pd.Fee)) + (pd.Eu ? Loc.T("tip.ets") : "");
                 if (_game.PortClosed(n.Port)) s += "\n" + Loc.T("tip.closed");
+                int owner = _game.Settings.Terminals ? _game.TerminalOwner[n.Port] : -1;
+                if (owner >= 0) s += "\n" + Loc.F("tip.terminal", _game.Companies[owner].Name, Money.Fmt(Game.TerminalFee(n.Port)));
             }
+            var hz = _game.HazardAt(id);
+            if (hz != null) s += "\n" + Loc.F("tip.hazard", Loc.T("hz." + hz.Value), Game.HazardChance(hz.Value));
             foreach (var sh in _ships.Keys.Where(sh => sh.Node == id && !sh.Sunk))
                 s += "\n" + Loc.F("tip.shipLine", sh.Name, _game.Companies[sh.Owner].Name);
             return s;

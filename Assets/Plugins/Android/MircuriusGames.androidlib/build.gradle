@@ -1,0 +1,29 @@
+// Play Games Services v2: вход, достижения, таблицы рекордов. Модуль подключается к сборке Unity автоматически
+// (папка .androidlib). Идентификатор проекта Play Games — в res/values/games-ids.xml.
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.vecheryao.mircurius.games'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 26
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-games-v2:20.1.2'
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Идентификатор проекта Play Games Services из Play Console (Рост → Сервисы Play Игр → Настройка). -->
+<!-- Пока стоит 0, игра не обращается к Play Games: достижения копятся только на устройстве. -->
+<resources>
+    <string name="game_services_project_id" translatable="false">0</string>
+</resources>
