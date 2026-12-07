@@ -43,7 +43,7 @@
 - Меню **Mircurius → Android**: «Настроить проект», «Собрать APK (тест)», «Собрать AAB (Google Play)». Сборки попадают в `Builds/Android/`.
 - Пакет `com.equilibriodev.mircurius`, альбомная ориентация, IL2CPP, ARM64, Android 8.0+.
 - Для Google Play нужен upload-ключ: создайте keystore и укажите его в Project Settings → Player → Android → Publishing Settings. Без него сборка подписывается отладочным ключом, и Google Play её не примет.
-- Политика конфиденциальности: [PRIVACY.md](PRIVACY.md) (игра ничего не собирает; аналитика и отчёты о сбоях Unity выключены).
+- Политика конфиденциальности: [PRIVACY.md](PRIVACY.md) (сама игра ничего не собирает; в бесплатной версии баннер AdMob в главном меню с формой согласия UMP; аналитика и отчёты о сбоях Unity выключены). На сайте: https://equilibra-ai.es/mircurius/privacy/
 - Тексты карточки на 15 языках лежат в `fastlane/metadata/android/<locale>/` (формат fastlane supply), графика — в `fastlane/metadata/android/<locale>/images/`.
 
 ## Структура кода
