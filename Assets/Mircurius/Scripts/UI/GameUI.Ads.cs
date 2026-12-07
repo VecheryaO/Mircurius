@@ -6,6 +6,9 @@ namespace Mircurius.UI
 {
     public sealed partial class GameUI
     {
+        /// <summary>Политика конфиденциальности (та же ссылка, что в Play Console). Пункт меню есть во всех сборках.</summary>
+        public const string PrivacyPolicyUrl = "https://equilibra-ai.es/mircurius/privacy/";
+
         VisualElement _bannerSetup;
 #if UNITY_ANDROID && !UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
         AndroidJavaObject _menuBanner;

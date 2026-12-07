@@ -832,3 +832,4 @@ toast.watch	नज़र रखी जा रही है: कोई प्र�
 warn.hazard	रास्ते में ख़तरा ({0}): मुसीबत की {1}% संभावना
 warn.hazardPilot	(पायलट बचा लेगा)
 menu.adPrivacy	विज्ञापन की निजता
+menu.privacy	गोपनीयता नीति

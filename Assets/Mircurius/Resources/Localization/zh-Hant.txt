@@ -833,3 +833,4 @@ toast.watch	已關注：如果對手搶走這份合約，你會收到通知
 warn.hazard	航線上有危險（{0}）：出事機率{1}%
 warn.hazardPilot	（引水人會保護你）
 menu.adPrivacy	廣告隱私權設定
+menu.privacy	隱私權政策

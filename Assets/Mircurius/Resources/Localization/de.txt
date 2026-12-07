@@ -832,3 +832,4 @@ toast.watch	Beobachtet: Du erfährst, wenn ein Gegner diesen Charter schnappt
 warn.hazard	Gefahr auf der Route ({0}): {1}% Risiko eines Zwischenfalls
 warn.hazardPilot	(der Lotse schützt dich)
 menu.adPrivacy	Datenschutz für Werbung
+menu.privacy	Datenschutzerklärung

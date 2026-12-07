@@ -833,3 +833,4 @@ toast.watch	주시 중: 경쟁사가 이 계약을 가져가면 알려 드려요
 warn.hazard	항로상 위험({0}): 사고 확률 {1}%
 warn.hazardPilot	(도선사가 지켜 줘요)
 menu.adPrivacy	광고 개인정보 보호 설정
+menu.privacy	개인정보처리방침

@@ -832,3 +832,4 @@ toast.watch	Takipte: bir rakip bu navlunu alırsa haberin olacak
 warn.hazard	Rotada tehlike ({0}): %{1} sorun çıkma ihtimali
 warn.hazardPilot	(kılavuz kaptan seni koruyacak)
 menu.adPrivacy	Reklam gizliliği
+menu.privacy	Gizlilik politikası

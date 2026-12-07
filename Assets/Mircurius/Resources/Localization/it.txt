@@ -832,3 +832,4 @@ toast.watch	Lo segui: saprai se un rivale prende questo nolo
 warn.hazard	Pericolo sulla rotta ({0}): {1}% di rischio di guai
 warn.hazardPilot	(il pilota ti proteggerà)
 menu.adPrivacy	Privacy degli annunci
+menu.privacy	Informativa sulla privacy

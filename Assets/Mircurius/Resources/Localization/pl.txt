@@ -832,3 +832,4 @@ toast.watch	Obserwujesz: dowiesz się, jeśli rywal przejmie ten fracht
 warn.hazard	Zagrożenie na trasie ({0}): {1}% szans na kłopoty
 warn.hazardPilot	(pilot cię ochroni)
 menu.adPrivacy	Prywatność reklam
+menu.privacy	Polityka prywatności

@@ -421,6 +421,7 @@ namespace Mircurius.UI
             void Close() { back.RemoveFromHierarchy(); m.OnResume?.Invoke(); }
             if (m.InGame) scroll.Add(B(T("menu.resume"), Close, "btn-primary"));
             scroll.Add(B(T("menu.rules"), () => { back.RemoveFromHierarchy(); m.OnRules?.Invoke(); }));
+            scroll.Add(B(T("menu.privacy"), () => Application.OpenURL(PrivacyPolicyUrl)));
             if (m.InGame) scroll.Add(B(T("menu.newGame"), () => { back.RemoveFromHierarchy(); m.OnNewGame?.Invoke(); }));
 
             scroll.Add(L(T("menu.settings"), "h2"));

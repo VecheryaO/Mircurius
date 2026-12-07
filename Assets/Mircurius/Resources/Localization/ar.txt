@@ -832,3 +832,4 @@ toast.watch	المتابعة مفعّلة: ستعرف إن أخذ منافس ه�
 warn.hazard	خطر على المسار ({0}): احتمال المتاعب {1}%
 warn.hazardPilot	(المرشد سيحميك)
 menu.adPrivacy	خصوصية الإعلانات
+menu.privacy	سياسة الخصوصية
