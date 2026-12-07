@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Mircurius.View
 {
     /// <summary>
-    /// Фоновая музыка (Resources/Audio/Music): тема меню и два эмбиент-трека в партии по очереди,
+    /// Фоновая музыка (Resources/Audio/Music): тема меню и четыре морских трека в партии по очереди,
     /// плавная смена. Если файлов нет — молчит.
     /// </summary>
     public sealed class Music : MonoBehaviour
@@ -41,7 +41,8 @@ namespace Mircurius.View
         }
 
         public static void PlayMenu() => _inst?.Switch(new[] { "menu" });
-        public static void PlaySea() => _inst?.Switch(new[] { "sea1", "sea2" });
+        // sea3, sea4 — спокойный морской эмбиент между основными темами.
+        public static void PlaySea() => _inst?.Switch(new[] { "sea1", "sea3", "sea2", "sea4" });
 
         void Switch(string[] list)
         {

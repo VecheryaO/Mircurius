@@ -834,3 +834,18 @@ warn.hazard	航線上有危險（{0}）：出事機率{1}%
 warn.hazardPilot	（引水人會保護你）
 menu.adPrivacy	廣告隱私權設定
 menu.privacy	隱私權政策
+setup.preset	規則
+setup.preset.quick	快速
+setup.preset.classic	經典
+setup.preset.full	完整
+setup.preset.quick.hint	16 回合。只有事件、戰術卡牌和地圖危險——沒有期限、經紀人、費用和財務。
+setup.preset.classic.hint	26 回合。除船舶專業化外的全部模組。
+setup.preset.full.hint	40 回合。全部模組，包括船舶專業化。
+setup.preset.custom.hint	自訂規則組合。
+setup.custom	自訂規則
+menu.about	關於遊戲
+menu.version	版本 {0}
+btn.back	返回
+card.play	使用卡牌
+chip.news	新聞：{0}
+market.perTurn	{0}/回合

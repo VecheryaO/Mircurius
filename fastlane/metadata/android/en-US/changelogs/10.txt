@@ -1,0 +1,1 @@
+Ships on the map now look different: container ship, tanker, bulk carrier, ro-ro and general cargo, and upgrades show on the token. Ships sail their route smoothly and rock on the waves. Two new calm sea tracks. New games offer three ready-made rule sets. The menu is split into Settings and About, the turn panel is shorter, and contracts show profit per turn up front.

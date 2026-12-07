@@ -834,3 +834,18 @@ warn.hazard	航路上に危険（{0}）：トラブル発生率{1}%
 warn.hazardPilot	（水先人が守ります）
 menu.adPrivacy	広告のプライバシー設定
 menu.privacy	プライバシーポリシー
+setup.preset	ルール
+setup.preset.quick	クイック
+setup.preset.classic	クラシック
+setup.preset.full	フル
+setup.preset.quick.hint	16ラウンド。イベント、戦術カード、マップ上の危険のみ。納期・ブローカー・手数料・財務なし。
+setup.preset.classic.hint	26ラウンド。船種の専門化以外のすべてのモジュール。
+setup.preset.full.hint	40ラウンド。船種の専門化を含むすべてのモジュール。
+setup.preset.custom.hint	カスタムのルール構成です。
+setup.custom	カスタムルール
+menu.about	ゲームについて
+menu.version	バージョン {0}
+btn.back	戻る
+card.play	カードを使う
+chip.news	ニュース: {0}
+market.perTurn	{0}/ターン

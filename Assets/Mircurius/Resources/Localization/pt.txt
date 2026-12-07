@@ -833,3 +833,18 @@ warn.hazard	Perigo na rota ({0}): {1}% de chance de problemas
 warn.hazardPilot	(o prático vai proteger você)
 menu.adPrivacy	Privacidade dos anúncios
 menu.privacy	Política de privacidade
+setup.preset	Regras
+setup.preset.quick	Rápida
+setup.preset.classic	Clássica
+setup.preset.full	Completa
+setup.preset.quick.hint	16 rodadas. Eventos, cartas táticas e perigos no mapa — sem prazos, corretor, taxas nem finanças.
+setup.preset.classic.hint	26 rodadas. Todos os módulos, exceto a especialização de navios.
+setup.preset.full.hint	40 rodadas. Todos os módulos, incluindo a especialização de navios.
+setup.preset.custom.hint	Seu próprio conjunto de regras.
+setup.custom	Regras personalizadas
+menu.about	Sobre o jogo
+menu.version	Versão {0}
+btn.back	Voltar
+card.play	Jogar carta
+chip.news	Notícias: {0}
+market.perTurn	{0}/turno

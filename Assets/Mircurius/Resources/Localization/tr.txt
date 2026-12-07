@@ -833,3 +833,18 @@ warn.hazard	Rotada tehlike ({0}): %{1} sorun çıkma ihtimali
 warn.hazardPilot	(kılavuz kaptan seni koruyacak)
 menu.adPrivacy	Reklam gizliliği
 menu.privacy	Gizlilik politikası
+setup.preset	Kurallar
+setup.preset.quick	Hızlı
+setup.preset.classic	Klasik
+setup.preset.full	Tam
+setup.preset.quick.hint	16 tur. Olaylar, taktik kartları ve haritadaki tehlikeler — teslim süresi, komisyoncu, harç ve finans yok.
+setup.preset.classic.hint	26 tur. Gemi uzmanlığı dışında tüm modüller.
+setup.preset.full.hint	40 tur. Gemi uzmanlığı dahil tüm modüller.
+setup.preset.custom.hint	Kendi kural setiniz.
+setup.custom	Özel kurallar
+menu.about	Oyun hakkında
+menu.version	Sürüm {0}
+btn.back	Geri
+card.play	Kartı oyna
+chip.news	Haberler: {0}
+market.perTurn	{0}/hamle

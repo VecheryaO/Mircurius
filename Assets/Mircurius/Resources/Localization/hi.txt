@@ -833,3 +833,18 @@ warn.hazard	रास्ते में ख़तरा ({0}): मुसीब�
 warn.hazardPilot	(पायलट बचा लेगा)
 menu.adPrivacy	विज्ञापन की निजता
 menu.privacy	गोपनीयता नीति
+setup.preset	नियम
+setup.preset.quick	तेज़
+setup.preset.classic	क्लासिक
+setup.preset.full	पूरा
+setup.preset.quick.hint	16 राउंड। सिर्फ़ घटनाएँ, टैक्टिक कार्ड और नक्शे के ख़तरे — कोई समय-सीमा, ब्रोकर, शुल्क या वित्त नहीं।
+setup.preset.classic.hint	26 राउंड। जहाज़ विशेषज्ञता को छोड़कर सभी मॉड्यूल।
+setup.preset.full.hint	40 राउंड। जहाज़ विशेषज्ञता सहित सभी मॉड्यूल।
+setup.preset.custom.hint	आपका अपना नियम सेट।
+setup.custom	अपने नियम
+menu.about	गेम के बारे में
+menu.version	संस्करण {0}
+btn.back	वापस
+card.play	कार्ड खेलें
+chip.news	समाचार: {0}
+market.perTurn	{0}/चाल

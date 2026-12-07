@@ -833,3 +833,18 @@ warn.hazard	Gefahr auf der Route ({0}): {1}% Risiko eines Zwischenfalls
 warn.hazardPilot	(der Lotse schützt dich)
 menu.adPrivacy	Datenschutz für Werbung
 menu.privacy	Datenschutzerklärung
+setup.preset	Regeln
+setup.preset.quick	Schnell
+setup.preset.classic	Klassisch
+setup.preset.full	Komplett
+setup.preset.quick.hint	16 Runden. Ereignisse, Taktikkarten und Gefahren auf der Karte — ohne Fristen, Makler, Gebühren und Finanzen.
+setup.preset.classic.hint	26 Runden. Alle Module außer Schiffsspezialisierung.
+setup.preset.full.hint	40 Runden. Alle Module, auch Schiffsspezialisierung.
+setup.preset.custom.hint	Eigener Regelsatz.
+setup.custom	Eigene Regeln
+menu.about	Über das Spiel
+menu.version	Version {0}
+btn.back	Zurück
+card.play	Ausspielen
+chip.news	Nachrichten: {0}
+market.perTurn	{0}/Zug

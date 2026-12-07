@@ -834,3 +834,18 @@ warn.hazard	항로상 위험({0}): 사고 확률 {1}%
 warn.hazardPilot	(도선사가 지켜 줘요)
 menu.adPrivacy	광고 개인정보 보호 설정
 menu.privacy	개인정보처리방침
+setup.preset	규칙
+setup.preset.quick	빠른 게임
+setup.preset.classic	클래식
+setup.preset.full	풀 버전
+setup.preset.quick.hint	16라운드. 이벤트, 전술 카드, 지도 위의 위험만 — 기한, 중개인, 수수료, 금융 없음.
+setup.preset.classic.hint	26라운드. 선박 전문화를 제외한 모든 모듈.
+setup.preset.full.hint	40라운드. 선박 전문화를 포함한 모든 모듈.
+setup.preset.custom.hint	직접 정한 규칙 조합입니다.
+setup.custom	사용자 규칙
+menu.about	게임 정보
+menu.version	버전 {0}
+btn.back	뒤로
+card.play	카드 사용
+chip.news	뉴스: {0}
+market.perTurn	{0}/턴

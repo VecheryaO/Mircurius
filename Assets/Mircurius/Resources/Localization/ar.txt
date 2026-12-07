@@ -833,3 +833,18 @@ warn.hazard	خطر على المسار ({0}): احتمال المتاعب {1}%
 warn.hazardPilot	(المرشد سيحميك)
 menu.adPrivacy	خصوصية الإعلانات
 menu.privacy	سياسة الخصوصية
+setup.preset	القواعد
+setup.preset.quick	سريعة
+setup.preset.classic	كلاسيكية
+setup.preset.full	كاملة
+setup.preset.quick.hint	16 جولة. الأحداث وبطاقات التكتيك ومخاطر الخريطة فقط — بلا مواعيد نهائية ولا وسيط ولا رسوم ولا تمويل.
+setup.preset.classic.hint	26 جولة. كل الوحدات ما عدا تخصص السفن.
+setup.preset.full.hint	40 جولة. كل الوحدات بما فيها تخصص السفن.
+setup.preset.custom.hint	مجموعة قواعد خاصة بك.
+setup.custom	قواعد مخصصة
+menu.about	حول اللعبة
+menu.version	الإصدار {0}
+btn.back	رجوع
+card.play	العب البطاقة
+chip.news	الأخبار: {0}
+market.perTurn	{0}/دور

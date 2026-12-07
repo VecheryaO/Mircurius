@@ -523,3 +523,42 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 }
 .card-back-bad .card-back-frame { border-color: rgba(229, 72, 77, 0.7); background-color: rgba(229, 72, 77, 0.06); }
 .card-back-emblem { width: 84px; height: 84px; }
+
+/* ── Упрощённый интерфейс ── */
+/* Наборы правил на экране партии */
+.preset-row { margin: 2px 0; }
+.preset-btn { font-size: 15px; padding: 6px 4px; }
+.preset-on { background-color: rgba(255, 181, 71, 0.18); border-color: var(--accent); color: #FFF4DE; -unity-font-style: bold; }
+.custom-toggle { color: var(--route); font-size: 14px; align-self: flex-start; margin-top: 6px; }
+.custom-rules { padding-left: 6px; border-left-width: 2px; border-color: var(--line); margin-bottom: 4px; }
+/* Панель хода: одна строка о судне, карты полоской */
+.ship-line { font-size: 13px; white-space: normal; }
+.hand-strip { flex-direction: row; flex-wrap: wrap; align-items: center; margin: 4px 0; }
+.hand-count { font-size: 12px; color: #8FA6B2; margin-right: 6px; }
+.tactic-chip {
+    flex-direction: row; align-items: center; margin: 2px 4px 2px 0; padding: 3px 8px 3px 4px;
+    border-width: 2px; border-radius: 14px; background-color: rgba(26, 43, 56, 0.9);
+    transition-duration: 0.12s; transition-property: scale, background-color;
+}
+.tactic-chip:hover { scale: 1.04 1.04; background-color: rgba(35, 57, 74, 0.95); }
+.tactic-chip-icon { width: 20px; height: 20px; margin-right: 4px; }
+.tactic-chip-name { font-size: 13px; -unity-font-style: bold; }
+.feed-report .feed-text { font-size: 14px; }
+.mobile .preset-btn { min-height: 44px; font-size: 16px; }
+.mobile .custom-toggle { min-height: 40px; font-size: 15px; }
+.mobile .tactic-chip { min-height: 40px; padding: 4px 10px 4px 6px; }
+.mobile .tactic-chip-name { font-size: 14px; }
+.rtl .tactic-chip-icon, .rtl .hand-count { margin-right: 0; margin-left: 6px; }
+.rtl .hand-strip, .rtl .tactic-chip { flex-direction: row-reverse; }
+.rtl .custom-rules { padding-left: 0; border-left-width: 0; padding-right: 6px; border-right-width: 2px; }
+/* Верхняя полоса: «Новости: N» — кнопка-плашка */
+.chip-btn { margin: 0 0 0 6px; padding: 2px 8px; min-height: 0; font-size: 12px; -unity-font-style: bold; }
+.chip-btn:hover { scale: 1.04 1.04; }
+/* Компании: заголовок раскрывает подробности */
+.companies-head { color: var(--text); font-size: 15px; -unity-font-style: bold; align-self: flex-start; padding: 2px 0; margin: 0 0 4px 0; }
+/* Контракты: прибыль за ход крупно, подробности на телефоне — по первому касанию */
+.contract-loss { color: #FF8A8E; -unity-font-style: bold; font-size: 15px; }
+.contract-details { margin-top: 2px; }
+.mobile .contract-details { display: none; }
+.mobile .contract.previewed .contract-details { display: flex; }
+.mobile .chip-btn { font-size: 13px; min-height: 32px; }

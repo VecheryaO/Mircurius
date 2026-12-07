@@ -833,3 +833,18 @@ warn.hazard	Zagrożenie na trasie ({0}): {1}% szans na kłopoty
 warn.hazardPilot	(pilot cię ochroni)
 menu.adPrivacy	Prywatność reklam
 menu.privacy	Polityka prywatności
+setup.preset	Zasady
+setup.preset.quick	Szybka
+setup.preset.classic	Klasyczna
+setup.preset.full	Pełna
+setup.preset.quick.hint	16 rund. Wydarzenia, karty taktyczne i zagrożenia na mapie — bez terminów, brokera, opłat i finansów.
+setup.preset.classic.hint	26 rund. Wszystkie moduły oprócz specjalizacji statków.
+setup.preset.full.hint	40 rund. Wszystkie moduły, także specjalizacja statków.
+setup.preset.custom.hint	Własny zestaw zasad.
+setup.custom	Własne zasady
+menu.about	O grze
+menu.version	Wersja {0}
+btn.back	Wstecz
+card.play	Zagraj kartę
+chip.news	Wiadomości: {0}
+market.perTurn	{0}/turę

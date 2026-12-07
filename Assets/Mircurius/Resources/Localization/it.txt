@@ -833,3 +833,18 @@ warn.hazard	Pericolo sulla rotta ({0}): {1}% di rischio di guai
 warn.hazardPilot	(il pilota ti proteggerà)
 menu.adPrivacy	Privacy degli annunci
 menu.privacy	Informativa sulla privacy
+setup.preset	Regole
+setup.preset.quick	Rapida
+setup.preset.classic	Classica
+setup.preset.full	Completa
+setup.preset.quick.hint	16 round. Eventi, carte tattiche e pericoli sulla mappa — senza scadenze, broker, tasse né finanze.
+setup.preset.classic.hint	26 round. Tutti i moduli tranne la specializzazione delle navi.
+setup.preset.full.hint	40 round. Tutti i moduli, compresa la specializzazione delle navi.
+setup.preset.custom.hint	Il tuo set di regole.
+setup.custom	Regole personalizzate
+menu.about	Informazioni sul gioco
+menu.version	Versione {0}
+btn.back	Indietro
+card.play	Gioca la carta
+chip.news	Notizie: {0}
+market.perTurn	{0}/turno

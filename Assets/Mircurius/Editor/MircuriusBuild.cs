@@ -15,7 +15,7 @@ namespace Mircurius.EditorTools
     {
         public const string PackageName = "com.equilibriodev.mircurius";
         public const string Version = "1.3.1";
-        public const int VersionCode = 9;
+        public const int VersionCode = 10;
         // The launcher has precedence over permissions contributed by advertising libraries.
         internal sealed class BetaManifest : UnityEditor.Android.IPostGenerateGradleAndroidProject
         {

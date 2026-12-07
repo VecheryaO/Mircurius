@@ -833,3 +833,18 @@ warn.hazard	Danger sur la route ({0}) : {1}% de risque d'incident
 warn.hazardPilot	(le pilote vous protégera)
 menu.adPrivacy	Confidentialité des annonces
 menu.privacy	Politique de confidentialité
+setup.preset	Règles
+setup.preset.quick	Rapide
+setup.preset.classic	Classique
+setup.preset.full	Complète
+setup.preset.quick.hint	16 tours. Événements, cartes tactiques et dangers sur la carte — sans délais, courtier, frais ni finances.
+setup.preset.classic.hint	26 tours. Tous les modules sauf la spécialisation des navires.
+setup.preset.full.hint	40 tours. Tous les modules, spécialisation des navires comprise.
+setup.preset.custom.hint	Votre propre jeu de règles.
+setup.custom	Règles personnalisées
+menu.about	À propos
+menu.version	Version {0}
+btn.back	Retour
+card.play	Jouer la carte
+chip.news	Actualités : {0}
+market.perTurn	{0}/tour

@@ -133,6 +133,50 @@ namespace Mircurius.UI
             item.schedule.Execute(() => Animate(item, 0.6f, k => item.style.opacity = 1f - k, () => item.RemoveFromHierarchy())).StartingIn(5500);
         }
 
+        // Итоги хода игрока (доставки, сборы, события) — одной карточкой в ленте, без повторов при перерисовке панели.
+        IList<LocText> _reportList;
+        int _reportShown;
+
+        void SkipReport(IList<LocText> report)
+        {
+            _reportList = report;
+            _reportShown = report?.Count ?? 0;
+        }
+
+        void FeedReport(IList<LocText> report, int company)
+        {
+            if (report == null) return;
+            if (!ReferenceEquals(report, _reportList) || report.Count < _reportShown) { _reportList = report; _reportShown = 0; }
+            if (report.Count == _reportShown) return;
+            var lines = new List<string>();
+            bool bad = false;
+            for (int i = _reportShown; i < report.Count; i++)
+            {
+                string s = report[i].ToString();
+                if (string.IsNullOrEmpty(s)) continue;
+                lines.Add(s);
+                bad |= s.Contains("−");
+            }
+            _reportShown = report.Count;
+            if (_feed == null || _replaying || lines.Count == 0) return;
+
+            var col = Palette.Company(company);
+            var item = Row("feed-item", "feed-report");
+            item.pickingMode = PickingMode.Ignore;
+            item.style.borderLeftColor = col;
+            item.Add(IconBox(Icons.Dot, bad ? Palette.Danger : col, "feed-icon"));
+            var lab = L(string.Join("\n", lines), "feed-text");
+            lab.pickingMode = PickingMode.Ignore;
+            item.Add(lab);
+            _feed.Add(item);
+            while (_feed.childCount > 4) _feed.RemoveAt(0);
+            _feed.style.left = FreeCenter().x;
+            item.style.opacity = 0f;
+            Animate(item, 0.25f, k => { item.style.opacity = k; item.style.translate = new Translate(0, 12f * (1f - k)); });
+            int ms = Mathf.Clamp(4000 + 1200 * lines.Count, 5500, 9000);
+            item.schedule.Execute(() => Animate(item, 0.6f, k => item.style.opacity = 1f - k, () => item.RemoveFromHierarchy())).StartingIn(ms);
+        }
+
         static VisualElement FeedIcon(LogEntry e, Color col)
         {
             string key = e.Text.Key ?? "";
@@ -228,32 +272,36 @@ namespace Mircurius.UI
             if (ship.Shield) fx.Add(T("card.fx.shield"));
             if (comp.Hand.Count == 0 && fx.Count == 0)
             {
-                if (canAct) _turnBody.Add(L(T("hand.empty"), "hint"));
+                if (canAct && Coach) _turnBody.Add(L(T("hand.empty"), "hint"));
                 return;
             }
-            _turnBody.Add(L(F("hand.title", comp.Hand.Count, Rules.HandSize), "h2"));
             if (fx.Count > 0) _turnBody.Add(L(string.Join(" · ", fx), "tag-active"));
             if (comp.Hand.Count == 0) return;
-            var row = Row("hand");
+            // Компактная полоска: значок и название. Описание и кнопка «Разыграть» — по нажатию.
+            var row = Row("hand-strip");
+            row.Add(L(F("hand.title", comp.Hand.Count, Rules.HandSize), "hand-count"));
             foreach (var t in comp.Hand)
             {
                 var tt = t;
                 bool ok = canAct && g.CanPlay(ship, tt, out _);
-                var card = new VisualElement();
-                card.AddToClassList("tactic");
                 var col = Palette.Tactic(tt);
-                Border(card, col);
-                card.Add(IconBox(Icons.Card, col, "tactic-icon"));
-                card.Add(L(T("card." + tt), "tactic-name"));
-                card.Add(L(T("card." + tt + ".hint"), "tactic-hint"));
-                if (!ok) card.AddToClassList("tactic-off");
-                card.RegisterCallback<ClickEvent>(_ =>
+                var chip = Row("tactic-chip");
+                Border(chip, col);
+                chip.Add(IconBox(Icons.Card, col, "tactic-chip-icon"));
+                chip.Add(L(T("card." + tt), "tactic-chip-name"));
+                if (!ok) chip.AddToClassList("tactic-off");
+                chip.RegisterCallback<ClickEvent>(_ =>
                 {
-                    if (!canAct) { Toast(T("card.notNow")); return; }
-                    if (g.CanPlay(ship, tt, out string reason)) OnPlayCard?.Invoke(tt);
-                    else if (!string.IsNullOrEmpty(reason)) Toast(reason);
+                    string name = T("card." + tt), hint = T("card." + tt + ".hint"), reason = null;
+                    if (canAct && g.CanPlay(ship, tt, out reason))
+                        ShowConfirm(name, hint, T("card.play"), T("btn.close"), () => OnPlayCard?.Invoke(tt));
+                    else
+                    {
+                        if (!canAct) reason = T("card.notNow");
+                        ShowMessage(name, string.IsNullOrEmpty(reason) ? hint : hint + "\n\n" + reason, false, T("btn.close"), null);
+                    }
                 });
-                row.Add(card);
+                row.Add(chip);
             }
             _turnBody.Add(row);
         }

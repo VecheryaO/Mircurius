@@ -833,3 +833,18 @@ warn.hazard	Danger on the route ({0}): {1}% chance of trouble
 warn.hazardPilot	(the pilot will protect you)
 menu.adPrivacy	Ad privacy options
 menu.privacy	Privacy policy
+setup.preset	Rules
+setup.preset.quick	Quick
+setup.preset.classic	Classic
+setup.preset.full	Full
+setup.preset.quick.hint	16 rounds. Events, tactic cards and map hazards — no deadlines, broker, fees or finance.
+setup.preset.classic.hint	26 rounds. All modules except ship specialization.
+setup.preset.full.hint	40 rounds. All modules, including ship specialization.
+setup.preset.custom.hint	Your own set of rules.
+setup.custom	Custom rules
+menu.about	About
+menu.version	Version {0}
+btn.back	Back
+card.play	Play card
+chip.news	News: {0}
+market.perTurn	{0}/turn
