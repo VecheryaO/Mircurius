@@ -13,12 +13,30 @@ namespace Mircurius.EditorTools
         {
             if (!assetPath.Contains("/Resources/Art/")) return;
             var imp = (TextureImporter)assetImporter;
+            if (assetPath.EndsWith("/CoastDistance.png", System.StringComparison.Ordinal))
+            {
+                imp.textureType = TextureImporterType.SingleChannel;
+                var settings = new TextureImporterSettings();
+                imp.ReadTextureSettings(settings);
+                settings.singleChannelComponent = TextureImporterSingleChannelComponent.Red;
+                imp.SetTextureSettings(settings);
+                imp.sRGBTexture = false;
+                imp.mipmapEnabled = true;
+                imp.wrapModeU = TextureWrapMode.Repeat;
+                imp.wrapModeV = TextureWrapMode.Clamp;
+                imp.filterMode = FilterMode.Trilinear;
+                imp.maxTextureSize = 4096;
+                imp.textureCompression = TextureImporterCompression.Uncompressed;
+                return;
+            }
             imp.textureType = TextureImporterType.Default;
-            imp.mipmapEnabled = false;
+            bool relief = assetPath.EndsWith("/LandRelief.jpg", System.StringComparison.Ordinal);
+            imp.mipmapEnabled = relief;
+            if (relief) imp.filterMode = FilterMode.Trilinear;
             imp.wrapMode = TextureWrapMode.Clamp;
             imp.alphaSource = TextureImporterAlphaSource.None;
             imp.npotScale = TextureImporterNPOTScale.None;
-            imp.maxTextureSize = assetPath.Contains("/Menu/") ? 2048 : 1024;
+            imp.maxTextureSize = relief || assetPath.Contains("/Menu/") ? 2048 : 1024;
             imp.textureCompression = TextureImporterCompression.Compressed;
             imp.sRGBTexture = true;
         }

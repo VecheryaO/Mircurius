@@ -11,12 +11,12 @@ namespace Mircurius.View
     /// </summary>
     public sealed class MapView : MonoBehaviour
     {
-        public const float Scale = 0.1f;            // мировых единиц на градус
+        public const float Scale = 0.185f;            // мировых единиц на градус
         public const float MinLat = -62f, MaxLat = 84f;
         public const float Period = 360f * Scale;   // ширина мира в мировых единицах
 
         Game _game;
-        Material _base, _glow;
+        Material _base, _glow, _landMaterial;
         Layer _highlight, _portState, _routes, _hazards;
         /// <summary>Опасность в узле (задаёт контроллер): для отметки рискованных ходов.</summary>
         public System.Func<int, HazardKind?> HazardAt;
@@ -148,6 +148,24 @@ namespace Mircurius.View
 
         void BuildLand()
         {
+            // Географические контуры и рельеф используют ту же проекцию, что порты и судоходные линии.
+            var coast = Resources.Load<Texture2D>("Art/CoastDistance");
+            var relief = Resources.Load<Texture2D>("Art/LandRelief");
+            if (coast != null && relief != null)
+            {
+                if (_landMaterial == null)
+                {
+                    _landMaterial = new Material(_base) { name = "Coast and relief" };
+                    _landMaterial.EnableKeyword("LAND_RELIEF");
+                    _landMaterial.SetTexture("_LandRelief", relief);
+                    _landMaterial.SetTexture("_CoastDistance", coast);
+                    _landMaterial.SetFloat("_WorldWidth", Period);
+                }
+                _mb.Quad(ToWorld(-180, -90), ToWorld(-180, 90), ToWorld(180, 90), ToWorld(180, -90), Palette.Coast);
+                Commit("Land", 1, _landMaterial);
+                return;
+            }
+
             var pts = new List<Vector2>();
             foreach (var poly in WorldData.Land)
             {
@@ -161,9 +179,16 @@ namespace Mircurius.View
             {
                 pts.Clear();
                 for (int i = 0; i + 1 < poly.Length; i += 2) pts.Add(ToWorld((float)poly[i], (float)poly[i + 1]));
+                _mb.Outline(pts, 0.16f, Palette.WithA(Palette.Route, 0.12f));
+                _mb.Outline(pts, 0.07f, Palette.WithA(Palette.Coast, 0.32f));
                 _mb.Outline(pts, 0.022f, Palette.Coast);
             }
             Commit("Coast", 2, _base);
+        }
+
+        void OnDestroy()
+        {
+            if (_landMaterial != null) Destroy(_landMaterial);
         }
 
         void BuildRoutes()
@@ -230,6 +255,8 @@ namespace Mircurius.View
                 var p = ToWorld(n.Lon, n.Lat);
                 int size = WorldData.Ports[n.Port].Size;
                 float r = 0.12f + 0.03f * size;
+                _mb.Circle(p, r + 0.055f, Palette.OceanDeep, 24);
+                _mb.Ring(p, r + 0.04f, 0.018f, Palette.WithA(Palette.Accent, 0.5f), 24);
                 _mb.Circle(p, r, Palette.Panel, 20);
                 _mb.Ring(p, r, 0.04f, Palette.Accent, 24);
                 _mb.Circle(p, r * 0.4f, Palette.Accent, 12);
@@ -364,6 +391,31 @@ namespace Mircurius.View
                     else _mb.Circle(NodePos(n), 0.06f, color, 10);
                 }
             }
+            Flush(_highlight);
+        }
+
+        /// <summary>Пройденный след, оставшиеся шаги и место прибытия. Обновляется на каждом узле.</summary>
+        public void ShowTravel(MapGraph.Move move, int stepsLeft, Color color)
+        {
+            int reached = move.Path.Count - 1 - stepsLeft;
+            _mb.Clear();
+            for (int i = 1; i < move.Path.Count; i++)
+            {
+                var a = _game.Map.Nodes[move.Path[i - 1]];
+                var b = _game.Map.Nodes[move.Path[i]];
+                bool passed = i <= reached;
+                foreach (var (p, q) in WrappedSegment(a.Lon, a.Lat, b.Lon, b.Lat))
+                {
+                    if (passed) _mb.Line(p, q, 0.045f, Palette.WithA(color, 0.38f));
+                    else _mb.DashedLine(p, q, 0.055f, 0.13f, 0.065f, Palette.WithA(color, 0.88f));
+                }
+                var at = NodePos(b.Id);
+                var hazard = HazardAt?.Invoke(b.Id);
+                var ink = hazard.HasValue ? Palette.Hazard(hazard.Value) : color;
+                if (passed) _mb.Circle(at, 0.065f, Palette.WithA(ink, 0.65f), 12);
+                else _mb.Ring(at, 0.14f, 0.035f, ink, 20);
+            }
+            _mb.Ring(NodePos(move.End), 0.32f, 0.045f, Palette.Accent, 32);
             Flush(_highlight);
         }
 

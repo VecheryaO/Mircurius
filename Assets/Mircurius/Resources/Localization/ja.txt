@@ -832,3 +832,4 @@ toast.terminal	ターミナルを購入！ライバルは寄港するたびに�
 toast.watch	注目中：ライバルがこの契約を取ったらお知らせします
 warn.hazard	航路上に危険（{0}）：トラブル発生率{1}%
 warn.hazardPilot	（水先人が守ります）
+menu.adPrivacy	広告のプライバシー設定

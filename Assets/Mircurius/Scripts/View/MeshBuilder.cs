@@ -132,7 +132,29 @@ namespace Mircurius.View
         /// <summary>Замкнутый контур линией.</summary>
         public void Outline(IList<Vector2> pts, float width, Color col)
         {
-            for (int i = 0; i < pts.Count; i++) Line(pts[i], pts[(i + 1) % pts.Count], width, col);
+            int count = pts.Count;
+            if (count > 1 && pts[0] == pts[count - 1]) count--;
+            if (count < 3) return;
+            int first = _v.Count;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 p = pts[i];
+                Vector2 incoming = (p - pts[(i + count - 1) % count]).normalized;
+                Vector2 outgoing = (pts[(i + 1) % count] - p).normalized;
+                Vector2 tangent = (incoming + outgoing).normalized;
+                if (tangent == Vector2.zero) tangent = outgoing;
+                Vector2 normal = new Vector2(-tangent.y, tangent.x);
+                // Ограниченный стык: острые мысы не вытягивают береговую линию в море.
+                float extent = width * 0.5f / Mathf.Max(0.5f, Vector2.Dot(tangent, outgoing));
+                V(p - normal * extent, col);
+                V(p + normal * extent, col);
+            }
+            for (int i = 0; i < count; i++)
+            {
+                int a = first + i * 2, b = first + ((i + 1) % count) * 2;
+                _t.Add(a); _t.Add(a + 1); _t.Add(b + 1);
+                _t.Add(a); _t.Add(b + 1); _t.Add(b);
+            }
         }
 
         static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;

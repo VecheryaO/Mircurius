@@ -1,4 +1,4 @@
-package com.vecheryao.mircurius.games;
+package com.equilibriodev.mircurius.games;
 
 import android.app.Activity;
 import android.content.Intent;

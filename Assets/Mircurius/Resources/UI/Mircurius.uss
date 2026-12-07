@@ -262,7 +262,9 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .mobile .btn-primary { font-size: 17px; }
 .mobile .topbar .btn-small { min-height: 40px; margin: 0; }
 .mobile .take-btn { min-height: 56px; min-width: 84px; }
-.mobile .contract { padding: 6px 8px; min-height: 64px; }
+.mobile .contract, .mobile.rtl .contract { flex-direction: column; align-items: stretch; padding: 6px 8px; min-height: 64px; }
+.mobile .contract-body { flex-shrink: 0; }
+.mobile .contract .take-btn { margin: 4px 0 0 0; }
 .mobile .cargo-tag { font-size: 13px; }
 .mobile .contract-pay { font-size: 16px; }
 .mobile .tag-good { font-size: 13px; }
@@ -286,7 +288,18 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .mobile .ship-head .title { font-size: 17px; }
 .mobile .ship-head { margin-bottom: 2px; }
 .mobile .coach { padding: 4px 6px; margin: 4px 0; }
-.mobile .companies { width: 236px; }
+.mobile .companies { width: 236px; max-width: 19%; }
+.mobile .turn { max-width: 34%; }
+.mobile .turn.sailing { top: auto; bottom: 6px; }
+.mobile .turn.sailing .turn-body { display: none; }
+.mobile .company-switch { flex-direction: row; align-items: center; justify-content: space-between; padding: 2px 4px; margin: 0; min-height: 48px; }
+.mobile .company-switch Label { -unity-text-align: middle-center; }
+.mobile .company-switch .company-money { flex-grow: 1; }
+.port-sheet-back { background-color: rgba(4, 12, 18, 0.14); }
+.port-sheet { background-color: #13202B; border-color: #9F793F; }
+.port-sheet .art { height: 110px; max-height: 124px; }
+.mobile .port-sheet .event-title { font-size: 25px; margin-top: 2px; margin-bottom: 6px; }
+.mobile .port-sheet .event-text { font-size: 16px; white-space: normal; }
 .mobile .company-info { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .mobile .company-name { margin-right: 6px; }
 .mobile.rtl .company-name { margin-right: 0; margin-left: 6px; }
@@ -394,7 +407,7 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .cargo-pop { width: 48px; height: 48px; border-radius: 24px; translate: -50% -50%; }
 .money-up { color: #68D391; }
 .money-down { color: #E5484D; }
-.mobile .card-thumb { width: 48px; height: 48px; }
+.mobile .card-thumb { width: 32px; height: 32px; flex-shrink: 0; }
 .mobile .hold-slot { min-height: 104px; }
 .mobile .slot-port, .mobile .slot-pay { font-size: 14px; }
 .mobile .slot-left { font-size: 12px; }

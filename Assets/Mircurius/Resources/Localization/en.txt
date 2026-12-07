@@ -831,3 +831,4 @@ toast.terminal	Terminal bought! Rivals will pay you for calling here.
 toast.watch	Watching: you'll know if a rival takes this charter
 warn.hazard	Danger on the route ({0}): {1}% chance of trouble
 warn.hazardPilot	(the pilot will protect you)
+menu.adPrivacy	Ad privacy options

@@ -831,3 +831,4 @@ toast.terminal	Terminal acheté ! Les rivaux vous paieront chaque escale ici.
 toast.watch	Suivi activé : vous saurez si un rival prend ce fret
 warn.hazard	Danger sur la route ({0}) : {1}% de risque d'incident
 warn.hazardPilot	(le pilote vous protégera)
+menu.adPrivacy	Confidentialité des annonces

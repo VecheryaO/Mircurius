@@ -43,13 +43,23 @@ namespace Mircurius
         List<MapGraph.Move> _moves;
         MapGraph.Move _hover, _selected;
         readonly List<LocText> _report = new List<LocText>();
-        Coroutine _loop;
+        Coroutine _loop, _portRouteReveal;
         bool _endRequested, _confirmRequested, _rollRequested;
         int _keyChoice = -1, _forcedChoice = -1;
 
         int AiSpeed => Mathf.Clamp(PlayerPrefs.GetInt(PrefAiSpeed, 1), 1, 4);
         bool AutoEnd => PlayerPrefs.GetInt(PrefAutoEnd, 1) == 1;
-        static string SavePath => Path.Combine(Application.persistentDataPath, "mircurius_save.txt");
+        static string SavePath
+        {
+            get
+            {
+#if MIRCURIUS_REVIEW_GUEST
+                if (FullVersion.GuestSession)
+                    return Path.Combine(Application.persistentDataPath, "mircurius_review_save.txt");
+#endif
+                return Path.Combine(Application.persistentDataPath, "mircurius_save.txt");
+            }
+        }
 
         // PlayerPrefs "mircurius.touchUi" = 1 включает мобильный интерфейс на ПК (для проверки раскладки).
         static bool IsTouchDevice => Application.isMobilePlatform || PlayerPrefs.GetInt("mircurius.touchUi", 0) == 1
@@ -74,7 +84,7 @@ namespace Mircurius
             _ui = uiGo.AddComponent<GameUI>();
             _ui.Init(IsTouchDevice);
             _cam.PointerOverUI = () => Pointer.current != null && (_ui.IsPointerOverUI(Pointer.current.position.ReadValue()) || _ui.ModalOpen);
-            _cam.FocusAnchor = _ui.FreeAreaAnchor;
+            _cam.FreeViewport = _ui.FreeMapViewport;
             _ui.ActiveShipPos = () =>
                 _game != null && !_game.IsOver && _ships.TryGetValue(_game.ActiveShip, out var sv) && sv != null && sv.gameObject.activeSelf
                     ? (Vector2)sv.transform.position : (Vector2?)null;
@@ -142,7 +152,7 @@ namespace Mircurius
             _wasOwned = FullVersion.Owned;
             FullVersion.Init();
             Games.Init();
-            _ui.OnPreviewContract += c => UpdateRoutes(c);
+            _ui.OnPreviewContract += c => UpdateRoutes(c, framePreview: true);
             _ui.OnMenu += OpenMenu;
             _ui.OnShowResults += () => _ui.ShowGameOver(Rematch, ShowSetupScreen);
             _ui.OnRematch += Rematch;
@@ -289,6 +299,9 @@ namespace Mircurius
                 OnGlow = on => PostFx.Enabled = on,
                 FullOwned = FullVersion.Owned,
                 OnFullVersion = ShowUpsell,
+#if MIRCURIUS_REVIEW_GUEST
+                OnGuestSignIn = FullVersion.SignInGuest,
+#endif
                 OnAchievements = ShowAchievements,
                 OnNewGame = () => _ui.ShowConfirm(Loc.T("menu.newGame"), Loc.T("menu.newGameConfirm"), Loc.T("btn.yes"), Loc.T("btn.no"), ShowSetupScreen),
             };
@@ -309,6 +322,7 @@ namespace Mircurius
 
         void StopGame()
         {
+            StopPortRouteReveal();
             if (_loop != null) StopCoroutine(_loop);
             _loop = null;
             foreach (var v in _ships.Values) if (v) Destroy(v.gameObject);
@@ -358,18 +372,25 @@ namespace Mircurius
             StartGame(s);
         }
 
-        /// <summary>Лучший для обучения контракт в порту судна (наибольшая чистая выгода, который можно взять).</summary>
+        /// <summary>Лучший для обучения контракт в порту судна (короткий доступный рейс, при равенстве — наибольшая чистая выгода).</summary>
         Contract GuideBestContract(Ship ship)
         {
             int port = _game.Map.Nodes[ship.Node].Port;
             if (port < 0 || _game.PortClosed(port) || ship.FreeHolds == 0) return null;
-            Contract best = null; long bestNet = long.MinValue;
+            Contract best = null;
+            int bestDistance = int.MaxValue;
+            long bestNet = long.MinValue;
             foreach (var c in _game.Market[port])
             {
                 if (_game.TakeCost(ship, c, out _) != 0) continue;
                 var est = _game.EstimateDelivery(ship, c);
                 if (est.TooLate) continue;
-                if (est.Net > bestNet) { bestNet = est.Net; best = c; }
+                if (est.Distance < bestDistance || (est.Distance == bestDistance && est.Net > bestNet))
+                {
+                    bestDistance = est.Distance;
+                    bestNet = est.Net;
+                    best = c;
+                }
             }
             return best;
         }
@@ -395,10 +416,13 @@ namespace Mircurius
             _guideTarget = null;
             _ui.GuideStep = null;
             _ui.GuideContract = null;
+            if (!delivered) return;
             PlayerPrefs.SetInt(PrefGuideDone, 1);
             PlayerPrefs.SetInt(PrefCoachDone, 1);
             PlayerPrefs.Save();
-            if (delivered) _ui.ShowMessage(Loc.T("guide.done.title"), Loc.T("guide.done.text"), false, Loc.T("btn.ok"), null);
+            var receipt = _report.Where(line => DeliveryEntry(line) != null).Select(line => line.ToString());
+            string message = string.Join("\n\n", receipt.Append(Loc.T("guide.done.text")));
+            _ui.ShowMessage(Loc.T("guide.done.title"), message, false, Loc.T("btn.ok"), null);
         }
 
         void StartGame(GameSettings settings)
@@ -497,7 +521,7 @@ namespace Mircurius
         }
 
         /// <summary>Маршруты грузов на карте и подписи важных портов.</summary>
-        void UpdateRoutes(Contract focus)
+        void UpdateRoutes(Contract focus, bool framePreview = false)
         {
             _ui.HotPorts.Clear();
             if (_game == null || _game.IsOver || _game.Active.IsAI) { _map.ShowCargoRoutes(null, null, Color.clear); return; }
@@ -518,6 +542,7 @@ namespace Mircurius
             {
                 _ui.HotPorts.Add(focus.To);
                 focusPath = _game.EstimateDelivery(ship.Node, focus).Path;
+                if (framePreview && focusPath != null) _cam.FrameRoutes(_map, new[] { focusPath }, _cam.MinSize);
             }
             _map.ShowCargoRoutes(holds, focusPath, Palette.Company(ship.Owner));
         }
@@ -536,6 +561,7 @@ namespace Mircurius
                 var ship = _game.ActiveShip;
                 if (comp.IsAI) _ui.GuideStep = null;
                 foreach (var kv in _ships) kv.Value.SetSelected(kv.Key == ship);
+                _ui.ClosePortCard();
                 _report.Clear();
                 _roll = 0;
                 _moves = null; _hover = null; _selected = null;
@@ -606,6 +632,7 @@ namespace Mircurius
 
         void RefreshPhase(TurnPhase p)
         {
+            _ui.ClosePortCard();
             _phase = p;
             RefreshAll();
         }
@@ -655,7 +682,7 @@ namespace Mircurius
             }
             RefreshPhase(TurnPhase.Choose);
             // Показываем все варианты хода: камера отдаляется, чтобы кольца не прятались под фишкой.
-            FrameMoves(ship);
+            _cam.FrameRoutes(_map, _moves, _ui.Touch ? 2.6f : 2.2f);
 
             MapGraph.Move chosen = null;
             _keyChoice = -1;
@@ -676,7 +703,6 @@ namespace Mircurius
                 {
                     _keyChoice = (_keyChoice + 1) % _moves.Count;
                     Select(_moves[_keyChoice]);
-                    _cam.FlyTo(_map.NodePos(_selected.End));
                 }
                 if (isMouse && (pos - lastPos).sqrMagnitude > 4f) _keyChoice = -1;
                 lastPos = pos;
@@ -734,24 +760,11 @@ namespace Mircurius
             yield return WaitEnd();
         }
 
-        /// <summary>Подогнать камеру, чтобы были видны судно и все варианты хода.</summary>
-        void FrameMoves(Ship ship)
-        {
-            var from = _map.NodePos(ship.Node);
-            var pts = _moves.Select(m => MapView.NearX(_map.NodePos(m.End), from.x)).ToList();
-            pts.Add(from);
-            float minX = pts.Min(p => p.x), maxX = pts.Max(p => p.x), minY = pts.Min(p => p.y), maxY = pts.Max(p => p.y);
-            var center = new Vector2((minX + maxX) * 0.5f, (minY + maxY) * 0.5f);
-            // Свободная от панелей часть экрана — примерно половина ширины.
-            float needH = Mathf.Max((maxY - minY) * 0.5f + 0.8f, ((maxX - minX) * 0.5f + 0.8f) / (_camera.aspect * 0.5f));
-            float size = Mathf.Clamp(Mathf.Max(needH, _ui.Touch ? 2.6f : 2.2f), _cam.MinSize, 6f);
-            _cam.FlyTo(center, size);
-        }
-
         void Select(MapGraph.Move m)
         {
             if (_selected == m) return;
             _selected = m;
+            _cam.FrameRoutes(_map, new[] { m }, _cam.MinSize);
             RefreshAll();
         }
 
@@ -785,20 +798,24 @@ namespace Mircurius
         {
             RefreshPhase(TurnPhase.Moving);
             var view = _ships[ship];
-            view.SetOffsetSlot(0);
-            // Камера ведёт фишку; ход человека — ещё и с приближением, чтобы было видно каждый шаг.
+            Color routeColor = Palette.Company(ship.Owner);
             bool watched = !ai || (AiSpeed == 1 && _game.Companies.Any(c => !c.IsAI));
-            _cam.Follow = view.transform;
-            if (!ai) _cam.FlyTo(view.transform.position, Mathf.Clamp(_camera.orthographicSize * 0.8f, _cam.MinSize + 0.5f, _ui.Touch ? 3.2f : 2.8f));
+            _cam.FrameRoutes(_map, new[] { move }, _cam.MinSize);
+            if (!ai)
+            {
+                _map.ShowTravel(move, move.Path.Count - 1, routeColor);
+                yield return new WaitForSeconds(0.22f);
+            }
             var before = ship.Holds.Where(h => h != null).ToList();
             float perStep = ai ? AiStepSeconds / AiSpeed : HumanStepSeconds;
-            yield return view.MoveAlong(_map, _game, move.Path, perStep, left =>
+            yield return view.MoveAlong(_map, move.Path, perStep, left =>
             {
                 _ui.StepsLeft = left;
-                if (left > 0 && watched) Sfx.Play(SfxKind.Step, 0.45f);
+                if (left > 0) _map.ShowTravel(move, left, routeColor);
+                if (left < move.Path.Count - 1 && watched) Sfx.Play(SfxKind.Step, 0.45f);
             });
             _ui.StepsLeft = 0;
-            if (_cam.Follow == view.transform) _cam.Follow = null;
+            _map.ClearMoves();
             var rep = _game.ApplyMove(ship, move);
             _report.AddRange(rep.Lines);
             Games.Check(_game);
@@ -876,8 +893,10 @@ namespace Mircurius
         }
 
         static List<LocText> DeliveredLines(StepReport rep) =>
-            rep.Lines.Select(l => l.Key == "rep.delivered" ? l : l.Parts?.FirstOrDefault(p => p?.Key == "rep.delivered"))
-                .Where(l => l != null).ToList();
+            rep.Lines.Select(DeliveryEntry).Where(line => line != null).ToList();
+
+        static LocText DeliveryEntry(LocText line) => line.Key == "rep.delivered" ? line
+            : line.Parts?.FirstOrDefault(part => part?.Key == "rep.delivered");
 
         bool HumanWatching() => !_game.Active.IsAI;
 
@@ -1117,14 +1136,62 @@ namespace Mircurius
                     if (n >= 0) tip = NodeTip(n);
                 }
             }
-            // Касание: у пальца нет «наведения», поэтому подсказка по узлу показывается по тапу.
-            else if (pointer != null && mouse == null && pointer.press.wasReleasedThisFrame && !_cam.DraggedThisPress
-                     && !_ui.IsPointerOverUI(mp) && !_ui.ModalOpen && !(_phase == TurnPhase.Choose && PickAt(mp) != null))
+            if (pointer != null && pointer.press.wasReleasedThisFrame && !_cam.DraggedThisPress
+                && !_ui.IsPointerOverUI(mp) && !_ui.ModalOpen && !(_phase == TurnPhase.Choose && PickAt(mp) != null))
             {
                 int n = _map.PickNode(_cam.ScreenToWorld(mp), 0.35f * Mathf.Max(1f, _camera.orthographicSize / 4f));
-                if (n >= 0) _ui.ShowTapTip(NodeTip(n), mp);
+                if (n >= 0 && _game.Map.Nodes[n].Port >= 0 && HumanCanAct()) InspectPort(n);
+                else if (n >= 0 && _ui.Touch) _ui.ShowTapTip(NodeTip(n), mp);
             }
             _ui.UpdateMapOverlay(_camera, tip, mp);
+        }
+
+        void StopPortRouteReveal()
+        {
+            if (_portRouteReveal != null) StopCoroutine(_portRouteReveal);
+            _portRouteReveal = null;
+        }
+
+        void InspectPort(int node)
+        {
+            var ship = _game.ActiveShip;
+            int port = _game.Map.Nodes[node].Port;
+            var route = _game.Map.ShortestPath(ship.Node, node, _game.EdgeBlocked);
+            var origin = _game.Map.Nodes[ship.Node];
+            string routeLine = route == null || ship.Node == node ? null : Loc.F("market.line",
+                (origin.Port >= 0 ? Game.PortName(origin.Port) : ship.Name) + " → " + Game.PortName(port), route.Path.Count - 1);
+            string fee = _game.Settings.Fees ? Loc.F("tip.fee", Money.Fmt(WorldData.Ports[port].Fee))
+                + (WorldData.Ports[port].Eu ? Loc.T("tip.ets") : "") : null;
+            StopPortRouteReveal();
+            if (route != null)
+            {
+                _cam.FrameRoutes(_map, new[] { route }, _cam.MinSize);
+                _portRouteReveal = StartCoroutine(RevealPortRoute(route, Palette.Company(ship.Owner)));
+            }
+            _ui.ShowPortCard(port, routeLine, fee, _game.PortClosed(port), () =>
+            {
+                StopPortRouteReveal();
+                UpdateRoutes(_ui.Previewed);
+            });
+        }
+
+        IEnumerator RevealPortRoute(MapGraph.Move route, Color color)
+        {
+            var visible = new MapGraph.Move { End = route.End, Path = new List<int> { route.Path[0] } };
+            float elapsed = 0f;
+            _map.ShowCargoRoutes(null, visible, color);
+            while (visible.Path.Count < route.Path.Count)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                int count = 1 + Mathf.FloorToInt(Mathf.Clamp01(elapsed / 0.55f) * (route.Path.Count - 1));
+                if (visible.Path.Count < count)
+                {
+                    while (visible.Path.Count < count) visible.Path.Add(route.Path[visible.Path.Count]);
+                    _map.ShowCargoRoutes(null, visible, color);
+                }
+                yield return null;
+            }
+            _portRouteReveal = null;
         }
 
         string NodeTip(int id)

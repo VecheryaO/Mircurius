@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using Mircurius.Core;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Mircurius.View
@@ -30,18 +32,40 @@ namespace Mircurius.View
         /// Где на экране (0..1 от левого нижнего угла) должна оказаться цель перелёта.
         /// Интерфейс задаёт центр свободной от панелей области, чтобы судно не пряталось под панелью хода.
         /// </summary>
-        public System.Func<Vector2> FocusAnchor;
+        public System.Func<Rect> FreeViewport;
 
-        /// <summary>Фишка, за которой камера следует во время хода; ручное перетаскивание отменяет следование.</summary>
-        public Transform Follow;
+        Rect Viewport => FreeViewport?.Invoke() ?? new Rect(0f, 0f, 1f, 1f);
 
-        void StopFly() { _flyTarget = null; Follow = null; }
+        void StopFly() { _flyTarget = null; _flySize = null; }
+
+        public void FrameRoutes(MapView map, IEnumerable<MapGraph.Move> routes, float minimumSize)
+        {
+            Bounds bounds = default;
+            bool initialized = false;
+            foreach (var route in routes)
+            {
+                float previousX = transform.position.x;
+                foreach (int node in route.Path)
+                {
+                    Vector2 p = MapView.NearX(map.NodePos(node), previousX);
+                    if (initialized) bounds.Encapsulate(p);
+                    else { bounds = new Bounds(p, Vector3.zero); initialized = true; }
+                    previousX = p.x;
+                }
+            }
+            if (!initialized) return;
+            Rect area = Viewport;
+            // Запас по краям для корпуса, кольца прибытия и счётчика шагов.
+            float needX = (bounds.extents.x + 0.60f) / (_cam.aspect * Mathf.Max(0.1f, area.width));
+            float needY = (bounds.extents.y + 0.68f) / Mathf.Max(0.1f, area.height);
+            FlyTo(bounds.center, Mathf.Clamp(Mathf.Max(needX, needY), Mathf.Max(MinSize, minimumSize), MaxZoom));
+        }
 
         public void FlyTo(Vector2 world, float? size = null)
         {
             world = MapView.NearX(world, transform.position.x);
             float h = size ?? _cam.orthographicSize, w = h * _cam.aspect;
-            Vector2 a = FocusAnchor != null ? FocusAnchor() : new Vector2(0.5f, 0.5f);
+            Vector2 a = Viewport.center;
             // Сдвиг камеры так, чтобы точка оказалась в «якоре», а не в центре экрана.
             world -= new Vector2((a.x - 0.5f) * 2f * w, (a.y - 0.5f) * 2f * h);
             _flyTarget = new Vector3(world.x, world.y, transform.position.z);
@@ -93,7 +117,7 @@ namespace Mircurius.View
                 return true;
             }
             _pinching = false;
-            if (active == 0) return Mouse.current == null; // касаний нет; если мыши нет — дальше обрабатывать нечего
+            if (active == 0) return false; // без касаний камера продолжает сопровождение
             // Один палец — обычное перетаскивание через Pointer (ниже).
             return false;
         }
@@ -164,7 +188,7 @@ namespace Mircurius.View
                     _cam.orthographicSize = Mathf.Clamp(_cam.orthographicSize * (scroll > 0 ? 0.88f : 1.13f), MinSize, MaxZoom);
                     Vector3 after = ScreenToWorld(mp);
                     transform.position += before - after;
-                    _flySize = null;
+                    StopFly();
                 }
             }
 
@@ -180,11 +204,10 @@ namespace Mircurius.View
                     transform.position += (Vector3)(dir * PanSpeed * _cam.orthographicSize * Time.unscaledDeltaTime);
                     StopFly();
                 }
+                if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame || kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) StopFly();
                 if (kb.equalsKey.wasPressedThisFrame || kb.numpadPlusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Max(MinSize, _cam.orthographicSize * 0.8f);
                 if (kb.minusKey.wasPressedThisFrame || kb.numpadMinusKey.wasPressedThisFrame) _cam.orthographicSize = Mathf.Min(MaxZoom, _cam.orthographicSize * 1.25f);
             }
-
-            if (Follow != null) FlyTo(Follow.position);
 
             if (_flyTarget.HasValue)
             {

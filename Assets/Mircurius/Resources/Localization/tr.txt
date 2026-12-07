@@ -831,3 +831,4 @@ toast.terminal	Terminal satın alındı! Rakipler buraya uğradıklarında sana 
 toast.watch	Takipte: bir rakip bu navlunu alırsa haberin olacak
 warn.hazard	Rotada tehlike ({0}): %{1} sorun çıkma ihtimali
 warn.hazardPilot	(kılavuz kaptan seni koruyacak)
+menu.adPrivacy	Reklam gizliliği

@@ -31,7 +31,7 @@ namespace Mircurius.Services
         sealed class Callback : AndroidJavaProxy
         {
             readonly Action<bool, string> _done;
-            public Callback(Action<bool, string> done) : base("com.vecheryao.mircurius.games.GamesBridge$Callback") { _done = done; }
+            public Callback(Action<bool, string> done) : base("com.equilibriodev.mircurius.games.GamesBridge$Callback") { _done = done; }
             // Вызывается из Java-потока: дальше работаем через очередь главного потока.
             public void onResult(bool ok, string message) => MainThread.Post(() => _done(ok, message));
         }
@@ -45,7 +45,7 @@ namespace Mircurius.Services
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
-                _bridge = new AndroidJavaClass("com.vecheryao.mircurius.games.GamesBridge");
+                _bridge = new AndroidJavaClass("com.equilibriodev.mircurius.games.GamesBridge");
                 _bridge.CallStatic("init", Activity);
                 _bridge.CallStatic("isAuthenticated", Activity, new Callback((ok, _) => SetSignedIn(ok)));
             }

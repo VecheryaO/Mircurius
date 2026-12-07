@@ -13,15 +13,43 @@ namespace Mircurius.EditorTools
     /// </summary>
     public static class MircuriusBuild
     {
-        public const string PackageName = "com.vecheryao.mircurius";
-        public const string Version = "1.3.0";
-        public const int VersionCode = 4;
+        public const string PackageName = "com.equilibriodev.mircurius";
+        public const string Version = "1.3.1";
+        public const int VersionCode = 9;
+        // The launcher has precedence over permissions contributed by advertising libraries.
+        internal sealed class BetaManifest : UnityEditor.Android.IPostGenerateGradleAndroidProject
+        {
+            public int callbackOrder => 1000;
+            public void OnPostGenerateGradleAndroidProject(string unityLibrary)
+            {
+                var path = Path.Combine(unityLibrary, "../launcher/src/main/AndroidManifest.xml");
+                var doc = System.Xml.Linq.XDocument.Load(path);
+                System.Xml.Linq.XNamespace android = "http://schemas.android.com/apk/res/android";
+                System.Xml.Linq.XNamespace tools = "http://schemas.android.com/tools";
+                bool changed = false;
+                foreach (string name in new[] { "com.google.android.gms.permission.AD_ID", "android.permission.ACCESS_ADSERVICES_AD_ID" })
+                {
+                    var marker = System.Linq.Enumerable.FirstOrDefault(doc.Root.Elements("uses-permission"),
+                        e => (string)e.Attribute(android + "name") == name && (string)e.Attribute(tools + "node") == "remove");
+                    if (closedBetaManifest && marker == null)
+                    {
+                        doc.Root.AddFirst(new System.Xml.Linq.XElement("uses-permission",
+                            new System.Xml.Linq.XAttribute(android + "name", name),
+                            new System.Xml.Linq.XAttribute(tools + "node", "remove")));
+                        changed = true;
+                    }
+                    if (!closedBetaManifest && marker != null) { marker.Remove(); changed = true; }
+                }
+                if (changed) doc.Save(path);
+            }
+        }
+        static bool closedBetaManifest;
 
         [MenuItem("Mircurius/Android/Настроить проект")]
         public static void ConfigureAndroid()
         {
             PlayerSettings.productName = "Mircurius";
-            PlayerSettings.companyName = "VecheryaO";
+            PlayerSettings.companyName = "EquilibrioDev";
             PlayerSettings.bundleVersion = Version;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, PackageName);
             PlayerSettings.Android.bundleVersionCode = VersionCode;
@@ -84,7 +112,21 @@ namespace Mircurius.EditorTools
             if (!a.StartsWith("Succeeded") || !b.StartsWith("Succeeded")) EditorApplication.Exit(1);
         }
 
-        static string Build(bool aab)
+        [MenuItem("Mircurius/Android/Собрать AAB (закрытая Alpha)")]
+        public static void BuildClosedAlpha()
+        {
+            if (!Build(true, closedAlpha: true).StartsWith("Succeeded"))
+                EditorApplication.Exit(1);
+        }
+
+        [MenuItem("Mircurius/Android/Собрать AAB (закрытая Beta)")]
+        public static void BuildClosedBeta()
+        {
+            if (!Build(true, closedBeta: true).StartsWith("Succeeded"))
+                EditorApplication.Exit(1);
+        }
+
+        static string Build(bool aab, bool closedAlpha = false, bool closedBeta = false)
         {
             ConfigureAndroid();
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
@@ -92,16 +134,22 @@ namespace Mircurius.EditorTools
             EditorUserBuildSettings.buildAppBundle = aab;
 
             Directory.CreateDirectory("Builds/Android");
-            string path = $"Builds/Android/Mircurius-{Version}-{VersionCode}.{(aab ? "aab" : "apk")}";
+            string suffix = closedAlpha ? "-closed-alpha" : closedBeta ? "-closed-beta" : "";
+            string path = $"Builds/Android/Mircurius-{Version}-{VersionCode}{suffix}.{(aab ? "aab" : "apk")}";
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Mircurius/Scenes/Main.unity" },
                 locationPathName = path,
+                extraScriptingDefines = closedAlpha ? new[] { "MIRCURIUS_CLOSED_ALPHA" } :
+                    closedBeta ? new[] { "MIRCURIUS_REVIEW_GUEST" } : System.Array.Empty<string>(),
                 target = BuildTarget.Android,
                 targetGroup = BuildTargetGroup.Android,
                 options = BuildOptions.None
             };
-            var report = BuildPipeline.BuildPlayer(options);
+            BuildReport report;
+            closedBetaManifest = closedBeta;
+            try { report = BuildPipeline.BuildPlayer(options); }
+            finally { closedBetaManifest = false; }
             var s = report.summary;
             // Пакет тестов при сборке кладёт служебный файл в Assets/Resources — убираем, чтобы не копился.
             foreach (var junk in new[] { "Assets/Resources/PerformanceTestRunInfo.json", "Assets/Resources/PerformanceTestRunSettings.json" })

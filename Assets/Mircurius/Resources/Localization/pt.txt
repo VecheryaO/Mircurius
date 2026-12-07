@@ -831,3 +831,4 @@ toast.terminal	Terminal comprado! Os rivais vão pagar a você para fazer escala
 toast.watch	Acompanhando: você vai saber se um rival pegar este frete
 warn.hazard	Perigo na rota ({0}): {1}% de chance de problemas
 warn.hazardPilot	(o prático vai proteger você)
+menu.adPrivacy	Privacidade dos anúncios

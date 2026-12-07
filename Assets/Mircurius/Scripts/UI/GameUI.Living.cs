@@ -629,7 +629,12 @@ namespace Mircurius.UI
                 case "take":
                     _guideTarget = _guideTakeBtn;
                     var take = _guideTakeBtn;
-                    if (take != null) _turnBody.schedule.Execute(() => { if (take.panel != null) _turnBody.ScrollTo(take); }).StartingIn(60);
+                    if (take != null) _turnBody.schedule.Execute(() =>
+                    {
+                        if (take.panel == null) return;
+                        var card = take.parent;
+                        _turnBody.ScrollTo(Touch && card.layout.height <= _turnBody.contentViewport.layout.height ? card : take);
+                    }).StartingIn(60);
                     break;
                 case "roll": _guideTarget = _rollBtn; break;
                 case "sail": _guideTarget = _sailBtn; break;
@@ -647,7 +652,8 @@ namespace Mircurius.UI
                 _guideIcon.pickingMode = PickingMode.Ignore;
                 _guideArrow.Add(_guideText);
                 _guideArrow.Add(_guideIcon);
-                _overlay.Add(_guideArrow);
+                // Above the turn panel, below modal dialogs; positions are already in root-panel coordinates.
+                _root.Insert(_root.IndexOf(_modals), _guideArrow);
             }
             _guideText.text = T(GuideKey() ?? "guide.roll");
         }
@@ -661,7 +667,8 @@ namespace Mircurius.UI
             if (_guideTarget != null && _guideTarget.panel != null)
             {
                 var r = _guideTarget.worldBound;
-                if (float.IsNaN(r.width) || r.width <= 0) { _guideArrow.style.display = DisplayStyle.None; return; }
+                if (float.IsNaN(r.width) || r.width <= 0 ||
+                    (GuideStep == "take" && !_turnBody.contentViewport.worldBound.Contains(r.center))) { _guideArrow.style.display = DisplayStyle.None; return; }
                 bool targetRight = r.center.x > PanelSize.x * 0.5f;
                 _guideArrow.style.display = DisplayStyle.Flex;
                 _guideArrow.style.flexDirection = targetRight ? FlexDirection.Row : FlexDirection.RowReverse;
@@ -676,11 +683,12 @@ namespace Mircurius.UI
             {
                 var p = RuntimePanelUtils.CameraTransformWorldToPanel(_root.panel, MapView.NearCam(world), cam);
                 _guideArrow.style.display = DisplayStyle.Flex;
-                _guideArrow.style.flexDirection = FlexDirection.Column;
-                _guideIcon.style.backgroundImage = new StyleBackground(Icons.Down);
+                bool below = p.y < _guideArrow.layout.height + 24f;
+                _guideArrow.style.flexDirection = below ? FlexDirection.ColumnReverse : FlexDirection.Column;
+                _guideIcon.style.backgroundImage = new StyleBackground(below ? Icons.Up : Icons.Down);
                 _guideArrow.style.left = p.x;
-                _guideArrow.style.top = p.y - 22;
-                _guideArrow.style.translate = new Translate(Length.Percent(-50), Length.Percent(-100));
+                _guideArrow.style.top = p.y + (below ? 22f : -22f);
+                _guideArrow.style.translate = new Translate(Length.Percent(-50), Length.Percent(below ? 0 : -100));
                 _guideIcon.style.translate = new Translate(0, bob);
                 return;
             }

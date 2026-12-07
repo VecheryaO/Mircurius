@@ -21,13 +21,13 @@ DLA JEDNEGO GRACZA I DLA PACZKI
 • Dwa tryby zwycięstwa: „Kapitał” — najcenniejsza firma, „Rekord” — najwięcej dostaw.
 • Partia od 16 do 52 rund — od krótkiego rejsu po długi wieczór.
 
-NOWOŚCI W WERSJI 1.1
+FLOTY I SCENARIUSZE
 • Tryb „Solo”: doprowadź wartość firmy do 5 mln $ w jak najmniejszej liczbie rund. Do tego partia dnia — taka sama dla wszystkich graczy.
 • Cztery scenariusze: kryzys sueski, susza w Panamie, arktyczne lato i boom kontenerowy.
 • Flota do trzech statków, modernizacje (trzecia ładownia, szybki silnik, silnik na LNG) i sprzedaż statków.
 • Kredyty bankowe i ubezpieczenie floty.
 • Trzy poziomy SI: łatwy, normalny i trudny.
 
-Bez reklam i zakupów w aplikacji. Gra działa bez internetu.
+Pełną wersję można odblokować przez opcjonalny zakup w grze.
 
 Stopy wody pod kilem!

@@ -26,6 +26,9 @@ namespace Mircurius.UI
         public Action<bool> OnMusic, OnGlow;
         public bool FullOwned;
         public Action OnFullVersion, OnAchievements;
+#if MIRCURIUS_REVIEW_GUEST
+        public Func<string, bool> OnGuestSignIn;
+#endif
     }
 
     /// <summary>Окно «Полная версия»: цена из магазина, покупка, восстановление.</summary>
@@ -79,6 +82,8 @@ namespace Mircurius.UI
         VisualElement _root, _overlay, _hud, _modals, _companies, _turnPanel, _turnFooter, _chips, _logPanel, _topbar;
         ScrollView _turnBody;
         Label _date, _toast, _tooltip;
+        bool _companiesExpanded;
+        VisualElement _portCardBack;
         ScrollView _log;
         readonly Dictionary<int, Label> _portLabels = new Dictionary<int, Label>();
         readonly Dictionary<Contract, VisualElement> _cards = new Dictionary<Contract, VisualElement>();
@@ -255,6 +260,7 @@ namespace Mircurius.UI
         {
             if (_toast != null && Time.unscaledTime > _toastUntil) _toast.AddToClassList("hidden");
             ApplySafeArea();
+            UpdateMenuBanner();
         }
 
         /// <summary>На телефонах с вырезом/скруглениями держим интерфейс внутри безопасной зоны.</summary>
@@ -280,22 +286,25 @@ namespace Mircurius.UI
         /// Центр области карты, не закрытой панелями (0..1 от левого нижнего угла экрана):
         /// туда камера ставит судно, чтобы оно не пряталось под панелью хода.
         /// </summary>
-        public Vector2 FreeAreaAnchor()
+        public Vector2 FreeAreaAnchor() => FreeMapViewport().center;
+
+        public Rect FreeMapViewport()
         {
-            if (_root?.panel == null || _game == null) return new Vector2(0.5f, 0.5f);
+            if (_root?.panel == null || _game == null) return new Rect(0f, 0f, 1f, 1f);
             float w = _root.layout.width, h = _root.layout.height;
-            if (float.IsNaN(w) || w <= 0 || h <= 0) return new Vector2(0.5f, 0.5f);
+            if (float.IsNaN(w) || w <= 0 || h <= 0) return new Rect(0f, 0f, 1f, 1f);
             float left = 0, right = w, top = 0;
             foreach (var p in new[] { _companies, _turnPanel })
             {
                 if (p == null || p.resolvedStyle.display == DisplayStyle.None) continue;
                 var r = p.worldBound;
                 if (float.IsNaN(r.width) || r.width <= 0) continue;
+                if (Touch && p == _companies && !_companiesExpanded) { top = Mathf.Max(top, r.yMax); continue; }
                 if (r.center.x < w * 0.5f) left = Mathf.Max(left, r.xMax); else right = Mathf.Min(right, r.xMin);
             }
-            if (_topbar != null && !float.IsNaN(_topbar.worldBound.yMax)) top = _topbar.worldBound.yMax;
+            if (_topbar != null && !float.IsNaN(_topbar.worldBound.yMax)) top = Mathf.Max(top, _topbar.worldBound.yMax);
             if (right - left < w * 0.2f) { left = 0; right = w; }
-            return new Vector2((left + right) * 0.5f / w, 1f - (top + h) * 0.5f / h);
+            return Rect.MinMaxRect(left / w, 0f, right / w, Mathf.Clamp01(1f - top / h));
         }
 
         // ───────────────────────── модальные окна ─────────────────────────
@@ -354,6 +363,39 @@ namespace Mircurius.UI
             if (card) DealAsCard(box, bad);
         }
 
+        public void ClosePortCard()
+        {
+            if (_portCardBack?.parent != null) (_portCardBack.userData as Action)?.Invoke();
+            _portCardBack = null;
+        }
+
+        public void ShowPortCard(int port, string route, string fee, bool closed, Action onClose)
+        {
+            var box = Panel("turn", "port-sheet");
+            box.name = "port-sheet";
+            var content = new ScrollView(ScrollViewMode.Vertical);
+            content.style.flexGrow = 1;
+            box.Add(content);
+            var image = Art.Image(Art.Port(port));
+            if (image != null) content.Add(image);
+            content.Add(L(T("tip.port"), "muted"));
+            content.Add(L(Game.PortName(port), "event-title", "accent"));
+            if (route != null) content.Add(L(route, "event-text"));
+            if (fee != null) content.Add(L(fee, "label"));
+            if (closed) content.Add(L(T("tip.closed"), "danger"));
+            VisualElement back = null;
+            void Close() { _portCardBack = null; back.RemoveFromHierarchy(); onClose(); }
+            box.Add(B(T("btn.close"), Close, "btn-primary"));
+            back = AddModal(box, Close);
+            _portCardBack = back;
+            back.AddToClassList("port-sheet-back");
+            Animate(box, 0.35f, t =>
+            {
+                box.style.opacity = Mathf.Clamp01(t * 1.8f);
+                box.style.translate = new Translate(0, 12f * (1f - t) * (1f - t));
+            });
+        }
+
         public void ShowConfirm(string title, string text, string yes, string no, Action onYes)
         {
             var box = Panel("modal");
@@ -382,6 +424,7 @@ namespace Mircurius.UI
             if (m.InGame) scroll.Add(B(T("menu.newGame"), () => { back.RemoveFromHierarchy(); m.OnNewGame?.Invoke(); }));
 
             scroll.Add(L(T("menu.settings"), "h2"));
+            AddAdPrivacyOptions(scroll);
             var langNames = Loc.Languages.Select(l => l.NativeName).ToList();
             int langIndex = Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current);
             var lang = new DropdownField(T("menu.language"), langNames, Mathf.Max(0, langIndex));
@@ -422,10 +465,46 @@ namespace Mircurius.UI
                 scroll.Add(B(T("menu.achievements"), () => { back.RemoveFromHierarchy(); m.OnAchievements(); }, "gap-top"));
             if (m.OnFullVersion != null)
                 scroll.Add(B(T(m.FullOwned ? "menu.fullOwned" : "menu.fullVersion"), () => { back.RemoveFromHierarchy(); m.OnFullVersion(); }));
+#if MIRCURIUS_REVIEW_GUEST
+            if (!m.InGame && !m.FullOwned && m.OnGuestSignIn != null)
+                scroll.Add(B("Google Play guest sign-in", () =>
+                {
+                    back.RemoveFromHierarchy();
+                    ShowGuestSignIn(m.OnGuestSignIn);
+                }, "btn-link"));
+#endif
             if (m.OnQuit != null) scroll.Add(B(T("menu.quit"), () => { back.RemoveFromHierarchy(); m.OnQuit(); }, "gap-top"));
             if (!m.InGame) scroll.Add(B(T("btn.close"), Close, "gap-top"));
             back = AddModal(box, Close);
         }
+
+#if MIRCURIUS_REVIEW_GUEST
+        void ShowGuestSignIn(Func<string, bool> signIn)
+        {
+            var box = Panel("modal");
+            box.Add(L("Google Play guest sign-in", "event-title"));
+            var password = new TextField("Guest password") { isPasswordField = true, maxLength = 128 };
+            box.Add(password);
+            var feedback = L("", "danger");
+            box.Add(feedback);
+            VisualElement back = null;
+            void Close()
+            {
+                password.SetValueWithoutNotify("");
+                if (back.parent != null) back.RemoveFromHierarchy();
+            }
+            void Submit()
+            {
+                var entered = password.value;
+                password.SetValueWithoutNotify("");
+                if (signIn(entered)) Close();
+                else feedback.text = "Incorrect guest password.";
+            }
+            box.Add(B("Sign in", Submit, "btn-primary", "gap-top"));
+            box.Add(B(T("btn.close"), Close));
+            back = AddModal(box, Close);
+        }
+#endif
 
         /// <summary>«Как играть»: несколько карточек с правилами.</summary>
         public void ShowTutorial(Action onDone)
@@ -532,6 +611,10 @@ namespace Mircurius.UI
             scroll.AddToClassList("setup-scroll");
             box.Add(scroll);
             var setupBack = AddModal(box, onMenu);
+            _bannerSetup = setupBack;
+#if UNITY_ANDROID && !UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
+            _bannerPlaced = false;
+#endif
             var bg = Art.MenuBackground();
             if (bg != null)
             {
@@ -782,6 +865,7 @@ namespace Mircurius.UI
             _topbar.Add(right);
             _hud.Add(_topbar);
 
+            _companiesExpanded = false;
             _companies = Panel("companies");
             _hud.Add(_companies);
 
@@ -874,7 +958,17 @@ namespace Mircurius.UI
             var g = _game;
             if (g == null) return;
             _companies.Clear();
-            _companies.Add(L(T("setup.companies"), "h2"));
+            if (Touch)
+            {
+                var toggle = B("", () => { _companiesExpanded = !_companiesExpanded; RefreshCompanies(); }, "company-switch");
+                toggle.tooltip = T("setup.companies");
+                toggle.Add(Swatch(g.Active.Index));
+                toggle.Add(_companiesExpanded ? L(T("setup.companies"), "small") : MoneyLabel(g.Active));
+                toggle.Add(L(_companiesExpanded ? "▴" : "▾", "small"));
+                _companies.Add(toggle);
+                if (!_companiesExpanded) return;
+            }
+            else _companies.Add(L(T("setup.companies"), "h2"));
             foreach (var c in g.Companies)
             {
                 var row = new VisualElement();
@@ -920,7 +1014,13 @@ namespace Mircurius.UI
             _turnFooter.Clear();
             _cards.Clear();
             _rollBtn = _endBtn = _sailBtn = _guideTakeBtn = null;
+            if (Touch && phase == TurnPhase.Choose && _summary != null)
+            {
+                _summary.RemoveFromHierarchy();
+                _summary = null;
+            }
             _turnPanel.EnableInClassList("turn-over", phase == TurnPhase.Over);
+            _turnPanel.EnableInClassList("sailing", phase == TurnPhase.Choose || phase == TurnPhase.Moving || phase == TurnPhase.Ai);
 
             if (phase == TurnPhase.Over)
             {
@@ -1057,11 +1157,11 @@ namespace Mircurius.UI
                 var ccol = Palette.Cargo(c.Cargo);
                 card.style.borderLeftColor = ccol;
                 var thumb = CargoThumb(c.Cargo, "card-thumb");
-                card.Add(thumb);
+                if (!Touch) card.Add(thumb);
                 var body = new VisualElement();
                 body.AddToClassList("contract-body");
                 var r1 = Row();
-                r1.Add(CargoTag(c.Cargo));
+                r1.Add(Touch ? thumb : CargoTag(c.Cargo));
                 r1.Add(L(CargoInfo.Name(c.Cargo), "muted", "small", "shrink"));
                 r1.Add(Spacer());
                 r1.Add(L(Money.Fmt(c.Pay), "contract-pay"));

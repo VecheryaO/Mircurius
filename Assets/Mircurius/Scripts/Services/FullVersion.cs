@@ -17,7 +17,36 @@ namespace Mircurius.Services
         public const string ProductId = "mircurius_full";
         const string Pref = "mircurius.fullVersion";
 
-        public static bool Owned => PlayerPrefs.GetInt(Pref, 0) == 1;
+        static bool _confirmedFree;
+        public static bool CanShowMenuBanner => _confirmedFree && !Busy;
+
+        static bool StoreOwned => PlayerPrefs.GetInt(Pref, 0) == 1;
+
+#if MIRCURIUS_REVIEW_GUEST
+        // Only the verifier goes into the closed Beta. A guest session never grants a store purchase.
+        const string GuestPasswordDigest = "305264101A1D9CE58F5783F6CC02E162279BE034B60E5D871CEBE3B3FAC7B01A";
+        public static bool GuestSession { get; private set; }
+
+        public static bool SignInGuest(string password)
+        {
+            if (password == null || password.Length != 32) return false;
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            var digest = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(password));
+            if (BitConverter.ToString(digest).Replace("-", "") != GuestPasswordDigest) return false;
+            GuestSession = true;
+            _confirmedFree = false;
+            Changed?.Invoke();
+            return true;
+        }
+#endif
+
+#if MIRCURIUS_CLOSED_ALPHA
+        public static bool Owned => true;
+#elif MIRCURIUS_REVIEW_GUEST
+        public static bool Owned => GuestSession || StoreOwned;
+#else
+        public static bool Owned => StoreOwned;
+#endif
         /// <summary>Магазин подключён и товар загружен — можно покупать.</summary>
         public static bool Ready => _product != null && _product.availableToPurchase;
         /// <summary>Цена в валюте игрока («299 ₽»); null — магазин ещё не ответил.</summary>
@@ -33,7 +62,14 @@ namespace Mircurius.Services
         static Product _product;
         static bool _started;
 
-        public static async void Init()
+        public static void Init()
+        {
+#if !MIRCURIUS_CLOSED_ALPHA
+            ConnectStore();
+#endif
+        }
+
+        static async void ConnectStore()
         {
             if (_started) return;
             _started = true;
@@ -47,8 +83,8 @@ namespace Mircurius.Services
                 _store.OnPurchaseFailed += f => Fail(f.FailureReason.ToString(), f.Details);
                 _store.OnPurchaseDeferred += _ => { Busy = false; Failed?.Invoke("deferred"); Changed?.Invoke(); };
                 _store.OnStoreConnected += OnConnected;
-                _store.OnStoreDisconnected += d => Debug.Log("[Mircurius] Store disconnected: " + d.Message);
-                _store.OnProductsFetched += p => { _product = p.FirstOrDefault(x => x.definition.id == ProductId); Changed?.Invoke(); };
+                _store.OnStoreDisconnected += d => { _confirmedFree = false; Debug.Log("[Mircurius] Store disconnected: " + d.Message); };
+                _store.OnProductsFetched += p => { _product = p.FirstOrDefault(x => x.definition.id == ProductId); _store.FetchPurchases(); Changed?.Invoke(); };
                 _store.OnProductsFetchFailed += f => Debug.Log("[Mircurius] Products fetch failed: " + f.FailureReason);
                 _store.OnPurchasesFetched += OnPurchasesFetched;
                 _store.OnPurchasesFetchFailed += f => Debug.Log("[Mircurius] Purchases fetch failed: " + f.Message);
@@ -63,14 +99,14 @@ namespace Mircurius.Services
         static void OnConnected()
         {
             _store.FetchProducts(new List<ProductDefinition> { new ProductDefinition(ProductId, ProductType.NonConsumable) });
-            _store.FetchPurchases();
         }
 
         /// <summary>Сверка с магазином: покупка есть — открыть; магазин ответил, что её нет (возврат) — закрыть.</summary>
         static void OnPurchasesFetched(Orders orders)
         {
             bool has = orders.ConfirmedOrders.Any(Contains) || orders.PendingOrders.Any(Contains);
-            if (has != Owned) SetOwned(has);
+            if (has != StoreOwned) SetOwned(has);
+            _confirmedFree = _product != null && !Owned && !orders.DeferredOrders.Any(Contains);
         }
 
         static bool Contains(Order o) => o.CartOrdered.Items().Any(i => i.Product?.definition.id == ProductId);
@@ -90,6 +126,7 @@ namespace Mircurius.Services
             if (_store == null) { Failed?.Invoke("unavailable"); return; }
             Busy = true;
             Changed?.Invoke();
+            _confirmedFree = false;
             _store.RestoreTransactions((ok, error) =>
             {
                 Busy = false;
@@ -125,6 +162,7 @@ namespace Mircurius.Services
 
         static void SetOwned(bool v)
         {
+            if (v) _confirmedFree = false;
             PlayerPrefs.SetInt(Pref, v ? 1 : 0);
             PlayerPrefs.Save();
             Busy = false;

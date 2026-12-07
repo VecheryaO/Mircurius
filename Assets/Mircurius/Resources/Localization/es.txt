@@ -831,3 +831,4 @@ toast.terminal	¡Terminal comprada! Los rivales te pagarán por hacer escala aqu
 toast.watch	Siguiendo: sabrás si un rival se lleva este flete
 warn.hazard	Peligro en la ruta ({0}): {1}% de probabilidad de percance
 warn.hazardPilot	(el práctico te protegerá)
+menu.adPrivacy	Privacidad de los anuncios

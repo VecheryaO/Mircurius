@@ -832,3 +832,4 @@ toast.terminal	码头已购买！对手在此停靠时要向你付费。
 toast.watch	已关注：如果对手抢走这份合同，你会收到通知
 warn.hazard	航线上有危险（{0}）：出事概率{1}%
 warn.hazardPilot	（引航员会保护你）
+menu.adPrivacy	广告隐私设置
