@@ -1,0 +1,1 @@
+Game kini tersedia dalam 30 bahasa: ditambahkan bahasa Indonesia, Melayu, Filipino, Vietnam, Thai, Belanda, Swedia, Denmark, Finlandia, Ceko, Hungaria, Rumania, Yunani, Ibrani, dan Bengali. Bahasa mengikuti pengaturan perangkat Anda; jika bahasa Anda belum tersedia, game akan memakai bahasa Inggris.

@@ -1,0 +1,874 @@
+# Mircurius — Dansk. Format: key<TAB>value; \n is a line break.
+# {0}, {1}… are placeholders and must be kept. Use the language's own quotes (»…«).
+# ── Dato og penge ──
+date.fmt	d. MMMM yyyy
+money.m	{0} mio. $
+money.k	{0} t. $
+money.u	{0} $
+# ── Last og skibe ──
+cargo.Container	Containere
+cargo.Oil	Olie og LNG
+cargo.Bulk	Tørlast
+cargo.RoRo	Elbiler (ro-ro)
+cargo.Reefer	Kølelast
+cargo.short.Container	CONT
+cargo.short.Oil	OLIE
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	KØL
+class.Universal	Multipurpose
+class.Container	Containerskib
+class.Tanker	Tankskib
+class.Bulker	Bulkskib
+class.RoRo	Ro-ro
+ship.0	Bajkal
+ship.1	Polarstjernen
+ship.2	Albatros
+ship.3	Kaptajn Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Jenisej
+ship.7	Nordenvind
+ship.8	Åbent Hav
+ship.9	Passat
+ship.10	Monsun
+ship.11	Brise
+ship.12	Meridian
+ship.13	Pejling
+ship.14	Sejlrende
+ship.15	Lodsbogen
+ship.16	Nord
+ship.17	Syd
+ship.18	Overstag
+ship.19	Kølvand
+ship.fallback	Skib-{0}
+# ── Standardnavne på selskaber ──
+co.0	Nordlinjen
+co.1	Atlantic Cargo
+co.2	Øst-Ekspres
+co.3	Meridian Rederi
+co.4	Passat Linjen
+co.5	Baltisk Lloyd
+# ── Fejl og tips på børsen ──
+err.notInPort	Skibet er ikke i denne havn
+err.portClosed	Havnen er lukket
+err.holdsFull	Lastrummene er fulde
+err.wrongClass	{0} kan ikke tage denne last
+err.fleetMax	Flåden er allerede fuld
+err.needMoney	Kræver {0}
+err.buyOnlyInPort	Køb kun i havn
+# ── Logbog ── {0} selskab, {1} skib, {2} last, {3} fra, {4} til, {5} rate
+log.start	{0}. Fragtbørsen er åben. Held og lykke og god vind!
+log.take	{0}: »{1}« tog last ({2}) {3} → {4} for {5}
+log.take.broker	 (mægler {0})
+log.buy	{0} købte skibet »{1}« ({2}) for {3}
+log.reroll	{0}: mægleren fandt nye ordrer i {1}
+log.shipMsg	{0}: »{1}« — {2}
+log.over	Spillet er slut. Vinderen er {0}!
+# ── Turrapport ──
+rep.skip	»{0}« ligger stille: turen springes over
+rep.skipMore	 ({0} mere)
+rep.fuel	Brændstof: −{0}
+rep.suez	Suezkanalen: −{0}
+rep.panama	Panamakanalen: −{0}
+rep.redsea	Forsikring Bab el-Mandeb: −{0}
+rep.portClosed	Havnen {0} er lukket — kan ikke losse
+rep.portFee	Havneafgift {0}: −{1}
+rep.ets	EU's CO2-afgift (ETS): −{0}
+rep.delivered	Leveret: {0} ({1} → {3}) +{2}
+rep.late	 (forsinket)
+rep.event	Hændelse: {0}
+rep.noMoves	Ingen steder at sejle hen (is eller en lukket kanal) — skibet bliver liggende.
+fx.skip	. Tabte ture: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} på næste slag
+# ── Hændelser til søs ──
+ev.pirates.title	Piratangreb
+ev.pirates.text	Bevæbnede speedbåde indhentede skibet. Forsikringsselskabet forhandlede en løsesum på plads.
+ev.piratesGone.title	Piraterne trækker sig
+ev.piratesGone.text	Et tomt skib er intet bytte — piraterne sejlede videre efter rigere fangst.
+ev.ice.title	Isforhold
+ev.ice.text	Skibet sidder fast i isen. Der måtte tilkaldes en isbryder.
+ev.storm.title	Storm
+ev.storm.text	Storm af styrke 9. Rælingen er beskadiget og skal repareres.
+ev.sos.title	SOS-signal
+ev.sos.text	Du besvarede et nødkald og reddede besætningen på en fiskerbåd. Kystvagten udbetalte en dusør.
+ev.engine.title	Hovedmotoren svigter
+ev.engine.text	Maskinmestrene bruger en hel dag på at reparere brændstofpumpen.
+ev.current.title	Gunstig strøm
+ev.current.text	Navigatøren fandt en stærk medstrøm.
+ev.cyber.title	Cyberangreb på navigationen
+ev.cyber.text	ECDIS og AIS driller — langsom sejlads efter papirsøkort.
+ev.inspection.title	Lastinspektion
+ev.inspection.text	En tolderbåd foretog en uanmeldt inspektion af containerne.
+ev.quiet.title	Rolig vagt
+ev.quiet.text	Der skete ingenting. Besætningen drikker te.
+ev.fog.title	Tæt tåge
+ev.fog.text	Sigtbarhed nul, kaptajnen sænkede farten.
+ev.medevac.title	Medicinsk evakuering
+ev.medevac.text	Et besætningsmedlem har blindtarmsbetændelse; en helikopter fløj ham i land.
+ev.cargoShift.title	Forskubbet last
+ev.cargoShift.text	Dårligt surret last — en del er beskadiget, og afskiberen kræver en bod.
+ev.drill.title	Nødøvelse
+ev.drill.text	Besætningen klarede nødøvelsen til ug.
+ev.eco.title	Økofart
+ev.eco.text	Et nyt system til ruteoptimering sparede brændstof.
+ev.forecast.title	Satellitprognose
+ev.forecast.text	En præcis vejrudsigt gjorde det muligt at forkorte ruten.
+ev.container.title	Kollision med container
+ev.container.text	Skibet ramte en drivende container. Skrogeftersyn i tørdok.
+ev.spot.title	Spotfragt
+ev.spot.text	Tog en hastesending post med undervejs.
+ev.satcom.title	Satcom-udfald
+ev.satcom.text	Ingen forbindelse til kontoret — venter på instrukser.
+ev.navy.title	Flådeøvelse
+ev.navy.text	Området er lukket for skibsfart under øvelsen.
+ev.wind.title	Medvind
+ev.wind.text	Vind agter — en ekstra knob fart.
+# ── Markedsnyheder ──
+news.window	Nyheder · {0}
+news.nsrOpen	Sommersejladsen gennem Nordøstpassagen er åbnet.
+news.nsrClosed	Nordøstpassagen er lukket indtil sommer.
+news.panama.title	Tørke i Panama
+news.panama	Tørke i Panama: Gatúnsøen er lav, kanalafgifter ×2,5 i 4 runder.
+news.redsea.title	Risici i Det Røde Hav
+news.redsea	Krigsrisiko ved Bab el-Mandeb: {0} i forsikring pr. passage, 4 runder.
+news.suez.title	Suez blokeret
+news.suez	Et containerskib er gået på grund i Suezkanalen — kanalen er lukket i 2 runder.
+news.fuelUp.title	Dyrt brændstof
+news.fuelUp	Bunkerpriserne stiger 60 % i 3 runder.
+news.fuelDown.title	Billigt brændstof
+news.fuelDown	Brændstofpriserne falder 30 % i 3 runder.
+news.boomContainer.title	Boom i containerrater
+news.boomContainer	Travlhed før højtiderne: nye container- og kølekontrakter betaler 40 % mere.
+news.boomOil.title	Olierally
+news.boomOil	OPEC+ skærer i produktionen: oliefragt betaler 40 % mere.
+news.boomBulk.title	Rekordhøst
+news.boomBulk	Rekordhøst af korn: bulkfragt betaler 40 % mere.
+news.strike.title	Strejke: {0}
+news.strike	Havnearbejderne strejker i {0}: havnen er lukket i 2 runder.
+news.cyber.title	Cyberangreb: {0}
+news.cyber	Cyberangreb på terminalsystemet i {0}: havnen er lukket i en runde.
+news.calm	Rolige nyheder: fragtmarkedet er stabilt.
+# ── Startskærm ──
+setup.subtitle	2026 · søfragt · turbaseret strategi
+setup.companies	Selskaber
+setup.human	Menneske
+setup.ai	AI
+setup.add	+ Selskab
+setup.remove	− Fjern
+setup.match	Spil
+setup.victory	Sejr
+setup.modeCapital	Kapital — mest værdifulde selskab
+setup.modeRecord	Rekord — flest leveringer
+setup.rounds	Runder (á 2 uger)
+setup.modules	Regelmoduler
+setup.start	Start spil
+setup.defaultName	Selskab
+setup.hint.desktop	Mus: træk og hjul — kort · WASD — rul · klik på et fremhævet felt — flyt
+setup.hint.touch	Kort: træk med en finger, knib for at zoome · tryk på et fremhævet felt for at vælge rute
+opt.events	Hændelser og nyheder
+opt.deadlines	Leveringsfrister
+opt.broker	Mægler (enhver ordre, mod betaling)
+opt.fees	Afgifter og EU's CO2-afgift
+opt.spec	Skibsspecialisering
+# ── Spilskærm ──
+hud.round	Runde {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Logbog
+hud.aiTag	  · AI
+hud.stats	Leveringer: {0}
+hud.statsLate	 (+{0} forsinket)
+hud.ships	  ·  Skibe: {0}
+chip.nsrOpen	Nordøstpassagen åben
+chip.nsrClosed	Nordøstpassagen lukket
+chip.until	{0} · til R{1}
+chip.goalCapital	Mål: kapital
+chip.goalRecord	Mål: leveringsrekord
+turn.shipLine	»{0}« · {1}
+turn.shipIndex	 · skib {0}/{1}
+turn.inPort	I havn: {0}
+turn.atSea	Til søs: {0}
+turn.holds	Lastrum
+turn.free	Tomt
+turn.distance	{0} felter til havn · {1}
+turn.late	forsinket, ture: {0}
+turn.left	ture tilbage: {0}
+turn.noDeadline	ingen frist
+turn.roll	Slå med terningen
+turn.rollHint	Skibet sejler præcis det slåede antal felter; anløb af en havn afslutter trækket.
+turn.choose	Vælg et fremhævet felt på kortet
+turn.chooseHint.desktop	Hold musen over for at se ruten. Tab — skift mulighed, Enter — sejl, mellemrum — til skibet.
+turn.chooseHint.touch	Tryk på en ring for at se ruten; tryk igen eller på knappen ovenfor for at sejle.
+turn.sail	Sejl: {0} · felter: {1}
+turn.moving	Skibet er undervejs…
+turn.next	Næste
+turn.end	Afslut tur
+turn.aiRoll	AI slog: {0}
+turn.aiPlan	AI planlægger en rejse…
+turn.report	Rapport
+market.title	Fragtbørs · {0}
+market.closed	Havnen er lukket — ingen lastning mulig
+market.line	{0} · {1} felter
+market.deadline	 · frist, ture: {0}
+market.take	Tag
+market.broker	Mægler\n{0}
+market.hint	Den første ordre i køen er gratis; resten går via mægleren.
+market.reroll	Nye ordrer ({0})
+market.buy	Køb skib ({0})
+market.buySecond	Køb andet skib ({0})
+market.secondShip	Andet skib: {0}
+btn.ok	Forstået
+btn.accept	Javel
+toast.turn	»{0}« har turen
+toast.newShip	Nyt skib »{0}« sat i drift
+over.title	Spillet er slut
+over.winner	Vinderen er {0}!
+over.capital	Tilstanden »Kapital«: selskabets værdi (kontanter + flåde)
+over.record	Tilstanden »Rekord«: point for leveringer (til tiden — 2, forsinket — 1)
+over.row	{0}  ·  {1} leveringer
+over.again	Nyt spil
+over.map	Se kortet
+tip.port	Havn
+tip.event	Hændelsesfelt — stopper du her, trækker du et hændelseskort
+tip.strait	Stræde / snævring
+tip.sea	Hav
+tip.fee	Afgift {0}
+tip.ets	 + ETS
+tip.closed	HAVN LUKKET
+tip.moveHere	Hertil, felter: {0}
+tip.shipLine	• »{0}« ({1})
+# ── Havne (bynavne) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hongkong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piræus
+port.IST	Istanbul
+port.NVS	Novorossijsk
+port.LED	Sankt Petersborg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamborg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Havområder, stræder og kendemærker (værktøjstip på kortet) ──
+wp.MAL	Malaccastrædet
+wp.MALN	Andamanhavet
+wp.SCS	Det Sydkinesiske Hav
+wp.SCS2	Det Sydkinesiske Hav
+wp.TWS	Taiwanstrædet
+wp.GDNG	Guangdongs kyst
+wp.ECS	Det Østkinesiske Hav
+wp.ECS2	Det Østkinesiske Hav
+wp.KYU	Syd for Kyushu
+wp.KOR	Koreastrædet
+wp.KII	Syd for Honshu
+wp.YOKA	Sagamibugten
+wp.SOJ	Det Japanske Hav
+wp.SOJ2	Det Japanske Hav
+wp.LUZ	Luzonstrædet
+wp.JPE	Øst for Japan
+wp.WPAC	Det Filippinske Hav
+wp.KARI	Karimatastrædet
+wp.JAVA	Javahavet
+wp.LOMB	Lombokstrædet
+wp.TIMR	Timorhavet
+wp.ARAF	Arafurahavet
+wp.TORR	Torresstrædet
+wp.CORL	Koralhavet
+wp.CORL2	Koralhavet
+wp.SYDN	Indsejlingen til Sydney
+wp.SUND	Sundastrædet
+wp.BENG	Den Bengalske Bugt
+wp.LKA	Syd for Sri Lanka
+wp.COM	Kap Comorin
+wp.ARB2	Det Arabiske Hav
+wp.ARB	Det Arabiske Hav
+wp.OMAN	Omanbugten
+wp.HRM	Hormuzstrædet
+wp.PGLF	Den Persiske Golf
+wp.ADEN	Adenbugten
+wp.BAB	Bab el-Mandeb
+wp.RED1	Det Røde Hav
+wp.RED2	Det Røde Hav
+wp.RED3	Det Røde Hav
+wp.GSUZ	Suezbugten
+wp.SUEZ	Suez
+wp.HORN	Afrikas Horn
+wp.SOMA	Somalibassinet
+wp.MOZ1	Mozambiquekanalen
+wp.MOZ2	Mozambiquekanalen
+wp.NATL	Natals kyst
+wp.SIO1	Det sydlige Indiske Ocean
+wp.SIO2	Det sydlige Indiske Ocean
+wp.SIO3	Den Store Australske Bugt
+wp.WAUS	Vest for Australien
+wp.SUM	Syd for Sumatra
+wp.GAB	Den Store Australske Bugt
+wp.TAS	Syd for Tasmanien
+wp.TASS	Tasmanhavet
+wp.AGUL	Kap Agulhas
+wp.CAPE	Kap det Gode Håb
+wp.NAMB	Namibias kyst
+wp.ANGL	Angolabassinet
+wp.GUIN	Guineabugten
+wp.WAFR	Vestafrika
+wp.CVRD	Kap Verde
+wp.CANR	De Kanariske Øer
+wp.MORC	Marokkos kyst
+wp.GIBW	Gibraltar
+wp.ALBO	Alboránhavet
+wp.MEDW	Det vestlige Middelhav
+wp.SARD	Syd for Sardinien
+wp.SICL	Sicilienstrædet
+wp.MEDC	Det Ioniske Hav
+wp.CRET	Syd for Peloponnes
+wp.SARO	Den Saroniske Bugt
+wp.AEGS	Det Ægæiske Hav
+wp.AEGN	Det Ægæiske Hav
+wp.DARD	Dardanellerne
+wp.MARM	Marmarahavet
+wp.BOSP	Bosporus
+wp.BLK1	Sortehavet
+wp.BLK2	Sortehavet
+wp.MEDE	Det Levantinske Hav
+wp.CSV	Kap São Vicente
+wp.PORT	Portugals kyst
+wp.FIN	Kap Finisterre
+wp.BISC	Biscayabugten
+wp.USHT	Ouessant
+wp.CHAN	Den Engelske Kanal
+wp.DOVR	Doverstrædet
+wp.NSEA	Nordsøen
+wp.GBGT	Helgolandbugten
+wp.NSEN	Nordsøen
+wp.SKAG	Skagerrak
+wp.SKGN	Grenen
+wp.KATT	Kattegat
+wp.ORES	De danske stræder
+wp.BAL1	Østersøen
+wp.BAL2	Østersøen
+wp.GOF	Den Finske Bugt
+wp.GOF2	Den Finske Bugt
+wp.NORW	Norskehavet
+wp.NORW2	Norskehavet
+wp.LOFO	Nordnorge
+wp.NCAP	Nordkap
+wp.KOLA	Kolabugten
+wp.ATL1	Nordatlanten
+wp.ATL2	Nordatlanten
+wp.ATL3	Newfoundlandbankerne
+wp.NYA	Indsejlingen til New York
+wp.AZOR	Azorerne
+wp.BERM	Bermudatrekanten
+wp.SARG	Sargassohavet
+wp.MONA	Monapassagen
+wp.CARB	Det Caribiske Hav
+wp.ANTL	De Små Antiller
+wp.GUYA	Guyanas kyst
+wp.SROQ	Kap São Roque
+wp.BAHI	Bahias kyst
+wp.ABRO	Abrolhosbanken
+wp.CFRI	Cabo Frio
+wp.MATL	Det centrale Atlanterhav
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonien
+wp.HORC	Kap Horn
+wp.CHL1	Chiles kyst
+wp.CHL2	Chiles kyst
+wp.PERU	Perus kyst
+wp.ECUA	Ecuadors kyst
+wp.BALA	Panamabugten
+wp.BALB	Balboa
+wp.CRIC	Costa Ricas kyst
+wp.EPAC	Guatemalas kyst
+wp.MEXP	Mexicos kyst
+wp.BAJA	Baja California
+wp.LAXA	Indsejlingen til Los Angeles
+wp.CALN	Californiens kyst
+wp.YVRA	Juan de Fuca-strædet
+wp.NPC4	Det nordlige Stillehav
+wp.NPC3	Det nordlige Stillehav
+wp.NPC2	Det nordlige Stillehav
+wp.NPC1	Det nordlige Stillehav
+wp.HAW	Hawaii
+wp.CPAC	Det centrale Stillehav
+wp.EQP	Det ækvatoriale Stillehav
+wp.SPAC	Det sydlige Stillehav
+wp.SPAC2	Det sydlige Stillehav
+wp.WPC2	Det vestlige Stillehav
+wp.BRNT	Barentshavet
+wp.KGAT	Karaporten
+wp.KARA	Karahavet
+wp.VILK	Vilkitskijstrædet
+wp.LAPT	Laptevhavet
+wp.SANN	Sannikovstrædet
+wp.ESIB	Det Østsibiriske Hav
+wp.CHUK	Tjuktjerhavet
+wp.CHK2	Tjuktjerhavet
+wp.BERG	Beringstrædet
+wp.BERS	Beringhavet
+# ── v1.1: menu, introduktion, resultater, rejseoverslag, valghændelser ──
+fx.sep	: 
+news.nsrClosing	Bemærk: dette er sidste runde med sejlads gennem Nordøstpassagen. Fra næste runde er den lukket indtil juli; skibe, der stadig er på ruten, kan kun sejle ud.
+ev.sosCall.title	SOS-signal
+ev.sosCall.text	En fiskerbåd synker i nærheden. Det koster dig en tur at hjælpe, men de reddedes forsikringsselskab udbetaler en dusør.
+ev.sosCall.opt0	Hjælp (spring en tur over, +70 t. $)
+ev.sosCall.opt1	Sejl videre
+ev.sosCall.r0	Besætningen er reddet. Kystvagten takker dig, og forsikringsselskabet har udbetalt dusøren.
+ev.sosCall.r1	Du gav kystvagten positionen og sejlede videre.
+ev.pirateThreat.title	Pirattrussel
+ev.pirateThreat.text	Hurtige både nærmer sig dit lastede skib. Du kan hyre bevæbnede vagter eller tage chancen for fuld kraft.
+ev.pirateThreat.opt0	Hyr vagter (−50 t. $)
+ev.pirateThreat.opt1	Tag chancen
+ev.pirateThreat.r0	Vagter om bord — piraterne drejede af.
+ev.pirateThreat.hit	Piraterne indhentede skibet. Forsikringsselskabet forhandlede en løsesum, men du mistede tid og penge.
+ev.pirateThreat.lucky	Held: skibet sejlede fra dem.
+hud.menu	Menu
+hud.myShip	Mit skib
+hud.market	Børs
+hud.fleet	Flåde
+hud.recordLine	Point: {0} · {1}
+menu.title	Menu
+menu.resume	Fortsæt
+menu.rules	Sådan spiller du
+menu.newGame	Nyt spil
+menu.newGameConfirm	Det aktuelle spil er gemt — du kan fortsætte det fra hovedskærmen.
+menu.settings	Indstillinger
+set.audio	Lyd og musik
+set.game	Spil
+menu.language	Sprog
+menu.sound	Lyd
+menu.soundVolume	Lydstyrke
+menu.autoEnd	Afslut tur til søs automatisk
+menu.aiSpeed	Hastighed for AI-ture
+menu.quit	Afslut spil
+menu.quitSaved	Spillet er gemt — fortsæt næste gang.
+btn.close	Luk
+btn.yes	Ja
+btn.no	Nej
+tut.page	{0} af {1}
+tut.prev	Tilbage
+tut.next	Næste
+tut.play	Spil
+tut.skip	Spring over
+tut.1.title	Mål
+tut.1.text	Du driver et rederi i 2026. Fragt last mellem 37 havne verden over, og tjen penge. Et spil varer et fast antal runder; en runde er to uger. I tilstanden Kapital vinder det mest værdifulde selskab, i tilstanden Rekord det med flest leveringer.
+tut.2.title	Kontrakter
+tut.2.text	I havn åbner du fragtbørsen og tager en kontrakt: last, destination og rate. Dit skib har to lastrum. Vælg last, der skal samme vej — to lastrum i samme retning betaler sig bedst. Ved hver kontrakt kan du se, hvor mange ture rejsen tager, og hvad der er tilbage efter brændstof og afgifter.
+tut.3.title	Din tur
+tut.3.text	Slå med terningen: skibet sejler præcis så mange felter. Anløb af en havn er altid et tvunget stop. Fremhævede ringe på kortet viser, hvor du kan sejle hen. Du får betaling, når du anløber destinationshavnen.
+tut.4.title	Havet er nådesløst
+tut.4.text	Røde cirkler er hændelsesfelter: storme, nødkald, pirater, is. Nogle gange skal du træffe et valg. Suez og Panama koster afgift, og Nordøstpassagen er kun åben fra juli til oktober. Hver tredje runde kommer der markedsnyheder: strejker, høje rater, tørke i Panama.
+tut.5.title	Spillets afslutning
+tut.5.text	Hver tur for sent koster 10 % af betalingen. Last, der ikke er leveret ved spillets afslutning, er intet værd. Et andet skib koster 2,5 mio. $ og tæller med i selskabets værdi fratrukket slid. God vind!
+setup.continue	Fortsæt spil
+setup.continueHint	Spillet gemmes automatisk i starten af hver tur.
+setup.modeCapitalHint	Det mest værdifulde selskab vinder: kontanter plus købte skibe fratrukket slid.
+setup.modeRecordHint	Levering til tiden — 2 point, forsinket — 1. Ved lighed afgør pengene.
+coach.preroll.port	Tag først en kontrakt på børsen herunder — så vises ruten på kortet. Slå derefter med terningen.
+coach.preroll.sea	Slå med terningen: skibet sejler præcis så mange felter.
+coach.choose.touch	Tryk på en fremhævet ring for at se ruten, og tryk igen eller på Sejl.
+coach.choose.desktop	Hold musen over en fremhævet ring for at se ruten, og klik for at sejle.
+coach.post.port	Her kan du losse og tage ny last. Når du er færdig, så afslut din tur.
+coach.post.sea	Trækket er udført. Afslut din tur — så er det modstandernes tur.
+turn.holdsEmpty	Lastrummene er tomme — tag last i havn.
+turn.oneFree	Det andet lastrum er ledigt.
+turn.eta	Felter til havn: {0} · ture ≈ {1} · {2}
+turn.payNow	Betales nu: {0} af {1}
+warn.tooLate	Kan ikke nås før spillets afslutning
+warn.likelyLate	Når sandsynligvis ikke fristen
+market.eta	Felter: {0} · ture ≈ {1}
+market.net	Netto ≈ {0}
+market.sameWay	samme vej
+market.hint.touch	Tryk på en kontrakt for at se ruten på kortet; tryk igen for at tage den.
+market.buyHint	Et købt skib tæller med i selskabets værdi fratrukket 2 % slid pr. runde.
+over.results	Resultater
+over.rematch	Revanche
+over.points	point: {0}
+over.details1	Kontanter {0} · flåde {1} · leveringer: {2} til tiden, {3} forsinket
+over.details2	Omsætning {0} · omkostninger {1} · bedste rejse {2}
+over.undelivered	Ikke-leveret last til en værdi af {0} — tæller ikke med
+over.recordRule	Ved pointlighed placeres selskabet med den højeste værdi øverst.
+toast.saveBroken	Det gemte spil er beskadiget — start et nyt spil.
+# ── v1.2: sejlads gennem havne, AI-niveau, vibration, statistik ──
+opt.passPorts	Sejl gennem havne (stop, hvis du vil)
+setup.aiLevel	AI-niveau
+setup.aiEasy	Let
+setup.aiNormal	Normal
+turn.rollHint.pass	Skibet sejler præcis det slåede antal felter; i en havn kan du stoppe eller sejle videre.
+menu.vibrate	Vibration
+menu.stats	Statistik
+stats.line1	Spillede spil: {0} · sejre: {1}
+stats.line2	Højeste selskabsværdi: {0} · leveringer i alt: {1}
+hud.newsTitle	Nyheder · {0}
+# ── v1.1: nye havne, Solo, dagens spil, scenarier, flåde, økonomi, musik ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapstaden
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Den Mexicanske Golf
+wp.YUC	Yucatánstrædet
+wp.FLST	Floridastrædet
+wp.BAHM	Bahamas
+log.soloGoal	Solo: få selskabets værdi op på {0} senest i runde {1}.
+log.soloDone	{0} nåede målet i runde {1}!
+log.soloFail	{0} nåede ikke målet; endelig selskabsværdi {1}.
+log.upgrade	{0}: »{1}« — {2} for {3}
+log.sell	{0} solgte »{1}« for {2}
+log.loan	{0} låner {1}, gæld {2}
+log.repay	{0} afdrager {1}, gæld {2}
+log.insureOn	{0} forsikrer flåden: {1} pr. runde
+log.insureOff	{0} opsiger forsikringen
+log.interest	{0}: renter af lån {1}
+log.overdraft	{0}: kontoen er i minus — banken lånte {1}, gæld {2}
+fx.insured	. −{0} dækket af forsikringen
+scen.None	Intet scenarie
+scen.None.hint	Et almindeligt spil: kanaler og stræder er åbne, nyhederne kommer undervejs.
+scen.SuezCrisis	Suezkrise
+scen.SuezCrisis.hint	Suezkanalen er lukket de første 8 runder, og Det Røde Hav kræver krigsrisikoforsikring indtil runde 12.
+scen.SuezCrisis.news	Scenarie »Suezkrise«: kanalen er blokeret, og skibene sejler syd om Afrika. Det Røde Hav er en højrisikozone.
+scen.PanamaDrought	Tørke i Panama
+scen.PanamaDrought.hint	Hele spillet koster Panamakanalen 2,5 gange mere.
+scen.PanamaDrought.news	Scenarie »Tørke i Panama«: Gatúnsøen er lav, og kanalen kører med begrænsninger hele spillet.
+scen.ArcticSummer	Arktisk sommer
+scen.ArcticSummer.hint	Spillet starter midt i juni: Nordøstpassagen åbner allerede i runde 3.
+scen.ArcticSummer.news	Scenarie »Arktisk sommer«: sejladsen i Arktis begynder snart — Nordøstpassagen åbner i juli.
+scen.ContainerBoom	Containerboom
+scen.ContainerBoom.hint	De første 10 runder er raterne for containere og kølelast 40 % højere.
+scen.ContainerBoom.news	Scenarie »Containerboom«: handlen blomstrer, og containerskibe er efterspurgte.
+setup.daily	Dagens spil
+setup.dailyHint	I dag: »{0}«. Få dit selskab op på {1} senest i runde {2}. Alle får det samme spil.
+setup.dailyBest	I dag: »{0}«. Din bedste: mål nået i runde {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Ét selskab, ingen modstandere: nå en selskabsværdi på {0} på så få runder som muligt. Antallet af runder er grænsen.
+setup.soloCompany	Dit selskab
+setup.scenario	Scenarie
+setup.aiStrong	Stærk
+opt.finance	Lån og forsikring
+chip.goalSolo	Mål: {0}
+hud.debt	Gæld {0}
+hud.insured	Forsikret
+hud.soloProgress	Værdi {0} af {1}
+fleet.open	Flåde og økonomi…
+fleet.title	Flåde og økonomi
+fleet.money	Kontanter {0} · selskabsværdi {1}
+fleet.ships	Skibe
+fleet.shipInfo	Last {0} af {1} · {2}
+fleet.bookValue	Bogført værdi {0}
+fleet.sell	Sælg for {0}
+fleet.upgrades	Værft: opgrader »{0}«
+fleet.owned	Installeret
+fleet.finance	Bank og forsikring
+fleet.buyShip	Køb et skib ({0})
+fleet.buyNo	Nyt skib: {0}
+fin.debt	Gæld {0} af {1} · {2} % pr. runde
+fin.borrow	Lån {0}
+fin.repay	Afdrag {0}
+fin.hint	Renter trækkes i starten af hver runde; gælden trækkes fra selskabets værdi. Går kontoen i minus, låner banken dig automatisk penge.
+fin.insurance	Flådeforsikring: {0} pr. runde
+fin.insuranceHint	Dækker pengetab ved storme, is, maskinskader, forskubbet last og pirater. Tabte ture refunderes ikke.
+upg.ExtraHold	Tredje lastrum
+upg.ExtraHold.hint	Skibet tager tre kontrakter i stedet for to.
+upg.FastEngine	Hurtig motor
+upg.FastEngine.hint	+1 på hvert terningslag.
+upg.EcoEngine	LNG-motor
+upg.EcoEngine.hint	Brændstof er 40 % billigere, og EU's CO2-afgift gælder ikke.
+turn.freeHolds	Ledige lastrum: {0}
+err.upgradeOwned	Allerede installeret
+err.notYourTurn	Det er ikke din tur
+err.upgradeInPort	Opgraderinger foretages på et værft i havn
+err.sellStarter	Startskibet kan ikke sælges
+err.sellActive	Du kan ikke sælge det skib, der sejler nu
+err.sellLast	Du kan ikke sælge dit sidste skib
+err.sellCargo	Lever lasten først
+err.sellAtSea	Skibe kan kun sælges i havn
+toast.upgrade	Installeret: {0}
+menu.music	Musik
+menu.musicVolume	Musikstyrke
+menu.glow	Kortglød
+over.solo	Solotilstand: nå den ønskede selskabsværdi.
+over.soloDone	Målet på {1} nået i runde {0}!
+over.soloFail	Målet på {0} ikke nået inden for rundegrænsen ({1}).
+over.soloRecord	Ny personlig rekord!
+over.dailyRecord	Dit bedste resultat i dagens spil!
+over.soloBest	Din bedste: mål nået i runde {0}.
+over.details3	Gæld {0} · renter {1} · forsikring {2} (udbetalt {3})
+stats.line3	Bedste solo: mål i runde {0}
+# ── v1.2: fuld version, præstationer, Play Games ──
+err.fleetMaxFree	Et tredje skib kræver den fulde version
+lock.suffix	 · fuld version
+menu.achievements	Præstationer
+menu.fullVersion	Fuld version…
+menu.fullOwned	Fuld version købt
+full.title	Fuld version
+full.ownedTitle	Fuld version låst op
+full.text	Ét køb, for altid. Ingen reklamer, intet abonnement. Låser op for:
+full.ownedText	Tak! Alle tilstande, scenarier og det tredje skib er låst op på denne enhed og på andre enheder med samme Google-konto.
+full.f1	solotilstand og dagens spil
+full.f2	4 scenarier: Suezkrise, tørke i Panama, arktisk sommer, containerboom
+full.f3	den stærke AI
+full.f4	et tredje skib i din flåde
+full.f5	støtte til nye havne og tilstande
+full.buy	Køb for {0}
+full.busy	Køber…
+full.loading	Henter pris…
+full.restore	Gendan køb
+full.note	Betaling via Google Play. Almindelige spil mod AI'en med op til to skibe forbliver gratis.
+full.deferred	Købet afventer — det låses op, så snart Google Play godkender det.
+full.unavailable	Google Play Butik er ikke tilgængelig lige nu. Tjek din forbindelse, og prøv igen senere.
+full.failed	Købet gik ikke igennem. Du er ikke blevet opkrævet.
+full.thanks	Fuld version låst op. Tak!
+toast.achievement	Præstation: {0}
+ach.title	Præstationer
+ach.progress	{0} af {1} låst op
+ach.bestSolo	Bedste solo: mål i runde {0}
+ach.bestWorth	Højeste selskabsværdi (Kapital): {0}
+ach.scenariosProgress	 ({0} af {1})
+ach.playGames	Google Play Games
+ach.showPgs	Præstationer i Play Games
+ach.showBoards	Ranglister
+ach.signIn	Log ind på Play Games
+ach.signInFailed	Kunne ikke logge ind på Play Games
+ach.first_delivery.title	Første rejse
+ach.first_delivery.text	Lever din første last.
+ach.deliveries_10.title	Rutineret speditør
+ach.deliveries_10.text	Lever 10 laster i ét spil.
+ach.punctual.title	Lige til tiden
+ach.punctual.text	Lever 8 laster i ét spil uden en eneste forsinkelse.
+ach.big_delivery.title	Stor kontrakt
+ach.big_delivery.text	Tjen 1,5 mio. $ eller mere på en enkelt levering.
+ach.three_ships.title	Flotille
+ach.three_ships.text	Ej tre skibe på én gang.
+ach.full_upgrade.title	Topmoderne
+ach.full_upgrade.text	Giv ét skib et tredje lastrum, en hurtig motor og en LNG-motor.
+ach.canals.title	To kanaler
+ach.canals.text	Sejl gennem både Suez- og Panamakanalen i ét spil.
+ach.nsr.title	Polarrejse
+ach.nsr.text	Sejl gennem Nordøstpassagen.
+ach.world_tour.title	Jorden rundt
+ach.world_tour.text	Anløb 15 forskellige havne i ét spil.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Få selskabets værdi op på 10 mio. $.
+ach.win_game.title	Første sejr
+ach.win_game.text	Vind et spil mod AI'en.
+ach.win_record.title	Rekordholder
+ach.win_record.text	Vind et spil i tilstanden Rekord.
+ach.win_strong.title	Uovervindelig
+ach.win_strong.text	Slå den stærke AI.
+ach.solo_done.title	Ved egen kraft
+ach.solo_done.text	Nå målet i solotilstand.
+ach.solo_fast.title	Fuld kraft frem
+ach.solo_fast.text	Nå solomålet senest i runde 25.
+ach.daily_done.title	Dagens vagt
+ach.daily_done.text	Gennemfør dagens spil.
+ach.all_scenarios.title	Gammel søulk
+ach.all_scenarios.text	Gennemfør alle fire scenarier.
+turn.slotFree	ledigt
+port.arrive	HAVNEANLØB
+dice.engine	motor
+dice.event	hændelse
+camp.title	Kampagne
+camp.stars	Stjerner: {0} af {1}
+camp.hint	Hver mission er et separat spil med sit eget mål. Jo hurtigere du når det, desto flere stjerner får du. Mindst én stjerne låser op for næste mission.
+camp.lockedPrev	Låses op, når du gennemfører den forrige mission
+camp.play	Spil
+camp.replay	Spil igen
+card.Boost	Fuld kraft
+card.Boost.hint	+2 på næste slag
+card.Pilot	Lods
+card.Pilot.hint	Næste passage: farer kan ikke skade dig, kanaler er gratis
+card.Rush	Hastefragt
+card.Rush.hint	I havn: en hasteordre til dobbelt betaling
+card.Shield	Police
+card.Shield.hint	Dækker næste tab til søs
+card.fx.boost	Aktiv: +{0} på slaget
+card.fx.pilot	Lods om bord
+card.fx.shield	Police aktiv
+card.notNow	Kort spilles før slaget eller efter trækket
+err.cardActive	Dette kort er allerede aktivt
+err.rushInPort	Hastefragt kan kun bestilles i en åben havn
+err.terminalInPort	En terminal kan kun købes i havn
+err.terminalMax	Højst {0} terminaler
+err.terminalOwned	{0} ejer allerede terminalen her
+fx.shield	. −{0} dækket af policen
+goal.Worth	Få nettoværdien op på {0} inden for {1} runder
+goal.Cargo	Lever lasten »{1}« {0} gange inden for {2} runder
+goal.Deliveries	Gennemfør {0} leveringer inden for {1} runder
+goal.Terminals	Køb terminaler i {0} havne inden for {1} runder
+goal.Hot	Snup {0} topfragter inden for {1} runder
+goal.Lead	Kom {0} foran alle modstandere inden for {1} runder
+guide.offer.title	Første rejse
+guide.offer.text	En kort introduktion: pile viser dig, hvordan du tager last, slår med terningen, vælger rute og leverer. Det tager et par minutter.
+guide.offer.yes	Start introduktionen
+guide.offer.no	Kun reglerne
+guide.take	Tag denne last
+guide.roll	Slå med terningen
+guide.sail	Sejl hertil — klik på ringen
+guide.sail.touch	Sejl hertil — tryk på ringen
+guide.confirm	Tryk på Sejl
+guide.end	Afslut din tur
+guide.deliver	Sejl skibet til destinationshavnen — den er markeret på kortet med lastikonet. Leveringen giver penge.
+guide.done.title	Første levering!
+guide.done.text	Godt gået, kaptajn! Du kender det vigtigste: tag rentabel last, hold øje med fristerne, og hold dig fra stormene. Resten er op til dig. Kampagnen på hovedskærmen introducerer terminaler og taktikkort.
+hand.empty	Ingen kort. Taktikkort får du fra leveringer og heldige hændelser.
+hand.title	Kort: {0} af {1}
+hot.title	Topfragter
+hot.text	De betaler halvanden gang den normale rate, men venter ikke længe — og dine modstandere ser dem også.
+hot.none	Ingen topfragter lige nu.
+hot.tag	TOP
+hot.until	til runde {0}
+hot.dist	{0} felter til lastehavn
+hot.watch	Følg
+hot.unwatch	Følg ikke
+hot.watchHint	Følg en fragt, så får du at vide, hvilken modstander der snuppede den først.
+hud.hot	Topfragter: {0}
+hud.cards	  ·  Kort: {0}
+hud.terminals	  ·  Terminaler: {0}
+hz.Storm	storm
+hz.Ice	is
+hz.Pirates	pirater
+hz.Storm.title	Fanget i stormen
+hz.Storm.text	Skibet sejlede ind i stormen, der var vist på kortet. Lasten måtte surres igen, og noget af dækudstyret er beskadiget.
+hz.Ice.title	Indefrosset
+hz.Ice.text	Der er is i Nordøstpassagen. Skibet venter på en isbryder.
+hz.Pirates.title	Pirater!
+hz.Pirates.text	Skibet kom ind i farvande, hvor pirater opererer, og blev angrebet. Du måtte betale dem af.
+hz.until	til R{0}
+log.card	{0} får kortet »{1}«
+log.hot	Topfragt: {0}, {1} → {2} for {3}. Åben til runde {4}
+log.hotTaken	{0} snupper en topfragt ({1}) i {2} for {3}
+log.ice	Is i Nordøstpassagen: passagen er farlig i starten og slutningen af sæsonen.
+log.missionDone	Missionen »{0}« gennemført i runde {1}! Stjerner: {2}
+log.missionFail	Missionen »{0}« mislykkedes
+log.pirates	Pirater nær {0}. Farligt til runde {1}
+log.playCard	{0} spiller kortet »{1}«
+log.sniped	{1} kom før {0}: fragten ({2}) i {3} er væk
+log.storm	Storm nær {0}. Varer til runde {1}
+log.terminal	{0} køber en terminal i {1} for {2}
+log.terminalFee	{1} betaler {0} for terminalen i {2}: {3}
+log.terminalIncome	{0}: terminalindtægter {1}
+mis.first.title	Egen forretning
+mis.first.text	Ét selskab, ingen modstandere: lær at tjene penge.
+mis.reefer.title	Kølekæden
+mis.reefer.text	Kølelast betaler godt, men tåler ingen forsinkelser.
+mis.oil.title	Oliemarkedet
+mis.oil.text	Du driver et tankrederi: skibsspecialisering er slået til.
+mis.berths.title	Egne kajer
+mis.berths.text	Terminaler giver indtægter hver runde og opkræver afgift af dine modstandere.
+mis.arctic.title	Arktisk sommer
+mis.arctic.text	Nordøstpassagen er åben længe, men isen kan være farlig.
+mis.hot.title	Fragtjæger
+mis.hot.text	Topfragter går til de hurtigste. Kom før dine modstandere.
+mis.suez.title	Suezkrise
+mis.suez.text	Kanalen er lukket, og ruterne er længere. Træk fra dine modstandere.
+mis.panama.title	Tørke i Panama
+mis.panama.text	Panamakanalen bliver lavvandet og dyr. Antallet af rejser er det, der tæller.
+mis.magnate.title	Magnat
+mis.magnate.text	Tre stærke modstandere og et langt spil. Den endelige prøve.
+mis.progress	Fremskridt: {0}
+mis.starBy	gennemfør senest i runde {0}
+opt.terminals	Terminaler
+opt.tactics	Taktikkort
+opt.hazards	Storme, is, pirater
+over.details4	Terminaler {0} · terminalindtægter {1} · topfragter {2}
+over.missionDone	Missionen »{0}« gennemført i runde {1}!
+over.missionFail	Missionen »{0}« mislykkedes
+over.rankUp	Ny rang: {0}!
+over.starRounds	To stjerner — senest runde {0}, tre — senest runde {1}
+over.xp	+{0} kaptajn-XP
+rank.0	Skibsdreng
+rank.1	Matros
+rank.2	Bådsmand
+rank.3	Tredjestyrmand
+rank.4	Andenstyrmand
+rank.5	Overstyrmand
+rank.6	Kaptajn
+rank.7	Langfartskaptajn
+rank.8	Kommandør
+rank.9	Admiral
+rank.line	Rang: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nyt kort: »{0}«
+rep.cardLost	Hånden er fuld — kortet »{0}« går tabt
+rep.hazardPassed	Farezonen ({0}) passeret uden skader
+rep.pilotCanal	Lodsen førte dig gratis gennem kanalen
+rep.pilotSafe	Lodsen styrede uden om faren ({0})
+rep.ownBerth	Egen terminal i {0}: ingen havneafgift
+rep.terminalFee	Terminal tilhørende {0}: −{1}
+rush.tag	HASTER
+setup.campaign	Kampagne · stjerner {0}/{1}
+setup.guide	Introduktion
+sum.hint	Tryk for at lukke
+sum.title	Resultater for runde {0}
+term.buy	Køb
+term.buyHint	Giver {0} pr. runde; modstandere betaler {1} pr. anløb. Du ejer {2} af {3}.
+term.buyTitle	Havneterminal: {0}
+term.rival	Terminal tilhørende {0}
+term.rivalHint	Anløb her koster {0}, som går til ejeren
+term.yours	Din terminal
+term.yoursHint	Giver {0} pr. runde; modstandere betaler dig {1}; ingen havneafgift for dig her
+tip.hazard	Fare: {0} ({1} %)
+tip.terminal	Terminal: {0} (afgift {1})
+toast.card	Kort spillet: {0}
+toast.terminal	Terminal købt! Modstandere betaler dig nu, når de anløber her.
+toast.watch	Følger: du får besked, hvis en modstander tager denne fragt
+warn.hazard	Fare på ruten ({0}): {1} % risiko for problemer
+warn.hazardPilot	(lodsen beskytter dig)
+menu.adPrivacy	Privatlivsindstillinger for annoncer
+menu.privacy	Privatlivspolitik
+setup.preset	Regler
+setup.preset.quick	Hurtig
+setup.preset.classic	Klassisk
+setup.preset.full	Fuld
+setup.preset.quick.hint	16 runder. Hændelser, taktikkort og farer på kortet — ingen frister, mægler, afgifter eller økonomi.
+setup.preset.classic.hint	26 runder. Alle moduler undtagen skibsspecialisering.
+setup.preset.full.hint	40 runder. Alle moduler, inklusive skibsspecialisering.
+setup.preset.custom.hint	Dit eget regelsæt.
+setup.custom	Egne regler
+menu.about	Om spillet
+menu.version	Version {0}
+btn.back	Tilbage
+card.play	Spil kort
+chip.news	Nyheder: {0}
+market.perTurn	{0}/tur
+menu.view	Kort og kamera
+menu.mapStyle	Kortstil
+map.night	Nat
+map.antique	Antik
+map.nautical	Søkort
+map.watercolor	Akvarel
+menu.camera	Kamera under ture
+camera.off	Stå stille
+camera.pan	Hold skibet i billedet
+camera.zoom	Følg og zoom
+menu.fx	Effekter over kortet
+fx.portBanner	Banneret »Havneanløb«
+fx.bigDice	Stor terning på kortet
+fx.fly	Mønter og last ved levering
+fx.reports	Kort med hændelser og turoversigt
+fx.roundSummary	Vinduet »Resultater for runden«
+fx.news	Vinduet »Nyheder« i starten af en runde

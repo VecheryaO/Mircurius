@@ -1,0 +1,1 @@
+Kortet fylder nu hele skærmen, og børsen og flåden åbnes med knapper nederst. Fire kortstile: nat, antik, søkort og akvarel. Nye indstillinger for lydstyrke og musikstyrke, kameraets adfærd under en tur og effekterne over kortet. Gratisversionen viser nu annoncer via Unity LevelPlay: et banner i hovedmenuen og en kort annonce i fuld skærm for hvert 20. minuts spil.

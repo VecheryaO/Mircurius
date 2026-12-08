@@ -1,0 +1,874 @@
+# Mircurius — română. Format: cheie<TAB>valoare; \n înseamnă rând nou.
+# {0}, {1}… sunt substituții și trebuie păstrate. Ghilimelele limbii: „…”.
+# ── Dată și bani ──
+date.fmt	d MMMM yyyy
+money.m	{0} mil. $
+money.k	{0} mii $
+money.u	{0} $
+# ── Mărfuri și nave ──
+cargo.Container	Containere
+cargo.Oil	Petrol și GNL
+cargo.Bulk	Mărfuri în vrac
+cargo.RoRo	Mașini electrice (ro-ro)
+cargo.Reefer	Marfă frigorifică
+cargo.short.Container	CONT
+cargo.short.Oil	PETROL
+cargo.short.Bulk	VRAC
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	FRIG
+class.Universal	Universală
+class.Container	Portcontainer
+class.Tanker	Petrolier
+class.Bulker	Vrachier
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Steaua Polară
+ship.2	Albatros
+ship.3	Căpitanul Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Enisei
+ship.7	Vântul de Nord
+ship.8	Larg
+ship.9	Alizeu
+ship.10	Muson
+ship.11	Briză
+ship.12	Meridian
+ship.13	Relevment
+ship.14	Șenal
+ship.15	Portulan
+ship.16	Crivăț
+ship.17	Austru
+ship.18	Volta
+ship.19	Siaj
+ship.fallback	Nava-{0}
+# ── Nume implicite ale companiilor ──
+co.0	Linia de Nord
+co.1	Cargo Atlantic
+co.2	Expresul Estului
+co.3	Meridian Navigație
+co.4	Liniile Alizeu
+co.5	Lloyd Baltic
+# ── Erori și indicii ale bursei ──
+err.notInPort	Nava nu e în acest port
+err.portClosed	Port închis
+err.holdsFull	Calele sunt pline
+err.wrongClass	{0} nu poate lua această marfă
+err.fleetMax	Flota e la maximum
+err.needMoney	Îți trebuie {0}
+err.buyOnlyInPort	Cumpărare doar în port
+# ── Jurnal ── {0} companie, {1} navă, {2} marfă, {3} de unde, {4} unde, {5} tarif
+log.start	{0}. Bursa de navlu s-a deschis. Succes și vânt bun din pupă!
+log.take	{0}: „{1}” a încărcat marfă ({2}) {3} → {4} pentru {5}
+log.take.broker	 (broker {0})
+log.buy	{0} a cumpărat nava „{1}” ({2}) cu {3}
+log.reroll	{0}: brokerul a găsit comenzi noi în {1}
+log.shipMsg	{0}: „{1}” — {2}
+log.over	Partida s-a încheiat. Câștigă {0}!
+# ── Raportul turei ──
+rep.skip	„{0}” stă pe loc: tură pierdută
+rep.skipMore	 (încă {0})
+rep.fuel	Combustibil: −{0}
+rep.suez	Canalul Suez: −{0}
+rep.panama	Canalul Panama: −{0}
+rep.redsea	Asigurare Bab el-Mandeb: −{0}
+rep.portClosed	Portul {0} e închis — nu se poate descărca
+rep.portFee	Taxă portuară {0}: −{1}
+rep.ets	Taxa de carbon a UE (ETS): −{0}
+rep.delivered	Livrat: {0} ({1} → {3}) +{2}
+rep.late	 (cu întârziere)
+rep.event	Eveniment: {0}
+rep.noMoves	Nu ai unde merge (gheață sau canal închis) — nava rămâne pe loc.
+fx.skip	. Ture pierdute: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} la următoarea aruncare
+# ── Evenimente pe mare ──
+ev.pirates.title	Atac al piraților
+ev.pirates.text	Bărci înarmate au ajuns nava din urmă. Asigurătorul a negociat răscumpărarea.
+ev.piratesGone.title	Pirații se retrag
+ev.piratesGone.text	O navă goală nu e o pradă — pirații au plecat după ceva mai bănos.
+ev.ice.title	Gheață pe traseu
+ev.ice.text	Nava a rămas prinsă în gheață. A trebuit chemat un spărgător de gheață.
+ev.storm.title	Furtună
+ev.storm.text	Furtună de gradul 9. Balustradele sunt avariate și trebuie reparate.
+ev.sos.title	Semnal SOS
+ev.sos.text	Ai răspuns unui apel de primejdie și ai salvat echipajul unui pescador. Garda de coastă a plătit o recompensă.
+ev.engine.title	Avarie la motorul principal
+ev.engine.text	Mecanicii repară o zi întreagă pompa de combustibil.
+ev.current.title	Curent favorabil
+ev.current.text	Ofițerul de cart a prins un curent puternic din pupă.
+ev.cyber.title	Atac cibernetic asupra navigației
+ev.cyber.text	ECDIS și AIS dau erori — mergem încet, pe hărți de hârtie.
+ev.inspection.title	Control al mărfii
+ev.inspection.text	O șalupă a vămii a făcut un control inopinat al containerelor.
+ev.quiet.title	Cart liniștit
+ev.quiet.text	Nu s-a întâmplat nimic. Echipajul bea ceai.
+ev.fog.title	Ceață densă
+ev.fog.text	Vizibilitate zero, căpitanul a redus viteza.
+ev.medevac.title	Evacuare medicală
+ev.medevac.text	Un membru al echipajului are apendicită; un elicopter l-a dus la țărm.
+ev.cargoShift.title	Deplasarea mărfii
+ev.cargoShift.text	Marfa a fost prost amarată — o parte s-a deteriorat, iar expeditorul cere penalități.
+ev.drill.title	Exercițiu de alarmă
+ev.drill.text	Echipajul a trecut exercițiul de alarmă cu brio.
+ev.eco.title	Viteză economică
+ev.eco.text	Un nou sistem de optimizare a rutei a economisit combustibil.
+ev.forecast.title	Prognoză prin satelit
+ev.forecast.text	O prognoză meteo precisă ți-a permis să scurtezi drumul.
+ev.container.title	Coliziune cu un container
+ev.container.text	Nava a lovit un container plutitor. Inspecția corpului în doc uscat.
+ev.spot.title	Navlu spot
+ev.spot.text	Pe drum ai luat un transport urgent de corespondență.
+ev.satcom.title	Legătura prin satelit a căzut
+ev.satcom.text	Nicio legătură cu biroul — așteptăm instrucțiuni.
+ev.navy.title	Exercițiu naval
+ev.navy.text	Zona e închisă navigației pe durata exercițiului.
+ev.wind.title	Vânt din pupă
+ev.wind.text	Vânt din pupă — un nod de viteză în plus.
+# ── Știri de piață ──
+news.window	Știri · {0}
+news.nsrOpen	S-a deschis navigația de vară pe Ruta Maritimă Nordică.
+news.nsrClosed	Ruta Maritimă Nordică e închisă până la vară.
+news.panama.title	Secetă în Panama
+news.panama	Secetă în Panama: nivelul lacului Gatún a scăzut, taxele canalului ×2,5 timp de 4 runde.
+news.redsea.title	Riscuri în Marea Roșie
+news.redsea	Riscuri de război la Bab el-Mandeb: asigurare de {0} pe tranzit, 4 runde.
+news.suez.title	Suezul, blocat
+news.suez	Un portcontainer a eșuat în Canalul Suez — canalul e închis 2 runde.
+news.fuelUp.title	Combustibil scump
+news.fuelUp	Prețul combustibilului naval crește cu 60% timp de 3 runde.
+news.fuelDown.title	Combustibil ieftin
+news.fuelDown	Prețul combustibilului scade cu 30% timp de 3 runde.
+news.boomContainer.title	Boom al navlurilor pentru containere
+news.boomContainer	Cererea de sărbători: noile contracte pentru containere și marfă frigorifică plătesc cu 40% mai mult.
+news.boomOil.title	Raliul petrolului
+news.boomOil	OPEC+ a redus producția: navlurile pentru petrol plătesc cu 40% mai mult.
+news.boomBulk.title	Recoltă record
+news.boomBulk	Recoltă record de cereale: navlurile pentru vrac plătesc cu 40% mai mult.
+news.strike.title	Grevă: {0}
+news.strike	Grevă a docherilor în {0}: portul e închis 2 runde.
+news.cyber.title	Atac cibernetic: {0}
+news.cyber	Atac cibernetic asupra sistemului terminalului din {0}: portul e închis o rundă.
+news.calm	Știri liniștite: piața navlurilor e stabilă.
+# ── Ecranul de configurare ──
+setup.subtitle	2026 · transport maritim de mărfuri · strategie pe ture
+setup.companies	Companii
+setup.human	Jucător
+setup.ai	IA
+setup.add	+ Companie
+setup.remove	− Elimină
+setup.match	Partidă
+setup.victory	Victorie
+setup.modeCapital	Capital — cea mai valoroasă companie
+setup.modeRecord	Record — cele mai multe livrări
+setup.rounds	Runde (câte 2 săptămâni)
+setup.modules	Module de reguli
+setup.start	Începe partida
+setup.defaultName	Companie
+setup.hint.desktop	Mouse: tragere și rotiță — hartă · WASD — derulare · clic pe un nod evidențiat — mutare
+setup.hint.touch	Hartă: trage cu degetul, ciupește pentru zoom · atinge un nod evidențiat ca să alegi ruta
+opt.events	Evenimente și știri
+opt.deadlines	Termene de livrare
+opt.broker	Broker (orice comandă, contra cost)
+opt.fees	Taxe și taxa de carbon a UE
+opt.spec	Specializarea navelor
+# ── Ecranul de joc ──
+hud.round	Runda {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Jurnal de bord
+hud.aiTag	  · IA
+hud.stats	Livrări: {0}
+hud.statsLate	 (+{0} cu întârziere)
+hud.ships	  ·  Nave: {0}
+chip.nsrOpen	Ruta Maritimă Nordică deschisă
+chip.nsrClosed	Ruta Maritimă Nordică închisă
+chip.until	{0} · până la R{1}
+chip.goalCapital	Obiectiv: capital
+chip.goalRecord	Obiectiv: record de livrări
+turn.shipLine	„{0}” · {1}
+turn.shipIndex	 · nava {0}/{1}
+turn.inPort	În port: {0}
+turn.atSea	Pe mare: {0}
+turn.holds	Cale
+turn.free	Liberă
+turn.distance	Noduri până la port: {0} · {1}
+turn.late	întârziere, ture: {0}
+turn.left	ture rămase: {0}
+turn.noDeadline	fără termen
+turn.roll	Aruncă zarul
+turn.rollHint	Nava avansează exact câte noduri arată zarul; intrarea într-un port încheie mutarea.
+turn.choose	Alege un nod evidențiat pe hartă
+turn.chooseHint.desktop	Treci cu mouse-ul ca să vezi ruta. Tab — variante, Enter — pornește, Spațiu — la navă.
+turn.chooseHint.touch	Atinge un cerc ca să vezi ruta; atinge-l din nou sau butonul de mai sus ca să pornești.
+turn.sail	Pornește: {0} · noduri: {1}
+turn.moving	Nava e în marș…
+turn.next	Înainte
+turn.end	Încheie tura
+turn.aiRoll	IA a dat: {0}
+turn.aiPlan	IA plănuiește o cursă…
+turn.report	Raport
+market.title	Bursa de navlu · {0}
+market.closed	Port închis — nu se poate încărca
+market.line	{0} · noduri: {1}
+market.deadline	 · termen, ture: {0}
+market.take	Ia
+market.broker	Broker\n{0}
+market.hint	Prima comandă din coadă e gratuită; restul trec prin broker.
+market.reroll	Comenzi noi ({0})
+market.buy	Cumpără navă ({0})
+market.buySecond	Cumpără a doua navă ({0})
+market.secondShip	A doua navă: {0}
+btn.ok	Am înțeles
+btn.accept	Recepționat
+toast.turn	La mutare: „{0}”
+toast.newShip	Nava nouă „{0}” intră în serviciu
+over.title	Partida s-a încheiat
+over.winner	Câștigă {0}!
+over.capital	Modul „Capital”: valoarea companiei (bani + flotă)
+over.record	Modul „Record”: puncte pentru livrări (la timp — 2, cu întârziere — 1)
+over.row	{0}  ·  livrări: {1}
+over.again	Partidă nouă
+over.map	Vezi harta
+tip.port	Port
+tip.event	Nod de eveniment — dacă te oprești aici, tragi o carte de eveniment
+tip.strait	Strâmtoare / pasaj îngust
+tip.sea	Mare
+tip.fee	Taxă {0}
+tip.ets	 + ETS
+tip.closed	PORT ÎNCHIS
+tip.moveHere	Mută aici, noduri: {0}
+tip.shipLine	• „{0}” ({1})
+# ── Porturi (nume de orașe) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Pireu
+port.IST	Istanbul
+port.NVS	Novorossiisk
+port.LED	Sankt Petersburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Mări, strâmtori și repere (indicii pe hartă) ──
+wp.MAL	Strâmtoarea Malacca
+wp.MALN	Marea Andaman
+wp.SCS	Marea Chinei de Sud
+wp.SCS2	Marea Chinei de Sud
+wp.TWS	Strâmtoarea Taiwan
+wp.GDNG	Coasta Guangdong
+wp.ECS	Marea Chinei de Est
+wp.ECS2	Marea Chinei de Est
+wp.KYU	La sud de Kyushu
+wp.KOR	Strâmtoarea Coreei
+wp.KII	La sud de Honshu
+wp.YOKA	Golful Sagami
+wp.SOJ	Marea Japoniei
+wp.SOJ2	Marea Japoniei
+wp.LUZ	Strâmtoarea Luzon
+wp.JPE	La est de Japonia
+wp.WPAC	Marea Filipinelor
+wp.KARI	Strâmtoarea Karimata
+wp.JAVA	Marea Java
+wp.LOMB	Strâmtoarea Lombok
+wp.TIMR	Marea Timor
+wp.ARAF	Marea Arafura
+wp.TORR	Strâmtoarea Torres
+wp.CORL	Marea Coralilor
+wp.CORL2	Marea Coralilor
+wp.SYDN	Apropierea de Sydney
+wp.SUND	Strâmtoarea Sunda
+wp.BENG	Golful Bengal
+wp.LKA	La sud de Sri Lanka
+wp.COM	Capul Comorin
+wp.ARB2	Marea Arabiei
+wp.ARB	Marea Arabiei
+wp.OMAN	Golful Oman
+wp.HRM	Strâmtoarea Ormuz
+wp.PGLF	Golful Persic
+wp.ADEN	Golful Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Marea Roșie
+wp.RED2	Marea Roșie
+wp.RED3	Marea Roșie
+wp.GSUZ	Golful Suez
+wp.SUEZ	Suez
+wp.HORN	Cornul Africii
+wp.SOMA	Bazinul Somaliei
+wp.MOZ1	Canalul Mozambic
+wp.MOZ2	Canalul Mozambic
+wp.NATL	Coasta Natal
+wp.SIO1	Sudul Oceanului Indian
+wp.SIO2	Sudul Oceanului Indian
+wp.SIO3	Marele Golf Australian
+wp.WAUS	La vest de Australia
+wp.SUM	La sud de Sumatra
+wp.GAB	Marele Golf Australian
+wp.TAS	La sud de Tasmania
+wp.TASS	Marea Tasmaniei
+wp.AGUL	Capul Agulhas
+wp.CAPE	Capul Bunei Speranțe
+wp.NAMB	Coasta Namibiei
+wp.ANGL	Bazinul Angolei
+wp.GUIN	Golful Guineei
+wp.WAFR	Africa de Vest
+wp.CVRD	Capul Verde
+wp.CANR	Insulele Canare
+wp.MORC	Coasta Marocului
+wp.GIBW	Gibraltar
+wp.ALBO	Marea Alboran
+wp.MEDW	Mediterana de Vest
+wp.SARD	La sud de Sardinia
+wp.SICL	Strâmtoarea Sicilia
+wp.MEDC	Marea Ionică
+wp.CRET	La sud de Peloponez
+wp.SARO	Golful Saronic
+wp.AEGS	Marea Egee
+wp.AEGN	Marea Egee
+wp.DARD	Dardanele
+wp.MARM	Marea Marmara
+wp.BOSP	Bosfor
+wp.BLK1	Marea Neagră
+wp.BLK2	Marea Neagră
+wp.MEDE	Marea Levantului
+wp.CSV	Capul São Vicente
+wp.PORT	Coasta Portugaliei
+wp.FIN	Capul Finisterre
+wp.BISC	Golful Biscaya
+wp.USHT	Ouessant
+wp.CHAN	Canalul Mânecii
+wp.DOVR	Strâmtoarea Dover
+wp.NSEA	Marea Nordului
+wp.GBGT	Golful Helgoland
+wp.NSEN	Marea Nordului
+wp.SKAG	Skagerrak
+wp.SKGN	Capul Skagen
+wp.KATT	Kattegat
+wp.ORES	Strâmtorile daneze
+wp.BAL1	Marea Baltică
+wp.BAL2	Marea Baltică
+wp.GOF	Golful Finic
+wp.GOF2	Golful Finic
+wp.NORW	Marea Norvegiei
+wp.NORW2	Marea Norvegiei
+wp.LOFO	Nordul Norvegiei
+wp.NCAP	Capul Nord
+wp.KOLA	Golful Kola
+wp.ATL1	Atlanticul de Nord
+wp.ATL2	Atlanticul de Nord
+wp.ATL3	Marile Bancuri ale Newfoundlandului
+wp.NYA	Apropierea de New York
+wp.AZOR	Insulele Azore
+wp.BERM	Triunghiul Bermudelor
+wp.SARG	Marea Sargaselor
+wp.MONA	Strâmtoarea Mona
+wp.CARB	Marea Caraibilor
+wp.ANTL	Antilele Mici
+wp.GUYA	Coasta Guyanei
+wp.SROQ	Capul São Roque
+wp.BAHI	Coasta statului Bahia
+wp.ABRO	Bancul Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Atlanticul Central
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Capul Horn
+wp.CHL1	Coasta Chile
+wp.CHL2	Coasta Chile
+wp.PERU	Coasta Peru
+wp.ECUA	Coasta Ecuadorului
+wp.BALA	Golful Panama
+wp.BALB	Balboa
+wp.CRIC	Coasta Costa Rica
+wp.EPAC	Coasta Guatemalei
+wp.MEXP	Coasta Mexicului
+wp.BAJA	Baja California
+wp.LAXA	Apropierea de Los Angeles
+wp.CALN	Coasta Californiei
+wp.YVRA	Strâmtoarea Juan de Fuca
+wp.NPC4	Pacificul de Nord
+wp.NPC3	Pacificul de Nord
+wp.NPC2	Pacificul de Nord
+wp.NPC1	Pacificul de Nord
+wp.HAW	Hawaii
+wp.CPAC	Pacificul Central
+wp.EQP	Pacificul Ecuatorial
+wp.SPAC	Pacificul de Sud
+wp.SPAC2	Pacificul de Sud
+wp.WPC2	Pacificul de Vest
+wp.BRNT	Marea Barents
+wp.KGAT	Poarta Kara
+wp.KARA	Marea Kara
+wp.VILK	Strâmtoarea Vilkițki
+wp.LAPT	Marea Laptev
+wp.SANN	Strâmtoarea Sannikov
+wp.ESIB	Marea Siberiei de Est
+wp.CHUK	Marea Ciukotsk
+wp.CHK2	Marea Ciukotsk
+wp.BERG	Strâmtoarea Bering
+wp.BERS	Marea Bering
+# ── v1.1: meniu, tutorial, rezultate, estimarea cursei, evenimente cu alegere ──
+fx.sep	: 
+news.nsrClosing	Atenție: este ultima rundă de navigație pe Ruta Maritimă Nordică. Din runda următoare ruta e închisă până în iulie; navele aflate încă pe ea pot doar să iasă.
+ev.sosCall.title	Semnal SOS
+ev.sosCall.text	Un pescador se scufundă în apropiere. Dacă ajuți, pierzi o tură, dar asigurătorul echipajului salvat va plăti o recompensă.
+ev.sosCall.opt0	Ajută (pierzi o tură, +70 mii $)
+ev.sosCall.opt1	Mergi mai departe
+ev.sosCall.r0	Echipajul e salvat. Garda de coastă îți mulțumește, iar asigurătorul a plătit recompensa.
+ev.sosCall.r1	Ai transmis coordonatele gărzii de coastă și ți-ai continuat drumul.
+ev.pirateThreat.title	Amenințare piraterească
+ev.pirateThreat.text	Bărci rapide se apropie de nava ta încărcată. Poți angaja pază armată sau poți risca mergând cu toată viteza.
+ev.pirateThreat.opt0	Angajează paza (−50 mii $)
+ev.pirateThreat.opt1	Riscă
+ev.pirateThreat.r0	Paza e la bord — pirații au făcut cale întoarsă.
+ev.pirateThreat.hit	Pirații au ajuns nava din urmă. Asigurătorul a negociat răscumpărarea, dar ai pierdut timp și bani.
+ev.pirateThreat.lucky	Noroc: nava le-a scăpat.
+hud.menu	Meniu
+hud.myShip	Nava mea
+hud.market	Bursa
+hud.fleet	Flota
+hud.recordLine	Puncte: {0} · {1}
+menu.title	Meniu
+menu.resume	Continuă
+menu.rules	Cum se joacă
+menu.newGame	Partidă nouă
+menu.newGameConfirm	Partida curentă e salvată — o poți continua din ecranul principal.
+menu.settings	Setări
+set.audio	Sunet și muzică
+set.game	Joc
+menu.language	Limbă
+menu.sound	Sunet
+menu.soundVolume	Volum sunete
+menu.autoEnd	Încheie automat tura pe mare
+menu.aiSpeed	Viteza turelor IA
+menu.quit	Ieși din joc
+menu.quitSaved	Partida e salvată — o continui data viitoare.
+btn.close	Închide
+btn.yes	Da
+btn.no	Nu
+tut.page	{0} din {1}
+tut.prev	Înapoi
+tut.next	Înainte
+tut.play	Joacă
+tut.skip	Sari peste
+tut.1.title	Obiectivul
+tut.1.text	Conduci o companie de transport maritim în 2026. Transportă mărfuri între 37 de porturi ale lumii și câștigă bani. O partidă durează un număr stabilit de runde; o rundă înseamnă două săptămâni. În modul „Capital” câștigă cea mai valoroasă companie, în modul „Record” — cea cu cele mai multe livrări.
+tut.2.title	Contractele
+tut.2.text	În port, deschide bursa de navlu și ia un contract: marfa, destinația și tariful. Nava ta are două cale. Alege mărfuri care merg în aceeași direcție — două cale spre aceeași destinație aduc cel mai mult. Fiecare contract arată câte ture durează cursa și cât rămâne după combustibil și taxe.
+tut.3.title	Tura ta
+tut.3.text	Aruncă zarul: nava avansează exact atâtea noduri. Intrarea în orice port înseamnă oprire obligatorie. Cercurile evidențiate pe hartă arată unde poți merge. Primești banii când intri în portul de destinație.
+tut.4.title	Marea nu iartă
+tut.4.text	Cercurile roșii sunt noduri de eveniment: furtuni, semnale SOS, pirați, gheață. Uneori trebuie să iei o decizie. Suezul și Panama percep taxe, iar Ruta Maritimă Nordică e deschisă doar din iulie până în octombrie. La fiecare trei runde apar știri de piață: greve, boomuri ale navlurilor, secetă în Panama.
+tut.5.title	Sfârșitul partidei
+tut.5.text	Fiecare tură de întârziere reduce plata cu 10%. Marfa nelivrată până la sfârșitul partidei nu valorează nimic. A doua navă costă 2,5 mil. $ și intră în valoarea companiei, minus uzura. Vânt bun din pupă!
+setup.continue	Continuă partida
+setup.continueHint	Partida se salvează automat la începutul fiecărei ture.
+setup.modeCapitalHint	Câștigă cea mai valoroasă companie: bani plus navele cumpărate, minus uzura.
+setup.modeRecordHint	Livrare la timp — 2 puncte, cu întârziere — 1. La egalitate decid banii.
+coach.preroll.port	Mai întâi ia un contract de la bursa de mai jos — fișa lui arată ruta pe hartă. Apoi aruncă zarul.
+coach.preroll.sea	Aruncă zarul: nava va avansa exact atâtea noduri.
+coach.choose.touch	Atinge un cerc evidențiat ca să vezi drumul, apoi atinge-l din nou sau apasă „Pornește”.
+coach.choose.desktop	Treci cu mouse-ul peste un cerc evidențiat ca să vezi drumul și dă clic ca să pornești.
+coach.post.port	Aici poți descărca marfa și lua alta nouă. Când termini, încheie tura.
+coach.post.sea	Mutare făcută. Încheie tura — urmează rivalii.
+turn.holdsEmpty	Calele sunt goale — ia marfă din port.
+turn.oneFree	A doua cală e liberă.
+turn.eta	Noduri până la port: {0} · ture ≈ {1} · {2}
+turn.payNow	Plata acum: {0} din {1}
+warn.tooLate	Nu ajungi înainte de sfârșitul partidei
+warn.likelyLate	Probabil vei depăși termenul
+market.eta	Noduri: {0} · ture ≈ {1}
+market.net	Net ≈ {0}
+market.sameWay	pe drum
+market.hint.touch	Atinge un contract ca să-i vezi ruta pe hartă; atinge-l din nou ca să-l iei.
+market.buyHint	O navă cumpărată intră în valoarea companiei, minus o uzură de 2% pe rundă.
+over.results	Rezultate
+over.rematch	Revanșă
+over.points	puncte: {0}
+over.details1	Bani {0} · flotă {1} · livrări: {2} la timp, {3} cu întârziere
+over.details2	Venituri {0} · cheltuieli {1} · cea mai bună cursă {2}
+over.undelivered	Marfă nelivrată în valoare de {0} — nu se ia în calcul
+over.recordRule	La egalitate de puncte, compania cu valoarea mai mare se clasează mai sus.
+toast.saveBroken	Salvarea e deteriorată — începe o partidă nouă.
+# ── v1.2: trecere prin porturi, dificultatea IA, vibrații, statistici ──
+opt.passPorts	Trecere prin porturi (oprire opțională)
+setup.aiLevel	Dificultate IA
+setup.aiEasy	Ușor
+setup.aiNormal	Normal
+turn.rollHint.pass	Nava avansează exact câte noduri arată zarul; în port te poți opri sau poți merge mai departe.
+menu.vibrate	Vibrații
+menu.stats	Statistici
+stats.line1	Partide jucate: {0} · victorii: {1}
+stats.line2	Cea mai mare valoare a companiei: {0} · livrări în total: {1}
+hud.newsTitle	Știri · {0}
+# ── v1.1: porturi noi, Solo, partida zilei, scenarii, flotă, finanțe, muzică ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Golful Mexic
+wp.YUC	Canalul Yucatán
+wp.FLST	Strâmtoarea Florida
+wp.BAHM	Bahamas
+log.soloGoal	Solo: crește valoarea companiei la {0} până în runda {1}.
+log.soloDone	{0} a atins obiectivul în runda {1}!
+log.soloFail	{0} nu a atins obiectivul; valoarea finală a companiei: {1}.
+log.upgrade	{0}: „{1}” — {2} pentru {3}
+log.sell	{0} a vândut „{1}” cu {2}
+log.loan	{0} ia un credit de {1}, datorie {2}
+log.repay	{0} rambursează {1}, datorie {2}
+log.insureOn	{0} asigură flota: {1} pe rundă
+log.insureOff	{0} renunță la asigurare
+log.interest	{0}: dobânda la credit {1}
+log.overdraft	{0}: cont pe minus — banca a împrumutat {1}, datorie {2}
+fx.insured	. −{0} acoperit de asigurare
+scen.None	Fără scenariu
+scen.None.hint	O partidă obișnuită: canalele și strâmtorile sunt deschise, știrile vin pe parcurs.
+scen.SuezCrisis	Criza Suezului
+scen.SuezCrisis.hint	Canalul Suez e închis în primele 8 runde, iar în Marea Roșie e nevoie de asigurare de război până în runda 12.
+scen.SuezCrisis.news	Scenariul „Criza Suezului”: canalul e blocat, iar navele ocolesc Africa. Marea Roșie e o zonă cu risc ridicat.
+scen.PanamaDrought	Seceta din Panama
+scen.PanamaDrought.hint	Toată partida, Canalul Panama costă de 2,5 ori mai mult.
+scen.PanamaDrought.news	Scenariul „Seceta din Panama”: nivelul lacului Gatún e scăzut, iar canalul funcționează cu restricții toată partida.
+scen.ArcticSummer	Vara arctică
+scen.ArcticSummer.hint	Partida începe la mijlocul lui iunie: Ruta Maritimă Nordică se deschide deja în runda 3.
+scen.ArcticSummer.news	Scenariul „Vara arctică”: navigația în Arctica e pe cale să înceapă — Ruta Maritimă Nordică se deschide în iulie.
+scen.ContainerBoom	Boomul containerelor
+scen.ContainerBoom.hint	În primele 10 runde, tarifele pentru containere și marfă frigorifică sunt cu 40% mai mari.
+scen.ContainerBoom.news	Scenariul „Boomul containerelor”: comerțul e în plin avânt, iar portcontainerele sunt foarte căutate.
+setup.daily	Partida zilei
+setup.dailyHint	Azi: „{0}”. Crește compania la {1} până în runda {2}. Toți jucătorii primesc aceeași partidă.
+setup.dailyBest	Azi: „{0}”. Recordul tău: obiectiv atins în runda {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	O companie, fără rivali: atinge o valoare a companiei de {0} în cât mai puține runde. Numărul de runde e limita.
+setup.soloCompany	Compania ta
+setup.scenario	Scenariu
+setup.aiStrong	Puternic
+opt.finance	Credite și asigurări
+chip.goalSolo	Obiectiv: {0}
+hud.debt	Datorie {0}
+hud.insured	Asigurat
+hud.soloProgress	Valoare {0} din {1}
+fleet.open	Flotă și finanțe…
+fleet.title	Flotă și finanțe
+fleet.money	Bani {0} · valoarea companiei {1}
+fleet.ships	Nave
+fleet.shipInfo	Marfă {0} din {1} · {2}
+fleet.bookValue	Valoare contabilă {0}
+fleet.sell	Vinde cu {0}
+fleet.upgrades	Șantier naval: modernizare „{0}”
+fleet.owned	Instalat
+fleet.finance	Bancă și asigurare
+fleet.buyShip	Cumpără o navă ({0})
+fleet.buyNo	Navă nouă: {0}
+fin.debt	Datorie {0} din {1} · {2}% pe rundă
+fin.borrow	Împrumută {0}
+fin.repay	Rambursează {0}
+fin.hint	Dobânda se percepe la începutul fiecărei runde; datoria se scade din valoarea companiei. Dacă intri pe minus, banca îți dă automat un credit.
+fin.insurance	Asigurarea flotei: {0} pe rundă
+fin.insuranceHint	Acoperă pierderile de bani din furtuni, gheață, avarii, deplasarea mărfii și pirați. Turele pierdute nu se recuperează.
+upg.ExtraHold	A treia cală
+upg.ExtraHold.hint	Nava transportă trei contracte în loc de două.
+upg.FastEngine	Motor rapid
+upg.FastEngine.hint	+1 la fiecare aruncare a zarului.
+upg.EcoEngine	Motor pe GNL
+upg.EcoEngine.hint	Combustibilul e cu 40% mai ieftin, iar taxa de carbon a UE nu se aplică.
+turn.freeHolds	Cale libere: {0}
+err.upgradeOwned	Deja instalat
+err.notYourTurn	Nu e rândul tău
+err.upgradeInPort	Modernizările se fac la șantierul naval, în port
+err.sellStarter	Nava de start nu poate fi vândută
+err.sellActive	Nu poți vinde nava care se mișcă acum
+err.sellLast	Nu poți vinde ultima navă
+err.sellCargo	Livrează mai întâi marfa
+err.sellAtSea	Navele se pot vinde doar în port
+toast.upgrade	Instalat: {0}
+menu.music	Muzică
+menu.musicVolume	Volum muzică
+menu.glow	Strălucirea hărții
+over.solo	Modul Solo: atinge valoarea-țintă a companiei.
+over.soloDone	Obiectivul de {1} atins în runda {0}!
+over.soloFail	Obiectivul de {0} nu a fost atins în limita de runde ({1}).
+over.soloRecord	Nou record personal!
+over.dailyRecord	Cel mai bun rezultat al tău în partida zilei de azi!
+over.soloBest	Recordul tău: obiectiv atins în runda {0}.
+over.details3	Datorie {0} · dobândă {1} · asigurare {2} (despăgubiri {3})
+stats.line3	Record Solo: obiectiv în runda {0}
+# ── v1.2: versiunea completă, realizări, Play Games ──
+err.fleetMaxFree	A treia navă e în versiunea completă
+lock.suffix	 · versiunea completă
+menu.achievements	Realizări
+menu.fullVersion	Versiunea completă…
+menu.fullOwned	Versiunea completă cumpărată
+full.title	Versiunea completă
+full.ownedTitle	Versiunea completă deblocată
+full.text	O singură achiziție, pentru totdeauna. Fără reclame, fără abonamente. Deblochează:
+full.ownedText	Mulțumim! Toate modurile, scenariile și a treia navă sunt deblocate pe acest dispozitiv și pe altele cu același cont Google.
+full.f1	modul Solo și partida zilei
+full.f2	4 scenarii: criza Suezului, seceta din Panama, vara arctică, boomul containerelor
+full.f3	IA puternică
+full.f4	a treia navă în flotă
+full.f5	sprijin pentru dezvoltarea de noi porturi și moduri
+full.buy	Cumpără cu {0}
+full.busy	Se cumpără…
+full.loading	Se încarcă prețul…
+full.restore	Restabilește achiziția
+full.note	Plata prin Google Play. Partidele obișnuite contra IA, cu cel mult două nave, rămân gratuite.
+full.deferred	Achiziția e în așteptare — se va debloca imediat ce Google Play o aprobă.
+full.unavailable	Magazinul Google Play nu e disponibil acum. Verifică conexiunea și încearcă mai târziu.
+full.failed	Achiziția nu s-a efectuat. Nu ți s-a debitat nimic.
+full.thanks	Versiunea completă e deblocată. Mulțumim!
+toast.achievement	Realizare: {0}
+ach.title	Realizări
+ach.progress	{0} din {1} deblocate
+ach.bestSolo	Record Solo: obiectiv în runda {0}
+ach.bestWorth	Cea mai mare valoare a companiei (Capital): {0}
+ach.scenariosProgress	 ({0} din {1})
+ach.playGames	Google Play Games
+ach.showPgs	Realizări în Play Games
+ach.showBoards	Clasamente
+ach.signIn	Conectează-te la Play Games
+ach.signInFailed	Conectarea la Play Games a eșuat
+ach.first_delivery.title	Prima cursă
+ach.first_delivery.text	Livrează prima marfă.
+ach.deliveries_10.title	Expeditor încercat
+ach.deliveries_10.text	Livrează 10 mărfuri într-o singură partidă.
+ach.punctual.title	Fix la timp
+ach.punctual.text	Livrează 8 mărfuri într-o partidă fără nicio întârziere.
+ach.big_delivery.title	Contract mare
+ach.big_delivery.text	Câștigă cel puțin 1,5 mil. $ dintr-o singură livrare.
+ach.three_ships.title	Flotilă
+ach.three_ships.text	Deține trei nave în același timp.
+ach.full_upgrade.title	Ultimul răcnet
+ach.full_upgrade.text	Echipează o navă cu a treia cală, motor rapid și motor pe GNL.
+ach.canals.title	Două canale
+ach.canals.text	Treci prin Canalul Suez și prin Canalul Panama în aceeași partidă.
+ach.nsr.title	Cursă polară
+ach.nsr.text	Navighează pe Ruta Maritimă Nordică.
+ach.world_tour.title	În jurul lumii
+ach.world_tour.text	Fă escală în 15 porturi diferite într-o singură partidă.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Crește valoarea companiei la 10 mil. $.
+ach.win_game.title	Prima victorie
+ach.win_game.text	Câștigă o partidă contra IA.
+ach.win_record.title	Recordman
+ach.win_record.text	Câștigă o partidă în modul „Record”.
+ach.win_strong.title	Imbatabil
+ach.win_strong.text	Învinge IA puternică.
+ach.solo_done.title	Pe cont propriu
+ach.solo_done.text	Atinge obiectivul în modul Solo.
+ach.solo_fast.title	Toată viteza înainte
+ach.solo_fast.text	Atinge obiectivul Solo până în runda 25.
+ach.daily_done.title	Cartul zilei
+ach.daily_done.text	Termină partida zilei.
+ach.all_scenarios.title	Lup de mare
+ach.all_scenarios.text	Termină toate cele patru scenarii.
+turn.slotFree	liberă
+port.arrive	INTRARE ÎN PORT
+dice.engine	motor
+dice.event	eveniment
+camp.title	Campanie
+camp.stars	Stele: {0} din {1}
+camp.hint	Fiecare misiune e o partidă separată, cu propriul obiectiv. Cu cât îl atingi mai repede, cu atât primești mai multe stele. Cel puțin o stea deblochează misiunea următoare.
+camp.lockedPrev	Se deblochează după ce termini misiunea anterioară
+camp.play	Joacă
+camp.replay	Rejoacă
+card.Boost	Toată viteza
+card.Boost.hint	+2 la următoarea aruncare
+card.Pilot	Pilot
+card.Pilot.hint	Următorul marș: pericolele nu te ating, canalele sunt gratuite
+card.Rush	Navlu urgent
+card.Rush.hint	În port: o comandă urgentă cu plată dublă
+card.Shield	Poliță
+card.Shield.hint	Acoperă următoarea pierdere pe mare
+card.fx.boost	Activ: +{0} la aruncare
+card.fx.pilot	Pilot la bord
+card.fx.shield	Poliță activă
+card.notNow	Cărțile se joacă înainte de aruncare sau după mutare
+err.cardActive	Cartea e deja activă
+err.rushInPort	Un navlu urgent se poate comanda doar într-un port deschis
+err.terminalInPort	Poți cumpăra un terminal doar în port
+err.terminalMax	Cel mult {0} terminale
+err.terminalOwned	{0} deține deja terminalul de aici
+fx.shield	. −{0} acoperit de poliță
+goal.Worth	Crește valoarea netă la {0} în {1} runde
+goal.Cargo	Livrează marfa „{1}” de {0} ori în {2} runde
+goal.Deliveries	Fă {0} livrări în {1} runde
+goal.Terminals	Cumpără terminale în {0} porturi în {1} runde
+goal.Hot	Prinde {0} ocazii de navlu în {1} runde
+goal.Lead	Ia un avans de {0} față de toți rivalii în {1} runde
+guide.offer.title	Prima cursă
+guide.offer.text	Un tutorial scurt: săgețile îți arată cum să iei marfă, să arunci zarul, să alegi ruta și să faci o livrare. Durează câteva minute.
+guide.offer.yes	Începe tutorialul
+guide.offer.no	Doar regulile
+guide.take	Ia această marfă
+guide.roll	Aruncă zarul
+guide.sail	Navighează aici — dă clic pe cerc
+guide.sail.touch	Navighează aici — atinge cercul
+guide.confirm	Apasă „Pornește”
+guide.end	Încheie tura
+guide.deliver	Du nava în portul de destinație — e marcat pe hartă cu pictograma mărfii. Livrarea îți aduce bani.
+guide.done.title	Prima livrare!
+guide.done.text	Bravo, căpitane! Știi esențialul: ia mărfuri profitabile, urmărește termenele și ocolește furtunile. Restul depinde de tine. Campania din ecranul principal îți prezintă terminalele și cărțile tactice.
+hand.empty	Nicio carte. Cărțile tactice vin din livrări și din evenimente norocoase.
+hand.title	Cărți: {0} din {1}
+hot.title	Ocazii de navlu
+hot.text	Plătesc de o dată și jumătate mai mult decât de obicei, dar nu așteaptă mult — iar rivalii le văd și ei.
+hot.none	Nicio ocazie de navlu acum.
+hot.tag	OCAZIE
+hot.until	până în runda {0}
+hot.dist	noduri până la încărcare: {0}
+hot.watch	Urmărește
+hot.unwatch	Nu mai urmări
+hot.watchHint	Urmărește un navlu și vei afla ce rival l-a luat primul.
+hud.hot	Ocazii: {0}
+hud.cards	  ·  Cărți: {0}
+hud.terminals	  ·  Terminale: {0}
+hz.Storm	furtună
+hz.Ice	gheață
+hz.Pirates	pirați
+hz.Storm.title	Prins în furtună
+hz.Storm.text	Nava a intrat în furtuna marcată pe hartă. Marfa a trebuit amarată din nou, iar o parte din echipamentul de pe punte s-a avariat.
+hz.Ice.title	Prins în gheață
+hz.Ice.text	Pe Ruta Maritimă Nordică e gheață. Nava așteaptă un spărgător de gheață.
+hz.Pirates.title	Pirații!
+hz.Pirates.text	Nava a intrat într-o zonă unde operează pirații și a fost atacată. A trebuit să plătești ca să scapi.
+hz.until	până la R{0}
+log.card	{0} primește cartea „{1}”
+log.hot	Ocazie de navlu: {0}, {1} → {2} pentru {3}. Valabilă până în runda {4}
+log.hotTaken	{0} prinde o ocazie de navlu ({1}) în {2} pentru {3}
+log.ice	Gheață pe Ruta Maritimă Nordică: trecerea e periculoasă la începutul și la sfârșitul sezonului.
+log.missionDone	Misiunea „{0}” îndeplinită în runda {1}! Stele: {2}
+log.missionFail	Misiunea „{0}” a eșuat
+log.pirates	Pirați lângă {0}. Pericol până în runda {1}
+log.playCard	{0} joacă cartea „{1}”
+log.sniped	{1} i-a luat-o înainte companiei {0}: navlul ({2}) din {3} s-a dus
+log.storm	Furtună lângă {0}. Ține până în runda {1}
+log.terminal	{0} cumpără un terminal în {1} cu {2}
+log.terminalFee	{1} plătește companiei {0} pentru terminalul din {2}: {3}
+log.terminalIncome	{0}: venit din terminale {1}
+mis.first.title	Afacere proprie
+mis.first.text	O companie, fără rivali: învață să faci bani.
+mis.reefer.title	Lanțul frigorific
+mis.reefer.text	Marfa frigorifică plătește bine, dar nu tolerează întârzierile.
+mis.oil.title	Piața petrolului
+mis.oil.text	Conduci o companie de petroliere: specializarea navelor e activă.
+mis.berths.title	Danele noastre
+mis.berths.text	Terminalele aduc venit în fiecare rundă și percep taxe de la rivali.
+mis.arctic.title	Vara arctică
+mis.arctic.text	Ruta Maritimă Nordică rămâne deschisă mult timp, dar gheața poate fi periculoasă.
+mis.hot.title	Vânător de navluri
+mis.hot.text	Ocaziile de navlu le iau cei mai rapizi. Ia-o înaintea rivalilor.
+mis.suez.title	Criza Suezului
+mis.suez.text	Canalul e închis, iar rutele sunt mai lungi. Desprinde-te de rivali.
+mis.panama.title	Seceta din Panama
+mis.panama.text	Canalul Panama devine tot mai puțin adânc și mai scump. Contează numărul de curse.
+mis.magnate.title	Magnat
+mis.magnate.text	Trei rivali puternici și o partidă lungă. Proba finală.
+mis.progress	Progres: {0}
+mis.starBy	termină până în runda {0}
+opt.terminals	Terminale
+opt.tactics	Cărți tactice
+opt.hazards	Furtuni, gheață, pirați
+over.details4	Terminale {0} · venit din terminale {1} · ocazii de navlu {2}
+over.missionDone	Misiunea „{0}” îndeplinită în runda {1}!
+over.missionFail	Misiunea „{0}” a eșuat
+over.rankUp	Grad nou: {0}!
+over.starRounds	Două stele — până în runda {0}, trei — până în runda {1}
+over.xp	+{0} XP de căpitan
+rank.0	Mus
+rank.1	Marinar
+rank.2	Nostrom
+rank.3	Ofițer III
+rank.4	Ofițer II
+rank.5	Secund
+rank.6	Căpitan
+rank.7	Căpitan de cursă lungă
+rank.8	Comodor
+rank.9	Amiral
+rank.line	Grad: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Carte nouă: „{0}”
+rep.cardLost	Mâna e plină — cartea „{0}” s-a pierdut
+rep.hazardPassed	Zona periculoasă ({0}) traversată fără pagube
+rep.pilotCanal	Pilotul te-a trecut gratuit prin canal
+rep.pilotSafe	Pilotul a ocolit pericolul ({0})
+rep.ownBerth	Terminal propriu în {0}: fără taxă portuară
+rep.terminalFee	Terminalul companiei {0}: −{1}
+rush.tag	URGENT
+setup.campaign	Campanie · stele {0}/{1}
+setup.guide	Tutorial
+sum.hint	Atinge ca să închizi
+sum.title	Rezultatele rundei {0}
+term.buy	Cumpără
+term.buyHint	Aduce {0} pe rundă; rivalii plătesc {1} la fiecare escală. Ai {2} din {3}.
+term.buyTitle	Terminal portuar: {0}
+term.rival	Terminalul companiei {0}
+term.rivalHint	Escala aici costă {0}, plătiți proprietarului
+term.yours	Terminalul tău
+term.yoursHint	Aduce {0} pe rundă; rivalii îți plătesc {1}; aici nu plătești taxă portuară
+tip.hazard	Pericol: {0} ({1}%)
+tip.terminal	Terminal: {0} (taxă {1})
+toast.card	Carte jucată: {0}
+toast.terminal	Terminal cumpărat! Rivalii îți vor plăti pentru escalele de aici.
+toast.watch	Urmărit: vei afla dacă un rival ia acest navlu
+warn.hazard	Pericol pe rută ({0}): {1}% șanse de necaz
+warn.hazardPilot	(pilotul te va proteja)
+menu.adPrivacy	Confidențialitatea reclamelor
+menu.privacy	Politica de confidențialitate
+setup.preset	Reguli
+setup.preset.quick	Rapid
+setup.preset.classic	Clasic
+setup.preset.full	Complet
+setup.preset.quick.hint	16 runde. Evenimente, cărți tactice și pericole pe hartă — fără termene, broker, taxe sau finanțe.
+setup.preset.classic.hint	26 de runde. Toate modulele, în afară de specializarea navelor.
+setup.preset.full.hint	40 de runde. Toate modulele, inclusiv specializarea navelor.
+setup.preset.custom.hint	Propriul tău set de reguli.
+setup.custom	Reguli proprii
+menu.about	Despre joc
+menu.version	Versiunea {0}
+btn.back	Înapoi
+card.play	Joacă cartea
+chip.news	Știri: {0}
+market.perTurn	{0}/tură
+menu.view	Hartă și cameră
+menu.mapStyle	Stilul hărții
+map.night	Noapte
+map.antique	Antică
+map.nautical	Hartă nautică
+map.watercolor	Acuarelă
+menu.camera	Camera în timpul turei
+camera.off	Fixă
+camera.pan	Ține nava în cadru
+camera.zoom	Urmărește și apropie
+menu.fx	Efecte peste hartă
+fx.portBanner	Banda „Intrare în port”
+fx.bigDice	Zar mare pe hartă
+fx.fly	Monede și mărfuri la livrare
+fx.reports	Fișe de eveniment și rezumatul turei
+fx.roundSummary	Fereastra „Rezultatele rundei”
+fx.news	Fereastra „Știri” la începutul rundei

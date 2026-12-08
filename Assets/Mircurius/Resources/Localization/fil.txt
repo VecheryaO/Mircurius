@@ -1,0 +1,874 @@
+# Mircurius — Filipino. Format: key<TAB>value; ang \n ay line break.
+# Panatilihin ang {0}, {1}… (mga placeholder). Gamitin ang “…” bilang panipi.
+# ── Petsa at pera ──
+date.fmt	MMMM d, yyyy
+money.m	${0}M
+money.k	${0}K
+money.u	${0}
+# ── Kargamento at mga barko ──
+cargo.Container	Mga container
+cargo.Oil	Langis at LNG
+cargo.Bulk	Dry bulk
+cargo.RoRo	Mga EV (ro-ro)
+cargo.Reefer	Reefer na karga
+cargo.short.Container	CONT
+cargo.short.Oil	LANGIS
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	REEF
+class.Universal	Multipurpose
+class.Container	Container ship
+class.Tanker	Tanker
+class.Bulker	Bulk carrier
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Tala ng Hilaga
+ship.2	Albatros
+ship.3	Kapitan Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisei
+ship.7	Hanging Hilaga
+ship.8	Laot
+ship.9	Hanging Kalakalan
+ship.10	Habagat
+ship.11	Simoy
+ship.12	Meridyano
+ship.13	Rumbo
+ship.14	Daluyan
+ship.15	Tsart ng Dagat
+ship.16	Amihan
+ship.17	Hanging Timog
+ship.18	Pihit
+ship.19	Bakas
+ship.fallback	Barko-{0}
+# ── Default na pangalan ng kompanya ──
+co.0	Linyang Hilaga
+co.1	Atlantic Cargo
+co.2	Silangan Express
+co.3	Meridian Shipping
+co.4	Tradewind Lines
+co.5	Baltic Lloyd
+# ── Mga error at tip sa merkado ──
+err.notInPort	Wala sa port na ito ang barko
+err.portClosed	Sarado ang port
+err.holdsFull	Puno na ang mga bodega
+err.wrongClass	Hindi kayang dalhin ng {0} ang kargang ito
+err.fleetMax	Maximum na ang plota
+err.needMoney	Kailangan ng {0}
+err.buyOnlyInPort	Sa port lang puwedeng bumili
+# ── Log ── {0} kompanya, {1} barko, {2} karga, {3} mula, {4} papunta, {5} bayad
+log.start	{0}. Bukas na ang merkado ng kargamento. Good luck at ligtas na paglalayag!
+log.take	{0}: kinuha ng “{1}” ang karga ({2}) {3} → {4} sa halagang {5}
+log.take.broker	 (broker {0})
+log.buy	Bumili ang {0} ng barkong “{1}” ({2}) sa halagang {3}
+log.reroll	{0}: nakahanap ang broker ng mga bagong order sa {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Tapos na ang laro. Panalo ang {0}!
+# ── Ulat ng turn ──
+rep.skip	Nakatigil ang “{0}”: laktaw ang turn
+rep.skipMore	 ({0} pa)
+rep.fuel	Fuel: −{0}
+rep.suez	Kanal ng Suez: −{0}
+rep.panama	Kanal ng Panama: −{0}
+rep.redsea	Insurance sa Bab el-Mandeb: −{0}
+rep.portClosed	Sarado ang port ng {0} — hindi makapagdiskarga
+rep.portFee	Port fee sa {0}: −{1}
+rep.ets	Carbon levy ng EU (ETS): −{0}
+rep.delivered	Naihatid: {0} ({1} → {3}) +{2}
+rep.late	 (late)
+rep.event	Pangyayari: {0}
+rep.noMoves	Walang madadaanan (yelo o saradong kanal) — hindi gagalaw ang barko.
+fx.skip	. Mawawalang turn: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} sa susunod na roll
+# ── Mga pangyayari sa dagat ──
+ev.pirates.title	Atake ng pirata
+ev.pirates.text	Inabutan ng mga armadong bangka ang barko. Nakipag-ayos ang insurer sa ransom.
+ev.piratesGone.title	Umatras ang mga pirata
+ev.piratesGone.text	Walang mapapala sa barkong walang laman — umalis ang mga pirata para maghanap ng mas malaking huli.
+ev.ice.title	Makapal na yelo
+ev.ice.text	Naipit sa yelo ang barko. Kinailangang tumawag ng icebreaker.
+ev.storm.title	Bagyo
+ev.storm.text	Lakas-9 na unos. Nasira ang mga barandilya at kailangang ayusin.
+ev.sos.title	Signal na SOS
+ev.sos.text	Sinagot mo ang distress call at nailigtas ang crew ng isang bangkang pangisda. Nagbigay ng gantimpala ang coast guard.
+ev.engine.title	Sira ang main engine
+ev.engine.text	Buong araw na inaayos ng mga inhinyero ang fuel pump.
+ev.current.title	Paborableng agos
+ev.current.text	Nakasakay ang navigator sa malakas na agos na kasabay ng barko.
+ev.cyber.title	Cyberattack sa nabigasyon
+ev.cyber.text	Nagloloko ang ECDIS at AIS — mabagal ang biyahe gamit ang papel na mapa.
+ev.inspection.title	Inspeksiyon ng karga
+ev.inspection.text	Biglaang ininspeksiyon ng bangka ng customs ang mga container.
+ev.quiet.title	Tahimik na bantay
+ev.quiet.text	Walang nangyari. Nagkakape ang crew.
+ev.fog.title	Makapal na hamog
+ev.fog.text	Zero ang visibility, binagalan ng kapitan ang takbo.
+ev.medevac.title	Medical evacuation
+ev.medevac.text	May appendicitis ang isang crew; dinala siya ng helicopter sa pampang.
+ev.cargoShift.title	Gumalaw ang karga
+ev.cargoShift.text	Hindi maayos ang pagkakatali ng karga — may nasira, at naningil ng multa ang shipper.
+ev.drill.title	Emergency drill
+ev.drill.text	Napakahusay ng crew sa emergency drill.
+ev.eco.title	Eco speed
+ev.eco.text	Nakatipid ng fuel ang bagong sistema sa pag-optimize ng ruta.
+ev.forecast.title	Satellite forecast
+ev.forecast.text	Dahil sa tumpak na weather forecast, napaikli ang ruta.
+ev.container.title	Bumangga sa container
+ev.container.text	Tumama ang barko sa lumulutang na container. Iinspeksiyunin ang katawan ng barko sa dry dock.
+ev.spot.title	Spot charter
+ev.spot.text	Nakapagsakay ng apurahang padala ng koreo sa daan.
+ev.satcom.title	Walang satcom
+ev.satcom.text	Walang koneksiyon sa opisina — naghihintay ng utos.
+ev.navy.title	Ehersisyo ng Navy
+ev.navy.text	Sarado sa mga barko ang lugar habang may ehersisyo.
+ev.wind.title	Pabor na hangin
+ev.wind.text	Hangin mula sa likuran — dagdag na isang knot ng bilis.
+# ── Balita sa merkado ──
+news.window	Balita · {0}
+news.nsrOpen	Bukas na ang Ruta ng Hilagang Dagat para sa paglalayag ngayong tag-init.
+news.nsrClosed	Sarado ang Ruta ng Hilagang Dagat hanggang tag-init.
+news.panama.title	Tagtuyot sa Panama
+news.panama	Tagtuyot sa Panama: bumababa ang Lawa ng Gatun, ×2.5 ang bayad sa kanal sa loob ng 4 round.
+news.redsea.title	Panganib sa Dagat Pula
+news.redsea	Panganib ng digmaan malapit sa Bab el-Mandeb: {0} na insurance bawat daan, 4 round.
+news.suez.title	Barado ang Suez
+news.suez	Sumadsad ang isang container ship sa Kanal ng Suez — sarado ang kanal sa loob ng 2 round.
+news.fuelUp.title	Mahal na fuel
+news.fuelUp	Tumaas nang 60% ang presyo ng bunker fuel sa loob ng 3 round.
+news.fuelDown.title	Murang fuel
+news.fuelDown	Bumaba nang 30% ang presyo ng fuel sa loob ng 3 round.
+news.boomContainer.title	Boom sa container rate
+news.boomContainer	Holiday rush: 40% mas malaki ang bayad sa mga bagong kontrata ng container at reefer.
+news.boomOil.title	Rally ng langis
+news.boomOil	Binawasan ng OPEC+ ang produksiyon: 40% mas malaki ang bayad sa kargang langis.
+news.boomBulk.title	Rekord na ani
+news.boomBulk	Rekord na ani ng butil: 40% mas malaki ang bayad sa bulk na karga.
+news.strike.title	Welga: {0}
+news.strike	Nagwelga ang mga manggagawa sa pantalan ng {0}: sarado ang port sa loob ng 2 round.
+news.cyber.title	Cyberattack: {0}
+news.cyber	Cyberattack sa sistema ng terminal sa {0}: sarado ang port nang isang round.
+news.calm	Tahimik na balita: matatag ang merkado ng kargamento.
+# ── Setup screen ──
+setup.subtitle	2026 · pagpapadala sa dagat · turn-based na estratehiya
+setup.companies	Mga kompanya
+setup.human	Tao
+setup.ai	AI
+setup.add	+ Kompanya
+setup.remove	− Alisin
+setup.match	Laro
+setup.victory	Panalo
+setup.modeCapital	Kapital — pinakamahalagang kompanya
+setup.modeRecord	Rekord — pinakamaraming delivery
+setup.rounds	Mga round (2 linggo bawat isa)
+setup.modules	Mga module ng patakaran
+setup.start	Simulan ang laro
+setup.defaultName	Kompanya
+setup.hint.desktop	Mouse: i-drag at wheel — mapa · WASD — i-scroll · i-click ang naka-highlight na node — gumalaw
+setup.hint.touch	Mapa: i-drag gamit ang daliri, i-pinch para mag-zoom · i-tap ang naka-highlight na node para pumili ng ruta
+opt.events	Mga pangyayari at balita
+opt.deadlines	Deadline ng delivery
+opt.broker	Broker (kahit anong order, may bayad)
+opt.fees	Mga fee at carbon tax ng EU
+opt.spec	Espesyalisasyon ng barko
+# ── Game screen ──
+hud.round	Round {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Logbook ng barko
+hud.aiTag	  · AI
+hud.stats	Delivery: {0}
+hud.statsLate	 (+{0} late)
+hud.ships	  ·  Barko: {0}
+chip.nsrOpen	Bukas ang Ruta ng Hilagang Dagat
+chip.nsrClosed	Sarado ang Ruta ng Hilagang Dagat
+chip.until	{0} · hanggang R{1}
+chip.goalCapital	Layunin: kapital
+chip.goalRecord	Layunin: rekord ng delivery
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · barko {0}/{1}
+turn.inPort	Nasa port: {0}
+turn.atSea	Nasa dagat: {0}
+turn.holds	Mga bodega
+turn.free	Bakante
+turn.distance	{0} node papuntang port · {1}
+turn.late	late, mga turn: {0}
+turn.left	natitirang turn: {0}
+turn.noDeadline	walang deadline
+turn.roll	I-roll ang dice
+turn.rollHint	Gagalaw ang barko nang eksaktong bilang ng node na lumabas; humihinto ito pagpasok sa port.
+turn.choose	Pumili ng naka-highlight na node sa mapa
+turn.chooseHint.desktop	I-hover para makita ang ruta. Tab — palitan ang opsiyon, Enter — maglayag, Space — puntahan ang barko.
+turn.chooseHint.touch	I-tap ang bilog para makita ang ruta; i-tap ulit o pindutin ang button sa itaas para maglayag.
+turn.sail	Maglayag: {0} · node: {1}
+turn.moving	Naglalayag ang barko…
+turn.next	Susunod
+turn.end	Tapusin ang turn
+turn.aiRoll	Nag-roll ang AI: {0}
+turn.aiPlan	Nagpaplano ng biyahe ang AI…
+turn.report	Ulat
+market.title	Merkado ng kargamento · {0}
+market.closed	Sarado ang port — hindi makapagkarga
+market.line	{0} · {1} node
+market.deadline	 · deadline, mga turn: {0}
+market.take	Kunin
+market.broker	Broker\n{0}
+market.hint	Libre ang unang order sa pila; dadaan sa broker ang iba.
+market.reroll	Bagong order ({0})
+market.buy	Bumili ng barko ({0})
+market.buySecond	Bumili ng ikalawang barko ({0})
+market.secondShip	Ikalawang barko: {0}
+btn.ok	Sige
+btn.accept	Aye
+toast.turn	Turn ng “{0}”
+toast.newShip	Nasa serbisyo na ang bagong barkong “{0}”
+over.title	Tapos na ang laro
+over.winner	Panalo ang {0}!
+over.capital	Mode na “Kapital”: halaga ng kompanya (cash + plota)
+over.record	Mode na “Rekord”: puntos sa delivery (sa oras — 2, late — 1)
+over.row	{0}  ·  {1} delivery
+over.again	Bagong laro
+over.map	Tingnan ang mapa
+tip.port	Port
+tip.event	Event node — kapag huminto rito, bubunot ng event card
+tip.strait	Kipot / makitid na daan
+tip.sea	Dagat
+tip.fee	Bayad {0}
+tip.ets	 + ETS
+tip.closed	SARADO ANG PORT
+tip.moveHere	Pumunta rito, node: {0}
+tip.shipLine	• “{0}” ({1})
+# ── Mga port (pangalan ng lungsod) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanbul
+port.NVS	Novorossiysk
+port.LED	San Petersburgo
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburgo
+port.TNG	Tangier
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Mga dagat, kipot at palatandaan (tooltip sa mapa) ──
+wp.MAL	Kipot ng Malacca
+wp.MALN	Dagat Andaman
+wp.SCS	Dagat Timog Tsina
+wp.SCS2	Dagat Timog Tsina
+wp.TWS	Kipot ng Taiwan
+wp.GDNG	Baybayin ng Guangdong
+wp.ECS	Dagat Silangang Tsina
+wp.ECS2	Dagat Silangang Tsina
+wp.KYU	Timog ng Kyushu
+wp.KOR	Kipot ng Korea
+wp.KII	Timog ng Honshu
+wp.YOKA	Look ng Sagami
+wp.SOJ	Dagat Hapon
+wp.SOJ2	Dagat Hapon
+wp.LUZ	Kipot ng Luzon
+wp.JPE	Silangan ng Hapon
+wp.WPAC	Dagat Pilipinas
+wp.KARI	Kipot ng Karimata
+wp.JAVA	Dagat Java
+wp.LOMB	Kipot ng Lombok
+wp.TIMR	Dagat Timor
+wp.ARAF	Dagat Arafura
+wp.TORR	Kipot ng Torres
+wp.CORL	Dagat Koral
+wp.CORL2	Dagat Koral
+wp.SYDN	Papasok sa Sydney
+wp.SUND	Kipot ng Sunda
+wp.BENG	Look ng Bengal
+wp.LKA	Timog ng Sri Lanka
+wp.COM	Tangos ng Comorin
+wp.ARB2	Dagat Arabo
+wp.ARB	Dagat Arabo
+wp.OMAN	Golpo ng Oman
+wp.HRM	Kipot ng Hormuz
+wp.PGLF	Golpong Persiko
+wp.ADEN	Golpo ng Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Dagat Pula
+wp.RED2	Dagat Pula
+wp.RED3	Dagat Pula
+wp.GSUZ	Golpo ng Suez
+wp.SUEZ	Suez
+wp.HORN	Sungay ng Aprika
+wp.SOMA	Basin ng Somalia
+wp.MOZ1	Kanal ng Mozambique
+wp.MOZ2	Kanal ng Mozambique
+wp.NATL	Baybayin ng Natal
+wp.SIO1	Timog Karagatang Indiyo
+wp.SIO2	Timog Karagatang Indiyo
+wp.SIO3	Malaking Look ng Australia
+wp.WAUS	Kanluran ng Australia
+wp.SUM	Timog ng Sumatra
+wp.GAB	Malaking Look ng Australia
+wp.TAS	Timog ng Tasmania
+wp.TASS	Dagat Tasman
+wp.AGUL	Tangos ng Agulhas
+wp.CAPE	Tangos ng Mabuting Pag-asa
+wp.NAMB	Baybayin ng Namibia
+wp.ANGL	Basin ng Angola
+wp.GUIN	Golpo ng Guinea
+wp.WAFR	Kanlurang Aprika
+wp.CVRD	Cabo Verde
+wp.CANR	Kapuluang Canarias
+wp.MORC	Baybayin ng Morocco
+wp.GIBW	Gibraltar
+wp.ALBO	Dagat Alboran
+wp.MEDW	Kanlurang Mediteraneo
+wp.SARD	Timog ng Sardinia
+wp.SICL	Kipot ng Sicily
+wp.MEDC	Dagat Ionian
+wp.CRET	Timog ng Peloponeso
+wp.SARO	Golpong Saroniko
+wp.AEGS	Dagat Aegeo
+wp.AEGN	Dagat Aegeo
+wp.DARD	Dardanelles
+wp.MARM	Dagat Marmara
+wp.BOSP	Bosporus
+wp.BLK1	Dagat Itim
+wp.BLK2	Dagat Itim
+wp.MEDE	Dagat Levantino
+wp.CSV	Tangos ng San Vicente
+wp.PORT	Baybayin ng Portugal
+wp.FIN	Tangos ng Finisterre
+wp.BISC	Look ng Biscay
+wp.USHT	Ushant
+wp.CHAN	Kanal Ingles
+wp.DOVR	Kipot ng Dover
+wp.NSEA	Dagat Hilaga
+wp.GBGT	Look ng Heligoland
+wp.NSEN	Dagat Hilaga
+wp.SKAG	Skagerrak
+wp.SKGN	Tangos ng Skagen
+wp.KATT	Kattegat
+wp.ORES	Mga kipot ng Denmark
+wp.BAL1	Dagat Baltiko
+wp.BAL2	Dagat Baltiko
+wp.GOF	Golpo ng Finland
+wp.GOF2	Golpo ng Finland
+wp.NORW	Dagat Noruwega
+wp.NORW2	Dagat Noruwega
+wp.LOFO	Hilagang Noruwega
+wp.NCAP	Nordkapp
+wp.KOLA	Look ng Kola
+wp.ATL1	Hilagang Atlantiko
+wp.ATL2	Hilagang Atlantiko
+wp.ATL3	Grand Banks ng Newfoundland
+wp.NYA	Papasok sa New York
+wp.AZOR	Azores
+wp.BERM	Tatsulok ng Bermuda
+wp.SARG	Dagat Sargasso
+wp.MONA	Daanan ng Mona
+wp.CARB	Dagat Caribe
+wp.ANTL	Lesser Antilles
+wp.GUYA	Baybayin ng Guiana
+wp.SROQ	Tangos ng São Roque
+wp.BAHI	Baybayin ng Bahia
+wp.ABRO	Bahura ng Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Gitnang Atlantiko
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Tangos ng Horn
+wp.CHL1	Baybayin ng Chile
+wp.CHL2	Baybayin ng Chile
+wp.PERU	Baybayin ng Peru
+wp.ECUA	Baybayin ng Ecuador
+wp.BALA	Golpo ng Panama
+wp.BALB	Balboa
+wp.CRIC	Baybayin ng Costa Rica
+wp.EPAC	Baybayin ng Guatemala
+wp.MEXP	Baybayin ng Mexico
+wp.BAJA	Baja California
+wp.LAXA	Papasok sa Los Angeles
+wp.CALN	Baybayin ng California
+wp.YVRA	Kipot ng Juan de Fuca
+wp.NPC4	Hilagang Pasipiko
+wp.NPC3	Hilagang Pasipiko
+wp.NPC2	Hilagang Pasipiko
+wp.NPC1	Hilagang Pasipiko
+wp.HAW	Hawaii
+wp.CPAC	Gitnang Pasipiko
+wp.EQP	Ekwatoryal na Pasipiko
+wp.SPAC	Timog Pasipiko
+wp.SPAC2	Timog Pasipiko
+wp.WPC2	Kanlurang Pasipiko
+wp.BRNT	Dagat Barents
+wp.KGAT	Tarangkahan ng Kara
+wp.KARA	Dagat Kara
+wp.VILK	Kipot ng Vilkitsky
+wp.LAPT	Dagat Laptev
+wp.SANN	Kipot ng Sannikov
+wp.ESIB	Dagat Silangang Siberia
+wp.CHUK	Dagat Chukchi
+wp.CHK2	Dagat Chukchi
+wp.BERG	Kipot ng Bering
+wp.BERS	Dagat Bering
+# ── v1.1: menu, tutorial, resulta, tantiya ng biyahe, pangyayaring may pagpipilian ──
+fx.sep	: 
+news.nsrClosing	Paalala: ito ang huling round ng paglalayag sa Ruta ng Hilagang Dagat. Mula sa susunod na round, sarado ito hanggang Hulyo; makakalabas lang ang mga barkong nasa ruta pa.
+ev.sosCall.title	Signal na SOS
+ev.sosCall.text	May lumulubog na bangkang pangisda sa malapit. Mawawalan ka ng isang turn kapag tumulong ka, pero magbabayad ng gantimpala ang insurer ng mga nailigtas.
+ev.sosCall.opt0	Tumulong (laktaw ang turn, +$70K)
+ev.sosCall.opt1	Tuloy sa biyahe
+ev.sosCall.r0	Ligtas ang crew. Nagpasalamat ang coast guard at naibigay na ng insurer ang gantimpala.
+ev.sosCall.r1	Ibinigay mo ang coordinates sa coast guard at nagpatuloy ka.
+ev.pirateThreat.title	Banta ng pirata
+ev.pirateThreat.text	Papalapit ang mabibilis na bangka sa barko mong may karga. Puwede kang umupa ng armadong guwardiya o sumugal sa buong bilis.
+ev.pirateThreat.opt0	Umupa ng guwardiya (−$50K)
+ev.pirateThreat.opt1	Sumugal
+ev.pirateThreat.r0	May guwardiya sa barko — umatras ang mga pirata.
+ev.pirateThreat.hit	Naabutan ka ng mga pirata. Nakipag-ayos ang insurer sa ransom, pero nawalan ka ng oras at pera.
+ev.pirateThreat.lucky	Suwerte: nakatakas ang barko.
+hud.menu	Menu
+hud.myShip	Barko ko
+hud.market	Merkado
+hud.fleet	Plota
+hud.recordLine	Puntos: {0} · {1}
+menu.title	Menu
+menu.resume	Ituloy
+menu.rules	Paano maglaro
+menu.newGame	Bagong laro
+menu.newGameConfirm	Naka-save ang kasalukuyang laro — maitutuloy mo ito mula sa main screen.
+menu.settings	Mga setting
+set.audio	Tunog at musika
+set.game	Laro
+menu.language	Wika
+menu.sound	Tunog
+menu.soundVolume	Lakas ng tunog
+menu.autoEnd	Awtomatikong tapusin ang turn sa dagat
+menu.aiSpeed	Bilis ng turn ng AI
+menu.quit	Umalis sa laro
+menu.quitSaved	Naka-save ang laro — ituloy mo ito sa susunod.
+btn.close	Isara
+btn.yes	Oo
+btn.no	Hindi
+tut.page	{0} sa {1}
+tut.prev	Bumalik
+tut.next	Susunod
+tut.play	Maglaro
+tut.skip	Laktawan
+tut.1.title	Layunin
+tut.1.text	Ikaw ang nagpapatakbo ng isang shipping company sa 2026. Magdala ng kargamento sa pagitan ng 37 port sa mundo at kumita. Tumatagal ang laro nang takdang bilang ng round; dalawang linggo ang isang round. Sa mode na “Kapital”, panalo ang pinakamahalagang kompanya; sa “Rekord”, ang may pinakamaraming delivery.
+tut.2.title	Mga kontrata
+tut.2.text	Sa port, buksan ang merkado ng kargamento at kumuha ng kontrata: karga, destinasyon at bayad. May dalawang bodega ang barko mo. Pumili ng kargang pareho ang direksiyon — pinakamalaki ang kita kapag iisa ang direksiyon ng dalawang bodega. Makikita sa bawat kontrata kung ilang turn ang biyahe at magkano ang matitira pagkatapos ng fuel at mga fee.
+tut.3.title	Ang turn mo
+tut.3.text	I-roll ang dice: gagalaw ang barko nang eksaktong ganoong bilang ng node. Sapilitang hinto ang pagpasok sa kahit anong port. Ipinapakita ng mga naka-highlight na bilog sa mapa kung saan ka puwedeng pumunta. Babayaran ka pagpasok mo sa port na destinasyon.
+tut.4.title	Walang awa ang dagat
+tut.4.text	Event node ang mga pulang bilog: bagyo, SOS, pirata, yelo. Minsan kailangan mong magpasya. May bayad ang Suez at Panama, at bukas lang ang Ruta ng Hilagang Dagat mula Hulyo hanggang Oktubre. Tuwing tatlong round may balita sa merkado: welga, boom sa rate, tagtuyot sa Panama.
+tut.5.title	Pagtatapos ng laro
+tut.5.text	Bawat turn na late ay nagbabawas ng 10% sa bayad. Walang halaga ang kargang hindi naihatid bago matapos ang laro. Nagkakahalaga ng $2.5M ang ikalawang barko at kasama ito sa halaga ng kompanya, bawas ang pagkaluma. Ligtas na paglalayag!
+setup.continue	Ituloy ang laro
+setup.continueHint	Awtomatikong nase-save ang laro sa simula ng bawat turn.
+setup.modeCapitalHint	Panalo ang pinakamahalagang kompanya: cash at mga biniling barko, bawas ang pagkaluma.
+setup.modeRecordHint	Delivery sa oras — 2 puntos, late — 1. Kapag tabla, pera ang magpapasya.
+coach.preroll.port	Kumuha muna ng kontrata sa merkado sa ibaba — ipapakita ng card ang ruta sa mapa. Pagkatapos, i-roll ang dice.
+coach.preroll.sea	I-roll ang dice: gagalaw ang barko nang eksaktong ganoong bilang ng node.
+coach.choose.touch	I-tap ang naka-highlight na bilog para makita ang daan, tapos i-tap ulit o pindutin ang Maglayag.
+coach.choose.desktop	I-hover ang naka-highlight na bilog para makita ang daan at i-click para maglayag.
+coach.post.port	Dito ka puwedeng magdiskarga at kumuha ng bagong karga. Kapag tapos na, tapusin ang turn.
+coach.post.sea	Tapos na ang galaw. Tapusin ang turn — susunod ang mga karibal mo.
+turn.holdsEmpty	Walang laman ang mga bodega — kumuha ng karga sa port.
+turn.oneFree	Bakante ang ikalawang bodega.
+turn.eta	Node papuntang port: {0} · turn ≈ {1} · {2}
+turn.payNow	Babayaran ngayon: {0} sa {1}
+warn.tooLate	Hindi aabot bago matapos ang laro
+warn.likelyLate	Malamang na lalampas sa deadline
+market.eta	Node: {0} · turn ≈ {1}
+market.net	Neto ≈ {0}
+market.sameWay	parehong daan
+market.hint.touch	I-tap ang card para makita ang ruta sa mapa; i-tap ulit para kunin.
+market.buyHint	Kasama sa halaga ng kompanya ang biniling barko, bawas ang 2% pagkaluma bawat round.
+over.results	Mga resulta
+over.rematch	Rematch
+over.points	puntos: {0}
+over.details1	Cash {0} · plota {1} · delivery: {2} sa oras, {3} late
+over.details2	Kita {0} · gastos {1} · pinakamagandang biyahe {2}
+over.undelivered	Hindi naihatid na karga na nagkakahalaga ng {0} — hindi binilang
+over.recordRule	Kapag pareho ang puntos, mas mataas ang ranggo ng kompanyang mas mahalaga.
+toast.saveBroken	Sira ang save — magsimula ng bagong laro.
+# ── v1.2: pagdaan sa port, hirap ng AI, vibration, istatistika ──
+opt.passPorts	Dumaan sa mga port (huminto kung gusto)
+setup.aiLevel	Hirap ng AI
+setup.aiEasy	Madali
+setup.aiNormal	Normal
+turn.rollHint.pass	Gagalaw ang barko nang eksaktong bilang ng node na lumabas; sa port, puwede kang huminto o tumuloy.
+menu.vibrate	Pag-vibrate
+menu.stats	Istatistika
+stats.line1	Nalarong laro: {0} · panalo: {1}
+stats.line2	Pinakamataas na halaga ng kompanya: {0} · kabuuang delivery: {1}
+hud.newsTitle	Balita · {0}
+# ── v1.1: bagong port, Solo, laro ng araw, senaryo, plota, pananalapi, musika ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Maynila
+wp.GOMX	Golpo ng Mexico
+wp.YUC	Kanal ng Yucatán
+wp.FLST	Kipot ng Florida
+wp.BAHM	Bahamas
+log.soloGoal	Solo: palakihin ang halaga ng kompanya sa {0} pagsapit ng round {1}.
+log.soloDone	Naabot ng {0} ang layunin sa round {1}!
+log.soloFail	Hindi naabot ng {0} ang layunin; huling halaga ng kompanya: {1}.
+log.upgrade	{0}: “{1}” — {2} sa halagang {3}
+log.sell	Ibinenta ng {0} ang “{1}” sa halagang {2}
+log.loan	Umutang ang {0} ng {1}, utang: {2}
+log.repay	Nagbayad ang {0} ng {1}, utang: {2}
+log.insureOn	Ini-insure ng {0} ang plota: {1} bawat round
+log.insureOff	Kinansela ng {0} ang insurance
+log.interest	{0}: interes ng utang {1}
+log.overdraft	{0}: negatibo ang account — nagpautang ang bangko ng {1}, utang: {2}
+fx.insured	. −{0} sagot ng insurance
+scen.None	Walang senaryo
+scen.None.hint	Karaniwang laro: bukas ang mga kanal at kipot, dumarating ang balita habang naglalaro.
+scen.SuezCrisis	Krisis sa Suez
+scen.SuezCrisis.hint	Sarado ang Kanal ng Suez sa unang 8 round, at kailangan ng war-risk insurance sa Dagat Pula hanggang round 12.
+scen.SuezCrisis.news	Senaryong “Krisis sa Suez”: barado ang kanal at umiikot sa Aprika ang mga barko. Mapanganib na sona ang Dagat Pula.
+scen.PanamaDrought	Tagtuyot sa Panama
+scen.PanamaDrought.hint	Sa buong laro, 2.5 beses na mas mahal ang Kanal ng Panama.
+scen.PanamaDrought.news	Senaryong “Tagtuyot sa Panama”: mababa ang Lawa ng Gatun at may limitasyon ang kanal sa buong laro.
+scen.ArcticSummer	Tag-init sa Arctic
+scen.ArcticSummer.hint	Magsisimula ang laro sa kalagitnaan ng Hunyo: bubukas ang Ruta ng Hilagang Dagat kasing-aga ng round 3.
+scen.ArcticSummer.news	Senaryong “Tag-init sa Arctic”: malapit nang magsimula ang paglalayag sa Arctic — bubukas ang Ruta ng Hilagang Dagat sa Hulyo.
+scen.ContainerBoom	Container boom
+scen.ContainerBoom.hint	Sa unang 10 round, 40% mas mataas ang rate ng container at reefer.
+scen.ContainerBoom.news	Senaryong “Container boom”: lumalago ang kalakalan at in demand ang mga container ship.
+setup.daily	Laro ng araw
+setup.dailyHint	Ngayon: “{0}”. Palakihin ang kompanya sa {1} pagsapit ng round {2}. Pareho ang laro para sa lahat.
+setup.dailyBest	Ngayon: “{0}”. Pinakamaganda mo: naabot ang layunin sa round {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Isang kompanya, walang karibal: abutin ang halagang {0} sa pinakakaunting round. Ang bilang ng round ang limitasyon.
+setup.soloCompany	Kompanya mo
+setup.scenario	Senaryo
+setup.aiStrong	Malakas
+opt.finance	Utang at insurance
+chip.goalSolo	Layunin: {0}
+hud.debt	Utang {0}
+hud.insured	May insurance
+hud.soloProgress	Halaga {0} sa {1}
+fleet.open	Plota at pananalapi…
+fleet.title	Plota at pananalapi
+fleet.money	Cash {0} · halaga ng kompanya {1}
+fleet.ships	Mga barko
+fleet.shipInfo	Karga {0} sa {1} · {2}
+fleet.bookValue	Natitirang halaga {0}
+fleet.sell	Ibenta sa {0}
+fleet.upgrades	Shipyard: upgrade ng “{0}”
+fleet.owned	Naka-install
+fleet.finance	Bangko at insurance
+fleet.buyShip	Bumili ng barko ({0})
+fleet.buyNo	Bagong barko: {0}
+fin.debt	Utang {0} sa {1} · {2}% bawat round
+fin.borrow	Umutang ng {0}
+fin.repay	Magbayad ng {0}
+fin.hint	Sinisingil ang interes sa simula ng bawat round; ibinabawas ang utang sa halaga ng kompanya. Kapag naging negatibo ang account mo, awtomatikong magpapautang ang bangko.
+fin.insurance	Insurance ng plota: {0} bawat round
+fin.insuranceHint	Sagot nito ang perang nawala dahil sa bagyo, yelo, sira, gumalaw na karga at pirata. Hindi naibabalik ang nawalang turn.
+upg.ExtraHold	Ikatlong bodega
+upg.ExtraHold.hint	Tatlong kontrata ang kayang dalhin ng barko sa halip na dalawa.
+upg.FastEngine	Mabilis na makina
+upg.FastEngine.hint	+1 sa bawat roll ng dice.
+upg.EcoEngine	LNG na makina
+upg.EcoEngine.hint	40% mas mura ang fuel at hindi sakop ng carbon levy ng EU.
+turn.freeHolds	Bakanteng bodega: {0}
+err.upgradeOwned	Naka-install na
+err.notYourTurn	Hindi mo pa turn
+err.upgradeInPort	Sa shipyard sa port lang puwedeng mag-upgrade
+err.sellStarter	Hindi puwedeng ibenta ang unang barko
+err.sellActive	Hindi puwedeng ibenta ang barkong gumagalaw ngayon
+err.sellLast	Hindi puwedeng ibenta ang huli mong barko
+err.sellCargo	Ihatid muna ang karga
+err.sellAtSea	Sa port lang puwedeng magbenta ng barko
+toast.upgrade	Naka-install: {0}
+menu.music	Musika
+menu.musicVolume	Lakas ng musika
+menu.glow	Liwanag ng mapa
+over.solo	Solo mode: abutin ang target na halaga ng kompanya.
+over.soloDone	Naabot ang layuning {1} sa round {0}!
+over.soloFail	Hindi naabot ang layuning {0} sa loob ng limitasyon ({1} round).
+over.soloRecord	Bagong personal best!
+over.dailyRecord	Pinakamaganda mong resulta sa laro ng araw ngayon!
+over.soloBest	Pinakamaganda mo: naabot ang layunin sa round {0}.
+over.details3	Utang {0} · interes {1} · insurance {2} (naibayad {3})
+stats.line3	Pinakamaganda sa Solo: layunin sa round {0}
+# ── v1.2: buong bersyon, achievement, Play Games ──
+err.fleetMaxFree	Nasa buong bersyon ang ikatlong barko
+lock.suffix	 · buong bersyon
+menu.achievements	Mga achievement
+menu.fullVersion	Buong bersyon…
+menu.fullOwned	Nabili na ang buong bersyon
+full.title	Buong bersyon
+full.ownedTitle	Bukas na ang buong bersyon
+full.text	Isang bili, panghabambuhay. Walang ads, walang subscription. Mabubuksan ang:
+full.ownedText	Salamat! Bukas na ang lahat ng mode, senaryo at ang ikatlong barko sa device na ito at sa iba pang device na may parehong Google account.
+full.f1	Solo mode at ang laro ng araw
+full.f2	4 na senaryo: Krisis sa Suez, Tagtuyot sa Panama, Tag-init sa Arctic, Container boom
+full.f3	ang malakas na AI
+full.f4	ikatlong barko sa plota mo
+full.f5	suporta sa paggawa ng mga bagong port at mode
+full.buy	Bilhin sa {0}
+full.busy	Binibili…
+full.loading	Kinukuha ang presyo…
+full.restore	I-restore ang binili
+full.note	Bayad sa pamamagitan ng Google Play. Libre pa rin ang karaniwang laro laban sa AI na may hanggang dalawang barko.
+full.deferred	Nakabinbin ang pagbili — mabubuksan ito sa sandaling aprubahan ng Google Play.
+full.unavailable	Hindi available ang Google Play store ngayon. Tingnan ang koneksiyon at subukan ulit mamaya.
+full.failed	Hindi natuloy ang pagbili. Hindi ka siningil.
+full.thanks	Bukas na ang buong bersyon. Salamat!
+toast.achievement	Achievement: {0}
+ach.title	Mga achievement
+ach.progress	{0} sa {1} ang nabuksan
+ach.bestSolo	Pinakamaganda sa Solo: layunin sa round {0}
+ach.bestWorth	Pinakamataas na halaga ng kompanya (Kapital): {0}
+ach.scenariosProgress	 ({0} sa {1})
+ach.playGames	Google Play Games
+ach.showPgs	Mga achievement sa Play Games
+ach.showBoards	Mga leaderboard
+ach.signIn	Mag-sign in sa Play Games
+ach.signInFailed	Hindi maka-sign in sa Play Games
+ach.first_delivery.title	Unang biyahe
+ach.first_delivery.text	Ihatid ang una mong karga.
+ach.deliveries_10.title	Batikang forwarder
+ach.deliveries_10.text	Maghatid ng 10 karga sa isang laro.
+ach.punctual.title	Sakto sa oras
+ach.punctual.text	Maghatid ng 8 karga sa isang laro nang walang kahit isang late.
+ach.big_delivery.title	Malaking kontrata
+ach.big_delivery.text	Kumita ng $1.5M o higit pa sa isang delivery.
+ach.three_ships.title	Flotilya
+ach.three_ships.text	Magmay-ari ng tatlong barko nang sabay.
+ach.full_upgrade.title	Pinakamoderno
+ach.full_upgrade.text	Lagyan ang isang barko ng ikatlong bodega, mabilis na makina at LNG na makina.
+ach.canals.title	Dalawang kanal
+ach.canals.text	Dumaan sa Kanal ng Suez at Kanal ng Panama sa isang laro.
+ach.nsr.title	Polar na biyahe
+ach.nsr.text	Maglayag sa Ruta ng Hilagang Dagat.
+ach.world_tour.title	Ikot sa mundo
+ach.world_tour.text	Dumaong sa 15 magkakaibang port sa isang laro.
+ach.tycoon.title	Tycoon
+ach.tycoon.text	Palakihin ang halaga ng kompanya sa $10M.
+ach.win_game.title	Unang panalo
+ach.win_game.text	Manalo sa isang laro laban sa AI.
+ach.win_record.title	May-hawak ng rekord
+ach.win_record.text	Manalo sa isang laro sa mode na “Rekord”.
+ach.win_strong.title	Walang makatalo
+ach.win_strong.text	Talunin ang malakas na AI.
+ach.solo_done.title	Sariling sikap
+ach.solo_done.text	Abutin ang layunin sa Solo mode.
+ach.solo_fast.title	Buong bilis!
+ach.solo_fast.text	Abutin ang layunin sa Solo pagsapit ng round 25.
+ach.daily_done.title	Bantay ng araw
+ach.daily_done.text	Tapusin ang laro ng araw.
+ach.all_scenarios.title	Beteranong marino
+ach.all_scenarios.text	Tapusin ang lahat ng apat na senaryo.
+turn.slotFree	bakante
+port.arrive	DUMATING SA PORT
+dice.engine	makina
+dice.event	pangyayari
+camp.title	Kampanya
+camp.stars	Bituin: {0} sa {1}
+camp.hint	Hiwalay na laro ang bawat misyon na may sariling layunin. Kapag mas maaga mong naabot, mas maraming bituin. Kahit isang bituin ay magbubukas ng susunod na misyon.
+camp.lockedPrev	Mabubuksan kapag natapos mo ang naunang misyon
+camp.play	Maglaro
+camp.replay	Ulitin
+card.Boost	Todo Bilis
+card.Boost.hint	+2 sa susunod na roll
+card.Pilot	Piloto
+card.Pilot.hint	Susunod na daan: hindi ka tatablan ng panganib, libre ang kanal
+card.Rush	Apurahang Charter
+card.Rush.hint	Sa port: apurahang order na doble ang bayad
+card.Shield	Polisa
+card.Shield.hint	Sasagutin ang susunod na lugi sa dagat
+card.fx.boost	Aktibo: +{0} sa roll
+card.fx.pilot	May piloto sa barko
+card.fx.shield	Aktibo ang polisa
+card.notNow	Ginagamit ang mga card bago mag-roll o pagkatapos gumalaw
+err.cardActive	Aktibo na ang card na ito
+err.rushInPort	Sa bukas na port lang puwedeng mag-order ng apurahang charter
+err.terminalInPort	Sa port lang puwedeng bumili ng terminal
+err.terminalMax	Hindi hihigit sa {0} terminal
+err.terminalOwned	Pag-aari na ng {0} ang terminal dito
+fx.shield	. −{0} sagot ng polisa
+goal.Worth	Palakihin ang kapital sa {0} sa loob ng {1} round
+goal.Cargo	Ihatid ang kargang “{1}” nang {0} beses sa loob ng {2} round
+goal.Deliveries	Gumawa ng {0} delivery sa loob ng {1} round
+goal.Terminals	Bumili ng terminal sa {0} port sa loob ng {1} round
+goal.Hot	Makakuha ng {0} hot charter sa loob ng {1} round
+goal.Lead	Lamangan nang {0} ang bawat karibal sa loob ng {1} round
+guide.offer.title	Unang biyahe
+guide.offer.text	Maikling tutorial: ipapakita ng mga arrow kung paano kumuha ng karga, mag-roll ng dice, pumili ng ruta at maghatid. Ilang minuto lang ito.
+guide.offer.yes	Simulan ang tutorial
+guide.offer.no	Patakaran lang
+guide.take	Kunin ang kargang ito
+guide.roll	I-roll ang dice
+guide.sail	Maglayag dito — i-click ang bilog
+guide.sail.touch	Maglayag dito — i-tap ang bilog
+guide.confirm	Pindutin ang Maglayag
+guide.end	Tapusin ang turn mo
+guide.deliver	Dalhin ang barko sa destinasyong port — may icon ito ng karga sa mapa. Kikita ka sa delivery.
+guide.done.title	Unang delivery!
+guide.done.text	Magaling, kapitan! Alam mo na ang mahahalaga: kumuha ng kargang may kita, bantayan ang deadline at iwasan ang bagyo. Ikaw na ang bahala sa iba. Ipapakilala ng kampanya sa main screen ang mga terminal at tactic card.
+hand.empty	Walang card. Nakukuha ang tactic card sa delivery at sa masuwerteng pangyayari.
+hand.title	Mga card: {0} sa {1}
+hot.title	Mga hot charter
+hot.text	Isa't kalahating beses ang bayad kumpara sa karaniwan, pero hindi sila naghihintay nang matagal — at nakikita rin sila ng mga karibal mo.
+hot.none	Walang hot charter ngayon.
+hot.tag	HOT
+hot.until	hanggang round {0}
+hot.dist	{0} node papunta sa kargahan
+hot.watch	Bantayan
+hot.unwatch	Huwag bantayan
+hot.watchHint	Kapag binantayan mo ang charter, malalaman mo kung sinong karibal ang unang kumuha nito.
+hud.hot	Charter: {0}
+hud.cards	  ·  Card: {0}
+hud.terminals	  ·  Terminal: {0}
+hz.Storm	bagyo
+hz.Ice	yelo
+hz.Pirates	pirata
+hz.Storm.title	Inabot ng bagyo
+hz.Storm.text	Pumasok ang barko sa bagyong nakamarka sa mapa. Kinailangang itali ulit ang karga at may nasirang kagamitan sa deck.
+hz.Ice.title	Naipit sa yelo
+hz.Ice.text	May yelo sa Ruta ng Hilagang Dagat. Naghihintay ang barko ng icebreaker.
+hz.Pirates.title	Mga pirata!
+hz.Pirates.text	Pumasok ang barko sa karagatang may mga pirata at inatake ito. Kinailangan mong magbayad sa kanila.
+hz.until	hanggang R{0}
+log.card	Nakakuha ang {0} ng card na “{1}”
+log.hot	Hot charter: {0}, {1} → {2} sa halagang {3}. Bukas hanggang round {4}
+log.hotTaken	Nakuha ng {0} ang hot charter ({1}) sa {2} sa halagang {3}
+log.ice	Yelo sa Ruta ng Hilagang Dagat: mapanganib ang daan sa simula at katapusan ng season.
+log.missionDone	Natapos ang misyong “{0}” sa round {1}! Bituin: {2}
+log.missionFail	Bigo ang misyong “{0}”
+log.pirates	May pirata malapit sa {0}. Mapanganib hanggang round {1}
+log.playCard	Ginamit ng {0} ang card na “{1}”
+log.sniped	Naunahan ng {1} ang {0}: wala na ang charter ({2}) sa {3}
+log.storm	May bagyo malapit sa {0}. Tatagal ito hanggang round {1}
+log.terminal	Bumili ang {0} ng terminal sa {1} sa halagang {2}
+log.terminalFee	Nagbayad ang {1} sa {0} para sa terminal sa {2}: {3}
+log.terminalIncome	{0}: kita ng terminal {1}
+mis.first.title	Sariling negosyo
+mis.first.text	Isang kompanya, walang karibal: matutong kumita.
+mis.reefer.title	Cold chain
+mis.reefer.text	Malaki ang bayad sa reefer pero bawal ang late.
+mis.oil.title	Merkado ng langis
+mis.oil.text	Kompanya ka ng mga tanker: naka-on ang espesyalisasyon ng barko.
+mis.berths.title	Sariling daungan
+mis.berths.text	Kumikita ang terminal bawat round at naniningil ito ng bayad sa mga karibal.
+mis.arctic.title	Tag-init sa Arctic
+mis.arctic.text	Matagal na bukas ang Ruta ng Hilagang Dagat, pero puwedeng mapanganib ang yelo.
+mis.hot.title	Mangangaso ng charter
+mis.hot.text	Napupunta ang hot charter sa pinakamabilis. Unahan ang mga karibal mo.
+mis.suez.title	Krisis sa Suez
+mis.suez.text	Sarado ang kanal at mas mahaba ang mga ruta. Lamangan ang mga karibal mo.
+mis.panama.title	Tagtuyot sa Panama
+mis.panama.text	Bumababaw at nagmamahal ang Kanal ng Panama. Ang bilang ng biyahe ang mahalaga.
+mis.magnate.title	Magnate
+mis.magnate.text	Tatlong malakas na karibal at mahabang laro. Ang huling pagsubok.
+mis.progress	Progreso: {0}
+mis.starBy	tapusin pagsapit ng round {0}
+opt.terminals	Mga terminal
+opt.tactics	Mga tactic card
+opt.hazards	Bagyo, yelo, pirata
+over.details4	Terminal {0} · kita ng terminal {1} · hot charter {2}
+over.missionDone	Natapos ang misyong “{0}” sa round {1}!
+over.missionFail	Bigo ang misyong “{0}”
+over.rankUp	Bagong ranggo: {0}!
+over.starRounds	Dalawang bituin — pagsapit ng round {0}, tatlo — pagsapit ng round {1}
+over.xp	+{0} XP ng kapitan
+rank.0	Kadete
+rank.1	Marinero
+rank.2	Bosun
+rank.3	Third Mate
+rank.4	Second Mate
+rank.5	Chief Mate
+rank.6	Kapitan
+rank.7	Master Mariner
+rank.8	Komodoro
+rank.9	Almirante
+rank.line	Ranggo: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Bagong card: “{0}”
+rep.cardLost	Puno na ang hawak — nawala ang card na “{0}”
+rep.hazardPassed	Ligtas na nadaanan ang panganib ({0})
+rep.pilotCanal	Libreng idinaan ka ng piloto sa kanal
+rep.pilotSafe	Iniwas ka ng piloto sa panganib ({0})
+rep.ownBerth	Sariling terminal sa {0}: walang port fee
+rep.terminalFee	Terminal ng {0}: −{1}
+rush.tag	RUSH
+setup.campaign	Kampanya · bituin {0}/{1}
+setup.guide	Tutorial
+sum.hint	I-tap para isara
+sum.title	Resulta ng round {0}
+term.buy	Bilhin
+term.buyHint	Kumikita ng {0} bawat round; magbabayad ang karibal ng {1} bawat pagdaong. Mayroon kang {2} sa {3}.
+term.buyTitle	Terminal sa port: {0}
+term.rival	Terminal ng {0}
+term.rivalHint	{0} ang bayad sa pagdaong dito, para sa may-ari
+term.yours	Terminal mo
+term.yoursHint	Kumikita ng {0} bawat round; magbabayad sa iyo ang karibal ng {1}; walang port fee para sa iyo rito
+tip.hazard	Panganib: {0} ({1}%)
+tip.terminal	Terminal: {0} (bayad {1})
+toast.card	Ginamit ang card: {0}
+toast.terminal	Nabili ang terminal! Magbabayad sa iyo ang mga karibal kapag dumaong sila rito.
+toast.watch	Binabantayan: malalaman mo kung may karibal na kumuha ng charter na ito
+warn.hazard	Panganib sa ruta ({0}): {1}% tsansa ng aberya
+warn.hazardPilot	(poprotektahan ka ng piloto)
+menu.adPrivacy	Mga opsiyon sa privacy ng ads
+menu.privacy	Patakaran sa privacy
+setup.preset	Patakaran
+setup.preset.quick	Mabilis
+setup.preset.classic	Klasiko
+setup.preset.full	Kumpleto
+setup.preset.quick.hint	16 round. Mga pangyayari, tactic card at panganib sa mapa — walang deadline, broker, fee o pananalapi.
+setup.preset.classic.hint	26 round. Lahat ng module maliban sa espesyalisasyon ng barko.
+setup.preset.full.hint	40 round. Lahat ng module, kasama ang espesyalisasyon ng barko.
+setup.preset.custom.hint	Sarili mong set ng patakaran.
+setup.custom	Sariling patakaran
+menu.about	Tungkol sa laro
+menu.version	Bersyon {0}
+btn.back	Bumalik
+card.play	Gamitin ang card
+chip.news	Balita: {0}
+market.perTurn	{0}/turn
+menu.view	Mapa at camera
+menu.mapStyle	Estilo ng mapa
+map.night	Gabi
+map.antique	Antigo
+map.nautical	Nautical chart
+map.watercolor	Watercolor
+menu.camera	Camera habang may turn
+camera.off	Huwag galawin
+camera.pan	Laging kita ang barko
+camera.zoom	Sundan at i-zoom
+menu.fx	Mga effect sa mapa
+fx.portBanner	Banner na “Dumating sa port”
+fx.bigDice	Malaking dice sa mapa
+fx.fly	Mga barya at karga sa delivery
+fx.reports	Mga card ng pangyayari at buod ng turn
+fx.roundSummary	Window na “Resulta ng round”
+fx.news	Window na “Balita” sa simula ng round

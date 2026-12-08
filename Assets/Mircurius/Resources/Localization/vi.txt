@@ -1,0 +1,874 @@
+# Mircurius — Tiếng Việt. Định dạng: khóa<TAB>giá trị; \n là xuống dòng.
+# {0}, {1}… là chỗ thay thế, phải giữ nguyên. Dùng ngoặc kép “…”.
+# ── Ngày tháng và tiền ──
+date.fmt	d 'tháng' M 'năm' yyyy
+money.m	${0} triệu
+money.k	${0} nghìn
+money.u	${0}
+# ── Hàng hóa và tàu ──
+cargo.Container	Container
+cargo.Oil	Dầu và LNG
+cargo.Bulk	Hàng rời
+cargo.RoRo	Xe điện (ro-ro)
+cargo.Reefer	Hàng đông lạnh
+cargo.short.Container	CONT
+cargo.short.Oil	DẦU
+cargo.short.Bulk	RỜI
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	LẠNH
+class.Universal	Đa năng
+class.Container	Tàu container
+class.Tanker	Tàu dầu
+class.Bulker	Tàu hàng rời
+class.RoRo	Tàu ro-ro
+ship.0	Baikal
+ship.1	Sao Bắc Cực
+ship.2	Hải Âu
+ship.3	Thuyền trưởng Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisei
+ship.7	Gió Bắc
+ship.8	Biển Khơi
+ship.9	Gió Mậu Dịch
+ship.10	Gió Mùa
+ship.11	Làn Gió
+ship.12	Kinh Tuyến
+ship.13	Phương Vị
+ship.14	Luồng Lạch
+ship.15	Hải Đồ
+ship.16	Gió Bấc
+ship.17	Gió Nồm
+ship.18	Đổi Hướng
+ship.19	Vệt Sóng
+ship.fallback	Tàu-{0}
+# ── Tên công ty mặc định ──
+co.0	Tuyến Phương Bắc
+co.1	Atlantic Cargo
+co.2	Phương Đông Express
+co.3	Meridian Shipping
+co.4	Tradewind Lines
+co.5	Baltic Lloyd
+# ── Lỗi và gợi ý trên sàn ──
+err.notInPort	Tàu không ở cảng này
+err.portClosed	Cảng đóng cửa
+err.holdsFull	Hầm hàng đã đầy
+err.wrongClass	{0} không chở được hàng này
+err.fleetMax	Đội tàu đã tối đa
+err.needMoney	Cần {0}
+err.buyOnlyInPort	Chỉ mua được ở cảng
+# ── Nhật ký ── {0} công ty, {1} tàu, {2} hàng, {3} từ, {4} đến, {5} cước
+log.start	{0}. Sàn cước đã mở. Chúc may mắn và thuận buồm xuôi gió!
+log.take	{0}: “{1}” nhận hàng ({2}) {3} → {4} với giá {5}
+log.take.broker	 (môi giới {0})
+log.buy	{0} mua tàu “{1}” ({2}) với giá {3}
+log.reroll	{0}: môi giới tìm được đơn mới ở {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Ván chơi kết thúc. Người thắng là {0}!
+# ── Báo cáo lượt ──
+rep.skip	“{0}” đứng yên: mất lượt
+rep.skipMore	 (còn {0})
+rep.fuel	Nhiên liệu: −{0}
+rep.suez	Kênh đào Suez: −{0}
+rep.panama	Kênh đào Panama: −{0}
+rep.redsea	Bảo hiểm qua Bab el-Mandeb: −{0}
+rep.portClosed	Cảng {0} đóng cửa — không thể dỡ hàng
+rep.portFee	Phí cảng {0}: −{1}
+rep.ets	Phí carbon EU (ETS): −{0}
+rep.delivered	Đã giao: {0} ({1} → {3}) +{2}
+rep.late	 (trễ hạn)
+rep.event	Sự kiện: {0}
+rep.noMoves	Không còn đường đi (băng hoặc kênh đóng) — tàu đứng yên.
+fx.skip	. Mất lượt: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} cho lần tung tiếp theo
+# ── Sự kiện trên biển ──
+ev.pirates.title	Cướp biển tấn công
+ev.pirates.text	Xuồng vũ trang đã đuổi kịp tàu. Công ty bảo hiểm đã thương lượng tiền chuộc.
+ev.piratesGone.title	Cướp biển rút lui
+ev.piratesGone.text	Tàu rỗng chẳng có gì để cướp — bọn cướp biển bỏ đi tìm mồi béo hơn.
+ev.ice.title	Băng dày
+ev.ice.text	Tàu bị kẹt trong băng. Phải gọi tàu phá băng.
+ev.storm.title	Bão
+ev.storm.text	Gió bão cấp 9. Lan can bị hư hỏng, cần sửa chữa.
+ev.sos.title	Tín hiệu SOS
+ev.sos.text	Bạn đáp lại tín hiệu cấp cứu và cứu thủy thủ đoàn của một tàu cá. Cảnh sát biển đã trao thưởng.
+ev.engine.title	Hỏng máy chính
+ev.engine.text	Thợ máy mất trọn một ngày sửa bơm nhiên liệu.
+ev.current.title	Hải lưu thuận
+ev.current.text	Hoa tiêu bắt được một dòng hải lưu mạnh xuôi hướng.
+ev.cyber.title	Tấn công mạng vào hệ thống hàng hải
+ev.cyber.text	ECDIS và AIS bị trục trặc — phải đi chậm theo hải đồ giấy.
+ev.inspection.title	Kiểm tra hàng
+ev.inspection.text	Xuồng hải quan bất ngờ kiểm tra các container.
+ev.quiet.title	Ca trực yên ả
+ev.quiet.text	Không có gì xảy ra. Thủy thủ đoàn đang uống trà.
+ev.fog.title	Sương mù dày đặc
+ev.fog.text	Tầm nhìn bằng không, thuyền trưởng đã giảm tốc độ.
+ev.medevac.title	Sơ tán y tế
+ev.medevac.text	Một thủy thủ bị viêm ruột thừa; trực thăng đã đưa anh ấy vào bờ.
+ev.cargoShift.title	Hàng bị xô lệch
+ev.cargoShift.text	Hàng chằng buộc không chắc — một phần bị hư hỏng, chủ hàng phạt tiền.
+ev.drill.title	Diễn tập khẩn cấp
+ev.drill.text	Thủy thủ đoàn hoàn thành xuất sắc buổi diễn tập khẩn cấp.
+ev.eco.title	Tốc độ tiết kiệm
+ev.eco.text	Hệ thống tối ưu hóa hải trình mới đã tiết kiệm nhiên liệu.
+ev.forecast.title	Dự báo vệ tinh
+ev.forecast.text	Dự báo thời tiết chính xác giúp rút ngắn hải trình.
+ev.container.title	Va phải container
+ev.container.text	Tàu va phải một container trôi nổi. Kiểm tra thân tàu ở ụ khô.
+ev.spot.title	Thuê tàu chuyến
+ev.spot.text	Tiện đường nhận thêm một lô bưu phẩm khẩn.
+ev.satcom.title	Mất liên lạc vệ tinh
+ev.satcom.text	Không liên lạc được với văn phòng — đang chờ chỉ thị.
+ev.navy.title	Hải quân diễn tập
+ev.navy.text	Khu vực đóng cửa với tàu thuyền trong thời gian diễn tập.
+ev.wind.title	Gió xuôi
+ev.wind.text	Gió thổi từ phía đuôi — tăng thêm một hải lý mỗi giờ.
+# ── Tin thị trường ──
+news.window	Tin tức · {0}
+news.nsrOpen	Mùa hàng hải mùa hè trên Tuyến biển phương Bắc đã mở.
+news.nsrClosed	Tuyến biển phương Bắc đóng cửa đến mùa hè.
+news.panama.title	Hạn hán ở Panama
+news.panama	Hạn hán ở Panama: hồ Gatun cạn nước, phí qua kênh ×2,5 trong 4 vòng.
+news.redsea.title	Rủi ro ở Biển Đỏ
+news.redsea	Rủi ro chiến tranh gần Bab el-Mandeb: bảo hiểm {0} mỗi lần qua, trong 4 vòng.
+news.suez.title	Kênh Suez bị chặn
+news.suez	Một tàu container mắc cạn trong kênh đào Suez — kênh đóng cửa 2 vòng.
+news.fuelUp.title	Nhiên liệu đắt đỏ
+news.fuelUp	Giá nhiên liệu tàu biển tăng 60% trong 3 vòng.
+news.fuelDown.title	Nhiên liệu rẻ
+news.fuelDown	Giá nhiên liệu giảm 30% trong 3 vòng.
+news.boomContainer.title	Cước container bùng nổ
+news.boomContainer	Mùa cao điểm lễ hội: hợp đồng container và hàng đông lạnh mới trả cao hơn 40%.
+news.boomOil.title	Giá dầu tăng vọt
+news.boomOil	OPEC+ cắt giảm sản lượng: cước chở dầu cao hơn 40%.
+news.boomBulk.title	Vụ mùa kỷ lục
+news.boomBulk	Ngũ cốc được mùa kỷ lục: cước hàng rời cao hơn 40%.
+news.strike.title	Đình công: {0}
+news.strike	Công nhân bốc xếp ở {0} đình công: cảng ngừng hoạt động 2 vòng.
+news.cyber.title	Tấn công mạng: {0}
+news.cyber	Tấn công mạng vào hệ thống bến cảng ở {0}: cảng đóng cửa một vòng.
+news.calm	Tin bình yên: thị trường cước ổn định.
+# ── Màn hình thiết lập ──
+setup.subtitle	2026 · vận tải biển · chiến thuật theo lượt
+setup.companies	Công ty
+setup.human	Người chơi
+setup.ai	AI
+setup.add	+ Công ty
+setup.remove	− Xóa
+setup.match	Ván chơi
+setup.victory	Chiến thắng
+setup.modeCapital	Vốn — công ty giá trị nhất
+setup.modeRecord	Kỷ lục — giao nhiều hàng nhất
+setup.rounds	Số vòng (mỗi vòng 2 tuần)
+setup.modules	Mô-đun luật
+setup.start	Bắt đầu
+setup.defaultName	Công ty
+setup.hint.desktop	Chuột: kéo và cuộn — bản đồ · WASD — di chuyển · nhấp ô sáng — đi
+setup.hint.touch	Bản đồ: kéo bằng ngón tay, chụm để thu phóng · chạm vào ô sáng để chọn đường
+opt.events	Sự kiện và tin tức
+opt.deadlines	Hạn giao hàng
+opt.broker	Môi giới (đơn bất kỳ, có phí)
+opt.fees	Các loại phí và thuế carbon EU
+opt.spec	Chuyên môn hóa tàu
+# ── Màn hình chơi ──
+hud.round	Vòng {0}/{1}  ·  {2}
+hud.roundShort	V{0}
+hud.log	Nhật ký hàng hải
+hud.aiTag	  · AI
+hud.stats	Đã giao: {0}
+hud.statsLate	 (+{0} trễ hạn)
+hud.ships	  ·  Tàu: {0}
+chip.nsrOpen	Tuyến biển phương Bắc mở
+chip.nsrClosed	Tuyến biển phương Bắc đóng
+chip.until	{0} · đến V{1}
+chip.goalCapital	Mục tiêu: vốn
+chip.goalRecord	Mục tiêu: kỷ lục giao hàng
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · tàu {0}/{1}
+turn.inPort	Ở cảng: {0}
+turn.atSea	Trên biển: {0}
+turn.holds	Hầm hàng
+turn.free	Trống
+turn.distance	{0} ô đến cảng · {1}
+turn.late	trễ, số lượt: {0}
+turn.left	còn {0} lượt
+turn.noDeadline	không thời hạn
+turn.roll	Tung xúc xắc
+turn.rollHint	Tàu đi đúng số ô đã tung; vào cảng là dừng lại.
+turn.choose	Chọn một ô sáng trên bản đồ
+turn.chooseHint.desktop	Rê chuột để xem đường đi. Tab — đổi lựa chọn, Enter — ra khơi, Space — về tàu.
+turn.chooseHint.touch	Chạm vào vòng để xem đường đi; chạm lần nữa hoặc nhấn nút phía trên để ra khơi.
+turn.sail	Ra khơi: {0} · ô: {1}
+turn.moving	Tàu đang chạy…
+turn.next	Tiếp
+turn.end	Kết thúc lượt
+turn.aiRoll	AI tung được: {0}
+turn.aiPlan	AI đang lên kế hoạch hải trình…
+turn.report	Báo cáo
+market.title	Sàn cước · {0}
+market.closed	Cảng đóng cửa — không thể xếp hàng
+market.line	{0} · {1} ô
+market.deadline	 · hạn, số lượt: {0}
+market.take	Nhận
+market.broker	Môi giới\n{0}
+market.hint	Đơn đầu tiên trong hàng chờ miễn phí; các đơn còn lại phải qua môi giới.
+market.reroll	Đơn mới ({0})
+market.buy	Mua tàu ({0})
+market.buySecond	Mua tàu thứ hai ({0})
+market.secondShip	Tàu thứ hai: {0}
+btn.ok	Đã hiểu
+btn.accept	Rõ!
+toast.turn	Lượt của “{0}”
+toast.newShip	Tàu mới “{0}” đi vào hoạt động
+over.title	Ván chơi kết thúc
+over.winner	Người thắng là {0}!
+over.capital	Chế độ “Vốn”: giá trị công ty (tiền mặt + đội tàu)
+over.record	Chế độ “Kỷ lục”: điểm giao hàng (đúng hạn — 2, trễ hạn — 1)
+over.row	{0}  ·  {1} lần giao
+over.again	Ván mới
+over.map	Xem bản đồ
+tip.port	Cảng
+tip.event	Ô sự kiện — dừng ở đây sẽ rút một thẻ sự kiện
+tip.strait	Eo biển / lạch hẹp
+tip.sea	Biển
+tip.fee	Phí {0}
+tip.ets	 + ETS
+tip.closed	CẢNG ĐÓNG CỬA
+tip.moveHere	Đi đến đây, số ô: {0}
+tip.shipLine	• “{0}” ({1})
+# ── Cảng (tên thành phố) ──
+port.SHA	Thượng Hải
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hồng Kông
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanbul
+port.NVS	Novorossiysk
+port.LED	Sankt-Peterburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Vùng biển, eo biển và địa danh (chú thích trên bản đồ) ──
+wp.MAL	Eo biển Malacca
+wp.MALN	Biển Andaman
+wp.SCS	Biển Đông
+wp.SCS2	Biển Đông
+wp.TWS	Eo biển Đài Loan
+wp.GDNG	Bờ biển Quảng Đông
+wp.ECS	Biển Hoa Đông
+wp.ECS2	Biển Hoa Đông
+wp.KYU	Nam Kyushu
+wp.KOR	Eo biển Triều Tiên
+wp.KII	Nam Honshu
+wp.YOKA	Vịnh Sagami
+wp.SOJ	Biển Nhật Bản
+wp.SOJ2	Biển Nhật Bản
+wp.LUZ	Eo biển Luzon
+wp.JPE	Đông Nhật Bản
+wp.WPAC	Biển Philippines
+wp.KARI	Eo biển Karimata
+wp.JAVA	Biển Java
+wp.LOMB	Eo biển Lombok
+wp.TIMR	Biển Timor
+wp.ARAF	Biển Arafura
+wp.TORR	Eo biển Torres
+wp.CORL	Biển San Hô
+wp.CORL2	Biển San Hô
+wp.SYDN	Lối vào Sydney
+wp.SUND	Eo biển Sunda
+wp.BENG	Vịnh Bengal
+wp.LKA	Nam Sri Lanka
+wp.COM	Mũi Comorin
+wp.ARB2	Biển Ả Rập
+wp.ARB	Biển Ả Rập
+wp.OMAN	Vịnh Oman
+wp.HRM	Eo biển Hormuz
+wp.PGLF	Vịnh Ba Tư
+wp.ADEN	Vịnh Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Biển Đỏ
+wp.RED2	Biển Đỏ
+wp.RED3	Biển Đỏ
+wp.GSUZ	Vịnh Suez
+wp.SUEZ	Suez
+wp.HORN	Sừng châu Phi
+wp.SOMA	Bồn trũng Somali
+wp.MOZ1	Eo biển Mozambique
+wp.MOZ2	Eo biển Mozambique
+wp.NATL	Bờ biển Natal
+wp.SIO1	Nam Ấn Độ Dương
+wp.SIO2	Nam Ấn Độ Dương
+wp.SIO3	Vịnh Lớn Úc
+wp.WAUS	Phía tây nước Úc
+wp.SUM	Nam Sumatra
+wp.GAB	Vịnh Lớn Úc
+wp.TAS	Nam Tasmania
+wp.TASS	Biển Tasman
+wp.AGUL	Mũi Agulhas
+wp.CAPE	Mũi Hảo Vọng
+wp.NAMB	Bờ biển Namibia
+wp.ANGL	Bồn trũng Angola
+wp.GUIN	Vịnh Guinea
+wp.WAFR	Tây Phi
+wp.CVRD	Cabo Verde
+wp.CANR	Quần đảo Canaria
+wp.MORC	Bờ biển Maroc
+wp.GIBW	Gibraltar
+wp.ALBO	Biển Alboran
+wp.MEDW	Tây Địa Trung Hải
+wp.SARD	Nam Sardegna
+wp.SICL	Eo biển Sicilia
+wp.MEDC	Biển Ionia
+wp.CRET	Nam Peloponnisos
+wp.SARO	Vịnh Saronikos
+wp.AEGS	Biển Aegea
+wp.AEGN	Biển Aegea
+wp.DARD	Dardanelles
+wp.MARM	Biển Marmara
+wp.BOSP	Bosporus
+wp.BLK1	Biển Đen
+wp.BLK2	Biển Đen
+wp.MEDE	Biển Levant
+wp.CSV	Mũi São Vicente
+wp.PORT	Bờ biển Bồ Đào Nha
+wp.FIN	Mũi Finisterre
+wp.BISC	Vịnh Biscay
+wp.USHT	Ushant
+wp.CHAN	Eo biển Manche
+wp.DOVR	Eo biển Dover
+wp.NSEA	Biển Bắc
+wp.GBGT	Vịnh Heligoland
+wp.NSEN	Biển Bắc
+wp.SKAG	Skagerrak
+wp.SKGN	Mũi Skagen
+wp.KATT	Kattegat
+wp.ORES	Các eo biển Đan Mạch
+wp.BAL1	Biển Baltic
+wp.BAL2	Biển Baltic
+wp.GOF	Vịnh Phần Lan
+wp.GOF2	Vịnh Phần Lan
+wp.NORW	Biển Na Uy
+wp.NORW2	Biển Na Uy
+wp.LOFO	Bắc Na Uy
+wp.NCAP	Mũi Nordkapp
+wp.KOLA	Vịnh Kola
+wp.ATL1	Bắc Đại Tây Dương
+wp.ATL2	Bắc Đại Tây Dương
+wp.ATL3	Bãi cạn Grand Banks
+wp.NYA	Lối vào New York
+wp.AZOR	Quần đảo Açores
+wp.BERM	Tam giác Bermuda
+wp.SARG	Biển Sargasso
+wp.MONA	Eo biển Mona
+wp.CARB	Biển Caribe
+wp.ANTL	Tiểu Antilles
+wp.GUYA	Bờ biển Guiana
+wp.SROQ	Mũi São Roque
+wp.BAHI	Bờ biển Bahia
+wp.ABRO	Bãi cạn Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Trung Đại Tây Dương
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Mũi Horn
+wp.CHL1	Bờ biển Chile
+wp.CHL2	Bờ biển Chile
+wp.PERU	Bờ biển Peru
+wp.ECUA	Bờ biển Ecuador
+wp.BALA	Vịnh Panama
+wp.BALB	Balboa
+wp.CRIC	Bờ biển Costa Rica
+wp.EPAC	Bờ biển Guatemala
+wp.MEXP	Bờ biển Mexico
+wp.BAJA	Baja California
+wp.LAXA	Lối vào Los Angeles
+wp.CALN	Bờ biển California
+wp.YVRA	Eo biển Juan de Fuca
+wp.NPC4	Bắc Thái Bình Dương
+wp.NPC3	Bắc Thái Bình Dương
+wp.NPC2	Bắc Thái Bình Dương
+wp.NPC1	Bắc Thái Bình Dương
+wp.HAW	Hawaii
+wp.CPAC	Trung Thái Bình Dương
+wp.EQP	Thái Bình Dương xích đạo
+wp.SPAC	Nam Thái Bình Dương
+wp.SPAC2	Nam Thái Bình Dương
+wp.WPC2	Tây Thái Bình Dương
+wp.BRNT	Biển Barents
+wp.KGAT	Eo biển Kara
+wp.KARA	Biển Kara
+wp.VILK	Eo biển Vilkitsky
+wp.LAPT	Biển Laptev
+wp.SANN	Eo biển Sannikov
+wp.ESIB	Biển Đông Siberia
+wp.CHUK	Biển Chukotka
+wp.CHK2	Biển Chukotka
+wp.BERG	Eo biển Bering
+wp.BERS	Biển Bering
+# ── v1.1: menu, hướng dẫn, kết quả, ước tính hải trình, sự kiện có lựa chọn ──
+fx.sep	: 
+news.nsrClosing	Chú ý: đây là vòng cuối của mùa hàng hải trên Tuyến biển phương Bắc. Từ vòng sau, tuyến đóng cửa đến tháng 7; tàu còn trên tuyến chỉ có thể đi ra.
+ev.sosCall.title	Tín hiệu SOS
+ev.sosCall.text	Một tàu cá đang chìm gần đó. Nếu giúp, bạn sẽ mất một lượt, nhưng công ty bảo hiểm của những người được cứu sẽ trả thưởng.
+ev.sosCall.opt0	Giúp đỡ (mất lượt, +$70 nghìn)
+ev.sosCall.opt1	Đi tiếp
+ev.sosCall.r0	Thủy thủ đoàn đã an toàn. Cảnh sát biển cảm ơn bạn và công ty bảo hiểm đã trả thưởng.
+ev.sosCall.r1	Bạn đã báo tọa độ cho cảnh sát biển và đi tiếp.
+ev.pirateThreat.title	Mối đe dọa cướp biển
+ev.pirateThreat.text	Xuồng cao tốc đang áp sát tàu chở hàng của bạn. Bạn có thể thuê bảo vệ có vũ trang hoặc liều chạy hết tốc lực.
+ev.pirateThreat.opt0	Thuê bảo vệ (−$50 nghìn)
+ev.pirateThreat.opt1	Liều một phen
+ev.pirateThreat.r0	Có bảo vệ trên tàu — cướp biển đã quay đầu.
+ev.pirateThreat.hit	Cướp biển đã đuổi kịp. Công ty bảo hiểm đã thương lượng tiền chuộc, nhưng bạn mất thời gian và tiền bạc.
+ev.pirateThreat.lucky	May quá: tàu đã thoát được.
+hud.menu	Menu
+hud.myShip	Tàu của tôi
+hud.market	Sàn cước
+hud.fleet	Đội tàu
+hud.recordLine	Điểm: {0} · {1}
+menu.title	Menu
+menu.resume	Tiếp tục
+menu.rules	Cách chơi
+menu.newGame	Ván mới
+menu.newGameConfirm	Ván hiện tại đã được lưu — bạn có thể chơi tiếp từ màn hình chính.
+menu.settings	Cài đặt
+set.audio	Âm thanh và nhạc
+set.game	Trò chơi
+menu.language	Ngôn ngữ
+menu.sound	Âm thanh
+menu.soundVolume	Âm lượng âm thanh
+menu.autoEnd	Tự động kết thúc lượt trên biển
+menu.aiSpeed	Tốc độ lượt của AI
+menu.quit	Thoát trò chơi
+menu.quitSaved	Ván chơi đã được lưu — lần sau hãy chơi tiếp.
+btn.close	Đóng
+btn.yes	Có
+btn.no	Không
+tut.page	{0}/{1}
+tut.prev	Trước
+tut.next	Tiếp
+tut.play	Chơi
+tut.skip	Bỏ qua
+tut.1.title	Mục tiêu
+tut.1.text	Bạn điều hành một công ty vận tải biển năm 2026. Chở hàng giữa 37 cảng trên thế giới và kiếm tiền. Mỗi ván kéo dài một số vòng định trước; mỗi vòng là hai tuần. Ở chế độ “Vốn”, công ty giá trị nhất sẽ thắng; ở chế độ “Kỷ lục”, công ty giao nhiều hàng nhất sẽ thắng.
+tut.2.title	Hợp đồng
+tut.2.text	Ở cảng, hãy mở sàn cước và nhận hợp đồng: hàng, cảng đích và giá cước. Tàu của bạn có hai hầm hàng. Hãy chọn hàng đi cùng hướng — hai hầm cùng một hướng là lời nhất. Mỗi hợp đồng cho biết hải trình mất bao nhiêu lượt và còn lại bao nhiêu sau khi trừ nhiên liệu và phí.
+tut.3.title	Lượt của bạn
+tut.3.text	Tung xúc xắc: tàu đi đúng số ô đó. Vào bất kỳ cảng nào cũng bắt buộc dừng lại. Các vòng sáng trên bản đồ cho biết bạn có thể đi đâu. Bạn được trả tiền khi vào cảng đích.
+tut.4.title	Biển cả khắc nghiệt
+tut.4.text	Vòng tròn đỏ là ô sự kiện: bão, SOS, cướp biển, băng. Đôi khi bạn phải đưa ra quyết định. Kênh Suez và Panama thu phí, Tuyến biển phương Bắc chỉ mở từ tháng 7 đến tháng 10. Cứ ba vòng lại có tin thị trường: đình công, cước tăng vọt, hạn hán ở Panama.
+tut.5.title	Kết thúc ván chơi
+tut.5.text	Mỗi lượt trễ hạn làm khoản thanh toán giảm 10%. Hàng chưa giao khi ván kết thúc sẽ không có giá trị. Tàu thứ hai giá $2,5 triệu và được tính vào giá trị công ty sau khi trừ hao mòn. Thuận buồm xuôi gió!
+setup.continue	Chơi tiếp
+setup.continueHint	Ván chơi được tự động lưu vào đầu mỗi lượt.
+setup.modeCapitalHint	Công ty giá trị nhất sẽ thắng: tiền mặt cộng tàu đã mua, trừ hao mòn.
+setup.modeRecordHint	Giao đúng hạn — 2 điểm, trễ hạn — 1. Nếu bằng điểm, tiền sẽ quyết định.
+coach.preroll.port	Trước tiên hãy nhận hợp đồng trên sàn bên dưới — thẻ sẽ hiển thị lộ trình trên bản đồ. Sau đó tung xúc xắc.
+coach.preroll.sea	Tung xúc xắc: tàu sẽ đi đúng số ô đó.
+coach.choose.touch	Chạm vào vòng sáng để xem đường đi, rồi chạm lần nữa hoặc nhấn Ra khơi.
+coach.choose.desktop	Rê chuột lên vòng sáng để xem đường đi và nhấp để ra khơi.
+coach.post.port	Tại đây bạn có thể dỡ hàng và nhận hàng mới. Xong thì kết thúc lượt.
+coach.post.sea	Đã đi xong. Kết thúc lượt — đến lượt đối thủ.
+turn.holdsEmpty	Hầm hàng trống — hãy nhận hàng ở cảng.
+turn.oneFree	Hầm hàng thứ hai còn trống.
+turn.eta	Số ô đến cảng: {0} · lượt ≈ {1} · {2}
+turn.payNow	Nhận ngay: {0} trên {1}
+warn.tooLate	Không kịp trước khi ván kết thúc
+warn.likelyLate	Có thể sẽ trễ hạn
+market.eta	Số ô: {0} · lượt ≈ {1}
+market.net	Lãi ròng ≈ {0}
+market.sameWay	cùng hướng
+market.hint.touch	Chạm vào thẻ để xem lộ trình trên bản đồ; chạm lần nữa để nhận.
+market.buyHint	Tàu đã mua được tính vào giá trị công ty, hao mòn 2% mỗi vòng.
+over.results	Kết quả
+over.rematch	Đấu lại
+over.points	điểm: {0}
+over.details1	Tiền mặt {0} · đội tàu {1} · giao hàng: {2} đúng hạn, {3} trễ hạn
+over.details2	Doanh thu {0} · chi phí {1} · chuyến tốt nhất {2}
+over.undelivered	Hàng chưa giao trị giá {0} — không được tính
+over.recordRule	Nếu bằng điểm, công ty có giá trị cao hơn sẽ xếp trên.
+toast.saveBroken	Bản lưu bị hỏng — hãy bắt đầu ván mới.
+# ── v1.2: đi qua cảng, độ khó AI, rung, thống kê ──
+opt.passPorts	Đi qua cảng (dừng tùy ý)
+setup.aiLevel	Độ khó AI
+setup.aiEasy	Dễ
+setup.aiNormal	Thường
+turn.rollHint.pass	Tàu đi đúng số ô đã tung; ở cảng có thể dừng lại hoặc đi tiếp.
+menu.vibrate	Rung
+menu.stats	Thống kê
+stats.line1	Số ván đã chơi: {0} · thắng: {1}
+stats.line2	Giá trị công ty cao nhất: {0} · tổng số lần giao: {1}
+hud.newsTitle	Tin tức · {0}
+# ── v1.1: cảng mới, Solo, ván hằng ngày, kịch bản, đội tàu, tài chính, nhạc ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Vịnh Mexico
+wp.YUC	Eo biển Yucatán
+wp.FLST	Eo biển Florida
+wp.BAHM	Bahamas
+log.soloGoal	Solo: nâng giá trị công ty lên {0} trước vòng {1}.
+log.soloDone	{0} đã đạt mục tiêu ở vòng {1}!
+log.soloFail	{0} không đạt mục tiêu; giá trị công ty cuối cùng: {1}.
+log.upgrade	{0}: “{1}” — {2} với giá {3}
+log.sell	{0} đã bán “{1}” với giá {2}
+log.loan	{0} vay {1}, nợ {2}
+log.repay	{0} trả nợ {1}, còn nợ {2}
+log.insureOn	{0} mua bảo hiểm đội tàu: {1} mỗi vòng
+log.insureOff	{0} hủy bảo hiểm
+log.interest	{0}: lãi vay {1}
+log.overdraft	{0}: tài khoản bị âm — ngân hàng cho vay {1}, nợ {2}
+fx.insured	. −{0} được bảo hiểm chi trả
+scen.None	Không kịch bản
+scen.None.hint	Ván thường: kênh đào và eo biển đều mở, tin tức đến trong lúc chơi.
+scen.SuezCrisis	Khủng hoảng Suez
+scen.SuezCrisis.hint	Kênh đào Suez đóng cửa trong 8 vòng đầu, và Biển Đỏ cần bảo hiểm rủi ro chiến tranh đến vòng 12.
+scen.SuezCrisis.news	Kịch bản “Khủng hoảng Suez”: kênh bị chặn, tàu phải vòng qua châu Phi. Biển Đỏ là vùng rủi ro cao.
+scen.PanamaDrought	Hạn hán Panama
+scen.PanamaDrought.hint	Suốt ván chơi, phí qua kênh đào Panama đắt gấp 2,5 lần.
+scen.PanamaDrought.news	Kịch bản “Hạn hán Panama”: hồ Gatun cạn nước, kênh hoạt động hạn chế suốt ván chơi.
+scen.ArcticSummer	Mùa hè Bắc Cực
+scen.ArcticSummer.hint	Ván chơi bắt đầu vào giữa tháng 6: Tuyến biển phương Bắc mở ngay từ vòng 3.
+scen.ArcticSummer.news	Kịch bản “Mùa hè Bắc Cực”: mùa hàng hải ở Bắc Cực sắp bắt đầu — Tuyến biển phương Bắc mở vào tháng 7.
+scen.ContainerBoom	Bùng nổ container
+scen.ContainerBoom.hint	Trong 10 vòng đầu, cước container và hàng đông lạnh cao hơn 40%.
+scen.ContainerBoom.news	Kịch bản “Bùng nổ container”: thương mại tăng mạnh, tàu container đắt hàng.
+setup.daily	Ván hằng ngày
+setup.dailyHint	Hôm nay: “{0}”. Nâng công ty lên {1} trước vòng {2}. Mọi người chơi cùng một ván.
+setup.dailyBest	Hôm nay: “{0}”. Thành tích tốt nhất: đạt mục tiêu ở vòng {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Một công ty, không đối thủ: đạt giá trị công ty {0} trong ít vòng nhất có thể. Số vòng là giới hạn.
+setup.soloCompany	Công ty của bạn
+setup.scenario	Kịch bản
+setup.aiStrong	Mạnh
+opt.finance	Vay vốn và bảo hiểm
+chip.goalSolo	Mục tiêu: {0}
+hud.debt	Nợ {0}
+hud.insured	Đã bảo hiểm
+hud.soloProgress	Giá trị {0} / {1}
+fleet.open	Đội tàu và tài chính…
+fleet.title	Đội tàu và tài chính
+fleet.money	Tiền mặt {0} · giá trị công ty {1}
+fleet.ships	Tàu
+fleet.shipInfo	Hàng {0}/{1} · {2}
+fleet.bookValue	Giá trị còn lại {0}
+fleet.sell	Bán với giá {0}
+fleet.upgrades	Xưởng đóng tàu: nâng cấp “{0}”
+fleet.owned	Đã lắp
+fleet.finance	Ngân hàng và bảo hiểm
+fleet.buyShip	Mua tàu ({0})
+fleet.buyNo	Tàu mới: {0}
+fin.debt	Nợ {0} / {1} · {2}% mỗi vòng
+fin.borrow	Vay {0}
+fin.repay	Trả {0}
+fin.hint	Lãi được tính vào đầu mỗi vòng; khoản nợ bị trừ vào giá trị công ty. Nếu tài khoản bị âm, ngân hàng sẽ tự động cho vay.
+fin.insurance	Bảo hiểm đội tàu: {0} mỗi vòng
+fin.insuranceHint	Chi trả thiệt hại tiền bạc do bão, băng, hỏng hóc, hàng xô lệch và cướp biển. Không hoàn lại lượt đã mất.
+upg.ExtraHold	Hầm hàng thứ ba
+upg.ExtraHold.hint	Tàu chở được ba hợp đồng thay vì hai.
+upg.FastEngine	Động cơ tốc độ cao
+upg.FastEngine.hint	+1 cho mỗi lần tung xúc xắc.
+upg.EcoEngine	Động cơ LNG
+upg.EcoEngine.hint	Nhiên liệu rẻ hơn 40% và không bị tính phí carbon EU.
+turn.freeHolds	Hầm trống: {0}
+err.upgradeOwned	Đã lắp rồi
+err.notYourTurn	Chưa đến lượt bạn
+err.upgradeInPort	Chỉ nâng cấp được ở xưởng đóng tàu trong cảng
+err.sellStarter	Không thể bán tàu khởi đầu
+err.sellActive	Không thể bán tàu đang di chuyển
+err.sellLast	Không thể bán con tàu cuối cùng
+err.sellCargo	Hãy giao hàng trước
+err.sellAtSea	Chỉ bán được tàu khi ở cảng
+toast.upgrade	Đã lắp: {0}
+menu.music	Nhạc
+menu.musicVolume	Âm lượng nhạc
+menu.glow	Hiệu ứng phát sáng bản đồ
+over.solo	Chế độ Solo: đạt giá trị công ty mục tiêu.
+over.soloDone	Đã đạt mục tiêu {1} ở vòng {0}!
+over.soloFail	Chưa đạt mục tiêu {0} trong giới hạn vòng ({1}).
+over.soloRecord	Kỷ lục cá nhân mới!
+over.dailyRecord	Thành tích tốt nhất của bạn trong ván hằng ngày hôm nay!
+over.soloBest	Thành tích tốt nhất: đạt mục tiêu ở vòng {0}.
+over.details3	Nợ {0} · lãi {1} · bảo hiểm {2} (đã chi trả {3})
+stats.line3	Kỷ lục Solo: đạt mục tiêu ở vòng {0}
+# ── v1.2: bản đầy đủ, thành tích, Play Games ──
+err.fleetMaxFree	Tàu thứ ba có trong bản đầy đủ
+lock.suffix	 · bản đầy đủ
+menu.achievements	Thành tích
+menu.fullVersion	Bản đầy đủ…
+menu.fullOwned	Đã mua bản đầy đủ
+full.title	Bản đầy đủ
+full.ownedTitle	Đã mở khóa bản đầy đủ
+full.text	Mua một lần, dùng mãi mãi. Không quảng cáo, không gói đăng ký. Mở khóa:
+full.ownedText	Cảm ơn bạn! Mọi chế độ, kịch bản và tàu thứ ba đã được mở khóa trên thiết bị này và các thiết bị khác dùng cùng tài khoản Google.
+full.f1	chế độ Solo và ván hằng ngày
+full.f2	4 kịch bản: Khủng hoảng Suez, Hạn hán Panama, Mùa hè Bắc Cực, Bùng nổ container
+full.f3	AI mạnh
+full.f4	tàu thứ ba trong đội tàu
+full.f5	ủng hộ phát triển cảng và chế độ mới
+full.buy	Mua với giá {0}
+full.busy	Đang mua…
+full.loading	Đang tải giá…
+full.restore	Khôi phục giao dịch mua
+full.note	Thanh toán qua Google Play. Các ván thường đấu với AI, tối đa hai tàu, vẫn miễn phí.
+full.deferred	Giao dịch đang chờ xử lý — sẽ được mở khóa ngay khi Google Play phê duyệt.
+full.unavailable	Cửa hàng Google Play hiện không khả dụng. Hãy kiểm tra kết nối và thử lại sau.
+full.failed	Giao dịch không thành công. Bạn không bị trừ tiền.
+full.thanks	Đã mở khóa bản đầy đủ. Cảm ơn bạn!
+toast.achievement	Thành tích: {0}
+ach.title	Thành tích
+ach.progress	Đã mở khóa {0}/{1}
+ach.bestSolo	Kỷ lục Solo: đạt mục tiêu ở vòng {0}
+ach.bestWorth	Giá trị công ty cao nhất (Vốn): {0}
+ach.scenariosProgress	 ({0}/{1})
+ach.playGames	Google Play Games
+ach.showPgs	Thành tích trên Play Games
+ach.showBoards	Bảng xếp hạng
+ach.signIn	Đăng nhập Play Games
+ach.signInFailed	Không thể đăng nhập Play Games
+ach.first_delivery.title	Chuyến đầu tiên
+ach.first_delivery.text	Giao lô hàng đầu tiên.
+ach.deliveries_10.title	Nhà giao nhận lão luyện
+ach.deliveries_10.text	Giao 10 lô hàng trong một ván.
+ach.punctual.title	Đúng hẹn
+ach.punctual.text	Giao 8 lô hàng trong một ván mà không trễ hạn lần nào.
+ach.big_delivery.title	Hợp đồng lớn
+ach.big_delivery.text	Kiếm từ $1,5 triệu trở lên cho một lần giao.
+ach.three_ships.title	Hải đội
+ach.three_ships.text	Sở hữu ba tàu cùng lúc.
+ach.full_upgrade.title	Công nghệ đỉnh cao
+ach.full_upgrade.text	Lắp cho một tàu hầm hàng thứ ba, động cơ tốc độ cao và động cơ LNG.
+ach.canals.title	Hai kênh đào
+ach.canals.text	Đi qua cả kênh đào Suez và Panama trong một ván.
+ach.nsr.title	Hải trình địa cực
+ach.nsr.text	Đi qua Tuyến biển phương Bắc.
+ach.world_tour.title	Vòng quanh thế giới
+ach.world_tour.text	Ghé 15 cảng khác nhau trong một ván.
+ach.tycoon.title	Ông trùm
+ach.tycoon.text	Nâng giá trị công ty lên $10 triệu.
+ach.win_game.title	Chiến thắng đầu tiên
+ach.win_game.text	Thắng một ván đấu với AI.
+ach.win_record.title	Người giữ kỷ lục
+ach.win_record.text	Thắng một ván ở chế độ “Kỷ lục”.
+ach.win_strong.title	Khó nhằn
+ach.win_strong.text	Đánh bại AI mạnh.
+ach.solo_done.title	Tự lực cánh sinh
+ach.solo_done.text	Đạt mục tiêu ở chế độ Solo.
+ach.solo_fast.title	Hết tốc lực
+ach.solo_fast.text	Đạt mục tiêu Solo trước vòng 25.
+ach.daily_done.title	Ca trực trong ngày
+ach.daily_done.text	Hoàn thành ván hằng ngày.
+ach.all_scenarios.title	Lão làng biển cả
+ach.all_scenarios.text	Hoàn thành cả bốn kịch bản.
+turn.slotFree	trống
+port.arrive	CẬP CẢNG
+dice.engine	động cơ
+dice.event	sự kiện
+camp.title	Chiến dịch
+camp.stars	Sao: {0}/{1}
+camp.hint	Mỗi nhiệm vụ là một ván riêng với mục tiêu riêng. Đạt mục tiêu càng sớm, càng được nhiều sao. Chỉ cần một sao là mở khóa nhiệm vụ tiếp theo.
+camp.lockedPrev	Mở khóa khi bạn hoàn thành nhiệm vụ trước
+camp.play	Chơi
+camp.replay	Chơi lại
+card.Boost	Hết Tốc Lực
+card.Boost.hint	+2 cho lần tung tiếp theo
+card.Pilot	Hoa Tiêu
+card.Pilot.hint	Chặng tiếp theo: không sợ hiểm nguy, qua kênh miễn phí
+card.Rush	Đơn Hỏa Tốc
+card.Rush.hint	Ở cảng: đơn hàng gấp, trả gấp đôi
+card.Shield	Bảo Hiểm
+card.Shield.hint	Chi trả tổn thất tiếp theo trên biển
+card.fx.boost	Đang có hiệu lực: +{0} cho lần tung
+card.fx.pilot	Hoa tiêu đang trên tàu
+card.fx.shield	Thẻ Bảo Hiểm có hiệu lực
+card.notNow	Chỉ dùng thẻ trước khi tung hoặc sau khi di chuyển
+err.cardActive	Thẻ này đang có hiệu lực
+err.rushInPort	Chỉ đặt được đơn hỏa tốc ở cảng đang mở
+err.terminalInPort	Chỉ mua được bến ở cảng
+err.terminalMax	Tối đa {0} bến
+err.terminalOwned	{0} đã sở hữu bến ở đây
+fx.shield	. −{0} do thẻ Bảo Hiểm chi trả
+goal.Worth	Nâng vốn lên {0} trong {1} vòng
+goal.Cargo	Giao hàng “{1}” {0} lần trong {2} vòng
+goal.Deliveries	Giao hàng {0} lần trong {1} vòng
+goal.Terminals	Mua bến ở {0} cảng trong {1} vòng
+goal.Hot	Giành {0} đơn hời trong {1} vòng
+goal.Lead	Vượt mọi đối thủ {0} trong {1} vòng
+guide.offer.title	Chuyến đầu tiên
+guide.offer.text	Hướng dẫn ngắn: các mũi tên sẽ chỉ cách nhận hàng, tung xúc xắc, chọn đường và giao hàng. Chỉ mất vài phút.
+guide.offer.yes	Bắt đầu hướng dẫn
+guide.offer.no	Chỉ xem luật
+guide.take	Nhận lô hàng này
+guide.roll	Tung xúc xắc
+guide.sail	Đi đến đây — nhấp vào vòng
+guide.sail.touch	Đi đến đây — chạm vào vòng
+guide.confirm	Nhấn Ra khơi
+guide.end	Kết thúc lượt
+guide.deliver	Đưa tàu đến cảng đích — cảng được đánh dấu bằng biểu tượng hàng trên bản đồ. Giao hàng sẽ mang lại tiền.
+guide.done.title	Lần giao đầu tiên!
+guide.done.text	Giỏi lắm, thuyền trưởng! Bạn đã nắm điều cốt lõi: nhận hàng có lời, chú ý thời hạn và tránh bão. Phần còn lại tùy bạn. Chiến dịch ở màn hình chính sẽ giới thiệu bến cảng riêng và thẻ chiến thuật.
+hand.empty	Không có thẻ. Thẻ chiến thuật nhận được khi giao hàng và gặp sự kiện may mắn.
+hand.title	Thẻ: {0}/{1}
+hot.title	Đơn hời
+hot.text	Trả gấp rưỡi bình thường, nhưng không chờ lâu — và đối thủ cũng thấy chúng.
+hot.none	Hiện không có đơn hời nào.
+hot.tag	HỜI
+hot.until	đến vòng {0}
+hot.dist	{0} ô đến nơi xếp hàng
+hot.watch	Theo dõi
+hot.unwatch	Bỏ theo dõi
+hot.watchHint	Theo dõi một đơn, bạn sẽ biết đối thủ nào giành được trước.
+hud.hot	Đơn hời: {0}
+hud.cards	  ·  Thẻ: {0}
+hud.terminals	  ·  Bến: {0}
+hz.Storm	bão
+hz.Ice	băng
+hz.Pirates	cướp biển
+hz.Storm.title	Dính bão
+hz.Storm.text	Tàu đi vào vùng bão đánh dấu trên bản đồ. Phải chằng buộc lại hàng và một phần thiết bị trên boong bị hư hỏng.
+hz.Ice.title	Kẹt băng
+hz.Ice.text	Có băng trên Tuyến biển phương Bắc. Tàu đang chờ tàu phá băng.
+hz.Pirates.title	Cướp biển!
+hz.Pirates.text	Tàu đi vào vùng có cướp biển hoạt động và bị tấn công. Bạn phải nộp tiền cho chúng.
+hz.until	đến V{0}
+log.card	{0} nhận thẻ “{1}”
+log.hot	Đơn hời: {0}, {1} → {2} với giá {3}. Còn đến vòng {4}
+log.hotTaken	{0} giành đơn hời ({1}) ở {2} với giá {3}
+log.ice	Băng trên Tuyến biển phương Bắc: đầu và cuối mùa hàng hải đi qua rất nguy hiểm.
+log.missionDone	Hoàn thành nhiệm vụ “{0}” ở vòng {1}! Sao: {2}
+log.missionFail	Nhiệm vụ “{0}” thất bại
+log.pirates	Cướp biển gần {0}. Nguy hiểm đến vòng {1}
+log.playCard	{0} dùng thẻ “{1}”
+log.sniped	{1} đã nhanh hơn {0}: đơn ({2}) ở {3} đã mất
+log.storm	Bão gần {0}. Kéo dài đến vòng {1}
+log.terminal	{0} mua bến ở {1} với giá {2}
+log.terminalFee	{1} trả {0} phí bến ở {2}: {3}
+log.terminalIncome	{0}: thu nhập từ bến {1}
+mis.first.title	Tự lập nghiệp
+mis.first.text	Một công ty, không đối thủ: học cách kiếm tiền.
+mis.reefer.title	Chuỗi lạnh
+mis.reefer.text	Hàng đông lạnh trả cao nhưng không chấp nhận trễ hạn.
+mis.oil.title	Thị trường dầu
+mis.oil.text	Bạn là công ty tàu dầu: chuyên môn hóa tàu được bật.
+mis.berths.title	Bến của riêng mình
+mis.berths.text	Bến cảng mang lại thu nhập mỗi vòng và thu phí của đối thủ.
+mis.arctic.title	Mùa hè Bắc Cực
+mis.arctic.text	Tuyến biển phương Bắc mở lâu, nhưng băng có thể nguy hiểm.
+mis.hot.title	Thợ săn đơn hời
+mis.hot.text	Đơn hời thuộc về người nhanh nhất. Hãy vượt mặt đối thủ.
+mis.suez.title	Khủng hoảng Suez
+mis.suez.text	Kênh bị đóng, đường đi dài hơn. Hãy bứt phá khỏi đối thủ.
+mis.panama.title	Hạn hán Panama
+mis.panama.text	Kênh đào Panama ngày càng cạn và đắt đỏ. Số chuyến mới là điều quan trọng.
+mis.magnate.title	Ông trùm
+mis.magnate.text	Ba đối thủ mạnh và một ván dài. Thử thách cuối cùng.
+mis.progress	Tiến độ: {0}
+mis.starBy	hoàn thành trước vòng {0}
+opt.terminals	Bến cảng
+opt.tactics	Thẻ chiến thuật
+opt.hazards	Bão, băng, cướp biển
+over.details4	Bến {0} · thu nhập từ bến {1} · đơn hời {2}
+over.missionDone	Hoàn thành nhiệm vụ “{0}” ở vòng {1}!
+over.missionFail	Nhiệm vụ “{0}” thất bại
+over.rankUp	Cấp bậc mới: {0}!
+over.starRounds	Hai sao — trước vòng {0}, ba sao — trước vòng {1}
+over.xp	+{0} kinh nghiệm thuyền trưởng
+rank.0	Thủy thủ tập sự
+rank.1	Thủy thủ
+rank.2	Thủy thủ trưởng
+rank.3	Phó ba
+rank.4	Phó hai
+rank.5	Đại phó
+rank.6	Thuyền trưởng
+rank.7	Thuyền trưởng viễn dương
+rank.8	Đề đốc
+rank.9	Đô đốc
+rank.line	Cấp bậc: {0}
+rank.xp	KN {0} / {1}
+rank.xpMax	KN {0}
+rep.card	Thẻ mới: “{0}”
+rep.cardLost	Đã đầy thẻ — mất thẻ “{0}”
+rep.hazardPassed	Đi qua vùng nguy hiểm ({0}) an toàn
+rep.pilotCanal	Hoa tiêu đưa tàu qua kênh miễn phí
+rep.pilotSafe	Hoa tiêu đưa tàu tránh được hiểm nguy ({0})
+rep.ownBerth	Bến riêng ở {0}: miễn phí cảng
+rep.terminalFee	Bến của {0}: −{1}
+rush.tag	GẤP
+setup.campaign	Chiến dịch · sao {0}/{1}
+setup.guide	Hướng dẫn
+sum.hint	Chạm để đóng
+sum.title	Kết quả vòng {0}
+term.buy	Mua
+term.buyHint	Thu {0} mỗi vòng; đối thủ trả {1} mỗi lần ghé. Bạn có {2}/{3}.
+term.buyTitle	Bến cảng: {0}
+term.rival	Bến của {0}
+term.rivalHint	Ghé đây tốn {0}, trả cho chủ bến
+term.yours	Bến của bạn
+term.yoursHint	Thu {0} mỗi vòng; đối thủ trả bạn {1}; bạn được miễn phí cảng ở đây
+tip.hazard	Nguy hiểm: {0} ({1}%)
+tip.terminal	Bến: {0} (phí {1})
+toast.card	Đã dùng thẻ: {0}
+toast.terminal	Đã mua bến! Đối thủ sẽ trả phí khi ghé đây.
+toast.watch	Đang theo dõi: bạn sẽ biết nếu đối thủ giành đơn này
+warn.hazard	Nguy hiểm trên tuyến ({0}): {1}% khả năng gặp sự cố
+warn.hazardPilot	(hoa tiêu sẽ bảo vệ bạn)
+menu.adPrivacy	Tùy chọn quyền riêng tư quảng cáo
+menu.privacy	Chính sách quyền riêng tư
+setup.preset	Luật chơi
+setup.preset.quick	Nhanh
+setup.preset.classic	Cổ điển
+setup.preset.full	Đầy đủ
+setup.preset.quick.hint	16 vòng. Sự kiện, thẻ chiến thuật và hiểm họa trên bản đồ — không có thời hạn, môi giới, phí hay tài chính.
+setup.preset.classic.hint	26 vòng. Mọi mô-đun trừ chuyên môn hóa tàu.
+setup.preset.full.hint	40 vòng. Mọi mô-đun, kể cả chuyên môn hóa tàu.
+setup.preset.custom.hint	Bộ luật của riêng bạn.
+setup.custom	Luật tùy chỉnh
+menu.about	Giới thiệu
+menu.version	Phiên bản {0}
+btn.back	Quay lại
+card.play	Dùng thẻ
+chip.news	Tin tức: {0}
+market.perTurn	{0}/lượt
+menu.view	Bản đồ và camera
+menu.mapStyle	Kiểu bản đồ
+map.night	Ban đêm
+map.antique	Cổ xưa
+map.nautical	Hải đồ
+map.watercolor	Màu nước
+menu.camera	Camera trong lượt chơi
+camera.off	Không di chuyển
+camera.pan	Luôn giữ tàu trong khung hình
+camera.zoom	Theo dõi và phóng to
+menu.fx	Hiệu ứng trên bản đồ
+fx.portBanner	Biểu ngữ “Cập cảng”
+fx.bigDice	Xúc xắc lớn trên bản đồ
+fx.fly	Tiền xu và hàng khi giao hàng
+fx.reports	Thẻ sự kiện và tóm tắt lượt
+fx.roundSummary	Cửa sổ “Kết quả vòng”
+fx.news	Cửa sổ “Tin tức” đầu vòng

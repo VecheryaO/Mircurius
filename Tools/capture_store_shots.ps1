@@ -5,7 +5,8 @@
 param([string[]]$Langs = @('ru','en','de','fr','es','pt','it','pl','tr','ja','ko','zh-Hans','zh-Hant','ar','hi'), [int]$Width = 2160, [int]$Height = 1080)
 $repo = Split-Path $PSScriptRoot -Parent; Set-Location $repo
 if ($Langs.Count -eq 1 -and $Langs[0].Contains(',')) { $Langs = $Langs[0].Split(',') }
-$play = @{ru='ru-RU';en='en-US';de='de-DE';fr='fr-FR';es='es-ES';pt='pt-BR';it='it-IT';pl='pl-PL';tr='tr-TR';ja='ja-JP';ko='ko-KR';'zh-Hans'='zh-CN';'zh-Hant'='zh-TW';ar='ar';hi='hi-IN'}
+$play = @{ru='ru-RU';en='en-US';de='de-DE';fr='fr-FR';es='es-ES';pt='pt-BR';it='it-IT';pl='pl-PL';tr='tr-TR';ja='ja-JP';ko='ko-KR';'zh-Hans'='zh-CN';'zh-Hant'='zh-TW';ar='ar';hi='hi-IN'
+          id='id';ms='ms';fil='fil';vi='vi';th='th';nl='nl-NL';sv='sv-SE';da='da-DK';fi='fi-FI';cs='cs-CZ';hu='hu-HU';ro='ro';el='el-GR';he='iw-IL';bn='bn-BD'}
 function Invoke-U { & unity command @args 2>$null }
 function Step([string]$lang, [string]$s) { [IO.File]::WriteAllText("$repo\AgentScripts\shot_arg.txt", "$lang|$s"); Invoke-U script eval --file AgentScripts/shot_step.cs }
 function Shot([string]$path) { Invoke-U capture game_view --width $Width --height $Height --output-path $path | Out-Null }

@@ -469,7 +469,7 @@ tut.next	Dalej
 tut.play	Graj
 tut.skip	Pomiń
 tut.1.title	Cel gry
-tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 27 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
+tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 37 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
 tut.2.title	Kontrakty
 tut.2.text	W porcie otwórz giełdę frachtową i weź kontrakt: ładunek, port docelowy i stawka. Statek ma dwie ładownie. Wybieraj ładunki płynące w tę samą stronę — dwie ładownie w jednym kierunku opłacają się najbardziej. Przy każdym kontrakcie widać, ile tur zajmie rejs i ile zostanie na czysto po odliczeniu paliwa i opłat.
 tut.3.title	Twoja tura

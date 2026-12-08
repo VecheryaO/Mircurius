@@ -469,7 +469,7 @@ tut.next	Avançar
 tut.play	Jogar
 tut.skip	Pular
 tut.1.title	Objetivo
-tut.1.text	Você comanda uma empresa de navegação em 2026. Transporte cargas entre 27 portos do mundo e ganhe dinheiro. A partida dura um número definido de rodadas; cada rodada equivale a duas semanas. No modo “Capital”, vence a empresa mais valiosa; no modo “Recorde”, a que fizer mais entregas.
+tut.1.text	Você comanda uma empresa de navegação em 2026. Transporte cargas entre 37 portos do mundo e ganhe dinheiro. A partida dura um número definido de rodadas; cada rodada equivale a duas semanas. No modo “Capital”, vence a empresa mais valiosa; no modo “Recorde”, a que fizer mais entregas.
 tut.2.title	Contratos
 tut.2.text	No porto, abra a bolsa de fretes e pegue um contrato: carga, destino e frete. Seu navio tem dois porões. Escolha cargas na mesma direção — os dois porões indo para o mesmo lado rendem mais. Cada contrato mostra quantos turnos a viagem leva e quanto sobra depois do combustível e das taxas.
 tut.3.title	Seu turno

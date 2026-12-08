@@ -1,0 +1,874 @@
+# Mircurius — עברית. פורמט: key<TAB>value; \n — מעבר שורה.
+# {0}, {1}… — ממלאי מקום, יש לשמור עליהם. מירכאות: "…".
+# ── תאריך וכסף ──
+date.fmt	d בMMMM yyyy
+money.m	{0} מיליון $
+money.k	{0} אלף $
+money.u	{0} $
+# ── מטענים ואוניות ──
+cargo.Container	מכולות
+cargo.Oil	נפט וגט״ן
+cargo.Bulk	צובר יבש
+cargo.RoRo	רכבים חשמליים (רו-רו)
+cargo.Reefer	מטען בקירור
+cargo.short.Container	מכולה
+cargo.short.Oil	נפט
+cargo.short.Bulk	צובר
+cargo.short.RoRo	רו-רו
+cargo.short.Reefer	קירור
+class.Universal	רב-תכליתית
+class.Container	אוניית מכולות
+class.Tanker	מכלית
+class.Bulker	אוניית צובר
+class.RoRo	רו-רו
+ship.0	בייקל
+ship.1	כוכב הצפון
+ship.2	אלבטרוס
+ship.3	קפטן גרנט
+ship.4	לדוגה
+ship.5	אונגה
+ship.6	יניסיי
+ship.7	רוח צפונית
+ship.8	מים פתוחים
+ship.9	רוח סחר
+ship.10	מונסון
+ship.11	בריזה
+ship.12	מרידיאן
+ship.13	אזימוט
+ship.14	נתיב שיט
+ship.15	מפת ניווט
+ship.16	צפון
+ship.17	דרום
+ship.18	תפנית
+ship.19	שובל
+ship.fallback	אונייה-{0}
+# ── שמות חברות ברירת מחדל ──
+co.0	הקו הצפוני
+co.1	אטלנטיק קרגו
+co.2	אקספרס המזרח
+co.3	מרידיאן שיפינג
+co.4	קווי רוח הסחר
+co.5	לויד הבלטי
+# ── שגיאות ורמזים בבורסה ──
+err.notInPort	האונייה לא נמצאת בנמל הזה
+err.portClosed	הנמל סגור
+err.holdsFull	המחסנים מלאים
+err.wrongClass	{0}: לא מתאימה למטען הזה
+err.fleetMax	הצי כבר בגודל המרבי
+err.needMoney	נדרשים {0}
+err.buyOnlyInPort	קנייה רק בנמל
+# ── יומן ── {0} חברה, {1} אונייה, {2} מטען, {3} מוצא, {4} יעד, {5} תעריף
+log.start	{0}. בורסת המטענים נפתחה. בהצלחה ורוח גבית!
+log.take	{0}: "{1}" לקחה מטען ({2}) {3} ← {4} תמורת {5}
+log.take.broker	 (ברוקר {0})
+log.buy	{0} קנתה את האונייה "{1}" ({2}) תמורת {3}
+log.reroll	{0}: הברוקר מצא הזמנות חדשות בנמל {1}
+log.shipMsg	{0}: "{1}" — {2}
+log.over	המשחק הסתיים. הניצחון ל-{0}!
+# ── דוח התור ──
+rep.skip	"{0}" ממתינה: דילוג על תור
+rep.skipMore	 (עוד {0})
+rep.fuel	דלק: −{0}
+rep.suez	תעלת סואץ: −{0}
+rep.panama	תעלת פנמה: −{0}
+rep.redsea	ביטוח באב אל-מנדב: −{0}
+rep.portClosed	נמל {0} סגור — אי אפשר לפרוק
+rep.portFee	אגרת נמל {0}: −{1}
+rep.ets	היטל הפחמן של האיחוד האירופי (ETS): −{0}
+rep.delivered	נמסר: {0} ({1} ← {3}) +{2}
+rep.late	 (באיחור)
+rep.event	אירוע: {0}
+rep.noMoves	אין לאן לנוע (קרח או תעלה סגורה) — האונייה נשארת במקומה.
+fx.skip	. תורות שאבדו: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} להטלה הבאה
+# ── אירועים בים ──
+ev.pirates.title	מתקפת פיראטים
+ev.pirates.text	סירות חמושות השיגו את האונייה. חברת הביטוח ניהלה משא ומתן על כופר.
+ev.piratesGone.title	הפיראטים נסוגים
+ev.piratesGone.text	אונייה ריקה אינה שלל — הפיראטים הלכו לחפש טרף שמן יותר.
+ev.ice.title	תנאי קרח
+ev.ice.text	האונייה נלכדה בקרח. היה צריך להזעיק שוברת קרח.
+ev.storm.title	סערה
+ev.storm.text	סערה בעוצמה 9 בופור. המעקות ניזוקו וצריך לתקן אותם.
+ev.sos.title	אות SOS
+ev.sos.text	עניתם לקריאת מצוקה וחילצתם את הצוות של סירת דיג. משמר החופים שילם פרס.
+ev.engine.title	תקלה במנוע הראשי
+ev.engine.text	המכונאים מתקנים את משאבת הדלק יום שלם.
+ev.current.title	זרם נוח
+ev.current.text	הנווט תפס זרם חזק בכיוון ההפלגה.
+ev.cyber.title	מתקפת סייבר על הניווט
+ev.cyber.text	מערכות ECDIS ו-AIS משתבשות — מתקדמים לאט לפי מפות נייר.
+ev.inspection.title	בדיקת מטען
+ev.inspection.text	סירת מכס ערכה בדיקת פתע במכולות.
+ev.quiet.title	משמרת שקטה
+ev.quiet.text	שום דבר לא קרה. הצוות שותה תה.
+ev.fog.title	ערפל כבד
+ev.fog.text	ראות אפס, הקפטן האט.
+ev.medevac.title	פינוי רפואי
+ev.medevac.text	לאחד מאנשי הצוות יש דלקת תוספתן; מסוק פינה אותו לחוף.
+ev.cargoShift.title	תזוזת מטען
+ev.cargoShift.text	המטען לא נקשר היטב — חלק ממנו ניזוק, והשולח גובה קנס.
+ev.drill.title	תרגיל חירום
+ev.drill.text	הצוות ביצע את תרגיל החירום על הצד הטוב ביותר.
+ev.eco.title	שיט חסכוני
+ev.eco.text	מערכת חדשה לאופטימיזציה של המסלול חסכה דלק.
+ev.forecast.title	תחזית לוויינית
+ev.forecast.text	תחזית מזג אוויר מדויקת אפשרה לקצר את הדרך.
+ev.container.title	התנגשות במכולה
+ev.container.text	האונייה פגעה במכולה צפה. בדיקת גוף האונייה במבדוק.
+ev.spot.title	הובלת ספוט
+ev.spot.text	בדרך אספנו משלוח דואר דחוף.
+ev.satcom.title	תקלה בתקשורת הלוויינית
+ev.satcom.text	אין קשר עם המשרד — ממתינים להוראות.
+ev.navy.title	תרגיל של חיל הים
+ev.navy.text	האזור סגור לשיט בזמן התרגיל.
+ev.wind.title	רוח גבית
+ev.wind.text	רוח מהירכתיים — קשר מהירות נוסף.
+# ── חדשות השוק ──
+news.window	חדשות · {0}
+news.nsrOpen	עונת השיט הקיצית בנתיב הים הצפוני נפתחה.
+news.nsrClosed	נתיב הים הצפוני סגור עד הקיץ.
+news.panama.title	בצורת בפנמה
+news.panama	בצורת בפנמה: מפלס אגם גטון ירד, אגרות התעלה ×2.5 למשך 4 סבבים.
+news.redsea.title	סיכונים בים סוף
+news.redsea	סיכוני מלחמה ליד באב אל-מנדב: ביטוח של {0} לכל מעבר, 4 סבבים.
+news.suez.title	סואץ חסומה
+news.suez	אוניית מכולות עלתה על שרטון בתעלת סואץ — התעלה סגורה ל-2 סבבים.
+news.fuelUp.title	דלק יקר
+news.fuelUp	מחירי דלק הבונקר עלו ב-60% למשך 3 סבבים.
+news.fuelDown.title	דלק זול
+news.fuelDown	מחירי הדלק ירדו ב-30% למשך 3 סבבים.
+news.boomContainer.title	זינוק בתעריפי המכולות
+news.boomContainer	עומס החגים: חוזי מכולות וקירור חדשים משלמים 40% יותר.
+news.boomOil.title	ראלי בנפט
+news.boomOil	אופ״ק+ קיצץ את התפוקה: הובלת נפט משלמת 40% יותר.
+news.boomBulk.title	יבול שיא
+news.boomBulk	יבול תבואה שיא: הובלת צובר משלמת 40% יותר.
+news.strike.title	שביתה: {0}
+news.strike	שביתת סוורים בנמל {0}: הנמל מושבת ל-2 סבבים.
+news.cyber.title	מתקפת סייבר: {0}
+news.cyber	מתקפת סייבר על מערכת המסוף בנמל {0}: הנמל סגור לסבב אחד.
+news.calm	חדשות שקטות: שוק ההובלה יציב.
+# ── מסך הגדרת המשחק ──
+setup.subtitle	2026 · הובלה ימית · אסטרטגיה מבוססת תורות
+setup.companies	חברות
+setup.human	שחקן
+setup.ai	מחשב
+setup.add	+ חברה
+setup.remove	− הסרה
+setup.match	משחק
+setup.victory	ניצחון
+setup.modeCapital	הון — החברה השווה ביותר
+setup.modeRecord	שיא — הכי הרבה משלוחים
+setup.rounds	סבבים (שבועיים כל אחד)
+setup.modules	מודולי חוקים
+setup.start	התחלת משחק
+setup.defaultName	חברה
+setup.hint.desktop	עכבר: גרירה וגלגלת — מפה · WASD — גלילה · לחיצה על צומת מודגש — תזוזה
+setup.hint.touch	מפה: גררו באצבע, צבטו לזום · הקישו על צומת מודגש כדי לבחור מסלול
+opt.events	אירועים וחדשות
+opt.deadlines	מועדי מסירה
+opt.broker	ברוקר (כל הזמנה, תמורת עמלה)
+opt.fees	אגרות ומס פחמן של האיחוד האירופי
+opt.spec	התמחות אוניות
+# ── מסך המשחק ──
+hud.round	סבב {0}/{1}  ·  {2}
+hud.roundShort	סבב {0}
+hud.log	יומן האונייה
+hud.aiTag	  · מחשב
+hud.stats	משלוחים: {0}
+hud.statsLate	 (+{0} באיחור)
+hud.ships	  ·  אוניות: {0}
+chip.nsrOpen	נתיב הים הצפוני פתוח
+chip.nsrClosed	נתיב הים הצפוני סגור
+chip.until	{0} · עד סבב {1}
+chip.goalCapital	יעד: הון
+chip.goalRecord	יעד: שיא משלוחים
+turn.shipLine	"{0}" · {1}
+turn.shipIndex	 · אונייה {0}/{1}
+turn.inPort	בנמל: {0}
+turn.atSea	בים: {0}
+turn.holds	מחסנים
+turn.free	ריק
+turn.distance	{0} צמתים עד הנמל · {1}
+turn.late	איחור, תורות: {0}
+turn.left	נותרו תורות: {0}
+turn.noDeadline	ללא מועד
+turn.roll	הטלת קובייה
+turn.rollHint	האונייה מתקדמת בדיוק במספר הצמתים שיצא בקובייה; כניסה לנמל מסיימת את התזוזה.
+turn.choose	בחרו צומת מודגש במפה
+turn.chooseHint.desktop	רחפו עם העכבר כדי לראות את המסלול. Tab — מעבר בין אפשרויות, Enter — הפלגה, רווח — אל האונייה.
+turn.chooseHint.touch	הקישו על טבעת כדי לראות את המסלול; הקישו עליה שוב או על הכפתור למעלה כדי להפליג.
+turn.sail	הפלגה: {0} · צמתים: {1}
+turn.moving	האונייה בדרך…
+turn.next	הבא
+turn.end	סיום תור
+turn.aiRoll	המחשב הטיל: {0}
+turn.aiPlan	המחשב מתכנן הפלגה…
+turn.report	דוח
+market.title	בורסת מטענים · {0}
+market.closed	הנמל סגור — אי אפשר להעמיס
+market.line	{0} · {1} צמתים
+market.deadline	 · מועד, תורות: {0}
+market.take	לקחת
+market.broker	ברוקר\n{0}
+market.hint	ההזמנה הראשונה בתור בחינם; השאר — דרך הברוקר.
+market.reroll	הזמנות חדשות ({0})
+market.buy	קניית אונייה ({0})
+market.buySecond	קניית אונייה שנייה ({0})
+market.secondShip	אונייה שנייה: {0}
+btn.ok	הבנתי
+btn.accept	קיבלתי
+toast.turn	התור של "{0}"
+toast.newShip	האונייה החדשה "{0}" נכנסת לשירות
+over.title	המשחק הסתיים
+over.winner	הניצחון ל-{0}!
+over.capital	מצב "הון": שווי החברה (מזומנים + צי)
+over.record	מצב "שיא": נקודות על משלוחים (בזמן — 2, באיחור — 1)
+over.row	{0}  ·  {1} משלוחים
+over.again	משחק חדש
+over.map	צפייה במפה
+tip.port	נמל
+tip.event	צומת אירוע — עצירה כאן שולפת קלף אירוע
+tip.strait	מצר / מעבר צר
+tip.sea	ים
+tip.fee	אגרה {0}
+tip.ets	 + ETS
+tip.closed	הנמל סגור
+tip.moveHere	תזוזה לכאן, צמתים: {0}
+tip.shipLine	• "{0}" ({1})
+# ── נמלים (שמות ערים) ──
+port.SHA	שנגחאי
+port.SIN	סינגפור
+port.PUS	בוסאן
+port.YOK	יוקוהמה
+port.HKG	הונג קונג
+port.VVO	ולדיווסטוק
+port.BOM	מומבאי
+port.CMB	קולומבו
+port.DXB	דובאי
+port.JED	ג׳דה
+port.PSD	פורט סעיד
+port.PIR	פיראוס
+port.IST	איסטנבול
+port.NVS	נובורוסייסק
+port.LED	סנקט פטרבורג
+port.MMK	מורמנסק
+port.RTM	רוטרדם
+port.HAM	המבורג
+port.TNG	טנג׳יר
+port.LOS	לאגוס
+port.DUR	דרבן
+port.SSZ	סנטוס
+port.ONX	קולון
+port.NYC	ניו יורק
+port.LAX	לוס אנג׳לס
+port.YVR	ונקובר
+port.SYD	סידני
+# ── אזורים ימיים, מצרים וציוני דרך (רמזים במפה) ──
+wp.MAL	מצר מלאקה
+wp.MALN	ים אנדמן
+wp.SCS	ים סין הדרומי
+wp.SCS2	ים סין הדרומי
+wp.TWS	מצר טייוואן
+wp.GDNG	חופי גואנגדונג
+wp.ECS	ים סין המזרחי
+wp.ECS2	ים סין המזרחי
+wp.KYU	דרומית לקיושו
+wp.KOR	מצר קוריאה
+wp.KII	דרומית להונשו
+wp.YOKA	מפרץ סגמי
+wp.SOJ	ים יפן
+wp.SOJ2	ים יפן
+wp.LUZ	מצר לוזון
+wp.JPE	מזרחית ליפן
+wp.WPAC	הים הפיליפיני
+wp.KARI	מצר קרימטה
+wp.JAVA	ים ג׳אווה
+wp.LOMB	מצר לומבוק
+wp.TIMR	ים טימור
+wp.ARAF	ים ארפורה
+wp.TORR	מצר טורס
+wp.CORL	ים האלמוגים
+wp.CORL2	ים האלמוגים
+wp.SYDN	הגישה לסידני
+wp.SUND	מצר סונדה
+wp.BENG	מפרץ בנגל
+wp.LKA	דרומית לסרי לנקה
+wp.COM	כף קומורין
+wp.ARB2	הים הערבי
+wp.ARB	הים הערבי
+wp.OMAN	מפרץ עומאן
+wp.HRM	מצר הורמוז
+wp.PGLF	המפרץ הפרסי
+wp.ADEN	מפרץ עדן
+wp.BAB	באב אל-מנדב
+wp.RED1	ים סוף
+wp.RED2	ים סוף
+wp.RED3	ים סוף
+wp.GSUZ	מפרץ סואץ
+wp.SUEZ	סואץ
+wp.HORN	קרן אפריקה
+wp.SOMA	האגן הסומלי
+wp.MOZ1	תעלת מוזמביק
+wp.MOZ2	תעלת מוזמביק
+wp.NATL	חופי נטאל
+wp.SIO1	דרום האוקיינוס ההודי
+wp.SIO2	דרום האוקיינוס ההודי
+wp.SIO3	המפרץ האוסטרלי הגדול
+wp.WAUS	מערבית לאוסטרליה
+wp.SUM	דרומית לסומטרה
+wp.GAB	המפרץ האוסטרלי הגדול
+wp.TAS	דרומית לטסמניה
+wp.TASS	ים טסמן
+wp.AGUL	כף אגולאס
+wp.CAPE	כף התקווה הטובה
+wp.NAMB	חופי נמיביה
+wp.ANGL	אגן אנגולה
+wp.GUIN	מפרץ גינאה
+wp.WAFR	מערב אפריקה
+wp.CVRD	כף ורדה
+wp.CANR	האיים הקנריים
+wp.MORC	חופי מרוקו
+wp.GIBW	גיברלטר
+wp.ALBO	ים אלבורן
+wp.MEDW	מערב הים התיכון
+wp.SARD	דרומית לסרדיניה
+wp.SICL	מצר סיציליה
+wp.MEDC	הים היוני
+wp.CRET	דרומית לפלופונסוס
+wp.SARO	המפרץ הסרוני
+wp.AEGS	הים האגאי
+wp.AEGN	הים האגאי
+wp.DARD	הדרדנלים
+wp.MARM	ים מרמרה
+wp.BOSP	הבוספורוס
+wp.BLK1	הים השחור
+wp.BLK2	הים השחור
+wp.MEDE	הים הלבנטיני
+wp.CSV	כף סאו ויסנטה
+wp.PORT	חופי פורטוגל
+wp.FIN	כף פיניסטרה
+wp.BISC	מפרץ ביסקיה
+wp.USHT	אושאן
+wp.CHAN	תעלת למאנש
+wp.DOVR	מצר דובר
+wp.NSEA	הים הצפוני
+wp.GBGT	מפרץ הלגולנד
+wp.NSEN	הים הצפוני
+wp.SKAG	סקגרק
+wp.SKGN	כף סקאגן
+wp.KATT	קטגט
+wp.ORES	המצרים הדניים
+wp.BAL1	הים הבלטי
+wp.BAL2	הים הבלטי
+wp.GOF	המפרץ הפיני
+wp.GOF2	המפרץ הפיני
+wp.NORW	הים הנורווגי
+wp.NORW2	הים הנורווגי
+wp.LOFO	צפון נורווגיה
+wp.NCAP	נורדקאפ
+wp.KOLA	מפרץ קולה
+wp.ATL1	צפון האוקיינוס האטלנטי
+wp.ATL2	צפון האוקיינוס האטלנטי
+wp.ATL3	הגדות הגדולות של ניופאונדלנד
+wp.NYA	הגישה לניו יורק
+wp.AZOR	האיים האזוריים
+wp.BERM	משולש ברמודה
+wp.SARG	ים סרגסו
+wp.MONA	מעבר מונה
+wp.CARB	הים הקריבי
+wp.ANTL	האנטילים הקטנים
+wp.GUYA	חופי גיאנה
+wp.SROQ	כף סאו רוקה
+wp.BAHI	חופי באהיה
+wp.ABRO	שרטון אברוליוס
+wp.CFRI	קאבו פריו
+wp.MATL	מרכז האוקיינוס האטלנטי
+wp.PLAT	ריו דה לה פלטה
+wp.PATG	פטגוניה
+wp.HORC	כף הורן
+wp.CHL1	חופי צ׳ילה
+wp.CHL2	חופי צ׳ילה
+wp.PERU	חופי פרו
+wp.ECUA	חופי אקוודור
+wp.BALA	מפרץ פנמה
+wp.BALB	בלבואה
+wp.CRIC	חופי קוסטה ריקה
+wp.EPAC	חופי גואטמלה
+wp.MEXP	חופי מקסיקו
+wp.BAJA	באחה קליפורניה
+wp.LAXA	הגישה ללוס אנג׳לס
+wp.CALN	חופי קליפורניה
+wp.YVRA	מצר חואן דה פוקה
+wp.NPC4	צפון האוקיינוס השקט
+wp.NPC3	צפון האוקיינוס השקט
+wp.NPC2	צפון האוקיינוס השקט
+wp.NPC1	צפון האוקיינוס השקט
+wp.HAW	הוואי
+wp.CPAC	מרכז האוקיינוס השקט
+wp.EQP	האוקיינוס השקט המשווני
+wp.SPAC	דרום האוקיינוס השקט
+wp.SPAC2	דרום האוקיינוס השקט
+wp.WPC2	מערב האוקיינוס השקט
+wp.BRNT	ים ברנץ
+wp.KGAT	שער קרה
+wp.KARA	ים קרה
+wp.VILK	מצר וילקיצקי
+wp.LAPT	ים לפטב
+wp.SANN	מצר סאניקוב
+wp.ESIB	ים סיביר המזרחי
+wp.CHUK	ים צ׳וקצ׳י
+wp.CHK2	ים צ׳וקצ׳י
+wp.BERG	מצר ברינג
+wp.BERS	ים ברינג
+# ── v1.1: תפריט, הדרכה, תוצאות, הערכת הפלגה, אירועים עם בחירה ──
+fx.sep	: 
+news.nsrClosing	שימו לב: זה הסבב האחרון של עונת השיט בנתיב הים הצפוני. מהסבב הבא הנתיב סגור עד יולי; אוניות שעדיין נמצאות בו יוכלו רק לצאת ממנו.
+ev.sosCall.title	אות SOS
+ev.sosCall.text	סירת דיג טובעת בקרבת מקום. עזרה תעלה לכם תור, אבל המבטח של הצוות שיחולץ ישלם פרס.
+ev.sosCall.opt0	לעזור (דילוג על תור, +70 אלף $)
+ev.sosCall.opt1	להמשיך להפליג
+ev.sosCall.r0	הצוות ניצל. משמר החופים מודה לכם, והמבטח שילם את הפרס.
+ev.sosCall.r1	מסרתם את הקואורדינטות למשמר החופים והמשכתם בדרככם.
+ev.pirateThreat.title	איום פיראטים
+ev.pirateThreat.text	סירות מהירות מתקרבות לאונייה הטעונה שלכם. אפשר לשכור שומרים חמושים או להסתכן ולהפליג במלוא המהירות.
+ev.pirateThreat.opt0	לשכור שומרים (−50 אלף $)
+ev.pirateThreat.opt1	להסתכן
+ev.pirateThreat.r0	שומרים על הסיפון — הפיראטים הסתלקו.
+ev.pirateThreat.hit	הפיראטים השיגו את האונייה. המבטח ניהל משא ומתן על כופר, אבל הפסדתם זמן וכסף.
+ev.pirateThreat.lucky	מזל: האונייה חמקה מהם.
+hud.menu	תפריט
+hud.myShip	האונייה שלי
+hud.market	בורסה
+hud.fleet	צי
+hud.recordLine	נקודות: {0} · {1}
+menu.title	תפריט
+menu.resume	המשך
+menu.rules	איך משחקים
+menu.newGame	משחק חדש
+menu.newGameConfirm	המשחק הנוכחי נשמר — אפשר להמשיך אותו מהמסך הראשי.
+menu.settings	הגדרות
+set.audio	צלילים ומוזיקה
+set.game	משחק
+menu.language	שפה
+menu.sound	צלילים
+menu.soundVolume	עוצמת הצלילים
+menu.autoEnd	סיום תור אוטומטי בים
+menu.aiSpeed	מהירות התורות של המחשב
+menu.quit	יציאה מהמשחק
+menu.quitSaved	המשחק נשמר — תוכלו להמשיך אותו בפעם הבאה.
+btn.close	סגירה
+btn.yes	כן
+btn.no	לא
+tut.page	{0} מתוך {1}
+tut.prev	הקודם
+tut.next	הבא
+tut.play	לשחק
+tut.skip	דילוג
+tut.1.title	מטרת המשחק
+tut.1.text	אתם מנהלים חברת ספנות בשנת 2026. הובילו מטענים בין 37 נמלים בעולם והרוויחו כסף. משחק נמשך מספר קבוע של סבבים, וכל סבב הוא שבועיים. במצב "הון" מנצחת החברה השווה ביותר, ובמצב "שיא" — זו שביצעה הכי הרבה משלוחים.
+tut.2.title	חוזים
+tut.2.text	בנמל, פתחו את בורסת המטענים וקחו חוזה: מטען, נמל יעד ותעריף. לאונייה שלכם יש שני מחסנים. בחרו מטענים לאותו כיוון — שני מחסנים בדרך אחת משתלמים יותר. בכל חוזה מוצג כמה תורות תיקח ההפלגה וכמה יישאר נטו אחרי דלק ואגרות.
+tut.3.title	התור שלכם
+tut.3.text	הטילו את הקובייה: האונייה מתקדמת בדיוק במספר הצמתים שיצא. כניסה לכל נמל היא עצירת חובה. הטבעות המודגשות במפה מראות לאן אפשר להגיע. התשלום מתקבל כשנכנסים לנמל היעד.
+tut.4.title	הים לא סולח
+tut.4.text	עיגולים אדומים הם צומתי אירוע: סערות, קריאות SOS, פיראטים, קרח. לפעמים צריך לקבל החלטה. בסואץ ובפנמה גובים אגרה, ונתיב הים הצפוני פתוח רק מיולי עד אוקטובר. כל שלושה סבבים מתפרסמות חדשות שוק: שביתות, זינוק בתעריפים, בצורת בפנמה.
+tut.5.title	סוף המשחק
+tut.5.text	כל תור של איחור מקטין את התשלום ב-10%. מטען שלא נמסר עד סוף המשחק אינו שווה דבר. אונייה שנייה עולה 2.5 מיליון $ ונכללת בשווי החברה בניכוי בלאי. בהצלחה ורוח גבית!
+setup.continue	המשך משחק
+setup.continueHint	המשחק נשמר אוטומטית בתחילת כל תור.
+setup.modeCapitalHint	החברה השווה ביותר מנצחת: מזומנים ועוד אוניות שנקנו, בניכוי בלאי.
+setup.modeRecordHint	משלוח בזמן — 2 נקודות, באיחור — 1. בשוויון מכריע הכסף.
+coach.preroll.port	קודם קחו חוזה מהבורסה שלמטה — הכרטיס יציג את המסלול במפה. אחר כך הטילו את הקובייה.
+coach.preroll.sea	הטילו את הקובייה: האונייה תתקדם בדיוק במספר הצמתים הזה.
+coach.choose.touch	הקישו על טבעת מודגשת כדי לראות את המסלול, ואז הקישו עליה שוב או לחצו על "הפלגה".
+coach.choose.desktop	רחפו מעל טבעת מודגשת כדי לראות את המסלול, ולחצו כדי להפליג.
+coach.post.port	כאן אפשר לפרוק ולקחת מטען חדש. כשתסיימו, סיימו את התור.
+coach.post.sea	התזוזה הושלמה. סיימו את התור — עכשיו תור היריבים.
+turn.holdsEmpty	המחסנים ריקים — קחו מטען בנמל.
+turn.oneFree	המחסן השני פנוי.
+turn.eta	צמתים עד הנמל: {0} · תורות ≈ {1} · {2}
+turn.payNow	תשלום עכשיו: {0} מתוך {1}
+warn.tooLate	לא יספיק לפני סוף המשחק
+warn.likelyLate	כנראה יחרוג מהמועד
+market.eta	צמתים: {0} · תורות ≈ {1}
+market.net	נטו ≈ {0}
+market.sameWay	באותו כיוון
+market.hint.touch	הקישו על כרטיס כדי להציג את המסלול במפה; הקישו שוב כדי לקחת אותו.
+market.buyHint	אונייה שנקנתה נכללת בשווי החברה, בניכוי בלאי של 2% לסבב.
+over.results	תוצאות
+over.rematch	משחק חוזר
+over.points	נקודות: {0}
+over.details1	מזומנים {0} · צי {1} · משלוחים: {2} בזמן, {3} באיחור
+over.details2	הכנסות {0} · הוצאות {1} · ההפלגה הטובה ביותר {2}
+over.undelivered	מטען שלא נמסר בשווי {0} — לא נספר
+over.recordRule	בשוויון נקודות, החברה בעלת השווי הגבוה יותר מדורגת גבוה יותר.
+toast.saveBroken	השמירה פגומה — נא להתחיל משחק חדש.
+# ── v1.2: מעבר דרך נמלים, רמת המחשב, רטט, סטטיסטיקה ──
+opt.passPorts	מעבר דרך נמלים (עצירה לפי בחירה)
+setup.aiLevel	רמת קושי
+setup.aiEasy	קל
+setup.aiNormal	רגיל
+turn.rollHint.pass	האונייה מתקדמת בדיוק במספר הצמתים שיצא; בנמל אפשר לעצור או להמשיך להפליג.
+menu.vibrate	רטט
+menu.stats	סטטיסטיקה
+stats.line1	משחקים: {0} · ניצחונות: {1}
+stats.line2	שווי החברה הגבוה ביותר: {0} · סך המשלוחים: {1}
+hud.newsTitle	חדשות · {0}
+# ── v1.1: נמלים חדשים, סולו, משחק היום, תרחישים, צי, כספים, מוזיקה ──
+port.HOU	יוסטון
+port.BUE	בואנוס איירס
+port.VAP	ולפראיסו
+port.CLL	קאיאו
+port.DKR	דקר
+port.CPT	קייפטאון
+port.MBA	מומבסה
+port.FRE	פרמנטל
+port.JKT	ג׳קרטה
+port.MNL	מנילה
+wp.GOMX	מפרץ מקסיקו
+wp.YUC	מצר יוקטן
+wp.FLST	מצרי פלורידה
+wp.BAHM	איי בהאמה
+log.soloGoal	סולו: הגדילו את שווי החברה ל-{0} עד סבב {1}.
+log.soloDone	{0}: היעד הושג בסבב {1}!
+log.soloFail	{0}: היעד לא הושג; שווי החברה הסופי — {1}.
+log.upgrade	{0}: "{1}" — {2} תמורת {3}
+log.sell	{0} מכרה את "{1}" תמורת {2}
+log.loan	{0} לוקחת הלוואה של {1}, חוב {2}
+log.repay	{0} מחזירה {1}, חוב {2}
+log.insureOn	{0} מבטחת את הצי: {1} לסבב
+log.insureOff	{0} מבטלת את הביטוח
+log.interest	{0}: ריבית על ההלוואה {1}
+log.overdraft	{0}: החשבון במינוס — הבנק הלווה {1}, חוב {2}
+fx.insured	. −{0} מכוסה בביטוח
+scen.None	ללא תרחיש
+scen.None.hint	משחק רגיל: התעלות והמצרים פתוחים, והחדשות מגיעות במהלך המשחק.
+scen.SuezCrisis	משבר סואץ
+scen.SuezCrisis.hint	תעלת סואץ סגורה ב-8 הסבבים הראשונים, ובים סוף נדרש ביטוח סיכוני מלחמה עד סבב 12.
+scen.SuezCrisis.news	תרחיש "משבר סואץ": התעלה חסומה והאוניות מקיפות את אפריקה. ים סוף הוא אזור בסיכון גבוה.
+scen.PanamaDrought	בצורת בפנמה
+scen.PanamaDrought.hint	לאורך כל המשחק המעבר בתעלת פנמה יקר פי 2.5.
+scen.PanamaDrought.news	תרחיש "בצורת בפנמה": מפלס אגם גטון נמוך, והתעלה פועלת בהגבלות לאורך כל המשחק.
+scen.ArcticSummer	קיץ ארקטי
+scen.ArcticSummer.hint	המשחק מתחיל באמצע יוני: נתיב הים הצפוני נפתח כבר בסבב 3.
+scen.ArcticSummer.news	תרחיש "קיץ ארקטי": עונת השיט בארקטי עומדת להתחיל — נתיב הים הצפוני ייפתח ביולי.
+scen.ContainerBoom	בום המכולות
+scen.ContainerBoom.hint	ב-10 הסבבים הראשונים תעריפי המכולות והקירור גבוהים ב-40%.
+scen.ContainerBoom.news	תרחיש "בום המכולות": הסחר פורח, והביקוש לאוניות מכולות גבוה.
+setup.daily	משחק היום
+setup.dailyHint	היום: "{0}". הגדילו את החברה ל-{1} עד סבב {2}. כולם מקבלים את אותו משחק.
+setup.dailyBest	היום: "{0}". השיא שלכם: היעד הושג בסבב {1}.
+setup.modeSolo	סולו
+setup.modeSoloHint	חברה אחת, בלי יריבים: הגיעו לשווי חברה של {0} בכמה שפחות סבבים. מספר הסבבים הוא המגבלה.
+setup.soloCompany	החברה שלכם
+setup.scenario	תרחיש
+setup.aiStrong	חזק
+opt.finance	הלוואות וביטוח
+chip.goalSolo	יעד: {0}
+hud.debt	חוב {0}
+hud.insured	מבוטח
+hud.soloProgress	שווי {0} מתוך {1}
+fleet.open	צי וכספים…
+fleet.title	צי וכספים
+fleet.money	מזומנים {0} · שווי החברה {1}
+fleet.ships	אוניות
+fleet.shipInfo	מטען {0} מתוך {1} · {2}
+fleet.bookValue	ערך בספרים {0}
+fleet.sell	מכירה תמורת {0}
+fleet.upgrades	מספנה: שדרוג "{0}"
+fleet.owned	מותקן
+fleet.finance	בנק וביטוח
+fleet.buyShip	קניית אונייה ({0})
+fleet.buyNo	אונייה חדשה: {0}
+fin.debt	חוב {0} מתוך {1} · {2}% לסבב
+fin.borrow	ללוות {0}
+fin.repay	להחזיר {0}
+fin.hint	הריבית נגבית בתחילת כל סבב, והחוב מופחת משווי החברה. אם החשבון נכנס למינוס, הבנק מלווה אוטומטית.
+fin.insurance	ביטוח צי: {0} לסבב
+fin.insuranceHint	מכסה הפסדים כספיים מסערות, קרח, תקלות, תזוזת מטען ופיראטים. תורות שאבדו אינם מוחזרים.
+upg.ExtraHold	מחסן שלישי
+upg.ExtraHold.hint	האונייה נושאת שלושה חוזים במקום שניים.
+upg.FastEngine	מנוע מהיר
+upg.FastEngine.hint	+1 לכל הטלת קובייה.
+upg.EcoEngine	מנוע גט״ן
+upg.EcoEngine.hint	הדלק זול ב-40%, והיטל הפחמן של האיחוד האירופי לא חל.
+turn.freeHolds	מחסנים פנויים: {0}
+err.upgradeOwned	כבר מותקן
+err.notYourTurn	זה לא התור שלכם
+err.upgradeInPort	שדרוגים מתבצעים במספנה בנמל
+err.sellStarter	אי אפשר למכור את אוניית הפתיחה
+err.sellActive	אי אפשר למכור את האונייה שנמצאת עכשיו בתנועה
+err.sellLast	אי אפשר למכור את האונייה האחרונה שלכם
+err.sellCargo	קודם מסרו את המטען
+err.sellAtSea	אפשר למכור אוניות רק בנמל
+toast.upgrade	הותקן: {0}
+menu.music	מוזיקה
+menu.musicVolume	עוצמת המוזיקה
+menu.glow	זוהר המפה
+over.solo	מצב סולו: הגיעו לשווי החברה שנקבע.
+over.soloDone	היעד של {1} הושג בסבב {0}!
+over.soloFail	היעד של {0} לא הושג במסגרת מגבלת הסבבים ({1}).
+over.soloRecord	שיא אישי חדש!
+over.dailyRecord	התוצאה הטובה ביותר שלכם במשחק היום!
+over.soloBest	השיא שלכם: היעד הושג בסבב {0}.
+over.details3	חוב {0} · ריבית {1} · ביטוח {2} (שולם {3})
+stats.line3	שיא סולו: יעד בסבב {0}
+# ── v1.2: גרסה מלאה, הישגים, Play Games ──
+err.fleetMaxFree	אונייה שלישית — בגרסה המלאה
+lock.suffix	 · גרסה מלאה
+menu.achievements	הישגים
+menu.fullVersion	גרסה מלאה…
+menu.fullOwned	הגרסה המלאה נרכשה
+full.title	גרסה מלאה
+full.ownedTitle	הגרסה המלאה פתוחה
+full.text	רכישה אחת, לתמיד. בלי פרסומות, בלי מינויים. פותחת:
+full.ownedText	תודה! כל המצבים, התרחישים והאונייה השלישית פתוחים במכשיר הזה ובמכשירים אחרים עם אותו חשבון Google.
+full.f1	מצב סולו ומשחק היום
+full.f2	4 תרחישים: משבר סואץ, בצורת בפנמה, קיץ ארקטי, בום המכולות
+full.f3	המחשב החזק
+full.f4	אונייה שלישית בצי
+full.f5	תמיכה בפיתוח נמלים ומצבים חדשים
+full.buy	רכישה ב-{0}
+full.busy	הרכישה מתבצעת…
+full.loading	המחיר נטען…
+full.restore	שחזור רכישה
+full.note	התשלום דרך Google Play. משחקים רגילים נגד המחשב, עם עד שתי אוניות, נשארים בחינם.
+full.deferred	הרכישה ממתינה לאישור — הגרסה המלאה תיפתח ברגע ש-Google Play יאשר אותה.
+full.unavailable	חנות Google Play לא זמינה כרגע. בדקו את החיבור ונסו שוב מאוחר יותר.
+full.failed	הרכישה לא הושלמה. לא חויבתם.
+full.thanks	הגרסה המלאה נפתחה. תודה!
+toast.achievement	הישג: {0}
+ach.title	הישגים
+ach.progress	{0} מתוך {1} נפתחו
+ach.bestSolo	שיא סולו: יעד בסבב {0}
+ach.bestWorth	שווי החברה הגבוה ביותר ("הון"): {0}
+ach.scenariosProgress	 ({0} מתוך {1})
+ach.playGames	Google Play Games
+ach.showPgs	הישגים ב-Play Games
+ach.showBoards	לוחות מובילים
+ach.signIn	כניסה ל-Play Games
+ach.signInFailed	הכניסה ל-Play Games נכשלה
+ach.first_delivery.title	הפלגה ראשונה
+ach.first_delivery.text	מסרו את המטען הראשון שלכם.
+ach.deliveries_10.title	משלח ותיק
+ach.deliveries_10.text	מסרו 10 מטענים במשחק אחד.
+ach.punctual.title	בדיוק בזמן
+ach.punctual.text	מסרו 8 מטענים במשחק אחד בלי אף איחור.
+ach.big_delivery.title	חוזה גדול
+ach.big_delivery.text	הרוויחו 1.5 מיליון $ או יותר על משלוח אחד.
+ach.three_ships.title	שייטת
+ach.three_ships.text	החזיקו שלוש אוניות בו-זמנית.
+ach.full_upgrade.title	חוד החנית של הטכנולוגיה
+ach.full_upgrade.text	התקינו באונייה אחת מחסן שלישי, מנוע מהיר ומנוע גט״ן.
+ach.canals.title	שתי תעלות
+ach.canals.text	עברו גם בתעלת סואץ וגם בתעלת פנמה במשחק אחד.
+ach.nsr.title	מסע קוטבי
+ach.nsr.text	הפליגו בנתיב הים הצפוני.
+ach.world_tour.title	מסביב לעולם
+ach.world_tour.text	עגנו ב-15 נמלים שונים במשחק אחד.
+ach.tycoon.title	טייקון
+ach.tycoon.text	הגדילו את שווי החברה ל-10 מיליון $.
+ach.win_game.title	ניצחון ראשון
+ach.win_game.text	נצחו במשחק נגד המחשב.
+ach.win_record.title	שובר שיאים
+ach.win_record.text	נצחו במשחק במצב "שיא".
+ach.win_strong.title	אגוז קשה לפיצוח
+ach.win_strong.text	נצחו את המחשב החזק.
+ach.solo_done.title	בכוחות עצמכם
+ach.solo_done.text	השיגו את היעד במצב סולו.
+ach.solo_fast.title	מלוא הקיטור קדימה
+ach.solo_fast.text	השיגו את יעד הסולו עד סבב 25.
+ach.daily_done.title	משמרת היום
+ach.daily_done.text	השלימו את משחק היום.
+ach.all_scenarios.title	זאב ים
+ach.all_scenarios.text	השלימו את כל ארבעת התרחישים.
+turn.slotFree	פנוי
+port.arrive	כניסה לנמל
+dice.engine	מנוע
+dice.event	אירוע
+camp.title	מערכה
+camp.stars	כוכבים: {0} מתוך {1}
+camp.hint	כל משימה היא משחק נפרד עם יעד משלה. ככל שתשיגו אותו מהר יותר, תקבלו יותר כוכבים. כוכב אחד לפחות פותח את המשימה הבאה.
+camp.lockedPrev	ייפתח כשתשלימו את המשימה הקודמת
+camp.play	לשחק
+camp.replay	שוב
+card.Boost	האצה
+card.Boost.hint	+2 להטלה הבאה
+card.Pilot	נתב
+card.Pilot.hint	המעבר הבא: הסכנות לא יפגעו בכם, והתעלות בחינם
+card.Rush	הובלה דחופה
+card.Rush.hint	בנמל: הזמנה דחופה בתשלום כפול
+card.Shield	פוליסה
+card.Shield.hint	מכסה את ההפסד הבא בים
+card.fx.boost	פעיל: +{0} להטלה
+card.fx.pilot	נתב על הסיפון
+card.fx.shield	הפוליסה בתוקף
+card.notNow	משחקים קלפים לפני ההטלה או אחרי התזוזה
+err.cardActive	הקלף הזה כבר פעיל
+err.rushInPort	אפשר להזמין הובלה דחופה רק בנמל פתוח
+err.terminalInPort	אפשר לקנות מסוף רק בנמל
+err.terminalMax	לא יותר מ-{0} מסופים
+err.terminalOwned	ל-{0} כבר יש מסוף כאן
+fx.shield	. −{0} מכוסה בפוליסה
+goal.Worth	הגדילו את השווי הנקי ל-{0} תוך {1} סבבים
+goal.Cargo	מסרו מטען "{1}" {0} פעמים תוך {2} סבבים
+goal.Deliveries	בצעו {0} משלוחים תוך {1} סבבים
+goal.Terminals	קנו מסופים ב-{0} נמלים תוך {1} סבבים
+goal.Hot	תפסו {0} הזמנות חמות תוך {1} סבבים
+goal.Lead	הקדימו כל יריב ב-{0} תוך {1} סבבים
+guide.offer.title	הפלגה ראשונה
+guide.offer.text	הדרכה קצרה: חיצים יראו לכם איך לקחת מטען, להטיל את הקובייה, לבחור מסלול ולמסור משלוח. זה ייקח כמה דקות.
+guide.offer.yes	התחלת ההדרכה
+guide.offer.no	רק החוקים
+guide.take	קחו את המטען הזה
+guide.roll	הטילו את הקובייה
+guide.sail	הפליגו לכאן — לחצו על הטבעת
+guide.sail.touch	הפליגו לכאן — הקישו על הטבעת
+guide.confirm	לחצו על "הפלגה"
+guide.end	סיימו את התור
+guide.deliver	הובילו את האונייה לנמל היעד — הוא מסומן במפה בסמל המטען. המשלוח יכניס כסף.
+guide.done.title	משלוח ראשון!
+guide.done.text	כל הכבוד, קפטן! את העיקר אתם כבר יודעים: קחו מטענים משתלמים, שימו לב למועדים והתרחקו מסערות. את השאר תגלו בעצמכם. המערכה במסך הראשי תכיר לכם מסופים וקלפי טקטיקה.
+hand.empty	אין קלפים. קלפי טקטיקה מתקבלים ממשלוחים ומאירועים של מזל.
+hand.title	קלפים: {0} מתוך {1}
+hot.title	הזמנות חמות
+hot.text	הן משלמות פי אחד וחצי מהתעריף הרגיל, אבל לא מחכות הרבה — וגם היריבים רואים אותן.
+hot.none	אין כרגע הזמנות חמות.
+hot.tag	חם
+hot.until	עד סבב {0}
+hot.dist	{0} צמתים עד ההעמסה
+hot.watch	מעקב
+hot.unwatch	ביטול מעקב
+hot.watchHint	עקבו אחרי הזמנה ותדעו איזה יריב תפס אותה ראשון.
+hud.hot	חמות: {0}
+hud.cards	  ·  קלפים: {0}
+hud.terminals	  ·  מסופים: {0}
+hz.Storm	סערה
+hz.Ice	קרח
+hz.Pirates	פיראטים
+hz.Storm.title	נתפסו בסערה
+hz.Storm.text	האונייה נכנסה לסערה שמסומנת במפה. היה צריך לקשור מחדש את המטען, וחלק מציוד הסיפון ניזוק.
+hz.Ice.title	לכודים בקרח
+hz.Ice.text	יש קרח בנתיב הים הצפוני. האונייה ממתינה לשוברת קרח.
+hz.Pirates.title	פיראטים!
+hz.Pirates.text	האונייה נכנסה למים שבהם פועלים פיראטים והותקפה. נאלצתם לשלם להם.
+hz.until	עד סבב {0}
+log.card	{0} מקבלת את הקלף "{1}"
+log.hot	הזמנה חמה: {0}, {1} ← {2} תמורת {3}. פתוחה עד סבב {4}
+log.hotTaken	{0} תופסת הזמנה חמה ({1}) בנמל {2} תמורת {3}
+log.ice	קרח בנתיב הים הצפוני: המעבר מסוכן בתחילת העונה ובסופה.
+log.missionDone	המשימה "{0}" הושלמה בסבב {1}! כוכבים: {2}
+log.missionFail	המשימה "{0}" נכשלה
+log.pirates	פיראטים ליד {0}. מסוכן עד סבב {1}
+log.playCard	{0} משחקת את הקלף "{1}"
+log.sniped	{1} הקדימה את {0}: ההזמנה ({2}) בנמל {3} נלקחה
+log.storm	סערה ליד {0}. תימשך עד סבב {1}
+log.terminal	{0} קונה מסוף בנמל {1} תמורת {2}
+log.terminalFee	{1} משלמת ל-{0} על המסוף בנמל {2}: {3}
+log.terminalIncome	{0}: הכנסה ממסופים {1}
+mis.first.title	עסק משלכם
+mis.first.text	חברה אחת, בלי יריבים: למדו להרוויח כסף.
+mis.reefer.title	שרשרת הקירור
+mis.reefer.text	מטעני קירור משתלמים, אבל לא סובלים איחורים.
+mis.oil.title	שוק הנפט
+mis.oil.text	אתם חברת מכליות: התמחות האוניות מופעלת.
+mis.berths.title	רציפים משלנו
+mis.berths.text	מסופים מכניסים הכנסה בכל סבב וגובים אגרה מהיריבים.
+mis.arctic.title	קיץ ארקטי
+mis.arctic.text	נתיב הים הצפוני פתוח לזמן רב, אבל הקרח עלול להיות מסוכן.
+mis.hot.title	צייד הזמנות
+mis.hot.text	הזמנות חמות הולכות למהירים ביותר. הקדימו את היריבים.
+mis.suez.title	משבר סואץ
+mis.suez.text	התעלה סגורה והמסלולים ארוכים יותר. פתחו פער מהיריבים.
+mis.panama.title	בצורת בפנמה
+mis.panama.text	תעלת פנמה נעשית רדודה ויקרה. מה שקובע הוא מספר ההפלגות.
+mis.magnate.title	איל הון
+mis.magnate.text	שלושה יריבים חזקים ומשחק ארוך. המבחן האחרון.
+mis.progress	התקדמות: {0}
+mis.starBy	להשלים עד סבב {0}
+opt.terminals	מסופים
+opt.tactics	קלפי טקטיקה
+opt.hazards	סערות, קרח, פיראטים
+over.details4	מסופים {0} · הכנסה ממסופים {1} · הזמנות חמות {2}
+over.missionDone	המשימה "{0}" הושלמה בסבב {1}!
+over.missionFail	המשימה "{0}" נכשלה
+over.rankUp	דרגה חדשה: {0}!
+over.starRounds	שני כוכבים — עד סבב {0}, שלושה — עד סבב {1}
+over.xp	+{0} נקודות ניסיון
+rank.0	נער סיפון
+rank.1	מלח
+rank.2	רב-מלחים
+rank.3	קצין שלישי
+rank.4	קצין שני
+rank.5	קצין ראשון
+rank.6	רב-חובל
+rank.7	רב-חובל בכיר
+rank.8	קומודור
+rank.9	אדמירל
+rank.line	דרגה: {0}
+rank.xp	ניסיון {0} / {1}
+rank.xpMax	ניסיון {0}
+rep.card	קלף חדש: "{0}"
+rep.cardLost	היד מלאה — הקלף "{0}" אבד
+rep.hazardPassed	עברתם את אזור הסכנה ({0}) ללא פגע
+rep.pilotCanal	הנתב העביר אתכם בתעלה בחינם
+rep.pilotSafe	הנתב עקף את הסכנה ({0})
+rep.ownBerth	מסוף משלכם בנמל {0}: ללא אגרת נמל
+rep.terminalFee	המסוף של {0}: −{1}
+rush.tag	דחוף
+setup.campaign	מערכה · כוכבים {0}/{1}
+setup.guide	הדרכה
+sum.hint	הקישו לסגירה
+sum.title	תוצאות סבב {0}
+term.buy	קנייה
+term.buyHint	מכניס {0} לסבב; היריבים משלמים {1} על כל עגינה. יש לכם {2} מתוך {3}.
+term.buyTitle	מסוף בנמל: {0}
+term.rival	המסוף של {0}
+term.rivalHint	עגינה כאן עולה {0}, שמשולמים לבעלים
+term.yours	המסוף שלכם
+term.yoursHint	מכניס {0} לסבב; היריבים משלמים לכם {1}; כאן אתם פטורים מאגרת נמל
+tip.hazard	סכנה: {0} ({1}%)
+tip.terminal	מסוף: {0} (אגרה {1})
+toast.card	הקלף שוחק: {0}
+toast.terminal	המסוף נקנה! היריבים ישלמו לכם על עגינה כאן.
+toast.watch	במעקב: תדעו אם יריב יתפוס את ההזמנה הזו
+warn.hazard	סכנה במסלול ({0}): סיכוי של {1}% לצרות
+warn.hazardPilot	(הנתב יגן עליכם)
+menu.adPrivacy	אפשרויות פרטיות בפרסומות
+menu.privacy	מדיניות פרטיות
+setup.preset	חוקים
+setup.preset.quick	מהיר
+setup.preset.classic	קלאסי
+setup.preset.full	מלא
+setup.preset.quick.hint	16 סבבים. אירועים, קלפי טקטיקה וסכנות במפה — בלי מועדים, ברוקר, אגרות וכספים.
+setup.preset.classic.hint	26 סבבים. כל המודולים חוץ מהתמחות אוניות.
+setup.preset.full.hint	40 סבבים. כל המודולים, כולל התמחות אוניות.
+setup.preset.custom.hint	סט חוקים משלכם.
+setup.custom	חוקים מותאמים
+menu.about	אודות
+menu.version	גרסה {0}
+btn.back	חזרה
+card.play	לשחק קלף
+chip.news	חדשות: {0}
+market.perTurn	{0}/תור
+menu.view	מפה ומצלמה
+menu.mapStyle	סגנון מפה
+map.night	לילה
+map.antique	עתיקה
+map.nautical	מפה ימית
+map.watercolor	צבעי מים
+menu.camera	מצלמה בזמן התור
+camera.off	ללא תזוזה
+camera.pan	לשמור את האונייה בתמונה
+camera.zoom	מעקב וזום
+menu.fx	אפקטים על המפה
+fx.portBanner	כרזת "כניסה לנמל"
+fx.bigDice	קובייה גדולה על המפה
+fx.fly	מטבעות ומטענים במסירה
+fx.reports	כרטיסי אירועים וסיכום התור
+fx.roundSummary	חלון "תוצאות הסבב"
+fx.news	חלון "חדשות" בתחילת סבב

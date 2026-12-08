@@ -469,7 +469,7 @@ tut.next	Siguiente
 tut.play	Jugar
 tut.skip	Saltar
 tut.1.title	Objetivo
-tut.1.text	Diriges una naviera en 2026. Transporta carga entre 27 puertos del mundo y gana dinero. La partida dura un número fijo de rondas; cada ronda son dos semanas. En el modo «Capital» gana la compañía más valiosa; en el modo «Récord», la que haga más entregas.
+tut.1.text	Diriges una naviera en 2026. Transporta carga entre 37 puertos del mundo y gana dinero. La partida dura un número fijo de rondas; cada ronda son dos semanas. En el modo «Capital» gana la compañía más valiosa; en el modo «Récord», la que haga más entregas.
 tut.2.title	Contratos
 tut.2.text	En puerto, abre la bolsa de fletes y acepta un contrato: carga, destino y flete. Tu buque tiene dos bodegas. Elige cargas que vayan en la misma dirección: dos bodegas con el mismo rumbo son lo más rentable. Cada contrato muestra cuántos turnos dura el viaje y cuánto queda después del combustible y las tasas.
 tut.3.title	Tu turno

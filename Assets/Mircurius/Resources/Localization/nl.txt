@@ -1,0 +1,874 @@
+# Mircurius — Nederlands. Format: key<TAB>value; \n is a line break.
+# {0}, {1}… are placeholders and must be kept. Use the language's own quotes (“…”).
+# ── Datum en geld ──
+date.fmt	d MMMM yyyy
+money.m	$ {0} mln
+money.k	$ {0}k
+money.u	$ {0}
+# ── Lading en schepen ──
+cargo.Container	Containers
+cargo.Oil	Olie en LNG
+cargo.Bulk	Droge bulk
+cargo.RoRo	E-auto's (ro-ro)
+cargo.Reefer	Koelvracht
+cargo.short.Container	CONT
+cargo.short.Oil	OLIE
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	KOEL
+class.Universal	Multipurpose
+class.Container	Containerschip
+class.Tanker	Tanker
+class.Bulker	Bulkcarrier
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Poolster
+ship.2	Albatros
+ship.3	Kapitein Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Jenisej
+ship.7	Noordenwind
+ship.8	Open Zee
+ship.9	Passaat
+ship.10	Moesson
+ship.11	Bries
+ship.12	Meridiaan
+ship.13	Peiling
+ship.14	Vaargeul
+ship.15	Zeemansgids
+ship.16	Noorder
+ship.17	Zuider
+ship.18	Overstag
+ship.19	Kielzog
+ship.fallback	Schip-{0}
+# ── Standaardnamen van bedrijven ──
+co.0	Noordelijke Lijn
+co.1	Atlantic Cargo
+co.2	Oost-Express
+co.3	Meridiaan Scheepvaart
+co.4	Passaat Lijnen
+co.5	Baltische Lloyd
+# ── Fouten en tips van de beurs ──
+err.notInPort	Schip ligt niet in deze haven
+err.portClosed	Haven gesloten
+err.holdsFull	Ruimen zijn vol
+err.wrongClass	{0} kan deze lading niet vervoeren
+err.fleetMax	Vloot is al maximaal
+err.needMoney	{0} nodig
+err.buyOnlyInPort	Kopen kan alleen in de haven
+# ── Logboek ── {0} bedrijf, {1} schip, {2} lading, {3} van, {4} naar, {5} tarief
+log.start	{0}. De vrachtbeurs is open. Succes en behouden vaart!
+log.take	{0}: “{1}” nam lading aan ({2}) {3} → {4} voor {5}
+log.take.broker	 (makelaar {0})
+log.buy	{0} kocht het schip “{1}” ({2}) voor {3}
+log.reroll	{0}: de makelaar vond nieuwe orders in {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Spel voorbij. De winnaar is {0}!
+# ── Beurtrapport ──
+rep.skip	“{0}” ligt stil: beurt overgeslagen
+rep.skipMore	 (nog {0})
+rep.fuel	Brandstof: −{0}
+rep.suez	Suezkanaal: −{0}
+rep.panama	Panamakanaal: −{0}
+rep.redsea	Verzekering Bab el Mandeb: −{0}
+rep.portClosed	Haven {0} is gesloten — lossen onmogelijk
+rep.portFee	Havengeld {0}: −{1}
+rep.ets	EU-CO2-heffing (ETS): −{0}
+rep.delivered	Geleverd: {0} ({1} → {3}) +{2}
+rep.late	 (te laat)
+rep.event	Gebeurtenis: {0}
+rep.noMoves	Nergens heen (ijs of een gesloten kanaal) — het schip blijft liggen.
+fx.skip	. Beurten verloren: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} op de volgende worp
+# ── Gebeurtenissen op zee ──
+ev.pirates.title	Piratenaanval
+ev.pirates.text	Gewapende skiffs haalden het schip in. De verzekeraar onderhandelde over losgeld.
+ev.piratesGone.title	Piraten druipen af
+ev.piratesGone.text	Een leeg schip is geen buit — de piraten zoeken elders een rijkere prooi.
+ev.ice.title	IJsgang
+ev.ice.text	Het schip zit vast in het ijs. Er moest een ijsbreker komen.
+ev.storm.title	Storm
+ev.storm.text	Windkracht 9. De reling is beschadigd en moet gerepareerd worden.
+ev.sos.title	SOS-signaal
+ev.sos.text	Je reageerde op een noodsignaal en redde de bemanning van een vissersboot. De kustwacht betaalde een beloning.
+ev.engine.title	Hoofdmotor defect
+ev.engine.text	De machinisten zijn een hele dag bezig met de brandstofpomp.
+ev.current.title	Gunstige stroming
+ev.current.text	De stuurman vond een sterke meestroom.
+ev.cyber.title	Cyberaanval op navigatie
+ev.cyber.text	ECDIS en AIS haperen — langzaam varen op papieren kaarten.
+ev.inspection.title	Ladingcontrole
+ev.inspection.text	Een douaneboot hield een onverwachte controle van de containers.
+ev.quiet.title	Rustige wacht
+ev.quiet.text	Er gebeurde niets. De bemanning drinkt thee.
+ev.fog.title	Dichte mist
+ev.fog.text	Zicht nul, de kapitein minderde vaart.
+ev.medevac.title	Medische evacuatie
+ev.medevac.text	Een bemanningslid heeft blindedarmontsteking; een helikopter bracht hem aan wal.
+ev.cargoShift.title	Verschoven lading
+ev.cargoShift.text	Slecht gesjorde lading — een deel is beschadigd en de verlader eist een boete.
+ev.drill.title	Noodoefening
+ev.drill.text	De bemanning doorstond de noodoefening met vlag en wimpel.
+ev.eco.title	Zuinig varen
+ev.eco.text	Een nieuw systeem voor routeoptimalisatie bespaarde brandstof.
+ev.forecast.title	Satellietvoorspelling
+ev.forecast.text	Dankzij een nauwkeurige weersverwachting kon je de route inkorten.
+ev.container.title	Aanvaring met container
+ev.container.text	Het schip raakte een drijvende container. Rompinspectie in het droogdok.
+ev.spot.title	Spotcharter
+ev.spot.text	Onderweg een spoedzending post meegenomen.
+ev.satcom.title	Satcom-storing
+ev.satcom.text	Geen verbinding met kantoor — wachten op instructies.
+ev.navy.title	Marineoefening
+ev.navy.text	Het gebied is tijdens de oefening gesloten voor de scheepvaart.
+ev.wind.title	Rugwind
+ev.wind.text	Wind van achteren — een knoop extra snelheid.
+# ── Marktnieuws ──
+news.window	Nieuws · {0}
+news.nsrOpen	De zomervaart op de Noordelijke Zeeroute is geopend.
+news.nsrClosed	De Noordelijke Zeeroute is dicht tot de zomer.
+news.panama.title	Droogte in Panama
+news.panama	Droogte in Panama: het Gatúnmeer staat laag, kanaalgeld ×2,5 gedurende 4 rondes.
+news.redsea.title	Risico's in de Rode Zee
+news.redsea	Oorlogsrisico bij Bab el Mandeb: {0} verzekering per doorvaart, 4 rondes.
+news.suez.title	Suez geblokkeerd
+news.suez	Een containerschip liep vast in het Suezkanaal — het kanaal is 2 rondes dicht.
+news.fuelUp.title	Dure brandstof
+news.fuelUp	Bunkerprijzen 60% hoger gedurende 3 rondes.
+news.fuelDown.title	Goedkope brandstof
+news.fuelDown	Brandstofprijzen 30% lager gedurende 3 rondes.
+news.boomContainer.title	Containertarieven schieten omhoog
+news.boomContainer	Drukte rond de feestdagen: nieuwe container- en koelcontracten betalen 40% meer.
+news.boomOil.title	Olierally
+news.boomOil	OPEC+ verlaagt de productie: olievracht betaalt 40% meer.
+news.boomBulk.title	Recordoogst
+news.boomBulk	Recordoogst graan: bulkvracht betaalt 40% meer.
+news.strike.title	Staking: {0}
+news.strike	Havenarbeiders staken in {0}: de haven ligt 2 rondes stil.
+news.cyber.title	Cyberaanval: {0}
+news.cyber	Cyberaanval op het terminalsysteem in {0}: de haven is een ronde dicht.
+news.calm	Rustig nieuws: de vrachtmarkt is stabiel.
+# ── Startscherm ──
+setup.subtitle	2026 · zeevracht · beurtgebaseerde strategie
+setup.companies	Bedrijven
+setup.human	Mens
+setup.ai	AI
+setup.add	+ Bedrijf
+setup.remove	− Verwijderen
+setup.match	Spel
+setup.victory	Overwinning
+setup.modeCapital	Kapitaal — meest waardevolle bedrijf
+setup.modeRecord	Record — meeste leveringen
+setup.rounds	Rondes (van 2 weken)
+setup.modules	Regelmodules
+setup.start	Spel starten
+setup.defaultName	Bedrijf
+setup.hint.desktop	Muis: slepen en wiel — kaart · WASD — scrollen · klik op een opgelicht vak — zet
+setup.hint.touch	Kaart: sleep met een vinger, knijp om te zoomen · tik op een opgelicht vak om een route te kiezen
+opt.events	Gebeurtenissen en nieuws
+opt.deadlines	Levertermijnen
+opt.broker	Makelaar (elke order, tegen betaling)
+opt.fees	Heffingen en EU-CO2-heffing
+opt.spec	Scheepsspecialisatie
+# ── Spelscherm ──
+hud.round	Ronde {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Logboek
+hud.aiTag	  · AI
+hud.stats	Leveringen: {0}
+hud.statsLate	 (+{0} te laat)
+hud.ships	  ·  Schepen: {0}
+chip.nsrOpen	Noordelijke Zeeroute open
+chip.nsrClosed	Noordelijke Zeeroute dicht
+chip.until	{0} · tot R{1}
+chip.goalCapital	Doel: kapitaal
+chip.goalRecord	Doel: leverrecord
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · schip {0}/{1}
+turn.inPort	In de haven: {0}
+turn.atSea	Op zee: {0}
+turn.holds	Ruimen
+turn.free	Leeg
+turn.distance	{0} vakken tot haven · {1}
+turn.late	te laat, beurten: {0}
+turn.left	beurten over: {0}
+turn.noDeadline	geen termijn
+turn.roll	Gooi de dobbelsteen
+turn.rollHint	Het schip vaart precies het gegooide aantal vakken; een haven binnenlopen beëindigt de zet.
+turn.choose	Kies een opgelicht vak op de kaart
+turn.chooseHint.desktop	Wijs aan om de route te zien. Tab — opties doorlopen, Enter — varen, spatie — naar schip.
+turn.chooseHint.touch	Tik op een ring om de route te zien; tik nogmaals of op de knop hierboven om te varen.
+turn.sail	Varen: {0} · vakken: {1}
+turn.moving	Schip onderweg…
+turn.next	Verder
+turn.end	Beurt beëindigen
+turn.aiRoll	AI gooide: {0}
+turn.aiPlan	AI plant een reis…
+turn.report	Rapport
+market.title	Vrachtbeurs · {0}
+market.closed	Haven gesloten — laden onmogelijk
+market.line	{0} · {1} vakken
+market.deadline	 · termijn, beurten: {0}
+market.take	Nemen
+market.broker	Makelaar\n{0}
+market.hint	De eerste order in de rij is gratis; de rest loopt via de makelaar.
+market.reroll	Nieuwe orders ({0})
+market.buy	Schip kopen ({0})
+market.buySecond	Tweede schip kopen ({0})
+market.secondShip	Tweede schip: {0}
+btn.ok	Begrepen
+btn.accept	Akkoord
+toast.turn	“{0}” is aan zet
+toast.newShip	Nieuw schip “{0}” in de vaart
+over.title	Spel voorbij
+over.winner	De winnaar is {0}!
+over.capital	Modus “Kapitaal”: bedrijfswaarde (geld + vloot)
+over.record	Modus “Record”: punten voor leveringen (op tijd — 2, te laat — 1)
+over.row	{0}  ·  {1} leveringen
+over.again	Nieuw spel
+over.map	Kaart bekijken
+tip.port	Haven
+tip.event	Gebeurtenisvak — wie hier stopt, trekt een gebeurteniskaart
+tip.strait	Zeestraat / engte
+tip.sea	Zee
+tip.fee	Heffing {0}
+tip.ets	 + ETS
+tip.closed	HAVEN GESLOTEN
+tip.moveHere	Hierheen, vakken: {0}
+tip.shipLine	• “{0}” ({1})
+# ── Havens (stadsnamen) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hongkong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Djedda
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanboel
+port.NVS	Novorossiejsk
+port.LED	Sint-Petersburg
+port.MMK	Moermansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Zeegebieden, zeestraten en herkenningspunten (tooltips op de kaart) ──
+wp.MAL	Straat Malakka
+wp.MALN	Andamanse Zee
+wp.SCS	Zuid-Chinese Zee
+wp.SCS2	Zuid-Chinese Zee
+wp.TWS	Straat Taiwan
+wp.GDNG	Kust van Guangdong
+wp.ECS	Oost-Chinese Zee
+wp.ECS2	Oost-Chinese Zee
+wp.KYU	Ten zuiden van Kyushu
+wp.KOR	Straat Korea
+wp.KII	Ten zuiden van Honshu
+wp.YOKA	Baai van Sagami
+wp.SOJ	Japanse Zee
+wp.SOJ2	Japanse Zee
+wp.LUZ	Straat Luzon
+wp.JPE	Ten oosten van Japan
+wp.WPAC	Filipijnenzee
+wp.KARI	Straat Karimata
+wp.JAVA	Javazee
+wp.LOMB	Straat Lombok
+wp.TIMR	Timorzee
+wp.ARAF	Arafurazee
+wp.TORR	Straat Torres
+wp.CORL	Koraalzee
+wp.CORL2	Koraalzee
+wp.SYDN	Aanloop Sydney
+wp.SUND	Straat Soenda
+wp.BENG	Golf van Bengalen
+wp.LKA	Ten zuiden van Sri Lanka
+wp.COM	Kaap Comorin
+wp.ARB2	Arabische Zee
+wp.ARB	Arabische Zee
+wp.OMAN	Golf van Oman
+wp.HRM	Straat van Hormuz
+wp.PGLF	Perzische Golf
+wp.ADEN	Golf van Aden
+wp.BAB	Bab el Mandeb
+wp.RED1	Rode Zee
+wp.RED2	Rode Zee
+wp.RED3	Rode Zee
+wp.GSUZ	Golf van Suez
+wp.SUEZ	Suez
+wp.HORN	Hoorn van Afrika
+wp.SOMA	Somalisch Bekken
+wp.MOZ1	Straat Mozambique
+wp.MOZ2	Straat Mozambique
+wp.NATL	Kust van Natal
+wp.SIO1	Zuidelijke Indische Oceaan
+wp.SIO2	Zuidelijke Indische Oceaan
+wp.SIO3	Grote Australische Bocht
+wp.WAUS	Ten westen van Australië
+wp.SUM	Ten zuiden van Sumatra
+wp.GAB	Grote Australische Bocht
+wp.TAS	Ten zuiden van Tasmanië
+wp.TASS	Tasmanzee
+wp.AGUL	Kaap Agulhas
+wp.CAPE	Kaap de Goede Hoop
+wp.NAMB	Kust van Namibië
+wp.ANGL	Angolabekken
+wp.GUIN	Golf van Guinee
+wp.WAFR	West-Afrika
+wp.CVRD	Kaapverdië
+wp.CANR	Canarische Eilanden
+wp.MORC	Kust van Marokko
+wp.GIBW	Gibraltar
+wp.ALBO	Alboránzee
+wp.MEDW	Westelijke Middellandse Zee
+wp.SARD	Ten zuiden van Sardinië
+wp.SICL	Straat Sicilië
+wp.MEDC	Ionische Zee
+wp.CRET	Ten zuiden van de Peloponnesos
+wp.SARO	Saronische Golf
+wp.AEGS	Egeïsche Zee
+wp.AEGN	Egeïsche Zee
+wp.DARD	Dardanellen
+wp.MARM	Zee van Marmara
+wp.BOSP	Bosporus
+wp.BLK1	Zwarte Zee
+wp.BLK2	Zwarte Zee
+wp.MEDE	Levantijnse Zee
+wp.CSV	Kaap São Vicente
+wp.PORT	Kust van Portugal
+wp.FIN	Kaap Finisterre
+wp.BISC	Golf van Biskaje
+wp.USHT	Ouessant
+wp.CHAN	Het Kanaal
+wp.DOVR	Nauw van Calais
+wp.NSEA	Noordzee
+wp.GBGT	Duitse Bocht
+wp.NSEN	Noordzee
+wp.SKAG	Skagerrak
+wp.SKGN	Kaap Skagen
+wp.KATT	Kattegat
+wp.ORES	Deense zeestraten
+wp.BAL1	Oostzee
+wp.BAL2	Oostzee
+wp.GOF	Finse Golf
+wp.GOF2	Finse Golf
+wp.NORW	Noorse Zee
+wp.NORW2	Noorse Zee
+wp.LOFO	Noord-Noorwegen
+wp.NCAP	Noordkaap
+wp.KOLA	Kolabaai
+wp.ATL1	Noord-Atlantische Oceaan
+wp.ATL2	Noord-Atlantische Oceaan
+wp.ATL3	Grand Banks van Newfoundland
+wp.NYA	Aanloop New York
+wp.AZOR	Azoren
+wp.BERM	Bermudadriehoek
+wp.SARG	Sargassozee
+wp.MONA	Monapassage
+wp.CARB	Caraïbische Zee
+wp.ANTL	Kleine Antillen
+wp.GUYA	Kust van Guyana
+wp.SROQ	Kaap São Roque
+wp.BAHI	Kust van Bahia
+wp.ABRO	Abrolhosbank
+wp.CFRI	Cabo Frio
+wp.MATL	Midden-Atlantische Oceaan
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonië
+wp.HORC	Kaap Hoorn
+wp.CHL1	Kust van Chili
+wp.CHL2	Kust van Chili
+wp.PERU	Kust van Peru
+wp.ECUA	Kust van Ecuador
+wp.BALA	Golf van Panama
+wp.BALB	Balboa
+wp.CRIC	Kust van Costa Rica
+wp.EPAC	Kust van Guatemala
+wp.MEXP	Kust van Mexico
+wp.BAJA	Baja California
+wp.LAXA	Aanloop Los Angeles
+wp.CALN	Kust van Californië
+wp.YVRA	Straat Juan de Fuca
+wp.NPC4	Noordelijke Grote Oceaan
+wp.NPC3	Noordelijke Grote Oceaan
+wp.NPC2	Noordelijke Grote Oceaan
+wp.NPC1	Noordelijke Grote Oceaan
+wp.HAW	Hawaï
+wp.CPAC	Centrale Grote Oceaan
+wp.EQP	Equatoriale Grote Oceaan
+wp.SPAC	Zuidelijke Grote Oceaan
+wp.SPAC2	Zuidelijke Grote Oceaan
+wp.WPC2	Westelijke Grote Oceaan
+wp.BRNT	Barentszzee
+wp.KGAT	Karapoort
+wp.KARA	Karazee
+wp.VILK	Straat Vilkitski
+wp.LAPT	Laptevzee
+wp.SANN	Straat Sannikov
+wp.ESIB	Oost-Siberische Zee
+wp.CHUK	Tsjoektsjenzee
+wp.CHK2	Tsjoektsjenzee
+wp.BERG	Beringstraat
+wp.BERS	Beringzee
+# ── v1.1: menu, tutorial, resultaten, reisschatting, keuzegebeurtenissen ──
+fx.sep	: 
+news.nsrClosing	Let op: dit is de laatste ronde van de vaart op de Noordelijke Zeeroute. Vanaf de volgende ronde is de route dicht tot juli; schepen die er nog varen, kunnen haar alleen nog verlaten.
+ev.sosCall.title	SOS-signaal
+ev.sosCall.text	Vlakbij zinkt een vissersboot. Helpen kost je een beurt, maar de verzekeraar van de geredde bemanning betaalt een beloning.
+ev.sosCall.opt0	Helpen (beurt overslaan, +$ 70k)
+ev.sosCall.opt1	Doorvaren
+ev.sosCall.r0	De bemanning is veilig. De kustwacht bedankt je en de verzekeraar heeft de beloning betaald.
+ev.sosCall.r1	Je gaf de coördinaten door aan de kustwacht en voer verder.
+ev.pirateThreat.title	Piratendreiging
+ev.pirateThreat.text	Snelle boten naderen je beladen schip. Je kunt gewapende bewakers inhuren of het op volle kracht riskeren.
+ev.pirateThreat.opt0	Bewakers inhuren (−$ 50k)
+ev.pirateThreat.opt1	Riskeren
+ev.pirateThreat.r0	Bewakers aan boord — de piraten dropen af.
+ev.pirateThreat.hit	De piraten haalden je in. De verzekeraar onderhandelde over losgeld, maar je verloor tijd en geld.
+ev.pirateThreat.lucky	Geluk gehad: het schip was ze te snel af.
+hud.menu	Menu
+hud.myShip	Mijn schip
+hud.market	Beurs
+hud.fleet	Vloot
+hud.recordLine	Punten: {0} · {1}
+menu.title	Menu
+menu.resume	Hervatten
+menu.rules	Spelregels
+menu.newGame	Nieuw spel
+menu.newGameConfirm	Het huidige spel is opgeslagen — je kunt het vanaf het hoofdscherm voortzetten.
+menu.settings	Instellingen
+set.audio	Geluid en muziek
+set.game	Spel
+menu.language	Taal
+menu.sound	Geluid
+menu.soundVolume	Geluidsvolume
+menu.autoEnd	Beurt op zee automatisch beëindigen
+menu.aiSpeed	Snelheid AI-beurten
+menu.quit	Spel afsluiten
+menu.quitSaved	Het spel is opgeslagen — speel de volgende keer verder.
+btn.close	Sluiten
+btn.yes	Ja
+btn.no	Nee
+tut.page	{0} van {1}
+tut.prev	Terug
+tut.next	Verder
+tut.play	Spelen
+tut.skip	Overslaan
+tut.1.title	Doel
+tut.1.text	Je leidt een rederij in 2026. Vervoer lading tussen 37 wereldhavens en verdien geld. Een spel duurt een vast aantal rondes; een ronde is twee weken. In de modus Kapitaal wint het meest waardevolle bedrijf, in de modus Record het bedrijf met de meeste leveringen.
+tut.2.title	Contracten
+tut.2.text	Open in de haven de vrachtbeurs en neem een contract: lading, bestemming en tarief. Je schip heeft twee ruimen. Kies lading die dezelfde kant op gaat — twee ruimen in één richting leveren het meest op. Bij elk contract zie je hoeveel beurten de reis duurt en wat er na brandstof en heffingen overblijft.
+tut.3.title	Jouw beurt
+tut.3.text	Gooi de dobbelsteen: het schip vaart precies zoveel vakken. Elke haven die je binnenloopt, is een verplichte stop. Opgelichte ringen op de kaart tonen waar je heen kunt. Je wordt betaald zodra je de bestemmingshaven binnenloopt.
+tut.4.title	De zee is genadeloos
+tut.4.text	Rode cirkels zijn gebeurtenisvakken: stormen, noodsignalen, piraten, ijs. Soms moet je een keuze maken. Suez en Panama kosten geld, de Noordelijke Zeeroute is alleen open van juli tot oktober. Elke drie rondes is er marktnieuws: stakingen, hoge tarieven, droogte in Panama.
+tut.5.title	Einde van het spel
+tut.5.text	Elke beurt te laat kost 10% van de betaling. Lading die aan het eind van het spel niet is geleverd, is niets waard. Een tweede schip kost $ 2,5 mln en telt mee in de bedrijfswaarde, min slijtage. Behouden vaart!
+setup.continue	Spel voortzetten
+setup.continueHint	Het spel wordt aan het begin van elke beurt automatisch opgeslagen.
+setup.modeCapitalHint	Het meest waardevolle bedrijf wint: geld plus gekochte schepen min slijtage.
+setup.modeRecordHint	Levering op tijd — 2 punten, te laat — 1. Bij gelijke stand beslist het geld.
+coach.preroll.port	Neem eerst een contract op de beurs hieronder — de kaart toont dan de route. Gooi daarna de dobbelsteen.
+coach.preroll.sea	Gooi de dobbelsteen: het schip vaart precies zoveel vakken.
+coach.choose.touch	Tik op een opgelichte ring om de route te zien, tik dan nogmaals of druk op Varen.
+coach.choose.desktop	Wijs een opgelichte ring aan om de route te zien en klik om te varen.
+coach.post.port	Hier kun je lossen en nieuwe lading nemen. Klaar? Beëindig dan je beurt.
+coach.post.sea	Zet gedaan. Beëindig je beurt — dan zijn je rivalen aan de beurt.
+turn.holdsEmpty	Ruimen zijn leeg — neem lading in de haven.
+turn.oneFree	Het tweede ruim is vrij.
+turn.eta	Vakken tot haven: {0} · beurten ≈ {1} · {2}
+turn.payNow	Nu uitbetaald: {0} van {1}
+warn.tooLate	Niet haalbaar voor het einde van het spel
+warn.likelyLate	Waarschijnlijk te laat
+market.eta	Vakken: {0} · beurten ≈ {1}
+market.net	Netto ≈ {0}
+market.sameWay	zelfde kant op
+market.hint.touch	Tik op een kaart om de route te tonen; tik nogmaals om het contract te nemen.
+market.buyHint	Een gekocht schip telt mee in de bedrijfswaarde, min 2% slijtage per ronde.
+over.results	Resultaten
+over.rematch	Revanche
+over.points	punten: {0}
+over.details1	Geld {0} · vloot {1} · leveringen: {2} op tijd, {3} te laat
+over.details2	Omzet {0} · kosten {1} · beste reis {2}
+over.undelivered	Niet-geleverde lading ter waarde van {0} — telt niet mee
+over.recordRule	Bij gelijke punten staat het bedrijf met de hoogste waarde hoger.
+toast.saveBroken	De opslag is beschadigd — begin een nieuw spel.
+# ── v1.2: door havens varen, AI-niveau, trillen, statistieken ──
+opt.passPorts	Door havens varen (stoppen naar keuze)
+setup.aiLevel	AI-niveau
+setup.aiEasy	Makkelijk
+setup.aiNormal	Normaal
+turn.rollHint.pass	Het schip vaart precies het gegooide aantal vakken; in een haven kun je stoppen of doorvaren.
+menu.vibrate	Trillen
+menu.stats	Statistieken
+stats.line1	Gespeeld: {0} · gewonnen: {1}
+stats.line2	Hoogste bedrijfswaarde: {0} · totaal leveringen: {1}
+hud.newsTitle	Nieuws · {0}
+# ── v1.1: nieuwe havens, Solo, spel van de dag, scenario's, vloot, financiën, muziek ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kaapstad
+port.MBA	Mombassa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manilla
+wp.GOMX	Golf van Mexico
+wp.YUC	Straat Yucatán
+wp.FLST	Straat Florida
+wp.BAHM	Bahama's
+log.soloGoal	Solo: breng je bedrijfswaarde uiterlijk in ronde {1} naar {0}.
+log.soloDone	{0} bereikte het doel in ronde {1}!
+log.soloFail	{0} haalde het doel niet; eindwaarde van het bedrijf {1}.
+log.upgrade	{0}: “{1}” — {2} voor {3}
+log.sell	{0} verkocht “{1}” voor {2}
+log.loan	{0} leent {1}, schuld {2}
+log.repay	{0} lost {1} af, schuld {2}
+log.insureOn	{0} verzekert de vloot: {1} per ronde
+log.insureOff	{0} zegt de verzekering op
+log.interest	{0}: rente op lening {1}
+log.overdraft	{0}: rekening rood — de bank leende {1}, schuld {2}
+fx.insured	. −{0} gedekt door verzekering
+scen.None	Geen scenario
+scen.None.hint	Een gewoon spel: kanalen en zeestraten zijn open, het nieuws komt tijdens het spel.
+scen.SuezCrisis	Suezcrisis
+scen.SuezCrisis.hint	Het Suezkanaal is de eerste 8 rondes dicht en in de Rode Zee is tot ronde 12 een oorlogsrisicoverzekering nodig.
+scen.SuezCrisis.news	Scenario “Suezcrisis”: het kanaal is geblokkeerd en schepen varen om Afrika heen. De Rode Zee is een risicogebied.
+scen.PanamaDrought	Droogte in Panama
+scen.PanamaDrought.hint	Het hele spel kost het Panamakanaal 2,5 keer zoveel.
+scen.PanamaDrought.news	Scenario “Droogte in Panama”: het Gatúnmeer staat laag en het kanaal werkt het hele spel met beperkingen.
+scen.ArcticSummer	Arctische zomer
+scen.ArcticSummer.hint	Het spel begint half juni: de Noordelijke Zeeroute gaat al in ronde 3 open.
+scen.ArcticSummer.news	Scenario “Arctische zomer”: de vaart in het Noordpoolgebied begint bijna — de Noordelijke Zeeroute gaat in juli open.
+scen.ContainerBoom	Containerboom
+scen.ContainerBoom.hint	De eerste 10 rondes liggen de tarieven voor containers en koelvracht 40% hoger.
+scen.ContainerBoom.news	Scenario “Containerboom”: de handel bloeit en containerschepen zijn zeer gewild.
+setup.daily	Spel van de dag
+setup.dailyHint	Vandaag: “{0}”. Breng je bedrijf uiterlijk in ronde {2} naar {1}. Iedereen speelt hetzelfde spel.
+setup.dailyBest	Vandaag: “{0}”. Je record: doel bereikt in ronde {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Eén bedrijf, geen rivalen: bereik een bedrijfswaarde van {0} in zo weinig mogelijk rondes. Het aantal rondes is de limiet.
+setup.soloCompany	Jouw bedrijf
+setup.scenario	Scenario
+setup.aiStrong	Sterk
+opt.finance	Leningen en verzekering
+chip.goalSolo	Doel: {0}
+hud.debt	Schuld {0}
+hud.insured	Verzekerd
+hud.soloProgress	Waarde {0} van {1}
+fleet.open	Vloot en financiën…
+fleet.title	Vloot en financiën
+fleet.money	Geld {0} · bedrijfswaarde {1}
+fleet.ships	Schepen
+fleet.shipInfo	Lading {0} van {1} · {2}
+fleet.bookValue	Boekwaarde {0}
+fleet.sell	Verkopen voor {0}
+fleet.upgrades	Werf: “{0}” upgraden
+fleet.owned	Geïnstalleerd
+fleet.finance	Bank en verzekering
+fleet.buyShip	Schip kopen ({0})
+fleet.buyNo	Nieuw schip: {0}
+fin.debt	Schuld {0} van {1} · {2}% per ronde
+fin.borrow	{0} lenen
+fin.repay	{0} aflossen
+fin.hint	Rente wordt aan het begin van elke ronde afgeschreven; schuld gaat af van de bedrijfswaarde. Sta je rood, dan leent de bank je automatisch geld.
+fin.insurance	Vlootverzekering: {0} per ronde
+fin.insuranceHint	Dekt geldverlies door stormen, ijs, pech, verschoven lading en piraten. Verloren beurten worden niet vergoed.
+upg.ExtraHold	Derde ruim
+upg.ExtraHold.hint	Het schip vervoert drie contracten in plaats van twee.
+upg.FastEngine	Snelle motor
+upg.FastEngine.hint	+1 op elke worp.
+upg.EcoEngine	LNG-motor
+upg.EcoEngine.hint	Brandstof is 40% goedkoper en de EU-CO2-heffing geldt niet.
+turn.freeHolds	Vrije ruimen: {0}
+err.upgradeOwned	Al geïnstalleerd
+err.notYourTurn	Je bent niet aan de beurt
+err.upgradeInPort	Upgrades gebeuren op een werf in de haven
+err.sellStarter	Het startschip kan niet verkocht worden
+err.sellActive	Je kunt het schip dat nu vaart niet verkopen
+err.sellLast	Je kunt je laatste schip niet verkopen
+err.sellCargo	Lever eerst de lading af
+err.sellAtSea	Schepen verkopen kan alleen in de haven
+toast.upgrade	Geïnstalleerd: {0}
+menu.music	Muziek
+menu.musicVolume	Muziekvolume
+menu.glow	Kaartgloed
+over.solo	Solomodus: bereik de beoogde bedrijfswaarde.
+over.soloDone	Doel van {1} bereikt in ronde {0}!
+over.soloFail	Doel van {0} niet gehaald binnen de rondelimiet ({1}).
+over.soloRecord	Nieuw persoonlijk record!
+over.dailyRecord	Je beste resultaat in het spel van de dag!
+over.soloBest	Je record: doel bereikt in ronde {0}.
+over.details3	Schuld {0} · rente {1} · verzekering {2} (uitgekeerd {3})
+stats.line3	Solorecord: doel in ronde {0}
+# ── v1.2: volledige versie, prestaties, Play Games ──
+err.fleetMaxFree	Een derde schip zit in de volledige versie
+lock.suffix	 · volledige versie
+menu.achievements	Prestaties
+menu.fullVersion	Volledige versie…
+menu.fullOwned	Volledige versie gekocht
+full.title	Volledige versie
+full.ownedTitle	Volledige versie ontgrendeld
+full.text	Eén aankoop, voor altijd. Geen advertenties, geen abonnementen. Ontgrendelt:
+full.ownedText	Bedankt! Alle modi, scenario's en het derde schip zijn ontgrendeld op dit apparaat en op andere apparaten met hetzelfde Google-account.
+full.f1	Solomodus en het spel van de dag
+full.f2	4 scenario's: Suezcrisis, droogte in Panama, Arctische zomer, containerboom
+full.f3	de sterke AI
+full.f4	een derde schip in je vloot
+full.f5	steun voor nieuwe havens en modi
+full.buy	Kopen voor {0}
+full.busy	Bezig met aankoop…
+full.loading	Prijs laden…
+full.restore	Aankoop herstellen
+full.note	Betaling via Google Play. Gewone spellen tegen de AI met maximaal twee schepen blijven gratis.
+full.deferred	De aankoop is in behandeling — alles wordt ontgrendeld zodra Google Play de aankoop goedkeurt.
+full.unavailable	De Google Play Store is nu niet beschikbaar. Controleer je verbinding en probeer het later opnieuw.
+full.failed	De aankoop is niet gelukt. Er is niets afgeschreven.
+full.thanks	Volledige versie ontgrendeld. Bedankt!
+toast.achievement	Prestatie: {0}
+ach.title	Prestaties
+ach.progress	{0} van {1} ontgrendeld
+ach.bestSolo	Solorecord: doel in ronde {0}
+ach.bestWorth	Hoogste bedrijfswaarde (Kapitaal): {0}
+ach.scenariosProgress	 ({0} van {1})
+ach.playGames	Google Play Games
+ach.showPgs	Prestaties in Play Games
+ach.showBoards	Klassementen
+ach.signIn	Inloggen bij Play Games
+ach.signInFailed	Inloggen bij Play Games mislukt
+ach.first_delivery.title	Eerste reis
+ach.first_delivery.text	Lever je eerste lading af.
+ach.deliveries_10.title	Ervaren expediteur
+ach.deliveries_10.text	Lever 10 ladingen af in één spel.
+ach.punctual.title	Precies op tijd
+ach.punctual.text	Lever 8 ladingen af in één spel zonder één keer te laat te zijn.
+ach.big_delivery.title	Groot contract
+ach.big_delivery.text	Verdien $ 1,5 mln of meer met één levering.
+ach.three_ships.title	Flottielje
+ach.three_ships.text	Bezit drie schepen tegelijk.
+ach.full_upgrade.title	Het nieuwste van het nieuwste
+ach.full_upgrade.text	Geef één schip een derde ruim, een snelle motor en een LNG-motor.
+ach.canals.title	Twee kanalen
+ach.canals.text	Vaar in één spel door zowel het Suez- als het Panamakanaal.
+ach.nsr.title	Poolreis
+ach.nsr.text	Bevaar de Noordelijke Zeeroute.
+ach.world_tour.title	Rond de wereld
+ach.world_tour.text	Doe in één spel 15 verschillende havens aan.
+ach.tycoon.title	Magnaat
+ach.tycoon.text	Breng je bedrijfswaarde naar $ 10 mln.
+ach.win_game.title	Eerste overwinning
+ach.win_game.text	Win een spel tegen de AI.
+ach.win_record.title	Recordhouder
+ach.win_record.text	Win een spel in de modus Record.
+ach.win_strong.title	Onverslaanbaar
+ach.win_strong.text	Versla de sterke AI.
+ach.solo_done.title	Op eigen kracht
+ach.solo_done.text	Bereik het doel in de solomodus.
+ach.solo_fast.title	Volle kracht vooruit
+ach.solo_fast.text	Bereik het solodoel uiterlijk in ronde 25.
+ach.daily_done.title	Wacht van de dag
+ach.daily_done.text	Voltooi het spel van de dag.
+ach.all_scenarios.title	Ouwe zeerot
+ach.all_scenarios.text	Voltooi alle vier de scenario's.
+turn.slotFree	vrij
+port.arrive	HAVEN BINNEN
+dice.engine	motor
+dice.event	gebeurtenis
+camp.title	Campagne
+camp.stars	Sterren: {0} van {1}
+camp.hint	Elke missie is een apart spel met een eigen doel. Hoe sneller je het haalt, hoe meer sterren je krijgt. Minstens één ster ontgrendelt de volgende missie.
+camp.lockedPrev	Wordt ontgrendeld als je de vorige missie voltooit
+camp.play	Spelen
+camp.replay	Opnieuw
+card.Boost	Volle kracht
+card.Boost.hint	+2 op de volgende worp
+card.Pilot	Loods
+card.Pilot.hint	Volgende doortocht: gevaren deren je niet, kanalen zijn gratis
+card.Rush	Spoedcharter
+card.Rush.hint	In de haven: een spoedorder tegen dubbel tarief
+card.Shield	Polis
+card.Shield.hint	Dekt het volgende verlies op zee
+card.fx.boost	Actief: +{0} op de worp
+card.fx.pilot	Loods aan boord
+card.fx.shield	Polis actief
+card.notNow	Kaarten speel je vóór de worp of na de zet
+err.cardActive	Deze kaart is al actief
+err.rushInPort	Een spoedcharter kan alleen in een open haven
+err.terminalInPort	Een terminal kopen kan alleen in de haven
+err.terminalMax	Niet meer dan {0} terminals
+err.terminalOwned	{0} heeft hier al een terminal
+fx.shield	. −{0} gedekt door de polis
+goal.Worth	Breng je nettowaarde binnen {1} rondes naar {0}
+goal.Cargo	Lever {0} keer lading “{1}” binnen {2} rondes
+goal.Deliveries	Doe {0} leveringen binnen {1} rondes
+goal.Terminals	Koop terminals in {0} havens binnen {1} rondes
+goal.Hot	Pak {0} topvrachten binnen {1} rondes
+goal.Lead	Sta binnen {1} rondes {0} voor op elke rivaal
+guide.offer.title	Eerste reis
+guide.offer.text	Een korte tutorial: pijlen laten zien hoe je lading neemt, de dobbelsteen gooit, een route kiest en lading aflevert. Het duurt een paar minuten.
+guide.offer.yes	Tutorial starten
+guide.offer.no	Alleen de regels
+guide.take	Neem deze lading
+guide.roll	Gooi de dobbelsteen
+guide.sail	Vaar hierheen — klik op de ring
+guide.sail.touch	Vaar hierheen — tik op de ring
+guide.confirm	Druk op Varen
+guide.end	Beëindig je beurt
+guide.deliver	Breng het schip naar de bestemmingshaven — die is op de kaart gemarkeerd met het ladingicoon. De levering brengt geld op.
+guide.done.title	Eerste levering!
+guide.done.text	Goed gedaan, kapitein! Je kent de basis: neem winstgevende lading, let op de termijnen en blijf uit de buurt van stormen. De rest is aan jou. De campagne op het hoofdscherm introduceert terminals en tactiekkaarten.
+hand.empty	Geen kaarten. Tactiekkaarten krijg je door leveringen en gelukkige gebeurtenissen.
+hand.title	Kaarten: {0} van {1}
+hot.title	Topvrachten
+hot.text	Ze betalen anderhalf keer het gewone tarief, maar wachten niet lang — en je rivalen zien ze ook.
+hot.none	Op dit moment geen topvrachten.
+hot.tag	TOP
+hot.until	tot ronde {0}
+hot.dist	{0} vakken tot laadhaven
+hot.watch	Volgen
+hot.unwatch	Niet volgen
+hot.watchHint	Volg een vracht en je hoort welke rivaal hem als eerste pakte.
+hud.hot	Topvrachten: {0}
+hud.cards	  ·  Kaarten: {0}
+hud.terminals	  ·  Terminals: {0}
+hz.Storm	storm
+hz.Ice	ijs
+hz.Pirates	piraten
+hz.Storm.title	Door storm overvallen
+hz.Storm.text	Het schip voer de storm in die op de kaart stond. De lading moest opnieuw gesjord worden en een deel van de dekuitrusting is beschadigd.
+hz.Ice.title	Ingevroren
+hz.Ice.text	Er ligt ijs op de Noordelijke Zeeroute. Het schip wacht op een ijsbreker.
+hz.Pirates.title	Piraten!
+hz.Pirates.text	Het schip kwam in wateren waar piraten actief zijn en werd aangevallen. Je moest ze afkopen.
+hz.until	tot R{0}
+log.card	{0} krijgt de kaart “{1}”
+log.hot	Topvracht: {0}, {1} → {2} voor {3}. Open tot ronde {4}
+log.hotTaken	{0} pakt een topvracht ({1}) in {2} voor {3}
+log.ice	IJs op de Noordelijke Zeeroute: de doorvaart is gevaarlijk aan het begin en eind van het seizoen.
+log.missionDone	Missie “{0}” voltooid in ronde {1}! Sterren: {2}
+log.missionFail	Missie “{0}” mislukt
+log.pirates	Piraten bij {0}. Gevaarlijk tot ronde {1}
+log.playCard	{0} speelt de kaart “{1}”
+log.sniped	{1} was {0} voor: de vracht ({2}) in {3} is weg
+log.storm	Storm bij {0}. Duurt tot ronde {1}
+log.terminal	{0} koopt een terminal in {1} voor {2}
+log.terminalFee	{1} betaalt {0} voor de terminal in {2}: {3}
+log.terminalIncome	{0}: terminalinkomsten {1}
+mis.first.title	Eigen zaak
+mis.first.text	Eén bedrijf, geen rivalen: leer geld verdienen.
+mis.reefer.title	Koude keten
+mis.reefer.text	Koelvracht betaalt goed, maar verdraagt geen vertraging.
+mis.oil.title	Oliemarkt
+mis.oil.text	Je leidt een tankerrederij: scheepsspecialisatie staat aan.
+mis.berths.title	Eigen kades
+mis.berths.text	Terminals leveren elke ronde inkomsten op en rekenen je rivalen een heffing.
+mis.arctic.title	Arctische zomer
+mis.arctic.text	De Noordelijke Zeeroute blijft lang open, maar het ijs kan gevaarlijk zijn.
+mis.hot.title	Vrachtjager
+mis.hot.text	Topvrachten gaan naar de snelste. Wees je rivalen voor.
+mis.suez.title	Suezcrisis
+mis.suez.text	Het kanaal is dicht en de routes zijn langer. Laat je rivalen achter je.
+mis.panama.title	Droogte in Panama
+mis.panama.text	Het Panamakanaal wordt ondiep en duur. Het aantal reizen telt.
+mis.magnate.title	Magnaat
+mis.magnate.text	Drie sterke rivalen en een lang spel. De eindproef.
+mis.progress	Voortgang: {0}
+mis.starBy	voltooien uiterlijk in ronde {0}
+opt.terminals	Terminals
+opt.tactics	Tactiekkaarten
+opt.hazards	Stormen, ijs, piraten
+over.details4	Terminals {0} · terminalinkomsten {1} · topvrachten {2}
+over.missionDone	Missie “{0}” voltooid in ronde {1}!
+over.missionFail	Missie “{0}” mislukt
+over.rankUp	Nieuwe rang: {0}!
+over.starRounds	Twee sterren — uiterlijk ronde {0}, drie — uiterlijk ronde {1}
+over.xp	+{0} kapiteins-XP
+rank.0	Scheepsjongen
+rank.1	Matroos
+rank.2	Bootsman
+rank.3	Derde stuurman
+rank.4	Tweede stuurman
+rank.5	Eerste stuurman
+rank.6	Kapitein
+rank.7	Kapitein grote vaart
+rank.8	Commodore
+rank.9	Admiraal
+rank.line	Rang: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nieuwe kaart: “{0}”
+rep.cardLost	Hand is vol — de kaart “{0}” gaat verloren
+rep.hazardPassed	Gevarenzone ({0}) ongedeerd gepasseerd
+rep.pilotCanal	De loods bracht je gratis door het kanaal
+rep.pilotSafe	De loods omzeilde het gevaar ({0})
+rep.ownBerth	Eigen terminal in {0}: geen havengeld
+rep.terminalFee	Terminal van {0}: −{1}
+rush.tag	SPOED
+setup.campaign	Campagne · sterren {0}/{1}
+setup.guide	Tutorial
+sum.hint	Tik om te sluiten
+sum.title	Resultaten ronde {0}
+term.buy	Kopen
+term.buyHint	Levert {0} per ronde op; rivalen betalen {1} per aanloop. Je hebt er {2} van {3}.
+term.buyTitle	Haventerminal: {0}
+term.rival	Terminal van {0}
+term.rivalHint	Hier aanleggen kost {0}, te betalen aan de eigenaar
+term.yours	Jouw terminal
+term.yoursHint	Levert {0} per ronde op; rivalen betalen jou {1}; voor jou hier geen havengeld
+tip.hazard	Gevaar: {0} ({1}%)
+tip.terminal	Terminal: {0} (heffing {1})
+toast.card	Kaart gespeeld: {0}
+toast.terminal	Terminal gekocht! Rivalen betalen je voortaan als ze hier aanleggen.
+toast.watch	Gevolgd: je hoort het als een rivaal deze vracht pakt
+warn.hazard	Gevaar op de route ({0}): {1}% kans op problemen
+warn.hazardPilot	(de loods beschermt je)
+menu.adPrivacy	Privacyopties voor advertenties
+menu.privacy	Privacybeleid
+setup.preset	Regels
+setup.preset.quick	Snel
+setup.preset.classic	Klassiek
+setup.preset.full	Volledig
+setup.preset.quick.hint	16 rondes. Gebeurtenissen, tactiekkaarten en gevaren op de kaart — geen termijnen, makelaar, heffingen of financiën.
+setup.preset.classic.hint	26 rondes. Alle modules behalve scheepsspecialisatie.
+setup.preset.full.hint	40 rondes. Alle modules, inclusief scheepsspecialisatie.
+setup.preset.custom.hint	Je eigen set regels.
+setup.custom	Eigen regels
+menu.about	Over het spel
+menu.version	Versie {0}
+btn.back	Terug
+card.play	Kaart spelen
+chip.news	Nieuws: {0}
+market.perTurn	{0}/beurt
+menu.view	Kaart en camera
+menu.mapStyle	Kaartstijl
+map.night	Nacht
+map.antique	Antiek
+map.nautical	Zeekaart
+map.watercolor	Aquarel
+menu.camera	Camera tijdens beurten
+camera.off	Niet bewegen
+camera.pan	Schip in beeld houden
+camera.zoom	Volgen en inzoomen
+menu.fx	Effecten op de kaart
+fx.portBanner	Banner “Haven binnen”
+fx.bigDice	Grote dobbelsteen op de kaart
+fx.fly	Munten en lading bij levering
+fx.reports	Kaartjes met gebeurtenissen en beurtoverzicht
+fx.roundSummary	Venster “Resultaten ronde”
+fx.news	Venster “Nieuws” aan het begin van een ronde

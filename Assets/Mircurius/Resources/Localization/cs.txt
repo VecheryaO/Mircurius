@@ -1,0 +1,874 @@
+# Mircurius — čeština. Formát: klíč<TAB>hodnota; \n je zalomení řádku.
+# {0}, {1}… jsou zástupné symboly a musí zůstat zachovány. Používejte české uvozovky („…“).
+# ── Datum a peníze ──
+date.fmt	d. MMMM yyyy
+money.m	{0} mil. $
+money.k	{0} tis. $
+money.u	{0} $
+# ── Náklady a lodě ──
+cargo.Container	Kontejnery
+cargo.Oil	Ropa a LNG
+cargo.Bulk	Sypký náklad
+cargo.RoRo	Elektromobily (ro-ro)
+cargo.Reefer	Chlazený náklad
+cargo.short.Container	KONT
+cargo.short.Oil	ROPA
+cargo.short.Bulk	SYPKÉ
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	CHLAZ
+class.Universal	Univerzální loď
+class.Container	Kontejnerová loď
+class.Tanker	Tanker
+class.Bulker	Bulker
+class.RoRo	Ro-ro
+ship.0	Bajkal
+ship.1	Polárka
+ship.2	Albatros
+ship.3	Kapitán Grant
+ship.4	Ladoga
+ship.5	Oněga
+ship.6	Jenisej
+ship.7	Severák
+ship.8	Volné moře
+ship.9	Pasát
+ship.10	Monzun
+ship.11	Vánek
+ship.12	Poledník
+ship.13	Azimut
+ship.14	Plavební dráha
+ship.15	Námořní atlas
+ship.16	Tramontána
+ship.17	Široko
+ship.18	Obrat
+ship.19	Brázda
+ship.fallback	Loď-{0}
+# ── Výchozí názvy společností ──
+co.0	Severní linie
+co.1	Atlantik Cargo
+co.2	Východní expres
+co.3	Meridian Shipping
+co.4	Pasát Lines
+co.5	Baltský Lloyd
+# ── Chyby a nápovědy burzy ──
+err.notInPort	Loď není v tomto přístavu
+err.portClosed	Přístav je uzavřen
+err.holdsFull	Podpalubí jsou plná
+err.wrongClass	{0} tento náklad nevozí
+err.fleetMax	Flotila je na maximu
+err.needMoney	Potřeba: {0}
+err.buyOnlyInPort	Nákup jen v přístavu
+# ── Deník ── {0} společnost, {1} loď, {2} náklad, {3} odkud, {4} kam, {5} sazba
+log.start	{0}. Fraktová burza je otevřena. Hodně štěstí a šťastnou plavbu!
+log.take	{0}: „{1}“ přijímá náklad ({2}) {3} → {4} za {5}
+log.take.broker	 (makléř {0})
+log.buy	{0} kupuje loď „{1}“ ({2}) za {3}
+log.reroll	{0}: makléř našel nové zakázky v přístavu {1}
+log.shipMsg	{0}: „{1}“ – {2}
+log.over	Hra skončila. Vítěz: {0}!
+# ── Hlášení o tahu ──
+rep.skip	„{0}“ stojí: tah vynechán
+rep.skipMore	 (ještě {0})
+rep.fuel	Palivo: −{0}
+rep.suez	Suezský průplav: −{0}
+rep.panama	Panamský průplav: −{0}
+rep.redsea	Pojištění Bab el-Mandeb: −{0}
+rep.portClosed	Přístav {0} je uzavřen – nelze vykládat
+rep.portFee	Přístavní poplatek {0}: −{1}
+rep.ets	Uhlíkový poplatek EU (ETS): −{0}
+rep.delivered	Doručeno: {0} ({1} → {3}) +{2}
+rep.late	 (se zpožděním)
+rep.event	Událost: {0}
+rep.noMoves	Není kam plout (led nebo uzavřený průplav) – loď zůstává na místě.
+fx.skip	. Ztracené tahy: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} k příštímu hodu
+# ── Události na moři ──
+ev.pirates.title	Útok pirátů
+ev.pirates.text	Ozbrojené čluny dostihly loď. Pojišťovna vyjednala výkupné.
+ev.piratesGone.title	Piráti ustoupili
+ev.piratesGone.text	Prázdná loď není žádná kořist – piráti odpluli hledat bohatší úlovek.
+ev.ice.title	Ledová situace
+ev.ice.text	Loď uvízla v ledu. Bylo nutné přivolat ledoborec.
+ev.storm.title	Bouře
+ev.storm.text	Vichřice o síle 9 stupňů. Zábradlí je poškozené a potřebuje opravu.
+ev.sos.title	Signál SOS
+ev.sos.text	Zachytili jste nouzový signál a zachránili posádku rybářské lodi. Pobřežní stráž vyplatila odměnu.
+ev.engine.title	Porucha hlavního motoru
+ev.engine.text	Strojníci celý den opravují palivové čerpadlo.
+ev.current.title	Příznivý proud
+ev.current.text	Navigátor chytil silný proud ve směru plavby.
+ev.cyber.title	Kyberútok na navigaci
+ev.cyber.text	ECDIS a AIS selhávají – plujeme pomalu podle papírových map.
+ev.inspection.title	Kontrola nákladu
+ev.inspection.text	Celní člun provedl nečekanou kontrolu kontejnerů.
+ev.quiet.title	Klidná hlídka
+ev.quiet.text	Nic se nestalo. Posádka pije čaj.
+ev.fog.title	Hustá mlha
+ev.fog.text	Nulová viditelnost, kapitán snížil rychlost.
+ev.medevac.title	Zdravotní evakuace
+ev.medevac.text	Člen posádky má zánět slepého střeva, vrtulník ho odvezl na pevninu.
+ev.cargoShift.title	Posun nákladu
+ev.cargoShift.text	Špatně upevněný náklad – část je poškozená a odesílatel účtuje pokutu.
+ev.drill.title	Cvičný poplach
+ev.drill.text	Posádka zvládla cvičný poplach na jedničku.
+ev.eco.title	Úsporná plavba
+ev.eco.text	Nový systém optimalizace trasy ušetřil palivo.
+ev.forecast.title	Satelitní předpověď
+ev.forecast.text	Přesná předpověď počasí umožnila zkrátit cestu.
+ev.container.title	Srážka s kontejnerem
+ev.container.text	Loď narazila do plovoucího kontejneru. Prohlídka trupu v suchém doku.
+ev.spot.title	Spotový frakt
+ev.spot.text	Cestou jsme naložili spěšnou poštovní zásilku.
+ev.satcom.title	Výpadek satelitního spojení
+ev.satcom.text	Žádné spojení s kanceláří – čekáme na pokyny.
+ev.navy.title	Námořní cvičení
+ev.navy.text	Oblast je po dobu cvičení uzavřena pro lodní dopravu.
+ev.wind.title	Vítr v zádech
+ev.wind.text	Vítr z kormy – uzel rychlosti navíc.
+# ── Zprávy z trhu ──
+news.window	Zprávy · {0}
+news.nsrOpen	Letní plavba po Severní mořské cestě je zahájena.
+news.nsrClosed	Severní mořská cesta je až do léta uzavřena.
+news.panama.title	Sucho v Panamě
+news.panama	Sucho v Panamě: hladina jezera Gatún klesá, poplatky za průplav ×2,5 na 4 kola.
+news.redsea.title	Rizika v Rudém moři
+news.redsea	Válečná rizika u Bab el-Mandebu: pojištění {0} za průjezd, 4 kola.
+news.suez.title	Suez zablokován
+news.suez	Kontejnerová loď najela na mělčinu v Suezském průplavu – průplav je na 2 kola uzavřen.
+news.fuelUp.title	Drahé palivo
+news.fuelUp	Ceny lodního paliva vzrostly o 60 % na 3 kola.
+news.fuelDown.title	Levné palivo
+news.fuelDown	Ceny paliva klesly o 30 % na 3 kola.
+news.boomContainer.title	Boom kontejnerových sazeb
+news.boomContainer	Předsváteční nápor: nové kontejnerové a chlazené zakázky platí o 40 % víc.
+news.boomOil.title	Ropná rally
+news.boomOil	OPEC+ omezil těžbu: ropné frakty platí o 40 % víc.
+news.boomBulk.title	Rekordní úroda
+news.boomBulk	Rekordní úroda obilí: frakty sypkého nákladu platí o 40 % víc.
+news.strike.title	Stávka: {0}
+news.strike	Stávka přístavních dělníků v přístavu {0}: přístav je na 2 kola mimo provoz.
+news.cyber.title	Kyberútok: {0}
+news.cyber	Kyberútok na systém terminálu v přístavu {0}: přístav je na jedno kolo uzavřen.
+news.calm	Klidné zprávy: trh s frakty je stabilní.
+# ── Obrazovka nastavení ──
+setup.subtitle	2026 · námořní doprava · tahová strategie
+setup.companies	Společnosti
+setup.human	Hráč
+setup.ai	AI
+setup.add	+ Společnost
+setup.remove	− Odebrat
+setup.match	Hra
+setup.victory	Vítězství
+setup.modeCapital	Kapitál – nejcennější společnost
+setup.modeRecord	Rekord – nejvíc doručení
+setup.rounds	Kola (po 2 týdnech)
+setup.modules	Moduly pravidel
+setup.start	Začít hru
+setup.defaultName	Společnost
+setup.hint.desktop	Myš: tažení a kolečko – mapa · WASD – posun · klik na zvýrazněné pole – tah
+setup.hint.touch	Mapa: táhněte prstem, přibližujte sevřením · klepnutím na zvýrazněné pole vyberete trasu
+opt.events	Události a zprávy
+opt.deadlines	Termíny doručení
+opt.broker	Makléř (jakákoli zakázka za poplatek)
+opt.fees	Poplatky a uhlíková daň EU
+opt.spec	Specializace lodí
+# ── Herní obrazovka ──
+hud.round	Kolo {0}/{1}  ·  {2}
+hud.roundShort	K{0}
+hud.log	Lodní deník
+hud.aiTag	  · AI
+hud.stats	Doručení: {0}
+hud.statsLate	 (+{0} se zpožděním)
+hud.ships	  ·  Lodě: {0}
+chip.nsrOpen	Severní mořská cesta otevřena
+chip.nsrClosed	Severní mořská cesta uzavřena
+chip.until	{0} · do K{1}
+chip.goalCapital	Cíl: kapitál
+chip.goalRecord	Cíl: rekord v doručení
+turn.shipLine	„{0}“ · {1}
+turn.shipIndex	 · loď {0}/{1}
+turn.inPort	V přístavu: {0}
+turn.atSea	Na moři: {0}
+turn.holds	Podpalubí
+turn.free	Volné
+turn.distance	polí do přístavu: {0} · {1}
+turn.late	zpoždění, tahy: {0}
+turn.left	zbývá tahů: {0}
+turn.noDeadline	bez termínu
+turn.roll	Hodit kostkou
+turn.rollHint	Loď popluje přesně o hozený počet polí; vplutím do přístavu tah končí.
+turn.choose	Vyberte zvýrazněné pole na mapě
+turn.chooseHint.desktop	Najetím myší uvidíte trasu. Tab – přepínání možností, Enter – vyplout, mezerník – k lodi.
+turn.chooseHint.touch	Klepnutím na kroužek uvidíte trasu; dalším klepnutím nebo tlačítkem nahoře vyplujete.
+turn.sail	Vyplout: {0} · polí: {1}
+turn.moving	Loď je na cestě…
+turn.next	Další
+turn.end	Ukončit tah
+turn.aiRoll	AI hodila: {0}
+turn.aiPlan	AI plánuje plavbu…
+turn.report	Hlášení
+market.title	Fraktová burza · {0}
+market.closed	Přístav je uzavřen – nakládka není možná
+market.line	{0} · polí: {1}
+market.deadline	 · termín, tahy: {0}
+market.take	Vzít
+market.broker	Makléř\n{0}
+market.hint	První zakázka ve frontě je zdarma, ostatní jen přes makléře.
+market.reroll	Nové zakázky ({0})
+market.buy	Koupit loď ({0})
+market.buySecond	Koupit druhou loď ({0})
+market.secondShip	Druhá loď: {0}
+btn.ok	Rozumím
+btn.accept	Rozkaz
+toast.turn	Na tahu: „{0}“
+toast.newShip	Nová loď „{0}“ vstupuje do služby
+over.title	Konec hry
+over.winner	Vítěz: {0}!
+over.capital	Režim „Kapitál“: hodnota společnosti (hotovost + flotila)
+over.record	Režim „Rekord“: body za doručení (včas – 2, se zpožděním – 1)
+over.row	{0}  ·  doručení: {1}
+over.again	Nová hra
+over.map	Zobrazit mapu
+tip.port	Přístav
+tip.event	Pole události – zastavení zde vytáhne kartu události
+tip.strait	Průliv / úžina
+tip.sea	Moře
+tip.fee	Poplatek {0}
+tip.ets	 + ETS
+tip.closed	PŘÍSTAV UZAVŘEN
+tip.moveHere	Tah sem, polí: {0}
+tip.shipLine	• „{0}“ ({1})
+# ── Přístavy (názvy měst) ──
+port.SHA	Šanghaj
+port.SIN	Singapur
+port.PUS	Pusan
+port.YOK	Jokohama
+port.HKG	Hongkong
+port.VVO	Vladivostok
+port.BOM	Bombaj
+port.CMB	Kolombo
+port.DXB	Dubaj
+port.JED	Džidda
+port.PSD	Port Said
+port.PIR	Pireus
+port.IST	Istanbul
+port.NVS	Novorossijsk
+port.LED	Petrohrad
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburk
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Moře, průlivy a orientační body (popisky na mapě) ──
+wp.MAL	Malacký průliv
+wp.MALN	Andamanské moře
+wp.SCS	Jihočínské moře
+wp.SCS2	Jihočínské moře
+wp.TWS	Tchajwanský průliv
+wp.GDNG	Pobřeží Kuang-tungu
+wp.ECS	Východočínské moře
+wp.ECS2	Východočínské moře
+wp.KYU	Jižně od Kjúšú
+wp.KOR	Korejský průliv
+wp.KII	Jižně od Honšú
+wp.YOKA	Záliv Sagami
+wp.SOJ	Japonské moře
+wp.SOJ2	Japonské moře
+wp.LUZ	Luzonský průliv
+wp.JPE	Východně od Japonska
+wp.WPAC	Filipínské moře
+wp.KARI	Karimatský průliv
+wp.JAVA	Jávské moře
+wp.LOMB	Lombocký průliv
+wp.TIMR	Timorské moře
+wp.ARAF	Arafurské moře
+wp.TORR	Torresův průliv
+wp.CORL	Korálové moře
+wp.CORL2	Korálové moře
+wp.SYDN	Před Sydney
+wp.SUND	Sundský průliv
+wp.BENG	Bengálský záliv
+wp.LKA	Jižně od Srí Lanky
+wp.COM	Mys Komorin
+wp.ARB2	Arabské moře
+wp.ARB	Arabské moře
+wp.OMAN	Ománský záliv
+wp.HRM	Hormuzský průliv
+wp.PGLF	Perský záliv
+wp.ADEN	Adenský záliv
+wp.BAB	Bab el-Mandeb
+wp.RED1	Rudé moře
+wp.RED2	Rudé moře
+wp.RED3	Rudé moře
+wp.GSUZ	Suezský záliv
+wp.SUEZ	Suez
+wp.HORN	Africký roh
+wp.SOMA	Somálská pánev
+wp.MOZ1	Mosambický průliv
+wp.MOZ2	Mosambický průliv
+wp.NATL	Pobřeží Natalu
+wp.SIO1	Jižní Indický oceán
+wp.SIO2	Jižní Indický oceán
+wp.SIO3	Velký australský záliv
+wp.WAUS	Západně od Austrálie
+wp.SUM	Jižně od Sumatry
+wp.GAB	Velký australský záliv
+wp.TAS	Jižně od Tasmánie
+wp.TASS	Tasmanovo moře
+wp.AGUL	Střelkový mys
+wp.CAPE	Mys Dobré naděje
+wp.NAMB	Pobřeží Namibie
+wp.ANGL	Angolská pánev
+wp.GUIN	Guinejský záliv
+wp.WAFR	Západní Afrika
+wp.CVRD	Kapverdy
+wp.CANR	Kanárské ostrovy
+wp.MORC	Marocké pobřeží
+wp.GIBW	Gibraltar
+wp.ALBO	Alboránské moře
+wp.MEDW	Západní Středomoří
+wp.SARD	Jižně od Sardinie
+wp.SICL	Sicilský průliv
+wp.MEDC	Jónské moře
+wp.CRET	Jižně od Peloponésu
+wp.SARO	Saronský záliv
+wp.AEGS	Egejské moře
+wp.AEGN	Egejské moře
+wp.DARD	Dardanely
+wp.MARM	Marmarské moře
+wp.BOSP	Bospor
+wp.BLK1	Černé moře
+wp.BLK2	Černé moře
+wp.MEDE	Levantské moře
+wp.CSV	Mys svatého Vincenta
+wp.PORT	Portugalské pobřeží
+wp.FIN	Mys Finisterre
+wp.BISC	Biskajský záliv
+wp.USHT	Ouessant
+wp.CHAN	Lamanšský průliv
+wp.DOVR	Doverská úžina
+wp.NSEA	Severní moře
+wp.GBGT	Helgolandská zátoka
+wp.NSEN	Severní moře
+wp.SKAG	Skagerrak
+wp.SKGN	Mys Skagen
+wp.KATT	Kattegat
+wp.ORES	Dánské úžiny
+wp.BAL1	Baltské moře
+wp.BAL2	Baltské moře
+wp.GOF	Finský záliv
+wp.GOF2	Finský záliv
+wp.NORW	Norské moře
+wp.NORW2	Norské moře
+wp.LOFO	Severní Norsko
+wp.NCAP	Nordkapp
+wp.KOLA	Kolský záliv
+wp.ATL1	Severní Atlantik
+wp.ATL2	Severní Atlantik
+wp.ATL3	Newfoundlandská mělčina
+wp.NYA	Před New Yorkem
+wp.AZOR	Azory
+wp.BERM	Bermudský trojúhelník
+wp.SARG	Sargasové moře
+wp.MONA	Průliv Mona
+wp.CARB	Karibské moře
+wp.ANTL	Malé Antily
+wp.GUYA	Guyanské pobřeží
+wp.SROQ	Mys São Roque
+wp.BAHI	Pobřeží Bahie
+wp.ABRO	Mělčina Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Střední Atlantik
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonie
+wp.HORC	Mys Horn
+wp.CHL1	Chilské pobřeží
+wp.CHL2	Chilské pobřeží
+wp.PERU	Peruánské pobřeží
+wp.ECUA	Ekvádorské pobřeží
+wp.BALA	Panamský záliv
+wp.BALB	Balboa
+wp.CRIC	Kostarické pobřeží
+wp.EPAC	Guatemalské pobřeží
+wp.MEXP	Mexické pobřeží
+wp.BAJA	Kalifornský poloostrov
+wp.LAXA	Před Los Angeles
+wp.CALN	Kalifornské pobřeží
+wp.YVRA	Průliv Juan de Fuca
+wp.NPC4	Severní Pacifik
+wp.NPC3	Severní Pacifik
+wp.NPC2	Severní Pacifik
+wp.NPC1	Severní Pacifik
+wp.HAW	Havaj
+wp.CPAC	Střední Pacifik
+wp.EQP	Rovníkový Pacifik
+wp.SPAC	Jižní Pacifik
+wp.SPAC2	Jižní Pacifik
+wp.WPC2	Západní Pacifik
+wp.BRNT	Barentsovo moře
+wp.KGAT	Karská branka
+wp.KARA	Karské moře
+wp.VILK	Vilkického průliv
+wp.LAPT	Moře Laptěvů
+wp.SANN	Sannikovův průliv
+wp.ESIB	Východosibiřské moře
+wp.CHUK	Čukotské moře
+wp.CHK2	Čukotské moře
+wp.BERG	Beringův průliv
+wp.BERS	Beringovo moře
+# ── v1.1: menu, výuka, výsledky, odhad plavby, události s volbou ──
+fx.sep	: 
+news.nsrClosing	Pozor: toto je poslední kolo plavby po Severní mořské cestě. Od příštího kola je cesta až do července uzavřena; lodě, které na ní zůstanou, z ní mohou jen vyplout.
+ev.sosCall.title	Signál SOS
+ev.sosCall.text	Nedaleko se potápí rybářská loď. Pomoc vás bude stát tah, ale pojišťovna zachráněné posádky vyplatí odměnu.
+ev.sosCall.opt0	Pomoci (vynechat tah, +70 tis. $)
+ev.sosCall.opt1	Plout dál
+ev.sosCall.r0	Posádka je v bezpečí. Pobřežní stráž děkuje a pojišťovna vyplatila odměnu.
+ev.sosCall.r1	Předali jste souřadnice pobřežní stráži a pluli dál.
+ev.pirateThreat.title	Pirátská hrozba
+ev.pirateThreat.text	K vaší naložené lodi se blíží rychlé čluny. Můžete najmout ozbrojenou ochranu, nebo riskovat a plout plnou rychlostí.
+ev.pirateThreat.opt0	Najmout ochranu (−50 tis. $)
+ev.pirateThreat.opt1	Riskovat
+ev.pirateThreat.r0	Ochranka je na palubě – piráti se stáhli.
+ev.pirateThreat.hit	Piráti loď dostihli. Pojišťovna vyjednala výkupné, ale přišli jste o čas i peníze.
+ev.pirateThreat.lucky	Štěstí: loď jim unikla.
+hud.menu	Menu
+hud.myShip	Moje loď
+hud.market	Burza
+hud.fleet	Flotila
+hud.recordLine	Body: {0} · {1}
+menu.title	Menu
+menu.resume	Pokračovat
+menu.rules	Jak hrát
+menu.newGame	Nová hra
+menu.newGameConfirm	Rozehraná hra je uložena – můžete v ní pokračovat z hlavní obrazovky.
+menu.settings	Nastavení
+set.audio	Zvuk a hudba
+set.game	Hra
+menu.language	Jazyk
+menu.sound	Zvuk
+menu.soundVolume	Hlasitost zvuků
+menu.autoEnd	Na moři ukončit tah automaticky
+menu.aiSpeed	Rychlost tahů AI
+menu.quit	Ukončit hru
+menu.quitSaved	Hra je uložena – pokračujte příště.
+btn.close	Zavřít
+btn.yes	Ano
+btn.no	Ne
+tut.page	{0} z {1}
+tut.prev	Zpět
+tut.next	Další
+tut.play	Hrát
+tut.skip	Přeskočit
+tut.1.title	Cíl hry
+tut.1.text	Vedete lodní společnost v roce 2026. Převážejte náklad mezi 37 přístavy světa a vydělávejte. Hra trvá stanovený počet kol, jedno kolo jsou dva týdny. V režimu „Kapitál“ vyhrává nejcennější společnost, v režimu „Rekord“ ta, která má nejvíc doručení.
+tut.2.title	Zakázky
+tut.2.text	V přístavu otevřete fraktovou burzu a vezměte zakázku: náklad, cílový přístav a sazba. Vaše loď má dvě podpalubí. Vybírejte náklady stejným směrem – dvě podpalubí naložená jedním směrem se vyplatí nejvíc. U každé zakázky vidíte, kolik tahů plavba zabere a kolik vám zůstane po odečtení paliva a poplatků.
+tut.3.title	Váš tah
+tut.3.text	Hoďte kostkou: loď popluje přesně o tolik polí. Vplutí do kteréhokoli přístavu je povinná zastávka. Zvýrazněné kroužky na mapě ukazují, kam můžete plout. Peníze dostanete, jakmile vplujete do cílového přístavu.
+tut.4.title	Moře nezná slitování
+tut.4.text	Červené kroužky jsou pole událostí: bouře, signály SOS, piráti, led. Někdy se musíte rozhodnout. Suez a Panama vybírají poplatky, Severní mořská cesta je otevřená jen od července do října. Každá tři kola přicházejí zprávy z trhu: stávky, boom sazeb, sucho v Panamě.
+tut.5.title	Konec hry
+tut.5.text	Každý tah zpoždění snižuje platbu o 10 %. Náklad nedoručený do konce hry nemá žádnou hodnotu. Druhá loď stojí 2,5 mil. $ a započítává se do hodnoty společnosti po odečtení opotřebení. Šťastnou plavbu!
+setup.continue	Pokračovat ve hře
+setup.continueHint	Hra se ukládá automaticky na začátku každého tahu.
+setup.modeCapitalHint	Vyhrává nejcennější společnost: hotovost plus koupené lodě po odečtení opotřebení.
+setup.modeRecordHint	Doručení včas – 2 body, se zpožděním – 1. Při rovnosti rozhodují peníze.
+coach.preroll.port	Nejdřív si vezměte zakázku z burzy dole – karta ukáže trasu na mapě. Potom hoďte kostkou.
+coach.preroll.sea	Hoďte kostkou: loď popluje přesně o tolik polí.
+coach.choose.touch	Klepnutím na zvýrazněný kroužek uvidíte trasu, pak klepněte znovu nebo stiskněte „Vyplout“.
+coach.choose.desktop	Najetím myší na zvýrazněný kroužek uvidíte trasu, kliknutím vyplujete.
+coach.post.port	Tady můžete vyložit náklad a naložit nový. Až budete hotovi, ukončete tah.
+coach.post.sea	Tah proveden. Ukončete ho – na řadě jsou soupeři.
+turn.holdsEmpty	Podpalubí jsou prázdná – naložte náklad v přístavu.
+turn.oneFree	Druhé podpalubí je volné.
+turn.eta	Polí do přístavu: {0} · tahů ≈ {1} · {2}
+turn.payNow	Výplata teď: {0} z {1}
+warn.tooLate	Nestihne se do konce hry
+warn.likelyLate	Termín se asi nestihne
+market.eta	Polí: {0} · tahů ≈ {1}
+market.net	Čistý zisk ≈ {0}
+market.sameWay	po cestě
+market.hint.touch	Klepnutím na kartu zobrazíte trasu na mapě; dalším klepnutím zakázku vezmete.
+market.buyHint	Koupená loď se počítá do hodnoty společnosti, minus 2 % opotřebení za kolo.
+over.results	Výsledky
+over.rematch	Odveta
+over.points	body: {0}
+over.details1	Hotovost {0} · flotila {1} · doručení: {2} včas, {3} se zpožděním
+over.details2	Tržby {0} · náklady {1} · nejlepší plavba {2}
+over.undelivered	Nedoručený náklad v hodnotě {0} – nezapočítán
+over.recordRule	Při rovnosti bodů je výš společnost s vyšší hodnotou.
+toast.saveBroken	Uložená hra je poškozená – začněte prosím novou hru.
+# ── v1.2: průjezd přístavy, obtížnost AI, vibrace, statistiky ──
+opt.passPorts	Průjezd přístavy (zastavení dle libosti)
+setup.aiLevel	Obtížnost AI
+setup.aiEasy	Lehká
+setup.aiNormal	Normální
+turn.rollHint.pass	Loď popluje přesně o hozený počet polí; v přístavu můžete zastavit, nebo plout dál.
+menu.vibrate	Vibrace
+menu.stats	Statistiky
+stats.line1	Odehráno her: {0} · výher: {1}
+stats.line2	Nejvyšší hodnota společnosti: {0} · doručení celkem: {1}
+hud.newsTitle	Zprávy · {0}
+# ── v1.1: nové přístavy, Sólo, hra dne, scénáře, flotila, finance, hudba ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapské Město
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Mexický záliv
+wp.YUC	Yucatánský průliv
+wp.FLST	Floridský průliv
+wp.BAHM	Bahamy
+log.soloGoal	Sólo: dosáhněte hodnoty společnosti {0} nejpozději v kole {1}.
+log.soloDone	{0}: cíl splněn v kole {1}!
+log.soloFail	{0}: cíl nesplněn, konečná hodnota společnosti {1}.
+log.upgrade	{0}: „{1}“ – {2} za {3}
+log.sell	{0} prodává loď „{1}“ za {2}
+log.loan	{0} si půjčuje {1}, dluh {2}
+log.repay	{0} splácí {1}, dluh {2}
+log.insureOn	{0} pojišťuje flotilu: {1} za kolo
+log.insureOff	{0} ruší pojištění
+log.interest	{0}: úroky z úvěru {1}
+log.overdraft	{0}: účet v minusu – banka půjčila {1}, dluh {2}
+fx.insured	. −{0} hradí pojištění
+scen.None	Bez scénáře
+scen.None.hint	Běžná hra: průplavy a průlivy jsou otevřené, zprávy přicházejí během hry.
+scen.SuezCrisis	Suezská krize
+scen.SuezCrisis.hint	Suezský průplav je prvních 8 kol uzavřen a v Rudém moři je až do 12. kola nutné válečné pojištění.
+scen.SuezCrisis.news	Scénář „Suezská krize“: průplav je zablokovaný a lodě plují kolem Afriky. Rudé moře je oblast zvýšeného rizika.
+scen.PanamaDrought	Sucho v Panamě
+scen.PanamaDrought.hint	Po celou hru stojí Panamský průplav 2,5krát víc.
+scen.PanamaDrought.news	Scénář „Sucho v Panamě“: hladina jezera Gatún je nízká a průplav celou hru funguje s omezeními.
+scen.ArcticSummer	Arktické léto
+scen.ArcticSummer.hint	Hra začíná v polovině června: Severní mořská cesta se otevře už ve 3. kole.
+scen.ArcticSummer.news	Scénář „Arktické léto“: arktická plavba brzy začne – Severní mořská cesta se otevře v červenci.
+scen.ContainerBoom	Kontejnerový boom
+scen.ContainerBoom.hint	Prvních 10 kol jsou sazby za kontejnery a chlazený náklad o 40 % vyšší.
+scen.ContainerBoom.news	Scénář „Kontejnerový boom“: obchod vzkvétá a kontejnerové lodě jsou žádané.
+setup.daily	Hra dne
+setup.dailyHint	Dnes: „{0}“. Dosáhněte hodnoty společnosti {1} nejpozději v kole {2}. Všichni hrají stejnou hru.
+setup.dailyBest	Dnes: „{0}“. Váš nejlepší výsledek: cíl v kole {1}.
+setup.modeSolo	Sólo
+setup.modeSoloHint	Jedna společnost bez soupeřů: dosáhněte hodnoty společnosti {0} za co nejméně kol. Počet kol je limit.
+setup.soloCompany	Vaše společnost
+setup.scenario	Scénář
+setup.aiStrong	Silná
+opt.finance	Úvěry a pojištění
+chip.goalSolo	Cíl: {0}
+hud.debt	Dluh {0}
+hud.insured	Pojištěno
+hud.soloProgress	Hodnota {0} z {1}
+fleet.open	Flotila a finance…
+fleet.title	Flotila a finance
+fleet.money	Hotovost {0} · hodnota společnosti {1}
+fleet.ships	Lodě
+fleet.shipInfo	Náklad {0} z {1} · {2}
+fleet.bookValue	Účetní hodnota {0}
+fleet.sell	Prodat za {0}
+fleet.upgrades	Loděnice: vylepšení lodi „{0}“
+fleet.owned	Instalováno
+fleet.finance	Banka a pojištění
+fleet.buyShip	Koupit loď ({0})
+fleet.buyNo	Nová loď: {0}
+fin.debt	Dluh {0} z {1} · {2} % za kolo
+fin.borrow	Půjčit si {0}
+fin.repay	Splatit {0}
+fin.hint	Úroky se strhávají na začátku každého kola; dluh se odečítá od hodnoty společnosti. Když se účet dostane do minusu, banka půjčí automaticky.
+fin.insurance	Pojištění flotily: {0} za kolo
+fin.insuranceHint	Kryje finanční ztráty z bouří, ledu, poruch, posunu nákladu a pirátů. Ztracené tahy se nevracejí.
+upg.ExtraHold	Třetí podpalubí
+upg.ExtraHold.hint	Loď uveze tři zakázky místo dvou.
+upg.FastEngine	Rychlý motor
+upg.FastEngine.hint	+1 ke každému hodu kostkou.
+upg.EcoEngine	Motor na LNG
+upg.EcoEngine.hint	Palivo je o 40 % levnější a uhlíkový poplatek EU se neplatí.
+turn.freeHolds	Volná podpalubí: {0}
+err.upgradeOwned	Už nainstalováno
+err.notYourTurn	Teď nejste na tahu
+err.upgradeInPort	Vylepšení jen v loděnici v přístavu
+err.sellStarter	Startovní loď nelze prodat
+err.sellActive	Loď, která je právě na tahu, nelze prodat
+err.sellLast	Poslední loď nelze prodat
+err.sellCargo	Nejdřív doručte náklad
+err.sellAtSea	Lodě lze prodat jen v přístavu
+toast.upgrade	Nainstalováno: {0}
+menu.music	Hudba
+menu.musicVolume	Hlasitost hudby
+menu.glow	Záře mapy
+over.solo	Režim Sólo: dosáhněte cílové hodnoty společnosti.
+over.soloDone	Cíl {1} splněn v kole {0}!
+over.soloFail	Cíl {0} nesplněn v limitu kol ({1}).
+over.soloRecord	Nový osobní rekord!
+over.dailyRecord	Váš nejlepší výsledek v dnešní hře dne!
+over.soloBest	Váš rekord: cíl v kole {0}.
+over.details3	Dluh {0} · úroky {1} · pojištění {2} (vyplaceno {3})
+stats.line3	Nejlepší Sólo: cíl v kole {0}
+# ── v1.2: plná verze, úspěchy, Play Hry ──
+err.fleetMaxFree	Třetí loď je v plné verzi
+lock.suffix	 · plná verze
+menu.achievements	Úspěchy
+menu.fullVersion	Plná verze…
+menu.fullOwned	Plná verze zakoupena
+full.title	Plná verze
+full.ownedTitle	Plná verze odemčena
+full.text	Jeden nákup navždy. Bez reklam a předplatného. Odemkne:
+full.ownedText	Děkujeme! Všechny režimy, scénáře i třetí loď jsou odemčené na tomto zařízení i na dalších se stejným účtem Google.
+full.f1	režim Sólo a hru dne
+full.f2	4 scénáře: Suezská krize, sucho v Panamě, arktické léto, kontejnerový boom
+full.f3	silnou AI
+full.f4	třetí loď ve flotile
+full.f5	podporu vývoje nových přístavů a režimů
+full.buy	Koupit za {0}
+full.busy	Nákup…
+full.loading	Načítání ceny…
+full.restore	Obnovit nákup
+full.note	Platba přes Google Play. Běžné hry proti AI s nejvýše dvěma loděmi zůstávají zdarma.
+full.deferred	Nákup čeká na vyřízení – odemkne se, jakmile ho Google Play schválí.
+full.unavailable	Obchod Google Play teď není dostupný. Zkontrolujte připojení a zkuste to později.
+full.failed	Nákup se nezdařil. Nic vám nebylo účtováno.
+full.thanks	Plná verze odemčena. Děkujeme!
+toast.achievement	Úspěch: {0}
+ach.title	Úspěchy
+ach.progress	Odemčeno {0} z {1}
+ach.bestSolo	Nejlepší Sólo: cíl v kole {0}
+ach.bestWorth	Nejvyšší hodnota společnosti (Kapitál): {0}
+ach.scenariosProgress	 ({0} z {1})
+ach.playGames	Google Play Hry
+ach.showPgs	Úspěchy v Play Hrách
+ach.showBoards	Žebříčky
+ach.signIn	Přihlásit se do Play Her
+ach.signInFailed	Přihlášení do Play Her se nezdařilo
+ach.first_delivery.title	První plavba
+ach.first_delivery.text	Doručte svůj první náklad.
+ach.deliveries_10.title	Zkušený speditér
+ach.deliveries_10.text	Doručte 10 nákladů v jedné hře.
+ach.punctual.title	Přesně načas
+ach.punctual.text	Doručte 8 nákladů v jedné hře bez jediného zpoždění.
+ach.big_delivery.title	Velká zakázka
+ach.big_delivery.text	Vydělejte za jedno doručení 1,5 mil. $ nebo víc.
+ach.three_ships.title	Eskadra
+ach.three_ships.text	Vlastněte tři lodě najednou.
+ach.full_upgrade.title	Špičková technika
+ach.full_upgrade.text	Vybavte jednu loď třetím podpalubím, rychlým motorem a motorem na LNG.
+ach.canals.title	Dva průplavy
+ach.canals.text	Proplujte v jedné hře Suezským i Panamským průplavem.
+ach.nsr.title	Polární plavba
+ach.nsr.text	Proplujte Severní mořskou cestou.
+ach.world_tour.title	Kolem světa
+ach.world_tour.text	Navštivte v jedné hře 15 různých přístavů.
+ach.tycoon.title	Magnát
+ach.tycoon.text	Zvyšte hodnotu společnosti na 10 mil. $.
+ach.win_game.title	První vítězství
+ach.win_game.text	Vyhrajte hru proti AI.
+ach.win_record.title	Rekordman
+ach.win_record.text	Vyhrajte hru v režimu „Rekord“.
+ach.win_strong.title	Tvrdý oříšek
+ach.win_strong.text	Porazte silnou AI.
+ach.solo_done.title	Vlastními silami
+ach.solo_done.text	Splňte cíl v režimu Sólo.
+ach.solo_fast.title	Plnou parou vpřed
+ach.solo_fast.text	Splňte cíl v režimu Sólo nejpozději ve 25. kole.
+ach.daily_done.title	Hlídka dne
+ach.daily_done.text	Dokončete hru dne.
+ach.all_scenarios.title	Mořský vlk
+ach.all_scenarios.text	Dokončete všechny čtyři scénáře.
+turn.slotFree	volné
+port.arrive	VPLUTÍ DO PŘÍSTAVU
+dice.engine	motor
+dice.event	událost
+camp.title	Kampaň
+camp.stars	Hvězdy: {0} z {1}
+camp.hint	Každá mise je samostatná hra s vlastním cílem. Čím dřív ho splníte, tím víc hvězd získáte. Aspoň jedna hvězda odemkne další misi.
+camp.lockedPrev	Odemkne se po splnění předchozí mise
+camp.play	Hrát
+camp.replay	Znovu
+card.Boost	Plný plyn
+card.Boost.hint	+2 k příštímu hodu
+card.Pilot	Lodivod
+card.Pilot.hint	Příští plavba: nebezpečí vám neublíží, průplavy zdarma
+card.Rush	Spěšný frakt
+card.Rush.hint	V přístavu: naléhavá zakázka za dvojnásobnou cenu
+card.Shield	Pojistka
+card.Shield.hint	Pokryje příští ztrátu na moři
+card.fx.boost	Aktivní: +{0} k hodu
+card.fx.pilot	Lodivod na palubě
+card.fx.shield	Pojistka aktivní
+card.notNow	Karty se hrají před hodem nebo po tahu
+err.cardActive	Tato karta už je aktivní
+err.rushInPort	Spěšný frakt lze objednat jen v otevřeném přístavu
+err.terminalInPort	Terminál lze koupit jen v přístavu
+err.terminalMax	Maximum terminálů: {0}
+err.terminalOwned	Terminál zde už vlastní {0}
+fx.shield	. −{0} hradí pojistka
+goal.Worth	Zvyšte hodnotu společnosti na {0} během {1} kol
+goal.Cargo	Doručte náklad „{1}“ {0}× během {2} kol
+goal.Deliveries	Proveďte {0} doručení během {1} kol
+goal.Terminals	Kupte terminály v {0} přístavech během {1} kol
+goal.Hot	Získejte výhodné zakázky {0}× během {1} kol
+goal.Lead	Předežeňte všechny soupeře o {0} během {1} kol
+guide.offer.title	První plavba
+guide.offer.text	Krátký výukový kurz: šipky ukážou, jak vzít náklad, hodit kostkou, vybrat trasu a doručit náklad. Zabere to pár minut.
+guide.offer.yes	Spustit výuku
+guide.offer.no	Jen pravidla
+guide.take	Vezměte tento náklad
+guide.roll	Hoďte kostkou
+guide.sail	Plujte sem – klikněte na kroužek
+guide.sail.touch	Plujte sem – klepněte na kroužek
+guide.confirm	Stiskněte „Vyplout“
+guide.end	Ukončete tah
+guide.deliver	Doveďte loď do cílového přístavu – na mapě je označen ikonou nákladu. Doručení vám vydělá peníze.
+guide.done.title	První doručení!
+guide.done.text	Výborně, kapitáne! Základy už znáte: berte výhodné náklady, hlídejte termíny a vyhýbejte se bouřím. Zbytek je na vás. Kampaň na hlavní obrazovce vás seznámí s terminály a taktickými kartami.
+hand.empty	Žádné karty. Taktické karty získáte za doručení a šťastné události.
+hand.title	Karty: {0} z {1}
+hot.title	Výhodné zakázky
+hot.text	Platí jedenapůlkrát víc než obvykle, ale dlouho nečekají – a soupeři je vidí také.
+hot.none	Teď nejsou žádné výhodné zakázky.
+hot.tag	VÝHODNÉ
+hot.until	do kola {0}
+hot.dist	polí k nakládce: {0}
+hot.watch	Sledovat
+hot.unwatch	Nesledovat
+hot.watchHint	Když zakázku sledujete, dozvíte se, který soupeř ji vzal jako první.
+hud.hot	Zakázky: {0}
+hud.cards	  ·  Karty: {0}
+hud.terminals	  ·  Terminály: {0}
+hz.Storm	bouře
+hz.Ice	led
+hz.Pirates	piráti
+hz.Storm.title	Loď zastihla bouře
+hz.Storm.text	Loď vplula do bouře vyznačené na mapě. Náklad bylo nutné znovu upevnit a část palubního vybavení je poškozená.
+hz.Ice.title	V zajetí ledu
+hz.Ice.text	Na Severní mořské cestě je led. Loď čeká na ledoborec.
+hz.Pirates.title	Piráti!
+hz.Pirates.text	Loď vplula do vod, kde řádí piráti, a byla napadena. Museli jste se vykoupit.
+hz.until	do K{0}
+log.card	{0} získává kartu „{1}“
+log.hot	Výhodná zakázka: {0}, {1} → {2} za {3}. Platí do kola {4}
+log.hotTaken	{0} bere výhodnou zakázku ({1}) v přístavu {2} za {3}
+log.ice	Led na Severní mořské cestě: na začátku a na konci sezóny je plavba nebezpečná.
+log.missionDone	Mise „{0}“ splněna v kole {1}! Hvězdy: {2}
+log.missionFail	Mise „{0}“ nesplněna
+log.pirates	Piráti v oblasti: {0}. Nebezpečí do kola {1}
+log.playCard	{0} hraje kartu „{1}“
+log.sniped	{1} je rychlejší než {0}: zakázka ({2}) v přístavu {3} je pryč
+log.storm	Bouře v oblasti: {0}. Potrvá do kola {1}
+log.terminal	{0} kupuje terminál v přístavu {1} za {2}
+log.terminalFee	{1} platí společnosti {0} za terminál v přístavu {2}: {3}
+log.terminalIncome	{0}: příjem z terminálů {1}
+mis.first.title	Vlastní podnik
+mis.first.text	Jedna společnost, žádní soupeři: naučte se vydělávat.
+mis.reefer.title	Chladicí řetězec
+mis.reefer.text	Chlazený náklad dobře platí, ale nesnese zpoždění.
+mis.oil.title	Ropný trh
+mis.oil.text	Vedete tankerovou společnost: specializace lodí je zapnutá.
+mis.berths.title	Vlastní kotviště
+mis.berths.text	Terminály vydělávají každé kolo a vybírají poplatky od soupeřů.
+mis.arctic.title	Arktické léto
+mis.arctic.text	Severní mořská cesta je otevřená dlouho, ale led umí být nebezpečný.
+mis.hot.title	Lovec zakázek
+mis.hot.text	Výhodné zakázky získá ten nejrychlejší. Předběhněte soupeře.
+mis.suez.title	Suezská krize
+mis.suez.text	Průplav je uzavřen a trasy jsou delší. Utečte soupeřům.
+mis.panama.title	Sucho v Panamě
+mis.panama.text	Panamský průplav mělčí a zdražuje. Rozhoduje počet plaveb.
+mis.magnate.title	Magnát
+mis.magnate.text	Tři silní soupeři a dlouhá hra. Závěrečná zkouška.
+mis.progress	Postup: {0}
+mis.starBy	splnit do kola {0}
+opt.terminals	Terminály
+opt.tactics	Taktické karty
+opt.hazards	Bouře, led, piráti
+over.details4	Terminály: {0} · příjem z terminálů {1} · výhodné zakázky: {2}
+over.missionDone	Mise „{0}“ splněna v kole {1}!
+over.missionFail	Mise „{0}“ nesplněna
+over.rankUp	Nová hodnost: {0}!
+over.starRounds	Dvě hvězdy – do kola {0}, tři – do kola {1}
+over.xp	+{0} kapitánských XP
+rank.0	Plavčík
+rank.1	Námořník
+rank.2	Loďmistr
+rank.3	Třetí důstojník
+rank.4	Druhý důstojník
+rank.5	První důstojník
+rank.6	Kapitán
+rank.7	Kapitán dálkové plavby
+rank.8	Komodor
+rank.9	Admirál
+rank.line	Hodnost: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nová karta: „{0}“
+rep.cardLost	Plná ruka – karta „{0}“ propadá
+rep.hazardPassed	Nebezpečná zóna ({0}) proplutá bez újmy
+rep.pilotCanal	Lodivod vás provedl průplavem zdarma
+rep.pilotSafe	Lodivod vás provedl mimo nebezpečí ({0})
+rep.ownBerth	Vlastní terminál v přístavu {0}: bez přístavního poplatku
+rep.terminalFee	Terminál společnosti {0}: −{1}
+rush.tag	SPĚŠNÉ
+setup.campaign	Kampaň · hvězdy {0}/{1}
+setup.guide	Výuka
+sum.hint	Klepnutím zavřete
+sum.title	Výsledky kola {0}
+term.buy	Koupit
+term.buyHint	Vydělává {0} za kolo; soupeři platí {1} za vplutí. Vlastníte {2} z {3}.
+term.buyTitle	Přístavní terminál: {0}
+term.rival	Terminál společnosti {0}
+term.rivalHint	Vplutí sem stojí {0}, které dostane majitel
+term.yours	Váš terminál
+term.yoursHint	Vydělává {0} za kolo; soupeři vám platí {1}; přístavní poplatek tu neplatíte
+tip.hazard	Nebezpečí: {0} ({1} %)
+tip.terminal	Terminál: {0} (poplatek {1})
+toast.card	Zahraná karta: {0}
+toast.terminal	Terminál koupen! Soupeři vám budou platit za vplutí.
+toast.watch	Sledujete: dozvíte se, pokud zakázku vezme soupeř
+warn.hazard	Nebezpečí na trase ({0}): šance na potíže {1} %
+warn.hazardPilot	(lodivod vás ochrání)
+menu.adPrivacy	Soukromí v reklamách
+menu.privacy	Zásady ochrany soukromí
+setup.preset	Pravidla
+setup.preset.quick	Rychlá
+setup.preset.classic	Klasická
+setup.preset.full	Plná
+setup.preset.quick.hint	16 kol. Události, taktické karty a nebezpečí na mapě – bez termínů, makléře, poplatků a financí.
+setup.preset.classic.hint	26 kol. Všechny moduly kromě specializace lodí.
+setup.preset.full.hint	40 kol. Všechny moduly včetně specializace lodí.
+setup.preset.custom.hint	Vlastní sada pravidel.
+setup.custom	Vlastní pravidla
+menu.about	O hře
+menu.version	Verze {0}
+btn.back	Zpět
+card.play	Zahrát kartu
+chip.news	Zprávy: {0}
+market.perTurn	{0}/tah
+menu.view	Mapa a kamera
+menu.mapStyle	Styl mapy
+map.night	Noční
+map.antique	Starobylá
+map.nautical	Navigační
+map.watercolor	Akvarelová
+menu.camera	Kamera během tahu
+camera.off	Nehýbat
+camera.pan	Držet loď v záběru
+camera.zoom	Sledovat a přiblížit
+menu.fx	Efekty nad mapou
+fx.portBanner	Banner „Vplutí do přístavu“
+fx.bigDice	Velká kostka na mapě
+fx.fly	Mince a náklad při doručení
+fx.reports	Karty událostí a shrnutí tahu
+fx.roundSummary	Okno „Výsledky kola“
+fx.news	Okno „Zprávy“ na začátku kola

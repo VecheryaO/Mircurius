@@ -469,7 +469,7 @@ tut.next	Next
 tut.play	Play
 tut.skip	Skip
 tut.1.title	Goal
-tut.1.text	You run a shipping company in 2026. Carry cargo between 27 world ports and make money. A game lasts a set number of rounds; a round is two weeks. In Capital mode the most valuable company wins, in Record mode the one with the most deliveries.
+tut.1.text	You run a shipping company in 2026. Carry cargo between 37 world ports and make money. A game lasts a set number of rounds; a round is two weeks. In Capital mode the most valuable company wins, in Record mode the one with the most deliveries.
 tut.2.title	Contracts
 tut.2.text	In port, open the freight exchange and take a contract: cargo, destination and rate. Your ship has two holds. Pick cargo going the same way — two holds headed in one direction pay off best. Each contract shows how many turns the trip takes and what is left after fuel and fees.
 tut.3.title	Your turn

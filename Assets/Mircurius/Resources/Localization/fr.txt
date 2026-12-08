@@ -469,7 +469,7 @@ tut.next	Suivant
 tut.play	Jouer
 tut.skip	Passer
 tut.1.title	Objectif
-tut.1.text	Vous dirigez une compagnie maritime en 2026. Transportez des marchandises entre 27 ports du monde et gagnez de l'argent. Une partie dure un nombre de manches fixé à l'avance ; une manche représente deux semaines. En mode « Capital », la compagnie la plus valorisée l'emporte ; en mode « Record », celle qui a effectué le plus de livraisons.
+tut.1.text	Vous dirigez une compagnie maritime en 2026. Transportez des marchandises entre 37 ports du monde et gagnez de l'argent. Une partie dure un nombre de manches fixé à l'avance ; une manche représente deux semaines. En mode « Capital », la compagnie la plus valorisée l'emporte ; en mode « Record », celle qui a effectué le plus de livraisons.
 tut.2.title	Contrats
 tut.2.text	Au port, ouvrez la bourse de fret et prenez un contrat : marchandise, destination et taux de fret. Votre navire a deux cales. Choisissez des cargaisons qui vont dans la même direction : deux cales vers le même cap, c'est le plus rentable. Chaque contrat indique combien de tours prendra le trajet et ce qu'il restera après carburant et droits.
 tut.3.title	Votre tour

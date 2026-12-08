@@ -1,0 +1,874 @@
+# Mircurius — magyar. Formátum: kulcs<TAB>érték; a \n sortörés.
+# A {0}, {1}… helyőrzőket meg kell tartani. Magyar idézőjelek: „…”.
+# ── Dátum és pénz ──
+date.fmt	yyyy. MMMM d.
+money.m	{0} M$
+money.k	{0} ezer $
+money.u	{0} $
+# ── Rakományok és hajók ──
+cargo.Container	Konténerek
+cargo.Oil	Olaj és LNG
+cargo.Bulk	Ömlesztett áru
+cargo.RoRo	Villanyautók (ro-ro)
+cargo.Reefer	Hűtött áru
+cargo.short.Container	KONT
+cargo.short.Oil	OLAJ
+cargo.short.Bulk	ÖML
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	HŰT
+class.Universal	Többcélú hajó
+class.Container	Konténerhajó
+class.Tanker	Tanker
+class.Bulker	Ömlesztettáru-szállító
+class.RoRo	Ro-ro
+ship.0	Bajkál
+ship.1	Sarkcsillag
+ship.2	Albatrosz
+ship.3	Grant kapitány
+ship.4	Ladoga
+ship.5	Onyega
+ship.6	Jenyiszej
+ship.7	Északi szél
+ship.8	Nyílt víz
+ship.9	Passzát
+ship.10	Monszun
+ship.11	Szellő
+ship.12	Délkör
+ship.13	Irányszög
+ship.14	Hajóút
+ship.15	Tengeri atlasz
+ship.16	Tramontána
+ship.17	Szirokkó
+ship.18	Fordulat
+ship.19	Nyomdokvíz
+ship.fallback	Hajó-{0}
+# ── Alapértelmezett cégnevek ──
+co.0	Északi Vonal
+co.1	Atlantic Cargo
+co.2	Keleti Expressz
+co.3	Meridián Shipping
+co.4	Passzát Lines
+co.5	Balti Lloyd
+# ── Tőzsdei hibák és tippek ──
+err.notInPort	A hajó nincs ebben a kikötőben
+err.portClosed	A kikötő zárva
+err.holdsFull	A rakterek tele vannak
+err.wrongClass	{0}: ezt a rakományt nem szállíthatja
+err.fleetMax	A flotta elérte a maximumot
+err.needMoney	Szükséges: {0}
+err.buyOnlyInPort	Vásárlás csak kikötőben
+# ── Napló ── {0} cég, {1} hajó, {2} rakomány, {3} honnan, {4} hová, {5} díj
+log.start	{0}. Megnyílt a fuvartőzsde. Sok szerencsét és jó szelet!
+log.take	{0}: „{1}” rakományt vett fel ({2}) {3} → {4}, díj: {5}
+log.take.broker	 (bróker: {0})
+log.buy	{0} új hajót vett: „{1}” ({2}), ár: {3}
+log.reroll	{0}: a bróker új megbízásokat talált itt: {1}
+log.shipMsg	{0}: „{1}” – {2}
+log.over	Vége a játszmának. A győztes: {0}!
+# ── Körjelentés ──
+rep.skip	„{0}” vesztegel: kimarad egy kör
+rep.skipMore	 (még {0})
+rep.fuel	Üzemanyag: −{0}
+rep.suez	Szuezi-csatorna: −{0}
+rep.panama	Panama-csatorna: −{0}
+rep.redsea	Báb el-Mandeb-i biztosítás: −{0}
+rep.portClosed	A kikötő zárva: {0} – nem lehet kirakodni
+rep.portFee	Kikötői díj ({0}): −{1}
+rep.ets	EU-s szén-dioxid-díj (ETS): −{0}
+rep.delivered	Leszállítva: {0} ({1} → {3}) +{2}
+rep.late	 (késve)
+rep.event	Esemény: {0}
+rep.noMoves	Nincs hová menni (jég vagy lezárt csatorna) – a hajó egy helyben marad.
+fx.skip	. Kimaradó körök: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} a következő dobáshoz
+# ── Tengeri események ──
+ev.pirates.title	Kalóztámadás
+ev.pirates.text	Fegyveres motorcsónakok érték utol a hajót. A biztosító megalkudott a váltságdíjról.
+ev.piratesGone.title	A kalózok visszavonultak
+ev.piratesGone.text	Egy üres hajó nem zsákmány – a kalózok gazdagabb préda után néztek.
+ev.ice.title	Jégviszonyok
+ev.ice.text	A hajó beszorult a jégbe. Jégtörőt kellett hívni.
+ev.storm.title	Vihar
+ev.storm.text	9-es erősségű szélvihar. Megrongálódott a korlát, javítani kell.
+ev.sos.title	SOS-jelzés
+ev.sos.text	Vészjelzést fogtál, és kimentetted egy halászhajó legénységét. A parti őrség jutalmat fizetett.
+ev.engine.title	Főgéphiba
+ev.engine.text	A gépészek egész nap az üzemanyag-szivattyút javítják.
+ev.current.title	Kedvező áramlat
+ev.current.text	A navigátor erős, menetirányú áramlatot fogott ki.
+ev.cyber.title	Kibertámadás a navigáció ellen
+ev.cyber.text	Az ECDIS és az AIS akadozik – lassan haladunk papírtérképekkel.
+ev.inspection.title	Rakományellenőrzés
+ev.inspection.text	Egy vámhajó váratlanul átvizsgálta a konténereket.
+ev.quiet.title	Csendes őrség
+ev.quiet.text	Semmi sem történt. A legénység teázik.
+ev.fog.title	Sűrű köd
+ev.fog.text	Nulla látótávolság, a kapitány csökkentette a sebességet.
+ev.medevac.title	Orvosi evakuálás
+ev.medevac.text	Az egyik matróznak vakbélgyulladása van; helikopter vitte partra.
+ev.cargoShift.title	Elmozdult rakomány
+ev.cargoShift.text	Rosszul rögzített rakomány – egy része megsérült, a feladó kötbért számol fel.
+ev.drill.title	Riasztási gyakorlat
+ev.drill.text	A legénység kitűnően teljesítette a riasztási gyakorlatot.
+ev.eco.title	Takarékos menet
+ev.eco.text	Az új útvonal-optimalizáló rendszer üzemanyagot spórolt.
+ev.forecast.title	Műholdas előrejelzés
+ev.forecast.text	A pontos időjárás-előrejelzésnek köszönhetően lerövidíthetted az utat.
+ev.container.title	Ütközés konténerrel
+ev.container.text	A hajó nekiütközött egy sodródó konténernek. Hajótest-vizsgálat szárazdokkban.
+ev.spot.title	Spotfuvar
+ev.spot.text	Útközben felvettünk egy sürgős postai szállítmányt.
+ev.satcom.title	Megszakadt a műholdas kapcsolat
+ev.satcom.text	Nincs kapcsolat az irodával – várjuk az utasításokat.
+ev.navy.title	Haditengerészeti gyakorlat
+ev.navy.text	A térséget a gyakorlat idejére lezárták a hajóforgalom elől.
+ev.wind.title	Hátszél
+ev.wind.text	Farszél – egy csomóval gyorsabban haladunk.
+# ── Piaci hírek ──
+news.window	Hírek · {0}
+news.nsrOpen	Megnyílt a nyári hajózás az Északi-tengeri útvonalon.
+news.nsrClosed	Az Északi-tengeri útvonal nyárig zárva.
+news.panama.title	Aszály Panamában
+news.panama	Aszály Panamában: apad a Gatún-tó, a csatornadíj ×2,5 4 fordulón át.
+news.redsea.title	Vörös-tengeri kockázatok
+news.redsea	Háborús kockázat a Báb el-Mandebnél: {0} biztosítás áthaladásonként, 4 fordulón át.
+news.suez.title	Elzárt Szuez
+news.suez	Egy konténerhajó zátonyra futott a Szuezi-csatornában – a csatorna 2 fordulóra lezárva.
+news.fuelUp.title	Drága üzemanyag
+news.fuelUp	A hajóüzemanyag ára 60%-kal nőtt 3 fordulóra.
+news.fuelDown.title	Olcsó üzemanyag
+news.fuelDown	Az üzemanyagárak 30%-kal csökkentek 3 fordulóra.
+news.boomContainer.title	Konténerdíj-boom
+news.boomContainer	Ünnepi roham: az új konténeres és hűtöttáru-megbízások 40%-kal többet fizetnek.
+news.boomOil.title	Olajpiaci rali
+news.boomOil	Az OPEC+ csökkentette a kitermelést: az olajfuvarok 40%-kal többet fizetnek.
+news.boomBulk.title	Rekordtermés
+news.boomBulk	Rekord gabonatermés: az ömlesztettáru-fuvarok 40%-kal többet fizetnek.
+news.strike.title	Sztrájk: {0}
+news.strike	Sztrájkolnak a dokkmunkások ({0}): a kikötő 2 fordulóra leáll.
+news.cyber.title	Kibertámadás: {0}
+news.cyber	Kibertámadás érte a terminálrendszert ({0}): a kikötő egy fordulóra bezár.
+news.calm	Csendes hírek: a fuvarpiac stabil.
+# ── Beállítási képernyő ──
+setup.subtitle	2026 · tengeri fuvarozás · körökre osztott stratégia
+setup.companies	Cégek
+setup.human	Ember
+setup.ai	MI
+setup.add	+ Cég
+setup.remove	− Törlés
+setup.match	Játszma
+setup.victory	Győzelem
+setup.modeCapital	Tőke – a legértékesebb cég
+setup.modeRecord	Rekord – a legtöbb szállítás
+setup.rounds	Fordulók (egyenként 2 hét)
+setup.modules	Szabálymodulok
+setup.start	Játék indítása
+setup.defaultName	Cég
+setup.hint.desktop	Egér: húzás és görgő – térkép · WASD – görgetés · kattintás kiemelt mezőre – lépés
+setup.hint.touch	Térkép: húzd az ujjaddal, csippentéssel nagyíts · koppints egy kiemelt mezőre az útvonal kiválasztásához
+opt.events	Események és hírek
+opt.deadlines	Szállítási határidők
+opt.broker	Bróker (bármely megbízás díj ellenében)
+opt.fees	Díjak és EU-s szén-dioxid-adó
+opt.spec	Hajóspecializáció
+# ── Játékképernyő ──
+hud.round	Forduló {0}/{1}  ·  {2}
+hud.roundShort	F{0}
+hud.log	Hajónapló
+hud.aiTag	  · MI
+hud.stats	Szállítások: {0}
+hud.statsLate	 (+{0} késve)
+hud.ships	  ·  Hajók: {0}
+chip.nsrOpen	Északi-tengeri útvonal nyitva
+chip.nsrClosed	Északi-tengeri útvonal zárva
+chip.until	{0} · F{1}-ig
+chip.goalCapital	Cél: tőke
+chip.goalRecord	Cél: szállítási rekord
+turn.shipLine	„{0}” · {1}
+turn.shipIndex	 · hajó: {0}/{1}
+turn.inPort	Kikötőben: {0}
+turn.atSea	Tengeren: {0}
+turn.holds	Rakterek
+turn.free	Üres
+turn.distance	mezők a kikötőig: {0} · {1}
+turn.late	késés, körök: {0}
+turn.left	hátralévő körök: {0}
+turn.noDeadline	nincs határidő
+turn.roll	Dobás
+turn.rollHint	A hajó pontosan annyi mezőt lép, amennyit dobtál; kikötőbe érve a lépés véget ér.
+turn.choose	Válassz egy kiemelt mezőt a térképen
+turn.chooseHint.desktop	Vidd fölé az egeret az útvonalhoz. Tab – lehetőségek váltása, Enter – indulás, Szóköz – a hajóhoz.
+turn.chooseHint.touch	Koppints egy gyűrűre az útvonalhoz; koppints rá újra vagy a fenti gombra az induláshoz.
+turn.sail	Indulás: {0} · mezők: {1}
+turn.moving	A hajó úton van…
+turn.next	Tovább
+turn.end	Kör vége
+turn.aiRoll	Az MI dobása: {0}
+turn.aiPlan	Az MI tervezi az utat…
+turn.report	Jelentés
+market.title	Fuvartőzsde · {0}
+market.closed	A kikötő zárva – nincs rakodás
+market.line	{0} · {1} mező
+market.deadline	 · határidő, körök: {0}
+market.take	Elvállal
+market.broker	Bróker\n{0}
+market.hint	A sorban az első megbízás ingyenes, a többi a brókeren keresztül megy.
+market.reroll	Új megbízások ({0})
+market.buy	Hajóvásárlás ({0})
+market.buySecond	Második hajó vásárlása ({0})
+market.secondShip	Második hajó: {0}
+btn.ok	Értem
+btn.accept	Igenis
+toast.turn	Következik: „{0}”
+toast.newShip	Szolgálatba állt az új hajó: „{0}”
+over.title	Vége a játszmának
+over.winner	A győztes: {0}!
+over.capital	„Tőke” mód: a cég értéke (készpénz + flotta)
+over.record	„Rekord” mód: pontok a szállításokért (időben – 2, késve – 1)
+over.row	{0}  ·  szállítások: {1}
+over.again	Új játszma
+over.map	Térkép megtekintése
+tip.port	Kikötő
+tip.event	Eseménymező – ha itt állsz meg, eseménykártyát húzol
+tip.strait	Szoros / szűkület
+tip.sea	Tenger
+tip.fee	Díj: {0}
+tip.ets	 + ETS
+tip.closed	KIKÖTŐ ZÁRVA
+tip.moveHere	Ide lépés, mezők: {0}
+tip.shipLine	• „{0}” ({1})
+# ── Kikötők (városnevek) ──
+port.SHA	Sanghaj
+port.SIN	Szingapúr
+port.PUS	Puszan
+port.YOK	Jokohama
+port.HKG	Hongkong
+port.VVO	Vlagyivosztok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubaj
+port.JED	Dzsidda
+port.PSD	Port Szaíd
+port.PIR	Pireusz
+port.IST	Isztambul
+port.NVS	Novorosszijszk
+port.LED	Szentpétervár
+port.MMK	Murmanszk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Tengerek, szorosok és tájékozódási pontok (térképes tippek) ──
+wp.MAL	Malakka-szoros
+wp.MALN	Andamán-tenger
+wp.SCS	Dél-kínai-tenger
+wp.SCS2	Dél-kínai-tenger
+wp.TWS	Tajvani-szoros
+wp.GDNG	Kuangtung partjai
+wp.ECS	Kelet-kínai-tenger
+wp.ECS2	Kelet-kínai-tenger
+wp.KYU	Kjúsútól délre
+wp.KOR	Koreai-szoros
+wp.KII	Honsútól délre
+wp.YOKA	Szagami-öböl
+wp.SOJ	Japán-tenger
+wp.SOJ2	Japán-tenger
+wp.LUZ	Luzon-szoros
+wp.JPE	Japántól keletre
+wp.WPAC	Fülöp-tenger
+wp.KARI	Karimata-szoros
+wp.JAVA	Jávai-tenger
+wp.LOMB	Lombok-szoros
+wp.TIMR	Timori-tenger
+wp.ARAF	Arafura-tenger
+wp.TORR	Torres-szoros
+wp.CORL	Korall-tenger
+wp.CORL2	Korall-tenger
+wp.SYDN	Sydney előtt
+wp.SUND	Szunda-szoros
+wp.BENG	Bengáli-öböl
+wp.LKA	Srí Lankától délre
+wp.COM	Komorin-fok
+wp.ARB2	Arab-tenger
+wp.ARB	Arab-tenger
+wp.OMAN	Ománi-öböl
+wp.HRM	Hormuzi-szoros
+wp.PGLF	Perzsa-öböl
+wp.ADEN	Ádeni-öböl
+wp.BAB	Báb el-Mandeb
+wp.RED1	Vörös-tenger
+wp.RED2	Vörös-tenger
+wp.RED3	Vörös-tenger
+wp.GSUZ	Szuezi-öböl
+wp.SUEZ	Szuez
+wp.HORN	Afrika szarva
+wp.SOMA	Szomáli-medence
+wp.MOZ1	Mozambiki-csatorna
+wp.MOZ2	Mozambiki-csatorna
+wp.NATL	Natal partjai
+wp.SIO1	Indiai-óceán déli része
+wp.SIO2	Indiai-óceán déli része
+wp.SIO3	Nagy-ausztráliai-öböl
+wp.WAUS	Ausztráliától nyugatra
+wp.SUM	Szumátrától délre
+wp.GAB	Nagy-ausztráliai-öböl
+wp.TAS	Tasmaniától délre
+wp.TASS	Tasman-tenger
+wp.AGUL	Agulhas-fok
+wp.CAPE	Jóreménység-fok
+wp.NAMB	Namíbia partjai
+wp.ANGL	Angolai-medence
+wp.GUIN	Guineai-öböl
+wp.WAFR	Nyugat-Afrika
+wp.CVRD	Zöld-foki-szigetek
+wp.CANR	Kanári-szigetek
+wp.MORC	Marokkó partjai
+wp.GIBW	Gibraltár
+wp.ALBO	Alborán-tenger
+wp.MEDW	Nyugati Földközi-tenger
+wp.SARD	Szardíniától délre
+wp.SICL	Szicíliai-csatorna
+wp.MEDC	Jón-tenger
+wp.CRET	Peloponnészosztól délre
+wp.SARO	Szaróni-öböl
+wp.AEGS	Égei-tenger
+wp.AEGN	Égei-tenger
+wp.DARD	Dardanellák
+wp.MARM	Márvány-tenger
+wp.BOSP	Boszporusz
+wp.BLK1	Fekete-tenger
+wp.BLK2	Fekete-tenger
+wp.MEDE	Levantei-tenger
+wp.CSV	São Vicente-fok
+wp.PORT	Portugália partjai
+wp.FIN	Finisterre-fok
+wp.BISC	Vizcayai-öböl
+wp.USHT	Ouessant
+wp.CHAN	La Manche
+wp.DOVR	Doveri-szoros
+wp.NSEA	Északi-tenger
+wp.GBGT	Helgolandi-öböl
+wp.NSEN	Északi-tenger
+wp.SKAG	Skagerrak
+wp.SKGN	Skagen-fok
+wp.KATT	Kattegat
+wp.ORES	Dán-szorosok
+wp.BAL1	Balti-tenger
+wp.BAL2	Balti-tenger
+wp.GOF	Finn-öböl
+wp.GOF2	Finn-öböl
+wp.NORW	Norvég-tenger
+wp.NORW2	Norvég-tenger
+wp.LOFO	Észak-Norvégia
+wp.NCAP	Északi-fok
+wp.KOLA	Kola-öböl
+wp.ATL1	Észak-Atlanti-óceán
+wp.ATL2	Észak-Atlanti-óceán
+wp.ATL3	Új-fundlandi-pad
+wp.NYA	New York előtt
+wp.AZOR	Azori-szigetek
+wp.BERM	Bermuda-háromszög
+wp.SARG	Sargasso-tenger
+wp.MONA	Mona-átjáró
+wp.CARB	Karib-tenger
+wp.ANTL	Kis-Antillák
+wp.GUYA	Guyana partjai
+wp.SROQ	São Roque-fok
+wp.BAHI	Bahia partjai
+wp.ABRO	Abrolhos-pad
+wp.CFRI	Cabo Frio
+wp.MATL	Közép-Atlanti-óceán
+wp.PLAT	Río de la Plata
+wp.PATG	Patagónia
+wp.HORC	Horn-fok
+wp.CHL1	Chile partjai
+wp.CHL2	Chile partjai
+wp.PERU	Peru partjai
+wp.ECUA	Ecuador partjai
+wp.BALA	Panamai-öböl
+wp.BALB	Balboa
+wp.CRIC	Costa Rica partjai
+wp.EPAC	Guatemala partjai
+wp.MEXP	Mexikó partjai
+wp.BAJA	Alsó-Kalifornia
+wp.LAXA	Los Angeles előtt
+wp.CALN	Kalifornia partjai
+wp.YVRA	Juan de Fuca-szoros
+wp.NPC4	Észak-Csendes-óceán
+wp.NPC3	Észak-Csendes-óceán
+wp.NPC2	Észak-Csendes-óceán
+wp.NPC1	Észak-Csendes-óceán
+wp.HAW	Hawaii
+wp.CPAC	Közép-Csendes-óceán
+wp.EQP	Egyenlítői Csendes-óceán
+wp.SPAC	Dél-Csendes-óceán
+wp.SPAC2	Dél-Csendes-óceán
+wp.WPC2	Nyugat-Csendes-óceán
+wp.BRNT	Barents-tenger
+wp.KGAT	Kara-kapu
+wp.KARA	Kara-tenger
+wp.VILK	Vilkickij-szoros
+wp.LAPT	Laptyev-tenger
+wp.SANN	Szannyikov-szoros
+wp.ESIB	Kelet-szibériai-tenger
+wp.CHUK	Csukcs-tenger
+wp.CHK2	Csukcs-tenger
+wp.BERG	Bering-szoros
+wp.BERS	Bering-tenger
+# ── v1.1: menü, oktatás, eredmények, útbecslés, választós események ──
+fx.sep	: 
+news.nsrClosing	Figyelem: ez az utolsó hajózási forduló az Északi-tengeri útvonalon. A következő fordulótól júliusig zárva lesz; az ott maradt hajók már csak kihajózhatnak róla.
+ev.sosCall.title	SOS-jelzés
+ev.sosCall.text	A közelben süllyed egy halászhajó. A segítség egy körödbe kerül, de a megmentett legénység biztosítója jutalmat fizet.
+ev.sosCall.opt0	Segítek (kimarad egy kör, +70 ezer $)
+ev.sosCall.opt1	Továbbhajózom
+ev.sosCall.r0	A legénység biztonságban van. A parti őrség köszöni, a biztosító kifizette a jutalmat.
+ev.sosCall.r1	Átadtad a koordinátákat a parti őrségnek, és továbbhajóztál.
+ev.pirateThreat.title	Kalózfenyegetés
+ev.pirateThreat.text	Gyors csónakok közelednek megrakott hajódhoz. Felbérelhetsz fegyveres őröket, vagy kockáztathatsz teljes sebességgel.
+ev.pirateThreat.opt0	Őröket bérelek (−50 ezer $)
+ev.pirateThreat.opt1	Kockáztatok
+ev.pirateThreat.r0	Őrök a fedélzeten – a kalózok elfordultak.
+ev.pirateThreat.hit	A kalózok utolérték a hajót. A biztosító megalkudott a váltságdíjról, de időt és pénzt vesztettél.
+ev.pirateThreat.lucky	Szerencséd volt: a hajó elmenekült.
+hud.menu	Menü
+hud.myShip	Hajóm
+hud.market	Tőzsde
+hud.fleet	Flotta
+hud.recordLine	Pontok: {0} · {1}
+menu.title	Menü
+menu.resume	Folytatás
+menu.rules	Játékszabály
+menu.newGame	Új játszma
+menu.newGameConfirm	A jelenlegi játszma mentve van – a főképernyőről folytathatod.
+menu.settings	Beállítások
+set.audio	Hang és zene
+set.game	Játék
+menu.language	Nyelv
+menu.sound	Hang
+menu.soundVolume	Effektek hangereje
+menu.autoEnd	Kör automatikus befejezése a tengeren
+menu.aiSpeed	MI-körök sebessége
+menu.quit	Kilépés a játékból
+menu.quitSaved	A játszma mentve – legközelebb folytathatod.
+btn.close	Bezárás
+btn.yes	Igen
+btn.no	Nem
+tut.page	{0}/{1}
+tut.prev	Vissza
+tut.next	Tovább
+tut.play	Játék
+tut.skip	Kihagyás
+tut.1.title	A cél
+tut.1.text	Hajózási céget vezetsz 2026-ban. Szállíts rakományt a világ 37 kikötője között, és keress pénzt. A játszma meghatározott számú fordulóig tart; egy forduló két hét. „Tőke” módban a legértékesebb cég nyer, „Rekord” módban az, amelyik a legtöbbet szállította le.
+tut.2.title	Megbízások
+tut.2.text	Kikötőben nyisd meg a fuvartőzsdét, és vállalj el egy megbízást: rakomány, célkikötő és díj. A hajódnak két rakterje van. Válassz egy irányba tartó rakományokat – a két, egy irányba tartó raktér hozza a legtöbbet. Minden megbízásnál látod, hány körig tart az út, és mennyi marad az üzemanyag és a díjak után.
+tut.3.title	A te köröd
+tut.3.text	Dobj a kockával: a hajó pontosan annyi mezőt lép. Bármely kikötőbe érve kötelező megállni. A térképen kiemelt gyűrűk mutatják, hová mehetsz. A díjat akkor kapod meg, amikor befutsz a célkikötőbe.
+tut.4.title	A tenger kegyetlen
+tut.4.text	A piros körök eseménymezők: vihar, SOS-hívás, kalózok, jég. Néha döntened kell. A Szuezi- és a Panama-csatorna díjköteles, az Északi-tengeri útvonal csak júliustól októberig van nyitva. Háromfordulónként piaci hírek érkeznek: sztrájkok, díjrobbanás, aszály Panamában.
+tut.5.title	A játszma vége
+tut.5.text	Minden késéssel töltött kör 10%-kal csökkenti a díjat. A játszma végéig le nem szállított rakomány semmit sem ér. A második hajó 2,5 M$-ba kerül, és értékcsökkenéssel csökkentve beszámít a cég értékébe. Jó szelet!
+setup.continue	Játszma folytatása
+setup.continueHint	A játék minden kör elején automatikusan ment.
+setup.modeCapitalHint	A legértékesebb cég nyer: készpénz plusz a vásárolt hajók értékcsökkenéssel.
+setup.modeRecordHint	Időben szállítás – 2 pont, késve – 1. Egyenlőségnél a pénz dönt.
+coach.preroll.port	Előbb vállalj el egy megbízást a lenti tőzsdén – a kártya megmutatja az útvonalat a térképen. Aztán dobj.
+coach.preroll.sea	Dobj a kockával: a hajó pontosan annyi mezőt lép.
+coach.choose.touch	Koppints egy kiemelt gyűrűre az útvonalhoz, majd koppints rá újra, vagy nyomd meg az Indulás gombot.
+coach.choose.desktop	Vidd az egeret egy kiemelt gyűrű fölé az útvonalhoz, majd kattints az induláshoz.
+coach.post.port	Itt kirakodhatsz és új rakományt vehetsz fel. Ha végeztél, fejezd be a kört.
+coach.post.sea	A lépés kész. Fejezd be a kört – jönnek az ellenfelek.
+turn.holdsEmpty	A rakterek üresek – vegyél fel rakományt egy kikötőben.
+turn.oneFree	A második raktér szabad.
+turn.eta	Mezők a kikötőig: {0} · körök ≈ {1} · {2}
+turn.payNow	Most járó díj: {0} / {1}
+warn.tooLate	Nem ér oda a játszma végéig
+warn.likelyLate	Valószínűleg késni fog
+market.eta	Mezők: {0} · körök ≈ {1}
+market.net	Nettó ≈ {0}
+market.sameWay	egy irányba
+market.hint.touch	Koppints egy kártyára az útvonal megjelenítéséhez; koppints rá újra az elvállaláshoz.
+market.buyHint	A vásárolt hajó beszámít a cég értékébe, fordulónként 2% értékcsökkenéssel.
+over.results	Eredmények
+over.rematch	Visszavágó
+over.points	pontok: {0}
+over.details1	Készpénz {0} · flotta {1} · szállítások: {2} időben, {3} késve
+over.details2	Bevétel {0} · költségek {1} · legjobb út {2}
+over.undelivered	Le nem szállított rakomány, értéke {0} – nem számít bele
+over.recordRule	Pontegyenlőségnél a nagyobb értékű cég áll előrébb.
+toast.saveBroken	A mentés sérült – kezdj új játszmát.
+# ── v1.2: áthaladás kikötőkön, MI-nehézség, rezgés, statisztika ──
+opt.passPorts	Áthaladás kikötőkön (megállás tetszés szerint)
+setup.aiLevel	MI nehézsége
+setup.aiEasy	Könnyű
+setup.aiNormal	Normál
+turn.rollHint.pass	A hajó pontosan annyi mezőt lép, amennyit dobtál; kikötőben megállhatsz vagy továbbhajózhatsz.
+menu.vibrate	Rezgés
+menu.stats	Statisztika
+stats.line1	Lejátszott játszmák: {0} · győzelmek: {1}
+stats.line2	Legjobb cégérték: {0} · összes szállítás: {1}
+hud.newsTitle	Hírek · {0}
+# ── v1.1: új kikötők, Szóló, napi játszma, forgatókönyvek, flotta, pénzügyek, zene ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Fokváros
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Mexikói-öböl
+wp.YUC	Yucatán-szoros
+wp.FLST	Floridai-szoros
+wp.BAHM	Bahama-szigetek
+log.soloGoal	Szóló – cél: {0} cégérték, határidő: {1}. forduló.
+log.soloDone	{0} elérte a célt – {1}. forduló!
+log.soloFail	{0} nem érte el a célt; a cég végső értéke: {1}.
+log.upgrade	{0}: „{1}” – {2}, ár: {3}
+log.sell	{0} eladta a hajót: „{1}”, ár: {2}
+log.loan	{0} hitelt vett fel: {1}, adósság: {2}
+log.repay	{0} törlesztett: {1}, adósság: {2}
+log.insureOn	{0} biztosítja a flottát: {1} / forduló
+log.insureOff	{0} felmondta a biztosítást
+log.interest	{0}: hitelkamat {1}
+log.overdraft	{0}: a számla mínuszban – a bank hitelt adott: {1}, adósság: {2}
+fx.insured	. −{0}, fedezte a biztosítás
+scen.None	Nincs forgatókönyv
+scen.None.hint	Normál játszma: a csatornák és szorosok nyitva, a hírek játék közben érkeznek.
+scen.SuezCrisis	Szuezi válság
+scen.SuezCrisis.hint	A Szuezi-csatorna az első 8 fordulóban zárva, a Vörös-tengeren pedig a 12. fordulóig háborús biztosítás kell.
+scen.SuezCrisis.news	„Szuezi válság” forgatókönyv: a csatorna elzárva, a hajók Afrikát kerülik meg. A Vörös-tenger fokozott kockázatú övezet.
+scen.PanamaDrought	Aszály Panamában
+scen.PanamaDrought.hint	A Panama-csatorna az egész játszma alatt 2,5-ször drágább.
+scen.PanamaDrought.news	„Aszály Panamában” forgatókönyv: a Gatún-tó vízszintje alacsony, a csatorna egész játszma alatt korlátozásokkal üzemel.
+scen.ArcticSummer	Sarkvidéki nyár
+scen.ArcticSummer.hint	A játszma június közepén kezdődik: az Északi-tengeri útvonal már a 3. fordulóban megnyílik.
+scen.ArcticSummer.news	„Sarkvidéki nyár” forgatókönyv: hamarosan indul a sarkvidéki hajózás – az Északi-tengeri útvonal júliusban nyílik meg.
+scen.ContainerBoom	Konténerboom
+scen.ContainerBoom.hint	Az első 10 fordulóban a konténeres és hűtött áras díjak 40%-kal magasabbak.
+scen.ContainerBoom.news	„Konténerboom” forgatókönyv: virágzik a kereskedelem, keresettek a konténerhajók.
+setup.daily	Napi játszma
+setup.dailyHint	Ma: „{0}”. Cél: {1} cégérték, határidő: {2}. forduló. Mindenki ugyanazt a játszmát kapja.
+setup.dailyBest	Ma: „{0}”. Legjobb eredményed: cél – {1}. forduló.
+setup.modeSolo	Szóló
+setup.modeSoloHint	Egy cég, ellenfelek nélkül: érj el {0} cégértéket a lehető legkevesebb forduló alatt. A fordulók száma a korlát.
+setup.soloCompany	A te céged
+setup.scenario	Forgatókönyv
+setup.aiStrong	Erős
+opt.finance	Hitelek és biztosítás
+chip.goalSolo	Cél: {0}
+hud.debt	Adósság: {0}
+hud.insured	Biztosítva
+hud.soloProgress	Érték: {0} / {1}
+fleet.open	Flotta és pénzügyek…
+fleet.title	Flotta és pénzügyek
+fleet.money	Készpénz: {0} · cégérték: {1}
+fleet.ships	Hajók
+fleet.shipInfo	Rakomány: {0}/{1} · {2}
+fleet.bookValue	Könyv szerinti érték: {0}
+fleet.sell	Eladás: {0}
+fleet.upgrades	Hajógyár: „{0}” fejlesztése
+fleet.owned	Beszerelve
+fleet.finance	Bank és biztosítás
+fleet.buyShip	Hajóvásárlás ({0})
+fleet.buyNo	Új hajó: {0}
+fin.debt	Adósság: {0} / {1} · {2}% fordulónként
+fin.borrow	Hitel: {0}
+fin.repay	Törlesztés: {0}
+fin.hint	A kamatot minden forduló elején vonják le; az adósság csökkenti a cég értékét. Ha a számla mínuszba megy, a bank automatikusan hitelt ad.
+fin.insurance	Flottabiztosítás: {0} / forduló
+fin.insuranceHint	Fedezi a viharok, a jég, a meghibásodások, az elmozdult rakomány és a kalózok okozta anyagi veszteséget. Az elvesztett köröket nem téríti meg.
+upg.ExtraHold	Harmadik raktér
+upg.ExtraHold.hint	A hajó két helyett három megbízást vihet.
+upg.FastEngine	Gyors motor
+upg.FastEngine.hint	+1 minden kockadobáshoz.
+upg.EcoEngine	LNG-motor
+upg.EcoEngine.hint	Az üzemanyag 40%-kal olcsóbb, és az EU-s szén-dioxid-díjat nem kell fizetni.
+turn.freeHolds	Szabad rakterek: {0}
+err.upgradeOwned	Már be van szerelve
+err.notYourTurn	Most nem te következel
+err.upgradeInPort	Fejlesztés csak kikötői hajógyárban
+err.sellStarter	A kezdő hajó nem adható el
+err.sellActive	Az éppen lépő hajó nem adható el
+err.sellLast	Az utolsó hajód nem adható el
+err.sellCargo	Előbb szállítsd le a rakományt
+err.sellAtSea	Hajót csak kikötőben lehet eladni
+toast.upgrade	Beszerelve: {0}
+menu.music	Zene
+menu.musicVolume	Zene hangereje
+menu.glow	Térkép ragyogása
+over.solo	Szóló mód: érd el a kitűzött cégértéket.
+over.soloDone	Cél teljesítve: {1} – {0}. forduló!
+over.soloFail	A cél nem teljesült: {0} – a fordulókorlát ({1}) lejárt.
+over.soloRecord	Új egyéni csúcs!
+over.dailyRecord	A legjobb eredményed a mai napi játszmában!
+over.soloBest	Legjobb eredményed: cél – {0}. forduló.
+over.details3	Adósság {0} · kamat {1} · biztosítás {2} (kifizetve: {3})
+stats.line3	Legjobb szóló: cél – {0}. forduló
+# ── v1.2: teljes verzió, eredmények, Play Játékok ──
+err.fleetMaxFree	Harmadik hajó csak a teljes verzióban
+lock.suffix	 · teljes verzió
+menu.achievements	Eredmények
+menu.fullVersion	Teljes verzió…
+menu.fullOwned	Teljes verzió megvásárolva
+full.title	Teljes verzió
+full.ownedTitle	Teljes verzió feloldva
+full.text	Egyetlen vásárlás, örökre. Reklámok és előfizetés nélkül. Feloldja:
+full.ownedText	Köszönjük! Minden mód, forgatókönyv és a harmadik hajó fel van oldva ezen az eszközön és minden más, ugyanahhoz a Google-fiókhoz tartozó eszközön.
+full.f1	a Szóló módot és a napi játszmát
+full.f2	4 forgatókönyvet: Szuezi válság, Aszály Panamában, Sarkvidéki nyár, Konténerboom
+full.f3	az erős MI-t
+full.f4	a harmadik hajót a flottában
+full.f5	új kikötők és módok fejlesztésének támogatását
+full.buy	Megvásárlás: {0}
+full.busy	Vásárlás…
+full.loading	Ár betöltése…
+full.restore	Vásárlás visszaállítása
+full.note	Fizetés a Google Playen keresztül. Az MI elleni normál játszmák legfeljebb két hajóval ingyenesek maradnak.
+full.deferred	A vásárlás függőben van – amint a Google Play jóváhagyja, feloldódik.
+full.unavailable	A Google Play áruház most nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra később.
+full.failed	A vásárlás nem sikerült. Nem történt terhelés.
+full.thanks	Teljes verzió feloldva. Köszönjük!
+toast.achievement	Eredmény: {0}
+ach.title	Eredmények
+ach.progress	Feloldva: {0} / {1}
+ach.bestSolo	Legjobb szóló: cél – {0}. forduló
+ach.bestWorth	Legjobb cégérték (Tőke): {0}
+ach.scenariosProgress	 ({0}/{1})
+ach.playGames	Google Play Játékok
+ach.showPgs	Eredmények a Play Játékokban
+ach.showBoards	Ranglisták
+ach.signIn	Bejelentkezés a Play Játékokba
+ach.signInFailed	Nem sikerült bejelentkezni a Play Játékokba
+ach.first_delivery.title	Első út
+ach.first_delivery.text	Szállítsd le az első rakományodat.
+ach.deliveries_10.title	Rutinos szállítmányozó
+ach.deliveries_10.text	Szállíts le 10 rakományt egy játszmában.
+ach.punctual.title	Pontosan időben
+ach.punctual.text	Szállíts le 8 rakományt egy játszmában egyetlen késés nélkül.
+ach.big_delivery.title	Nagy megbízás
+ach.big_delivery.text	Keress legalább 1,5 M$-t egyetlen szállítással.
+ach.three_ships.title	Hajóraj
+ach.three_ships.text	Legyen egyszerre három hajód.
+ach.full_upgrade.title	A technika csúcsa
+ach.full_upgrade.text	Szerelj egy hajóra harmadik rakteret, gyors motort és LNG-motort.
+ach.canals.title	Két csatorna
+ach.canals.text	Haladj át egy játszmában a Szuezi- és a Panama-csatornán is.
+ach.nsr.title	Sarki út
+ach.nsr.text	Hajózz végig az Északi-tengeri útvonalon.
+ach.world_tour.title	Világ körül
+ach.world_tour.text	Köss ki 15 különböző kikötőben egy játszmában.
+ach.tycoon.title	Iparmágnás
+ach.tycoon.text	Növeld a cég értékét 10 M$-ra.
+ach.win_game.title	Első győzelem
+ach.win_game.text	Nyerj egy játszmát az MI ellen.
+ach.win_record.title	Rekordtartó
+ach.win_record.text	Nyerj egy játszmát „Rekord” módban.
+ach.win_strong.title	Kemény dió
+ach.win_strong.text	Győzd le az erős MI-t.
+ach.solo_done.title	Saját erőből
+ach.solo_done.text	Érd el a célt Szóló módban.
+ach.solo_fast.title	Teljes gőzzel előre
+ach.solo_fast.text	Érd el a Szóló célt legkésőbb a 25. fordulóban.
+ach.daily_done.title	A nap őrsége
+ach.daily_done.text	Teljesítsd a napi játszmát.
+ach.all_scenarios.title	Vén tengeri medve
+ach.all_scenarios.text	Teljesítsd mind a négy forgatókönyvet.
+turn.slotFree	szabad
+port.arrive	KIKÖTŐBE ÉRKEZÉS
+dice.engine	motor
+dice.event	esemény
+camp.title	Kampány
+camp.stars	Csillagok: {0} / {1}
+camp.hint	Minden küldetés külön játszma saját céllal. Minél hamarabb éred el, annál több csillagot kapsz. Legalább egy csillag feloldja a következő küldetést.
+camp.lockedPrev	Az előző küldetés teljesítése után nyílik meg
+camp.play	Játék
+camp.replay	Újra
+card.Boost	Teljes erő
+card.Boost.hint	+2 a következő dobáshoz
+card.Pilot	Révkalauz
+card.Pilot.hint	Következő út: a veszélyek nem ártanak, a csatornák ingyenesek
+card.Rush	Sürgős fuvar
+card.Rush.hint	Kikötőben: sürgős megbízás dupla díjért
+card.Shield	Kötvény
+card.Shield.hint	Fedezi a következő tengeri veszteséget
+card.fx.boost	Aktív: +{0} a dobáshoz
+card.fx.pilot	Révkalauz a fedélzeten
+card.fx.shield	Kötvény aktív
+card.notNow	Kártyát dobás előtt vagy lépés után lehet kijátszani
+err.cardActive	Ez a kártya már aktív
+err.rushInPort	Sürgős fuvart csak nyitott kikötőben lehet rendelni
+err.terminalInPort	Terminált csak kikötőben lehet venni
+err.terminalMax	Legfeljebb {0} terminál
+err.terminalOwned	Itt már {0} terminálja működik
+fx.shield	. −{0}, fedezte a kötvény
+goal.Worth	Érj el {0} cégértéket {1} fordulón belül
+goal.Cargo	Kategória „{1}”: {0} szállítás {2} fordulón belül
+goal.Deliveries	Teljesíts {0} szállítást {1} fordulón belül
+goal.Terminals	Vegyél terminált {0} kikötőben {1} fordulón belül
+goal.Hot	Csapj le {0} kiemelt fuvarra {1} fordulón belül
+goal.Lead	Előzz meg minden ellenfelet {0} különbséggel {1} fordulón belül
+guide.offer.title	Első út
+guide.offer.text	Rövid oktatás: nyilak mutatják meg, hogyan vegyél fel rakományt, dobj a kockával, válassz útvonalat és szállíts le. Pár percig tart.
+guide.offer.yes	Oktatás indítása
+guide.offer.no	Csak a szabályok
+guide.take	Vállald el ezt a rakományt
+guide.roll	Dobj a kockával
+guide.sail	Hajózz ide – kattints a gyűrűre
+guide.sail.touch	Hajózz ide – koppints a gyűrűre
+guide.confirm	Nyomd meg: „Indulás”
+guide.end	Fejezd be a kört
+guide.deliver	Vidd a hajót a célkikötőbe – a térképen a rakomány ikonja jelöli. A szállításért pénz jár.
+guide.done.title	Első szállítás!
+guide.done.text	Szép munka, kapitány! Az alapokat már ismered: vállalj jövedelmező rakományt, figyeld a határidőket, és kerüld el a viharokat. A többi rajtad áll. A főképernyőn lévő kampány bemutatja a terminálokat és a taktikai kártyákat.
+hand.empty	Nincs kártyád. Taktikai kártyát szállításokért és szerencsés eseményekért kapsz.
+hand.title	Kártyák: {0} / {1}
+hot.title	Kiemelt fuvarok
+hot.text	Másfélszer annyit fizetnek, mint a szokásos díj, de nem várnak sokáig – és az ellenfeleid is látják őket.
+hot.none	Most nincs kiemelt fuvar.
+hot.tag	KIEMELT
+hot.until	{0}. fordulóig
+hot.dist	mezők a rakodásig: {0}
+hot.watch	Figyelés
+hot.unwatch	Figyelés ki
+hot.watchHint	Ha figyeled a fuvart, megtudod, melyik ellenfél csapott le rá elsőként.
+hud.hot	Fuvarok: {0}
+hud.cards	  ·  Kártyák: {0}
+hud.terminals	  ·  Terminálok: {0}
+hz.Storm	vihar
+hz.Ice	jég
+hz.Pirates	kalózok
+hz.Storm.title	Viharba került a hajó
+hz.Storm.text	A hajó a térképen jelölt viharba futott. A rakományt újra rögzíteni kellett, és a fedélzeti felszerelés egy része megsérült.
+hz.Ice.title	Jég fogságában
+hz.Ice.text	Jég borítja az Északi-tengeri útvonalat. A hajó jégtörőre vár.
+hz.Pirates.title	Kalózok!
+hz.Pirates.text	A hajó kalózok uralta vizekre tévedt, és megtámadták. Váltságdíjat kellett fizetned.
+hz.until	F{0}-ig
+log.card	{0} kártyát kapott: „{1}”
+log.hot	Kiemelt fuvar: {0}, {1} → {2}, díj: {3}. Határidő: {4}. forduló
+log.hotTaken	{0} lecsapott egy kiemelt fuvarra ({1}), kikötő: {2}, díj: {3}
+log.ice	Jég az Északi-tengeri útvonalon: a szezon elején és végén veszélyes az áthaladás.
+log.missionDone	„{0}” küldetés teljesítve – {1}. forduló! Csillagok: {2}
+log.missionFail	„{0}” küldetés sikertelen
+log.pirates	Kalózok a térségben: {0} (F{1}-ig veszélyes)
+log.playCard	{0} kijátszotta a kártyát: „{1}”
+log.sniped	{1} gyorsabb volt, mint {0}: a fuvar ({2}) elkelt, kikötő: {3}
+log.storm	Vihar a térségben: {0} (F{1}-ig tart)
+log.terminal	{0} terminált vett, kikötő: {1}, ár: {2}
+log.terminalFee	{1} fizet {0} részére a terminálért ({2}): {3}
+log.terminalIncome	{0}: terminálbevétel {1}
+mis.first.title	Saját vállalkozás
+mis.first.text	Egy cég, ellenfelek nélkül: tanulj meg pénzt keresni.
+mis.reefer.title	Hűtőlánc
+mis.reefer.text	A hűtött áru jól fizet, de nem tűri a késést.
+mis.oil.title	Olajpiac
+mis.oil.text	Tankerhajózási céget vezetsz: a hajóspecializáció be van kapcsolva.
+mis.berths.title	Saját rakpartok
+mis.berths.text	A terminálok minden fordulóban bevételt hoznak, és díjat szednek az ellenfelektől.
+mis.arctic.title	Sarkvidéki nyár
+mis.arctic.text	Az Északi-tengeri útvonal sokáig nyitva van, de a jég veszélyes lehet.
+mis.hot.title	Fuvarvadász
+mis.hot.text	A kiemelt fuvarok a leggyorsabbaké. Előzd meg az ellenfeleket.
+mis.suez.title	Szuezi válság
+mis.suez.text	A csatorna zárva, az utak hosszabbak. Húzz el az ellenfelektől.
+mis.panama.title	Aszály Panamában
+mis.panama.text	A Panama-csatorna sekélyebb és drágább lesz. Az utak száma számít.
+mis.magnate.title	Mágnás
+mis.magnate.text	Három erős ellenfél és egy hosszú játszma. A végső próba.
+mis.progress	Haladás: {0}
+mis.starBy	teljesítés: {0}. fordulóig
+opt.terminals	Terminálok
+opt.tactics	Taktikai kártyák
+opt.hazards	Viharok, jég, kalózok
+over.details4	Terminálok: {0} · terminálbevétel {1} · kiemelt fuvarok: {2}
+over.missionDone	„{0}” küldetés teljesítve – {1}. forduló!
+over.missionFail	„{0}” küldetés sikertelen
+over.rankUp	Új rang: {0}!
+over.starRounds	Két csillag – {0}. fordulóig, három – {1}. fordulóig
+over.xp	+{0} kapitányi TP
+rank.0	Hajósinas
+rank.1	Matróz
+rank.2	Fedélzetmester
+rank.3	Harmadtiszt
+rank.4	Másodtiszt
+rank.5	Első tiszt
+rank.6	Kapitány
+rank.7	Óceánjáró kapitány
+rank.8	Kommodor
+rank.9	Admirális
+rank.line	Rang: {0}
+rank.xp	TP {0} / {1}
+rank.xpMax	TP {0}
+rep.card	Új kártya: „{0}”
+rep.cardLost	Tele a kezed – elveszett kártya: „{0}”
+rep.hazardPassed	Veszélyzóna ({0}) – épségben átjutottál
+rep.pilotCanal	A révkalauz ingyen átvezetett a csatornán
+rep.pilotSafe	A révkalauz elkerülte a veszélyt ({0})
+rep.ownBerth	Saját terminál ({0}): nincs kikötői díj
+rep.terminalFee	{0} terminálja: −{1}
+rush.tag	SÜRGŐS
+setup.campaign	Kampány · csillagok: {0}/{1}
+setup.guide	Oktatás
+sum.hint	Koppints a bezáráshoz
+sum.title	{0}. forduló eredményei
+term.buy	Vásárlás
+term.buyHint	Bevétel: {0} fordulónként; az ellenfelek kikötésenként fizetnek: {1}. Neked {2}/{3} van.
+term.buyTitle	Kikötői terminál: {0}
+term.rival	{0} terminálja
+term.rivalHint	Itt a kikötés díja {0}, a tulajdonos kapja
+term.yours	A te terminálod
+term.yoursHint	Bevétel: {0} fordulónként; az ellenfelek fizetnek neked: {1}; itt nem fizetsz kikötői díjat
+tip.hazard	Veszély: {0} ({1}%)
+tip.terminal	Terminál: {0} (díj: {1})
+toast.card	Kijátszott kártya: {0}
+toast.terminal	Terminál megvásárolva! Az ellenfelek fizetnek neked a kikötésért.
+toast.watch	Figyelés: megtudod, ha egy ellenfél elviszi ezt a fuvart
+warn.hazard	Veszély az útvonalon ({0}): {1}% esély a bajra
+warn.hazardPilot	(a révkalauz megvéd)
+menu.adPrivacy	Hirdetési adatvédelem
+menu.privacy	Adatvédelmi irányelvek
+setup.preset	Szabályok
+setup.preset.quick	Gyors
+setup.preset.classic	Klasszikus
+setup.preset.full	Teljes
+setup.preset.quick.hint	16 forduló. Események, taktikai kártyák és térképes veszélyek – határidők, bróker, díjak és pénzügyek nélkül.
+setup.preset.classic.hint	26 forduló. Minden modul, kivéve a hajóspecializációt.
+setup.preset.full.hint	40 forduló. Minden modul, a hajóspecializációval együtt.
+setup.preset.custom.hint	Saját szabálykészlet.
+setup.custom	Egyéni szabályok
+menu.about	Névjegy
+menu.version	Verzió: {0}
+btn.back	Vissza
+card.play	Kijátszás
+chip.news	Hírek: {0}
+market.perTurn	{0}/kör
+menu.view	Térkép és kamera
+menu.mapStyle	Térképstílus
+map.night	Éjszakai
+map.antique	Antik
+map.nautical	Hajózási térkép
+map.watercolor	Akvarell
+menu.camera	Kamera a kör alatt
+camera.off	Ne mozogjon
+camera.pan	Hajó a képben
+camera.zoom	Követés és nagyítás
+menu.fx	Effektek a térképen
+fx.portBanner	„Kikötőbe érkezés” felirat
+fx.bigDice	Nagy kocka a térképen
+fx.fly	Érmék és rakomány szállításkor
+fx.reports	Esemény- és körösszesítő kártyák
+fx.roundSummary	„Forduló eredményei” ablak
+fx.news	„Hírek” ablak a forduló elején

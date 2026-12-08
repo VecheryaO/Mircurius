@@ -1,0 +1,1 @@
+Game giờ đã hỗ trợ 30 ngôn ngữ: bổ sung tiếng Indonesia, Mã Lai, Philippines, Việt, Thái, Hà Lan, Thụy Điển, Đan Mạch, Phần Lan, Séc, Hungary, Romania, Hy Lạp, Do Thái và Bengal. Ngôn ngữ được chọn theo cài đặt thiết bị của bạn; nếu chưa có ngôn ngữ của bạn, game sẽ dùng tiếng Anh.

@@ -1,0 +1,1 @@
+Oyun artık 30 dil konuşuyor: Endonezce, Malayca, Filipince, Vietnamca, Tayca, Felemenkçe, İsveççe, Danca, Fince, Çekçe, Macarca, Rumence, Yunanca, İbranice ve Bengalce eklendi. Oyunun dili cihazının ayarlarına göre belirlenir; kendi dilin yoksa oyun İngilizce açılır.

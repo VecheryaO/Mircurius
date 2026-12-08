@@ -1,0 +1,1 @@
+Permainan kini menyokong 30 bahasa: ditambah bahasa Indonesia, Melayu, Filipino, Vietnam, Thai, Belanda, Sweden, Denmark, Finland, Czech, Hungary, Romania, Yunani, Ibrani dan Benggali. Bahasa mengikut tetapan peranti anda; jika bahasa anda tiada, permainan akan menggunakan bahasa Inggeris.

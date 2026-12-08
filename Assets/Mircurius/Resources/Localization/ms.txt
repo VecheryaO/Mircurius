@@ -1,0 +1,874 @@
+# Mircurius — Bahasa Melayu (Malaysia). Format: kunci<TAB>nilai; \n ialah baris baharu.
+# {0}, {1}… ialah pemegang tempat dan mesti dikekalkan. Tanda petik bahasa ini: “…”.
+# ── Tarikh dan wang ──
+date.fmt	d MMMM yyyy
+money.m	${0} juta
+money.k	${0} ribu
+money.u	${0}
+# ── Kargo dan kapal ──
+cargo.Container	Kontena
+cargo.Oil	Minyak & LNG
+cargo.Bulk	Kargo pukal
+cargo.RoRo	Kereta elektrik (ro-ro)
+cargo.Reefer	Kargo sejuk beku
+cargo.short.Container	KONT
+cargo.short.Oil	MINYAK
+cargo.short.Bulk	PUKAL
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	SEJUK
+class.Universal	Pelbagai guna
+class.Container	Kapal kontena
+class.Tanker	Kapal tangki
+class.Bulker	Kapal pukal
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Bintang Kutub
+ship.2	Albatros
+ship.3	Kapten Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisei
+ship.7	Angin Utara
+ship.8	Laut Lepas
+ship.9	Angin Pasat
+ship.10	Monsun
+ship.11	Bayu
+ship.12	Meridian
+ship.13	Arah Kompas
+ship.14	Alur Pelayaran
+ship.15	Panduan Laut
+ship.16	Utara
+ship.17	Selatan
+ship.18	Haluan
+ship.19	Alun Buritan
+ship.fallback	Kapal-{0}
+# ── Nama syarikat lalai ──
+co.0	Laluan Utara
+co.1	Kargo Atlantik
+co.2	Ekspres Timur
+co.3	Perkapalan Meridian
+co.4	Pelayaran Pasat
+co.5	Lloyd Baltik
+# ── Ralat dan petunjuk bursa ──
+err.notInPort	Kapal tiada di pelabuhan ini
+err.portClosed	Pelabuhan ditutup
+err.holdsFull	Ruang kargo penuh
+err.wrongClass	{0} tidak boleh membawa kargo ini
+err.fleetMax	Armada sudah maksimum
+err.needMoney	Perlu {0}
+err.buyOnlyInPort	Beli hanya di pelabuhan
+# ── Log ── {0} syarikat, {1} kapal, {2} kargo, {3} dari, {4} ke, {5} kadar
+log.start	{0}. Bursa kargo dibuka. Semoga berjaya dan selamat belayar!
+log.take	{0}: “{1}” mengambil kargo ({2}) {3} → {4} dengan harga {5}
+log.take.broker	 (broker {0})
+log.buy	{0} membeli kapal “{1}” ({2}) dengan harga {3}
+log.reroll	{0}: broker menemui tempahan baharu di {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Permainan tamat. Pemenangnya ialah {0}!
+# ── Laporan giliran ──
+rep.skip	“{0}” tidak bergerak: giliran dilangkau
+rep.skipMore	 ({0} lagi)
+rep.fuel	Bahan api: −{0}
+rep.suez	Terusan Suez: −{0}
+rep.panama	Terusan Panama: −{0}
+rep.redsea	Insurans Bab el-Mandeb: −{0}
+rep.portClosed	Pelabuhan {0} ditutup — tidak boleh memunggah
+rep.portFee	Caj pelabuhan {0}: −{1}
+rep.ets	Caj karbon EU (ETS): −{0}
+rep.delivered	Dihantar: {0} ({1} → {3}) +{2}
+rep.late	 (lewat)
+rep.event	Peristiwa: {0}
+rep.noMoves	Tiada laluan (ais atau terusan ditutup) — kapal kekal di tempatnya.
+fx.skip	. Giliran hilang: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} untuk balingan seterusnya
+# ── Peristiwa di laut ──
+ev.pirates.title	Serangan lanun
+ev.pirates.text	Bot laju bersenjata mengejar kapal. Syarikat insurans merundingkan wang tebusan.
+ev.piratesGone.title	Lanun berundur
+ev.piratesGone.text	Kapal kosong tiada nilainya — lanun beredar mencari mangsa yang lebih lumayan.
+ev.ice.title	Keadaan ais
+ev.ice.text	Kapal tersepit di dalam ais. Kapal pemecah ais terpaksa dipanggil.
+ev.storm.title	Ribut
+ev.storm.text	Ribut kuat skala 9. Pagar dek rosak dan perlu dibaiki.
+ev.sos.title	Isyarat SOS
+ev.sos.text	Anda menyahut panggilan kecemasan dan menyelamatkan anak kapal sebuah bot nelayan. Pengawal pantai memberikan ganjaran.
+ev.engine.title	Enjin utama rosak
+ev.engine.text	Para jurutera menghabiskan sehari suntuk membaiki pam bahan api.
+ev.current.title	Arus yang membantu
+ev.current.text	Pegawai navigasi menemui arus kuat yang searah.
+ev.cyber.title	Serangan siber pada navigasi
+ev.cyber.text	ECDIS dan AIS terganggu — belayar perlahan dengan carta kertas.
+ev.inspection.title	Pemeriksaan kargo
+ev.inspection.text	Bot kastam membuat pemeriksaan mengejut ke atas kontena.
+ev.quiet.title	Kawalan yang tenang
+ev.quiet.text	Tiada apa-apa berlaku. Anak kapal sedang minum teh.
+ev.fog.title	Kabus tebal
+ev.fog.text	Jarak penglihatan sifar, kapten memperlahankan kapal.
+ev.medevac.title	Pemindahan perubatan
+ev.medevac.text	Seorang anak kapal diserang apendisitis; helikopter membawanya ke darat.
+ev.cargoShift.title	Kargo teranjak
+ev.cargoShift.text	Kargo tidak diikat dengan baik — sebahagiannya rosak, dan pengirim mengenakan penalti.
+ev.drill.title	Latihan kecemasan
+ev.drill.text	Anak kapal melaksanakan latihan kecemasan dengan cemerlang.
+ev.eco.title	Kelajuan jimat
+ev.eco.text	Sistem pengoptimuman laluan yang baharu menjimatkan bahan api.
+ev.forecast.title	Ramalan satelit
+ev.forecast.text	Ramalan cuaca yang tepat membolehkan laluan dipendekkan.
+ev.container.title	Pelanggaran kontena
+ev.container.text	Kapal melanggar kontena terapung. Badan kapal diperiksa di limbungan kering.
+ev.spot.title	Carter spot
+ev.spot.text	Sambil lalu membawa kiriman pos yang segera.
+ev.satcom.title	Gangguan satelit
+ev.satcom.text	Tiada hubungan dengan pejabat — menunggu arahan.
+ev.navy.title	Latihan tentera laut
+ev.navy.text	Kawasan ini ditutup kepada kapal sepanjang latihan.
+ev.wind.title	Angin buritan
+ev.wind.text	Angin dari belakang — kelajuan bertambah satu knot.
+# ── Berita pasaran ──
+news.window	Berita · {0}
+news.nsrOpen	Pelayaran musim panas di Laluan Laut Utara dibuka.
+news.nsrClosed	Laluan Laut Utara ditutup sehingga musim panas.
+news.panama.title	Kemarau di Panama
+news.panama	Kemarau di Panama: paras Tasik Gatun menurun, caj terusan ×2.5 selama 4 pusingan.
+news.redsea.title	Risiko Laut Merah
+news.redsea	Risiko perang di Bab el-Mandeb: insurans {0} bagi setiap laluan, 4 pusingan.
+news.suez.title	Suez tersekat
+news.suez	Kapal kontena terkandas di Terusan Suez — terusan ditutup 2 pusingan.
+news.fuelUp.title	Bahan api mahal
+news.fuelUp	Harga bahan api kapal naik 60% selama 3 pusingan.
+news.fuelDown.title	Bahan api murah
+news.fuelDown	Harga bahan api turun 30% selama 3 pusingan.
+news.boomContainer.title	Ledakan kadar kontena
+news.boomContainer	Musim perayaan: kontrak baharu kontena dan kargo sejuk beku dibayar 40% lebih tinggi.
+news.boomOil.title	Lonjakan minyak
+news.boomOil	OPEC+ mengurangkan pengeluaran: kadar angkutan minyak naik 40%.
+news.boomBulk.title	Tuaian rekod
+news.boomBulk	Tuaian bijirin mencatat rekod: kadar kargo pukal naik 40%.
+news.strike.title	Mogok: {0}
+news.strike	Pekerja pelabuhan mogok di {0}: pelabuhan ditutup 2 pusingan.
+news.cyber.title	Serangan siber: {0}
+news.cyber	Serangan siber pada sistem terminal di {0}: pelabuhan ditutup satu pusingan.
+news.calm	Berita tenang: pasaran kargo stabil.
+# ── Skrin persediaan ──
+setup.subtitle	2026 · angkutan laut · strategi bergilir
+setup.companies	Syarikat
+setup.human	Manusia
+setup.ai	AI
+setup.add	+ Syarikat
+setup.remove	− Buang
+setup.match	Permainan
+setup.victory	Kemenangan
+setup.modeCapital	Modal — syarikat paling bernilai
+setup.modeRecord	Rekod — penghantaran terbanyak
+setup.rounds	Pusingan (2 minggu setiap satu)
+setup.modules	Modul peraturan
+setup.start	Mula permainan
+setup.defaultName	Syarikat
+setup.hint.desktop	Tetikus: seret dan roda — peta · WASD — tatal · klik petak yang diserlahkan — bergerak
+setup.hint.touch	Peta: seret dengan jari, cubit untuk zum · ketik petak yang diserlahkan untuk memilih laluan
+opt.events	Peristiwa dan berita
+opt.deadlines	Tarikh akhir penghantaran
+opt.broker	Broker (sebarang tempahan, berbayar)
+opt.fees	Caj dan cukai karbon EU
+opt.spec	Pengkhususan kapal
+# ── Skrin permainan ──
+hud.round	Pusingan {0}/{1}  ·  {2}
+hud.roundShort	P{0}
+hud.log	Log kapal
+hud.aiTag	  · AI
+hud.stats	Penghantaran: {0}
+hud.statsLate	 (+{0} lewat)
+hud.ships	  ·  Kapal: {0}
+chip.nsrOpen	Laluan Laut Utara dibuka
+chip.nsrClosed	Laluan Laut Utara ditutup
+chip.until	{0} · hingga P{1}
+chip.goalCapital	Sasaran: modal
+chip.goalRecord	Sasaran: rekod penghantaran
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · kapal {0}/{1}
+turn.inPort	Di pelabuhan: {0}
+turn.atSea	Di laut: {0}
+turn.holds	Ruang kargo
+turn.free	Kosong
+turn.distance	{0} petak ke pelabuhan · {1}
+turn.late	lewat, giliran: {0}
+turn.left	baki giliran: {0}
+turn.noDeadline	tiada tarikh akhir
+turn.roll	Baling dadu
+turn.rollHint	Kapal bergerak tepat mengikut nombor dadu; masuk ke pelabuhan menamatkan langkah.
+turn.choose	Pilih petak yang diserlahkan pada peta
+turn.chooseHint.desktop	Halakan kursor untuk melihat laluan. Tab — tukar pilihan, Enter — belayar, Space — ke kapal.
+turn.chooseHint.touch	Ketik cincin untuk melihat laluan; ketik sekali lagi atau butang di atas untuk belayar.
+turn.sail	Belayar: {0} · petak: {1}
+turn.moving	Kapal sedang belayar…
+turn.next	Seterusnya
+turn.end	Tamatkan giliran
+turn.aiRoll	AI membaling: {0}
+turn.aiPlan	AI sedang merancang pelayaran…
+turn.report	Laporan
+market.title	Bursa kargo · {0}
+market.closed	Pelabuhan ditutup — tidak boleh memuat
+market.line	{0} · {1} petak
+market.deadline	 · tarikh akhir, giliran: {0}
+market.take	Ambil
+market.broker	Broker\n{0}
+market.hint	Tempahan pertama dalam barisan adalah percuma; selebihnya melalui broker.
+market.reroll	Tempahan baharu ({0})
+market.buy	Beli kapal ({0})
+market.buySecond	Beli kapal kedua ({0})
+market.secondShip	Kapal kedua: {0}
+btn.ok	Faham
+btn.accept	Baik
+toast.turn	Giliran “{0}”
+toast.newShip	Kapal baharu “{0}” mula beroperasi
+over.title	Permainan tamat
+over.winner	Pemenangnya ialah {0}!
+over.capital	Mod “Modal”: nilai syarikat (tunai + armada)
+over.record	Mod “Rekod”: mata penghantaran (tepat pada masa — 2, lewat — 1)
+over.row	{0}  ·  {1} penghantaran
+over.again	Permainan baharu
+over.map	Lihat peta
+tip.port	Pelabuhan
+tip.event	Petak peristiwa — berhenti di sini mencabut kad peristiwa
+tip.strait	Selat / perairan sempit
+tip.sea	Laut
+tip.fee	Caj {0}
+tip.ets	 + ETS
+tip.closed	PELABUHAN DITUTUP
+tip.moveHere	Ke sini, petak: {0}
+tip.shipLine	• “{0}” ({1})
+# ── Pelabuhan (nama bandar) ──
+port.SHA	Shanghai
+port.SIN	Singapura
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanbul
+port.NVS	Novorossiysk
+port.LED	Saint Petersburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tangier
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Laut, selat dan mercu tanda (petua peta) ──
+wp.MAL	Selat Melaka
+wp.MALN	Laut Andaman
+wp.SCS	Laut China Selatan
+wp.SCS2	Laut China Selatan
+wp.TWS	Selat Taiwan
+wp.GDNG	Pantai Guangdong
+wp.ECS	Laut China Timur
+wp.ECS2	Laut China Timur
+wp.KYU	Selatan Kyushu
+wp.KOR	Selat Korea
+wp.KII	Selatan Honshu
+wp.YOKA	Teluk Sagami
+wp.SOJ	Laut Jepun
+wp.SOJ2	Laut Jepun
+wp.LUZ	Selat Luzon
+wp.JPE	Timur Jepun
+wp.WPAC	Laut Filipina
+wp.KARI	Selat Karimata
+wp.JAVA	Laut Jawa
+wp.LOMB	Selat Lombok
+wp.TIMR	Laut Timor
+wp.ARAF	Laut Arafura
+wp.TORR	Selat Torres
+wp.CORL	Laut Karang
+wp.CORL2	Laut Karang
+wp.SYDN	Laluan masuk Sydney
+wp.SUND	Selat Sunda
+wp.BENG	Teluk Benggala
+wp.LKA	Selatan Sri Lanka
+wp.COM	Tanjung Comorin
+wp.ARB2	Laut Arab
+wp.ARB	Laut Arab
+wp.OMAN	Teluk Oman
+wp.HRM	Selat Hormuz
+wp.PGLF	Teluk Parsi
+wp.ADEN	Teluk Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Laut Merah
+wp.RED2	Laut Merah
+wp.RED3	Laut Merah
+wp.GSUZ	Teluk Suez
+wp.SUEZ	Suez
+wp.HORN	Tanduk Afrika
+wp.SOMA	Lembangan Somalia
+wp.MOZ1	Selat Mozambique
+wp.MOZ2	Selat Mozambique
+wp.NATL	Pantai Natal
+wp.SIO1	Selatan Lautan Hindi
+wp.SIO2	Selatan Lautan Hindi
+wp.SIO3	Teluk Besar Australia
+wp.WAUS	Barat Australia
+wp.SUM	Selatan Sumatera
+wp.GAB	Teluk Besar Australia
+wp.TAS	Selatan Tasmania
+wp.TASS	Laut Tasman
+wp.AGUL	Tanjung Agulhas
+wp.CAPE	Tanjung Harapan
+wp.NAMB	Pantai Namibia
+wp.ANGL	Lembangan Angola
+wp.GUIN	Teluk Guinea
+wp.WAFR	Afrika Barat
+wp.CVRD	Tanjung Verde
+wp.CANR	Kepulauan Canary
+wp.MORC	Pantai Maghribi
+wp.GIBW	Gibraltar
+wp.ALBO	Laut Alboran
+wp.MEDW	Mediterranean Barat
+wp.SARD	Selatan Sardinia
+wp.SICL	Selat Sicily
+wp.MEDC	Laut Ionia
+wp.CRET	Selatan Peloponnese
+wp.SARO	Teluk Saronik
+wp.AEGS	Laut Aegean
+wp.AEGN	Laut Aegean
+wp.DARD	Dardanelles
+wp.MARM	Laut Marmara
+wp.BOSP	Bosphorus
+wp.BLK1	Laut Hitam
+wp.BLK2	Laut Hitam
+wp.MEDE	Laut Levant
+wp.CSV	Tanjung St. Vincent
+wp.PORT	Pantai Portugal
+wp.FIN	Tanjung Finisterre
+wp.BISC	Teluk Biscay
+wp.USHT	Ouessant
+wp.CHAN	Selat Inggeris
+wp.DOVR	Selat Dover
+wp.NSEA	Laut Utara
+wp.GBGT	Teluk Heligoland
+wp.NSEN	Laut Utara
+wp.SKAG	Skagerrak
+wp.SKGN	Tanjung Skagen
+wp.KATT	Kattegat
+wp.ORES	Selat Denmark
+wp.BAL1	Laut Baltik
+wp.BAL2	Laut Baltik
+wp.GOF	Teluk Finland
+wp.GOF2	Teluk Finland
+wp.NORW	Laut Norway
+wp.NORW2	Laut Norway
+wp.LOFO	Utara Norway
+wp.NCAP	Tanjung Utara (Nordkapp)
+wp.KOLA	Teluk Kola
+wp.ATL1	Atlantik Utara
+wp.ATL2	Atlantik Utara
+wp.ATL3	Grand Banks Newfoundland
+wp.NYA	Laluan masuk New York
+wp.AZOR	Azores
+wp.BERM	Segi Tiga Bermuda
+wp.SARG	Laut Sargasso
+wp.MONA	Selat Mona
+wp.CARB	Laut Caribbean
+wp.ANTL	Antilles Kecil
+wp.GUYA	Pantai Guiana
+wp.SROQ	Tanjung São Roque
+wp.BAHI	Pantai Bahia
+wp.ABRO	Beting Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Atlantik Tengah
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Tanjung Horn
+wp.CHL1	Pantai Chile
+wp.CHL2	Pantai Chile
+wp.PERU	Pantai Peru
+wp.ECUA	Pantai Ecuador
+wp.BALA	Teluk Panama
+wp.BALB	Balboa
+wp.CRIC	Pantai Costa Rica
+wp.EPAC	Pantai Guatemala
+wp.MEXP	Pantai Mexico
+wp.BAJA	Baja California
+wp.LAXA	Laluan masuk Los Angeles
+wp.CALN	Pantai California
+wp.YVRA	Selat Juan de Fuca
+wp.NPC4	Pasifik Utara
+wp.NPC3	Pasifik Utara
+wp.NPC2	Pasifik Utara
+wp.NPC1	Pasifik Utara
+wp.HAW	Hawaii
+wp.CPAC	Pasifik Tengah
+wp.EQP	Pasifik Khatulistiwa
+wp.SPAC	Pasifik Selatan
+wp.SPAC2	Pasifik Selatan
+wp.WPC2	Pasifik Barat
+wp.BRNT	Laut Barents
+wp.KGAT	Selat Kara
+wp.KARA	Laut Kara
+wp.VILK	Selat Vilkitsky
+wp.LAPT	Laut Laptev
+wp.SANN	Selat Sannikov
+wp.ESIB	Laut Siberia Timur
+wp.CHUK	Laut Chukchi
+wp.CHK2	Laut Chukchi
+wp.BERG	Selat Bering
+wp.BERS	Laut Bering
+# ── v1.1: menu, tutorial, keputusan, anggaran pelayaran, peristiwa pilihan ──
+fx.sep	: 
+news.nsrClosing	Perhatian: ini pusingan terakhir pelayaran di Laluan Laut Utara. Mulai pusingan seterusnya laluan ditutup sehingga Julai; kapal yang masih berada di situ hanya boleh keluar.
+ev.sosCall.title	Isyarat SOS
+ev.sosCall.text	Sebuah bot nelayan sedang karam berhampiran. Jika membantu, anda kehilangan satu giliran, tetapi syarikat insurans anak kapal yang diselamatkan akan membayar ganjaran.
+ev.sosCall.opt0	Bantu (langkau giliran, +$70 ribu)
+ev.sosCall.opt1	Teruskan pelayaran
+ev.sosCall.r0	Anak kapal selamat. Pengawal pantai berterima kasih dan syarikat insurans telah membayar ganjaran.
+ev.sosCall.r1	Anda menghantar koordinat kepada pengawal pantai dan meneruskan pelayaran.
+ev.pirateThreat.title	Ancaman lanun
+ev.pirateThreat.text	Bot laju semakin menghampiri kapal anda yang sarat muatan. Upah pengawal bersenjata atau ambil risiko dengan kelajuan penuh.
+ev.pirateThreat.opt0	Upah pengawal (−$50 ribu)
+ev.pirateThreat.opt1	Ambil risiko
+ev.pirateThreat.r0	Pengawal di atas kapal — lanun berpatah balik.
+ev.pirateThreat.hit	Lanun berjaya mengejar. Syarikat insurans merundingkan wang tebusan, tetapi anda kerugian masa dan wang.
+ev.pirateThreat.lucky	Bernasib baik: kapal berjaya meloloskan diri.
+hud.menu	Menu
+hud.myShip	Kapal saya
+hud.market	Bursa
+hud.fleet	Armada
+hud.recordLine	Mata: {0} · {1}
+menu.title	Menu
+menu.resume	Sambung
+menu.rules	Cara bermain
+menu.newGame	Permainan baharu
+menu.newGameConfirm	Permainan semasa telah disimpan — anda boleh menyambungnya dari skrin utama.
+menu.settings	Tetapan
+set.audio	Bunyi dan muzik
+set.game	Permainan
+menu.language	Bahasa
+menu.sound	Bunyi
+menu.soundVolume	Kelantangan bunyi
+menu.autoEnd	Tamatkan giliran di laut secara automatik
+menu.aiSpeed	Kelajuan giliran AI
+menu.quit	Keluar permainan
+menu.quitSaved	Permainan telah disimpan — sambung pada lain kali.
+btn.close	Tutup
+btn.yes	Ya
+btn.no	Tidak
+tut.page	{0} daripada {1}
+tut.prev	Kembali
+tut.next	Seterusnya
+tut.play	Main
+tut.skip	Langkau
+tut.1.title	Matlamat
+tut.1.text	Anda menerajui syarikat perkapalan pada tahun 2026. Bawa kargo antara 37 pelabuhan dunia dan jana keuntungan. Permainan berlangsung untuk bilangan pusingan yang ditetapkan; satu pusingan ialah dua minggu. Dalam mod “Modal”, syarikat paling bernilai menang; dalam mod “Rekod”, syarikat dengan penghantaran terbanyak.
+tut.2.title	Kontrak
+tut.2.text	Di pelabuhan, buka bursa kargo dan ambil kontrak: kargo, destinasi dan kadar. Kapal anda mempunyai dua ruang kargo. Pilih kargo yang sehala — dua ruang kargo menuju arah yang sama paling menguntungkan. Setiap kontrak menunjukkan berapa giliran pelayaran itu dan baki wang selepas bahan api dan caj.
+tut.3.title	Giliran anda
+tut.3.text	Baling dadu: kapal bergerak tepat sebanyak itu petak. Masuk ke mana-mana pelabuhan bermakna wajib berhenti. Cincin yang diserlahkan pada peta menunjukkan ke mana anda boleh pergi. Anda dibayar apabila masuk ke pelabuhan destinasi.
+tut.4.title	Laut tidak berbelas kasihan
+tut.4.text	Bulatan merah ialah petak peristiwa: ribut, isyarat SOS, lanun, ais. Kadangkala anda perlu membuat keputusan. Suez dan Panama mengenakan caj, Laluan Laut Utara hanya dibuka dari Julai hingga Oktober. Setiap tiga pusingan ada berita pasaran: mogok, ledakan kadar, kemarau di Panama.
+tut.5.title	Penamat permainan
+tut.5.text	Setiap giliran lewat mengurangkan bayaran sebanyak 10%. Kargo yang tidak dihantar sebelum permainan tamat tidak bernilai. Kapal kedua berharga $2.5 juta dan dikira dalam nilai syarikat ditolak susut nilai. Selamat belayar!
+setup.continue	Sambung permainan
+setup.continueHint	Permainan disimpan secara automatik pada awal setiap giliran.
+setup.modeCapitalHint	Syarikat paling bernilai menang: tunai ditambah kapal yang dibeli, ditolak susut nilai.
+setup.modeRecordHint	Penghantaran tepat pada masa — 2 mata, lewat — 1. Jika seri, wang menjadi penentu.
+coach.preroll.port	Ambil dahulu kontrak dari bursa di bawah — kadnya menunjukkan laluan pada peta. Kemudian baling dadu.
+coach.preroll.sea	Baling dadu: kapal akan bergerak tepat sebanyak itu petak.
+coach.choose.touch	Ketik cincin yang diserlahkan untuk melihat laluan, kemudian ketik sekali lagi atau tekan Belayar.
+coach.choose.desktop	Halakan kursor ke cincin yang diserlahkan untuk melihat laluan, kemudian klik untuk belayar.
+coach.post.port	Di sini anda boleh memunggah dan mengambil kargo baharu. Apabila selesai, tamatkan giliran.
+coach.post.sea	Langkah selesai. Tamatkan giliran — kini giliran pesaing.
+turn.holdsEmpty	Ruang kargo kosong — ambil kargo di pelabuhan.
+turn.oneFree	Ruang kargo kedua masih kosong.
+turn.eta	Petak ke pelabuhan: {0} · giliran ≈ {1} · {2}
+turn.payNow	Dibayar sekarang: {0} daripada {1}
+warn.tooLate	Tidak sempat sebelum permainan tamat
+warn.likelyLate	Berkemungkinan melepasi tarikh akhir
+market.eta	Petak: {0} · giliran ≈ {1}
+market.net	Bersih ≈ {0}
+market.sameWay	sehala
+market.hint.touch	Ketik kad untuk melihat laluannya pada peta; ketik sekali lagi untuk mengambilnya.
+market.buyHint	Kapal yang dibeli dikira dalam nilai syarikat, ditolak susut nilai 2% setiap pusingan.
+over.results	Keputusan
+over.rematch	Tanding semula
+over.points	mata: {0}
+over.details1	Tunai {0} · armada {1} · penghantaran: {2} tepat pada masa, {3} lewat
+over.details2	Hasil {0} · kos {1} · pelayaran terbaik {2}
+over.undelivered	Kargo tidak dihantar bernilai {0} — tidak dikira
+over.recordRule	Jika mata sama, syarikat yang lebih bernilai berada di kedudukan lebih tinggi.
+toast.saveBroken	Fail simpanan rosak — sila mulakan permainan baharu.
+# ── v1.2: melalui pelabuhan, tahap AI, getaran, statistik ──
+opt.passPorts	Melalui pelabuhan (berhenti jika mahu)
+setup.aiLevel	Tahap AI
+setup.aiEasy	Mudah
+setup.aiNormal	Biasa
+turn.rollHint.pass	Kapal bergerak tepat mengikut nombor dadu; di pelabuhan anda boleh berhenti atau terus belayar.
+menu.vibrate	Getaran
+menu.stats	Statistik
+stats.line1	Permainan dimainkan: {0} · menang: {1}
+stats.line2	Nilai syarikat terbaik: {0} · jumlah penghantaran: {1}
+hud.newsTitle	Berita · {0}
+# ── v1.1: pelabuhan baharu, Solo, permainan harian, senario, armada, kewangan, muzik ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Teluk Mexico
+wp.YUC	Selat Yucatán
+wp.FLST	Selat Florida
+wp.BAHM	Bahamas
+log.soloGoal	Solo: tingkatkan nilai syarikat kepada {0} selewat-lewatnya pusingan {1}.
+log.soloDone	{0} mencapai sasaran pada pusingan {1}!
+log.soloFail	{0} gagal mencapai sasaran; nilai akhir syarikat {1}.
+log.upgrade	{0}: “{1}” — {2} dengan harga {3}
+log.sell	{0} menjual “{1}” dengan harga {2}
+log.loan	{0} meminjam {1}, hutang {2}
+log.repay	{0} membayar balik {1}, hutang {2}
+log.insureOn	{0} menginsuranskan armada: {1} setiap pusingan
+log.insureOff	{0} membatalkan insurans
+log.interest	{0}: faedah pinjaman {1}
+log.overdraft	{0}: akaun terlebih guna — bank meminjamkan {1}, hutang {2}
+fx.insured	. −{0} dilindungi insurans
+scen.None	Tiada senario
+scen.None.hint	Permainan biasa: terusan dan selat dibuka, berita muncul sepanjang permainan.
+scen.SuezCrisis	Krisis Suez
+scen.SuezCrisis.hint	Terusan Suez ditutup untuk 8 pusingan pertama, dan Laut Merah memerlukan perlindungan risiko perang hingga pusingan 12.
+scen.SuezCrisis.news	Senario “Krisis Suez”: terusan tersekat dan kapal belayar mengelilingi Afrika. Laut Merah ialah zon berisiko tinggi.
+scen.PanamaDrought	Kemarau Panama
+scen.PanamaDrought.hint	Sepanjang permainan, Terusan Panama 2.5 kali lebih mahal.
+scen.PanamaDrought.news	Senario “Kemarau Panama”: paras Tasik Gatun rendah dan terusan beroperasi dengan sekatan sepanjang permainan.
+scen.ArcticSummer	Musim panas Artik
+scen.ArcticSummer.hint	Permainan bermula pada pertengahan Jun: Laluan Laut Utara dibuka seawal pusingan 3.
+scen.ArcticSummer.news	Senario “Musim panas Artik”: pelayaran Artik akan bermula — Laluan Laut Utara dibuka pada bulan Julai.
+scen.ContainerBoom	Ledakan kontena
+scen.ContainerBoom.hint	Untuk 10 pusingan pertama, kadar kontena dan kargo sejuk beku 40% lebih tinggi.
+scen.ContainerBoom.news	Senario “Ledakan kontena”: perdagangan rancak dan kapal kontena mendapat permintaan tinggi.
+setup.daily	Permainan harian
+setup.dailyHint	Hari ini: “{0}”. Tingkatkan syarikat anda kepada {1} selewat-lewatnya pusingan {2}. Semua pemain mendapat permainan yang sama.
+setup.dailyBest	Hari ini: “{0}”. Terbaik anda: sasaran dicapai pada pusingan {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Satu syarikat, tiada pesaing: capai nilai syarikat {0} dalam seberapa sedikit pusingan yang boleh. Bilangan pusingan ialah hadnya.
+setup.soloCompany	Syarikat anda
+setup.scenario	Senario
+setup.aiStrong	Kuat
+opt.finance	Pinjaman dan insurans
+chip.goalSolo	Sasaran: {0}
+hud.debt	Hutang {0}
+hud.insured	Diinsuranskan
+hud.soloProgress	Nilai {0} daripada {1}
+fleet.open	Armada dan kewangan…
+fleet.title	Armada dan kewangan
+fleet.money	Tunai {0} · nilai syarikat {1}
+fleet.ships	Kapal
+fleet.shipInfo	Kargo {0} daripada {1} · {2}
+fleet.bookValue	Nilai buku {0}
+fleet.sell	Jual dengan harga {0}
+fleet.upgrades	Limbungan: naik taraf “{0}”
+fleet.owned	Dipasang
+fleet.finance	Bank dan insurans
+fleet.buyShip	Beli kapal ({0})
+fleet.buyNo	Kapal baharu: {0}
+fin.debt	Hutang {0} daripada {1} · {2}% setiap pusingan
+fin.borrow	Pinjam {0}
+fin.repay	Bayar balik {0}
+fin.hint	Faedah dikenakan pada awal setiap pusingan; hutang ditolak daripada nilai syarikat. Jika akaun anda negatif, bank memberikan pinjaman secara automatik.
+fin.insurance	Insurans armada: {0} setiap pusingan
+fin.insuranceHint	Melindungi kerugian wang akibat ribut, ais, kerosakan, kargo teranjak dan lanun. Giliran yang hilang tidak dipulangkan.
+upg.ExtraHold	Ruang kargo ketiga
+upg.ExtraHold.hint	Kapal membawa tiga kontrak, bukan dua.
+upg.FastEngine	Enjin laju
+upg.FastEngine.hint	+1 untuk setiap balingan dadu.
+upg.EcoEngine	Enjin LNG
+upg.EcoEngine.hint	Bahan api 40% lebih murah dan caj karbon EU tidak dikenakan.
+turn.freeHolds	Ruang kargo kosong: {0}
+err.upgradeOwned	Sudah dipasang
+err.notYourTurn	Bukan giliran anda
+err.upgradeInPort	Naik taraf dibuat di limbungan di pelabuhan
+err.sellStarter	Kapal permulaan tidak boleh dijual
+err.sellActive	Kapal yang sedang bergerak tidak boleh dijual
+err.sellLast	Kapal terakhir anda tidak boleh dijual
+err.sellCargo	Hantar kargo dahulu
+err.sellAtSea	Kapal hanya boleh dijual di pelabuhan
+toast.upgrade	Dipasang: {0}
+menu.music	Muzik
+menu.musicVolume	Kelantangan muzik
+menu.glow	Cahaya peta
+over.solo	Mod Solo: capai sasaran nilai syarikat.
+over.soloDone	Sasaran {1} dicapai pada pusingan {0}!
+over.soloFail	Sasaran {0} tidak dicapai dalam had pusingan ({1}).
+over.soloRecord	Rekod peribadi baharu!
+over.dailyRecord	Keputusan terbaik anda dalam permainan harian hari ini!
+over.soloBest	Terbaik anda: sasaran dicapai pada pusingan {0}.
+over.details3	Hutang {0} · faedah {1} · insurans {2} (dibayar {3})
+stats.line3	Solo terbaik: sasaran pada pusingan {0}
+# ── v1.2: versi penuh, pencapaian, Play Games ──
+err.fleetMaxFree	Kapal ketiga ada dalam versi penuh
+lock.suffix	 · versi penuh
+menu.achievements	Pencapaian
+menu.fullVersion	Versi penuh…
+menu.fullOwned	Versi penuh dimiliki
+full.title	Versi penuh
+full.ownedTitle	Versi penuh dibuka
+full.text	Sekali beli, untuk selamanya. Tiada iklan, tiada langganan. Membuka:
+full.ownedText	Terima kasih! Semua mod, senario dan kapal ketiga dibuka pada peranti ini dan peranti lain dengan akaun Google yang sama.
+full.f1	mod Solo dan permainan harian
+full.f2	4 senario: Krisis Suez, Kemarau Panama, Musim panas Artik, Ledakan kontena
+full.f3	AI kuat
+full.f4	kapal ketiga dalam armada anda
+full.f5	sokongan untuk pelabuhan dan mod baharu
+full.buy	Beli dengan harga {0}
+full.busy	Sedang membeli…
+full.loading	Memuatkan harga…
+full.restore	Pulihkan pembelian
+full.note	Pembayaran melalui Google Play. Permainan biasa menentang AI dengan sehingga dua kapal kekal percuma.
+full.deferred	Pembelian belum selesai — ia akan dibuka sebaik sahaja Google Play meluluskannya.
+full.unavailable	Gedung Google Play tidak tersedia sekarang. Semak sambungan anda dan cuba lagi kemudian.
+full.failed	Pembelian tidak berjaya. Anda tidak dicaj.
+full.thanks	Versi penuh dibuka. Terima kasih!
+toast.achievement	Pencapaian: {0}
+ach.title	Pencapaian
+ach.progress	{0} daripada {1} dibuka
+ach.bestSolo	Solo terbaik: sasaran pada pusingan {0}
+ach.bestWorth	Nilai syarikat terbaik (Modal): {0}
+ach.scenariosProgress	 ({0} daripada {1})
+ach.playGames	Google Play Games
+ach.showPgs	Pencapaian dalam Play Games
+ach.showBoards	Papan pendahulu
+ach.signIn	Log masuk ke Play Games
+ach.signInFailed	Tidak dapat log masuk ke Play Games
+ach.first_delivery.title	Pelayaran sulung
+ach.first_delivery.text	Hantar kargo pertama anda.
+ach.deliveries_10.title	Ejen penghantaran berpengalaman
+ach.deliveries_10.text	Hantar 10 kargo dalam satu permainan.
+ach.punctual.title	Tepat pada masa
+ach.punctual.text	Hantar 8 kargo dalam satu permainan tanpa sekali pun lewat.
+ach.big_delivery.title	Kontrak besar
+ach.big_delivery.text	Peroleh $1.5 juta atau lebih daripada satu penghantaran.
+ach.three_ships.title	Flotila
+ach.three_ships.text	Miliki tiga kapal serentak.
+ach.full_upgrade.title	Teknologi terkini
+ach.full_upgrade.text	Pasang ruang kargo ketiga, enjin laju dan enjin LNG pada satu kapal.
+ach.canals.title	Dua terusan
+ach.canals.text	Lalui Terusan Suez dan Terusan Panama dalam satu permainan.
+ach.nsr.title	Pelayaran kutub
+ach.nsr.text	Belayar melalui Laluan Laut Utara.
+ach.world_tour.title	Keliling dunia
+ach.world_tour.text	Singgah di 15 pelabuhan berbeza dalam satu permainan.
+ach.tycoon.title	Taikun
+ach.tycoon.text	Tingkatkan nilai syarikat hingga $10 juta.
+ach.win_game.title	Kemenangan pertama
+ach.win_game.text	Menangi permainan menentang AI.
+ach.win_record.title	Pemegang rekod
+ach.win_record.text	Menangi permainan dalam mod Rekod.
+ach.win_strong.title	Sukar ditandingi
+ach.win_strong.text	Kalahkan AI kuat.
+ach.solo_done.title	Usaha sendiri
+ach.solo_done.text	Capai sasaran dalam mod Solo.
+ach.solo_fast.title	Maju laju penuh
+ach.solo_fast.text	Capai sasaran Solo selewat-lewatnya pusingan 25.
+ach.daily_done.title	Kawalan hari ini
+ach.daily_done.text	Selesaikan permainan harian.
+ach.all_scenarios.title	Pelaut berpengalaman
+ach.all_scenarios.text	Selesaikan keempat-empat senario.
+turn.slotFree	kosong
+port.arrive	SINGGAH DI PELABUHAN
+dice.engine	enjin
+dice.event	peristiwa
+camp.title	Kempen
+camp.stars	Bintang: {0} daripada {1}
+camp.hint	Setiap misi ialah permainan berasingan dengan sasaran tersendiri. Lebih cepat sasaran dicapai, lebih banyak bintang. Sekurang-kurangnya satu bintang membuka misi seterusnya.
+camp.lockedPrev	Dibuka selepas anda menyelesaikan misi sebelumnya
+camp.play	Main
+camp.replay	Main semula
+card.Boost	Laju Penuh
+card.Boost.hint	+2 untuk balingan seterusnya
+card.Pilot	Jurupandu
+card.Pilot.hint	Pelayaran seterusnya: bahaya tidak menjejaskan, terusan percuma
+card.Rush	Carter Segera
+card.Rush.hint	Di pelabuhan: tempahan segera dengan bayaran berganda
+card.Shield	Polisi
+card.Shield.hint	Melindungi kerugian seterusnya di laut
+card.fx.boost	Aktif: +{0} untuk balingan
+card.fx.pilot	Jurupandu di atas kapal
+card.fx.shield	Polisi aktif
+card.notNow	Kad dimainkan sebelum membaling dadu atau selepas bergerak
+err.cardActive	Kad ini sudah aktif
+err.rushInPort	Carter segera hanya boleh ditempah di pelabuhan yang dibuka
+err.terminalInPort	Terminal hanya boleh dibeli di pelabuhan
+err.terminalMax	Tidak lebih daripada {0} terminal
+err.terminalOwned	{0} sudah memiliki terminal di sini
+fx.shield	. −{0} dilindungi polisi
+goal.Worth	Tingkatkan nilai bersih kepada {0} dalam {1} pusingan
+goal.Cargo	Hantar kargo “{1}” sebanyak {0} kali dalam {2} pusingan
+goal.Deliveries	Buat {0} penghantaran dalam {1} pusingan
+goal.Terminals	Beli terminal di {0} pelabuhan dalam {1} pusingan
+goal.Hot	Rebut {0} carter hangat dalam {1} pusingan
+goal.Lead	Dahului semua pesaing sebanyak {0} dalam {1} pusingan
+guide.offer.title	Pelayaran sulung
+guide.offer.text	Tutorial ringkas: anak panah akan menunjukkan cara mengambil kargo, membaling dadu, memilih laluan dan membuat penghantaran. Hanya mengambil masa beberapa minit.
+guide.offer.yes	Mula tutorial
+guide.offer.no	Peraturan sahaja
+guide.take	Ambil kargo ini
+guide.roll	Baling dadu
+guide.sail	Belayar ke sini — klik cincin itu
+guide.sail.touch	Belayar ke sini — ketik cincin itu
+guide.confirm	Tekan Belayar
+guide.end	Tamatkan giliran
+guide.deliver	Bawa kapal ke pelabuhan destinasi — ia ditanda pada peta dengan ikon kargo. Penghantaran akan menjana wang.
+guide.done.title	Penghantaran pertama!
+guide.done.text	Syabas, Kapten! Anda sudah tahu asasnya: ambil kargo yang menguntungkan, pantau tarikh akhir dan elakkan ribut. Selebihnya terpulang kepada anda. Kempen di skrin utama akan memperkenalkan terminal dan kad taktik.
+hand.empty	Tiada kad. Kad taktik diperoleh daripada penghantaran dan peristiwa bertuah.
+hand.title	Kad: {0} daripada {1}
+hot.title	Carter hangat
+hot.text	Bayarannya satu setengah kali ganda kadar biasa, tetapi ia tidak menunggu lama — dan pesaing anda juga nampak.
+hot.none	Tiada carter hangat buat masa ini.
+hot.tag	HANGAT
+hot.until	hingga pusingan {0}
+hot.dist	{0} petak ke tempat muat
+hot.watch	Pantau
+hot.unwatch	Henti pantau
+hot.watchHint	Pantau carter dan anda akan tahu pesaing mana yang merebutnya dahulu.
+hud.hot	Carter: {0}
+hud.cards	  ·  Kad: {0}
+hud.terminals	  ·  Terminal: {0}
+hz.Storm	ribut
+hz.Ice	ais
+hz.Pirates	lanun
+hz.Storm.title	Dilanda ribut
+hz.Storm.text	Kapal memasuki ribut yang ditanda pada peta. Kargo perlu diikat semula dan sebahagian peralatan dek rosak.
+hz.Ice.title	Terperangkap ais
+hz.Ice.text	Terdapat ais di Laluan Laut Utara. Kapal sedang menunggu kapal pemecah ais.
+hz.Pirates.title	Lanun!
+hz.Pirates.text	Kapal memasuki perairan yang menjadi kawasan lanun dan diserang. Anda terpaksa membayar mereka.
+hz.until	hingga P{0}
+log.card	{0} mendapat kad “{1}”
+log.hot	Carter hangat: {0}, {1} → {2} dengan harga {3}. Dibuka hingga pusingan {4}
+log.hotTaken	{0} merebut carter hangat ({1}) di {2} dengan harga {3}
+log.ice	Ais di Laluan Laut Utara: pelayaran berbahaya pada awal dan akhir musim.
+log.missionDone	Misi “{0}” selesai pada pusingan {1}! Bintang: {2}
+log.missionFail	Misi “{0}” gagal
+log.pirates	Lanun berhampiran {0}. Berbahaya hingga pusingan {1}
+log.playCard	{0} memainkan kad “{1}”
+log.sniped	{1} mendahului {0}: carter ({2}) di {3} sudah diambil
+log.storm	Ribut berhampiran {0}. Berlanjutan hingga pusingan {1}
+log.terminal	{0} membeli terminal di {1} dengan harga {2}
+log.terminalFee	{1} membayar {0} untuk terminal di {2}: {3}
+log.terminalIncome	{0}: pendapatan terminal {1}
+mis.first.title	Perniagaan sendiri
+mis.first.text	Satu syarikat, tiada pesaing: belajar menjana wang.
+mis.reefer.title	Rantaian sejuk
+mis.reefer.text	Kargo sejuk beku dibayar tinggi, tetapi tidak boleh lewat.
+mis.oil.title	Pasaran minyak
+mis.oil.text	Anda menerajui syarikat kapal tangki: pengkhususan kapal diaktifkan.
+mis.berths.title	Dermaga sendiri
+mis.berths.text	Terminal menjana pendapatan setiap pusingan dan mengenakan caj kepada pesaing.
+mis.arctic.title	Musim panas Artik
+mis.arctic.text	Laluan Laut Utara dibuka lama, tetapi aisnya boleh berbahaya.
+mis.hot.title	Pemburu carter
+mis.hot.text	Carter hangat jatuh ke tangan yang terpantas. Dahului pesaing anda.
+mis.suez.title	Krisis Suez
+mis.suez.text	Terusan ditutup dan laluan menjadi lebih panjang. Tinggalkan pesaing anda jauh di belakang.
+mis.panama.title	Kemarau Panama
+mis.panama.text	Terusan Panama semakin cetek dan mahal. Bilangan pelayaran yang menjadi penentu.
+mis.magnate.title	Hartawan perkapalan
+mis.magnate.text	Tiga pesaing kuat dan permainan yang panjang. Ujian terakhir.
+mis.progress	Kemajuan: {0}
+mis.starBy	selesaikan selewat-lewatnya pusingan {0}
+opt.terminals	Terminal
+opt.tactics	Kad taktik
+opt.hazards	Ribut, ais, lanun
+over.details4	Terminal {0} · pendapatan terminal {1} · carter hangat {2}
+over.missionDone	Misi “{0}” selesai pada pusingan {1}!
+over.missionFail	Misi “{0}” gagal
+over.rankUp	Pangkat baharu: {0}!
+over.starRounds	Dua bintang — selewat-lewatnya pusingan {0}, tiga — pusingan {1}
+over.xp	+{0} XP kapten
+rank.0	Kadet
+rank.1	Kelasi
+rank.2	Serang
+rank.3	Pegawai Ketiga
+rank.4	Pegawai Kedua
+rank.5	Ketua Pegawai
+rank.6	Kapten
+rank.7	Nakhoda Laut Dalam
+rank.8	Komodor
+rank.9	Laksamana
+rank.line	Pangkat: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Kad baharu: “{0}”
+rep.cardLost	Tangan penuh — kad “{0}” hilang
+rep.hazardPassed	Melepasi zon bahaya ({0}) tanpa kerugian
+rep.pilotCanal	Jurupandu membawa kapal melalui terusan secara percuma
+rep.pilotSafe	Jurupandu mengemudi kapal menjauhi bahaya ({0})
+rep.ownBerth	Terminal sendiri di {0}: tiada caj pelabuhan
+rep.terminalFee	Terminal {0}: −{1}
+rush.tag	SEGERA
+setup.campaign	Kempen · bintang {0}/{1}
+setup.guide	Tutorial
+sum.hint	Ketik untuk menutup
+sum.title	Keputusan pusingan {0}
+term.buy	Beli
+term.buyHint	Menjana {0} setiap pusingan; pesaing membayar {1} setiap kali singgah. Anda memiliki {2} daripada {3}.
+term.buyTitle	Terminal pelabuhan: {0}
+term.rival	Terminal {0}
+term.rivalHint	Singgah di sini dikenakan {0}, dibayar kepada pemiliknya
+term.yours	Terminal anda
+term.yoursHint	Menjana {0} setiap pusingan; pesaing membayar anda {1}; tiada caj pelabuhan untuk anda di sini
+tip.hazard	Bahaya: {0} ({1}%)
+tip.terminal	Terminal: {0} (caj {1})
+toast.card	Kad dimainkan: {0}
+toast.terminal	Terminal dibeli! Pesaing akan membayar anda apabila singgah di sini.
+toast.watch	Dipantau: anda akan tahu jika pesaing mengambil carter ini
+warn.hazard	Bahaya pada laluan ({0}): {1}% kemungkinan masalah
+warn.hazardPilot	(jurupandu akan melindungi anda)
+menu.adPrivacy	Pilihan privasi iklan
+menu.privacy	Dasar privasi
+setup.preset	Peraturan
+setup.preset.quick	Pantas
+setup.preset.classic	Klasik
+setup.preset.full	Penuh
+setup.preset.quick.hint	16 pusingan. Peristiwa, kad taktik dan bahaya pada peta — tanpa tarikh akhir, broker, caj atau kewangan.
+setup.preset.classic.hint	26 pusingan. Semua modul kecuali pengkhususan kapal.
+setup.preset.full.hint	40 pusingan. Semua modul, termasuk pengkhususan kapal.
+setup.preset.custom.hint	Set peraturan anda sendiri.
+setup.custom	Peraturan tersuai
+menu.about	Perihal
+menu.version	Versi {0}
+btn.back	Kembali
+card.play	Main kad
+chip.news	Berita: {0}
+market.perTurn	{0}/giliran
+menu.view	Peta dan kamera
+menu.mapStyle	Gaya peta
+map.night	Malam
+map.antique	Antik
+map.nautical	Carta nautika
+map.watercolor	Cat air
+menu.camera	Kamera semasa giliran
+camera.off	Jangan gerakkan
+camera.pan	Kekalkan kapal dalam paparan
+camera.zoom	Ikut dan zum
+menu.fx	Kesan di atas peta
+fx.portBanner	Sepanduk “Masuk pelabuhan”
+fx.bigDice	Dadu besar pada peta
+fx.fly	Syiling dan kargo semasa penghantaran
+fx.reports	Kad peristiwa dan ringkasan giliran
+fx.roundSummary	Tetingkap “Keputusan pusingan”
+fx.news	Tetingkap “Berita” pada awal pusingan

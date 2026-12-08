@@ -1,0 +1,33 @@
+Patakbuhin ang isang shipping company at bumuo ng imperyong pandagat sa mapa ng mundo ng 2026.
+
+Ang Mircurius ay isang turn-based na economic strategy game na hango sa mga klasikong board game. Kumuha ng kontrata sa merkado ng kargamento, i-roll ang dice at ilayag ang barko mo sa mga ruta sa dagat sa pagitan ng 37 port sa anim na kontinente: mula Shanghai at Singapore hanggang Rotterdam, New York at Santos.
+
+PAANO MAGLARO
+• Sa port, pumili ng kontrata: container, langis at LNG, butil at mineral, electric car o reefer na karga.
+• I-roll ang dice at gagalaw ang barko mo nang eksaktong ganoong bilang ng node sa ruta. Laging humihinto ang barko pagpasok sa port.
+• Maghatid sa oras at mabayaran. Ang pagka-late ay may kapalit na pera.
+• Kumita para sa ikalawa at ikatlong barko at iwanan sa likod ang mga karibal mo.
+• Bago sa patakaran? May maikling tutorial at mga tip sa unang laro mo. Awtomatikong nase-save ang progreso.
+
+ANG MGA DAGAT NG 2026
+• Nakakatipid ng ilang linggo ang Kanal ng Suez at Kanal ng Panama, pero may bayad ang mga ito.
+• Bukas lang tuwing tag-init ang Ruta ng Hilagang Dagat.
+• Tagtuyot sa Panama, panganib sa Dagat Pula, pagtaas ng presyo ng fuel at boom sa freight rate ang yumayanig sa merkado bawat ilang round.
+• Bagyo, hamog, yelo, pirata, SOS at cyberattack ang naghihintay sa mga event node.
+• Carbon tax ng EU, port at canal fee, broker at espesyalisasyon ng barko: i-on lang ang mga module ng patakaran na gusto mo.
+
+MAGLARO NANG SOLO O KASAMA ANG MGA KAIBIGAN
+• 2 hanggang 6 na kompanya: mga karibal na computer, mga kaibigang naghahati sa iisang device, o halo ng dalawa.
+• Dalawang paraan para manalo: “Kapital” (pinakamahalagang kompanya) o “Rekord” (pinakamaraming delivery).
+• Tumatagal ang laro nang 16 hanggang 52 round, mula sa mabilis na biyahe hanggang sa mahabang gabi sa dagat.
+
+PLOTA AT MGA SENARYO
+• Solo mode: palakihin ang halaga ng kompanya mo sa $5M sa pinakakaunting round. Dagdag pa ang laro ng araw na pareho para sa lahat ng manlalaro.
+• Apat na senaryo: Krisis sa Suez, Tagtuyot sa Panama, Tag-init sa Arctic at Container boom.
+• Plota na hanggang tatlong barko, mga upgrade (ikatlong bodega, mabilis na makina, LNG na makina) at pagbebenta ng barko.
+• Utang sa bangko at insurance ng plota.
+• Tatlong level ng AI: madali, normal at malakas.
+
+May opsiyonal na pagbili sa laro para mabuksan ang buong bersyon.
+
+Ligtas na paglalayag!

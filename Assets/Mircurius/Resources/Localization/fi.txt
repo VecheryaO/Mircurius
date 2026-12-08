@@ -1,0 +1,874 @@
+# Mircurius — suomi. Muoto: avain<TAB>arvo; \n on rivinvaihto.
+# {0}, {1}… ovat paikkamerkkejä, ja ne on säilytettävä. Suomen lainausmerkit: ”…”.
+# ── Päivämäärä ja raha ──
+date.fmt	d. MMMM yyyy
+money.m	{0} milj. $
+money.k	{0} t$
+money.u	{0} $
+# ── Lastit ja alukset ──
+cargo.Container	Kontit
+cargo.Oil	Öljy ja LNG
+cargo.Bulk	Kuivabulkki
+cargo.RoRo	Sähköautot (ro-ro)
+cargo.Reefer	Kylmälasti
+cargo.short.Container	KONT
+cargo.short.Oil	ÖLJY
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	KYLMÄ
+class.Universal	Monitoimialus
+class.Container	Konttialus
+class.Tanker	Säiliöalus
+class.Bulker	Bulkkialus
+class.RoRo	Ro-ro-alus
+ship.0	Baikal
+ship.1	Pohjantähti
+ship.2	Albatrossi
+ship.3	Kapteeni Grant
+ship.4	Laatokka
+ship.5	Ääninen
+ship.6	Jenisei
+ship.7	Pohjoistuuli
+ship.8	Avovesi
+ship.9	Pasaati
+ship.10	Monsuuni
+ship.11	Tuulenhenki
+ship.12	Meridiaani
+ship.13	Suuntima
+ship.14	Väylä
+ship.15	Merikartta
+ship.16	Pohjoinen
+ship.17	Eteläinen
+ship.18	Luovi
+ship.19	Vanavesi
+ship.fallback	Alus-{0}
+# ── Varustamojen oletusnimet ──
+co.0	Pohjolan Linja
+co.1	Atlantic Cargo
+co.2	Itä-Express
+co.3	Meridian Shipping
+co.4	Pasaatilinja
+co.5	Itämeren Lloyd
+# ── Pörssin virheet ja vihjeet ──
+err.notInPort	Alus ei ole tässä satamassa
+err.portClosed	Satama on suljettu
+err.holdsFull	Ruumat ovat täynnä
+err.wrongClass	{0} ei voi kuljettaa tätä lastia
+err.fleetMax	Laivasto on jo enimmäiskoossa
+err.needMoney	Tarvitaan {0}
+err.buyOnlyInPort	Osto vain satamassa
+# ── Lokikirja ── {0} yhtiö, {1} alus, {2} lasti, {3} mistä, {4} minne, {5} rahti
+log.start	{0}. Rahtipörssi on auki. Onnea ja myötäisiä tuulia!
+log.take	{0}: ”{1}” otti lastin ({2}) {3} → {4}, rahti {5}
+log.take.broker	 (välittäjä {0})
+log.buy	{0} osti aluksen ”{1}” ({2}) hintaan {3}
+log.reroll	{0}: välittäjä löysi uusia tilauksia ({1})
+log.shipMsg	{0}: ”{1}” – {2}
+log.over	Peli päättyi. Voittaja: {0}!
+# ── Vuororaportti ──
+rep.skip	”{0}” seisoo: vuoro jää väliin
+rep.skipMore	 (vielä {0})
+rep.fuel	Polttoaine: −{0}
+rep.suez	Suezin kanava: −{0}
+rep.panama	Panaman kanava: −{0}
+rep.redsea	Bab el-Mandebin vakuutus: −{0}
+rep.portClosed	Satama suljettu ({0}) – purku ei onnistu
+rep.portFee	Satamamaksu ({0}): −{1}
+rep.ets	EU:n päästömaksu (ETS): −{0}
+rep.delivered	Toimitettu: {0} ({1} → {3}) +{2}
+rep.late	 (myöhässä)
+rep.event	Tapahtuma: {0}
+rep.noMoves	Ei minnekään mentävää (jäät tai suljettu kanava) – alus pysyy paikallaan.
+fx.skip	. Menetetyt vuorot: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} seuraavaan heittoon
+# ── Tapahtumat merellä ──
+ev.pirates.title	Merirosvohyökkäys
+ev.pirates.text	Aseistetut veneet saavuttivat aluksen. Vakuutusyhtiö neuvotteli lunnaista.
+ev.piratesGone.title	Merirosvot perääntyvät
+ev.piratesGone.text	Tyhjä alus ei kelpaa saaliiksi – merirosvot lähtivät etsimään rikkaampaa saalista.
+ev.ice.title	Jäätilanne
+ev.ice.text	Alus juuttui jäihin. Paikalle jouduttiin kutsumaan jäänmurtaja.
+ev.storm.title	Myrsky
+ev.storm.text	Myrsky, tuulta 9 boforia. Kaiteet vaurioituivat ja vaativat korjausta.
+ev.sos.title	SOS-hätäkutsu
+ev.sos.text	Vastasit hätäkutsuun ja pelastit kalastusaluksen miehistön. Rannikkovartiosto maksoi palkkion.
+ev.engine.title	Pääkoneen vika
+ev.engine.text	Konemiehet korjaavat polttoainepumppua kokonaisen vuorokauden.
+ev.current.title	Myötävirta
+ev.current.text	Perämies löysi vahvan myötävirran.
+ev.cyber.title	Kyberhyökkäys navigointiin
+ev.cyber.text	ECDIS ja AIS reistailevat – edetään hitaasti paperikarttojen varassa.
+ev.inspection.title	Lastintarkastus
+ev.inspection.text	Tullivene teki konteille yllätystarkastuksen.
+ev.quiet.title	Rauhallinen vahti
+ev.quiet.text	Mitään ei tapahtunut. Miehistö juo teetä.
+ev.fog.title	Sakea sumu
+ev.fog.text	Näkyvyys nolla, kapteeni hidasti vauhtia.
+ev.medevac.title	Lääkintäevakuointi
+ev.medevac.text	Miehistön jäsenellä on umpisuolentulehdus; helikopteri vei hänet maihin.
+ev.cargoShift.title	Lasti siirtyi
+ev.cargoShift.text	Huonosti sidottu lasti – osa vaurioitui, ja lähettäjä vaatii sopimussakkoa.
+ev.drill.title	Hätäharjoitus
+ev.drill.text	Miehistö suoriutui hätäharjoituksesta loistavasti.
+ev.eco.title	Ekonopeus
+ev.eco.text	Uusi reitinoptimointijärjestelmä säästi polttoainetta.
+ev.forecast.title	Satelliittiennuste
+ev.forecast.text	Tarkan sääennusteen ansiosta reittiä voitiin oikaista.
+ev.container.title	Törmäys konttiin
+ev.container.text	Alus osui ajelehtivaan konttiin. Rungon tarkastus kuivatelakalla.
+ev.spot.title	Spot-rahti
+ev.spot.text	Matkan varrelta otettiin kiireellinen postierä.
+ev.satcom.title	Satelliittiyhteys poikki
+ev.satcom.text	Ei yhteyttä toimistoon – odotetaan ohjeita.
+ev.navy.title	Laivaston harjoitus
+ev.navy.text	Alue on suljettu meriliikenteeltä harjoituksen ajaksi.
+ev.wind.title	Myötätuuli
+ev.wind.text	Tuuli perästä – solmu lisää vauhtia.
+# ── Markkinauutiset ──
+news.window	Uutiset · {0}
+news.nsrOpen	Koillisväylän kesäinen merenkulkukausi on alkanut.
+news.nsrClosed	Koillisväylä on suljettu kesään asti.
+news.panama.title	Kuivuus Panamassa
+news.panama	Kuivuus Panamassa: Gatúnjärven pinta laskee, kanavamaksut ×2,5 neljäksi kierrokseksi.
+news.redsea.title	Punaisenmeren riskit
+news.redsea	Sotariski Bab el-Mandebin edustalla: vakuutus {0} / läpikulku, 4 kierrosta.
+news.suez.title	Suez tukossa
+news.suez	Konttialus ajoi karille Suezin kanavalla – kanava on suljettu kahdeksi kierrokseksi.
+news.fuelUp.title	Kallis polttoaine
+news.fuelUp	Bunkkeripolttoaineen hinta nousee 60 % kolmeksi kierrokseksi.
+news.fuelDown.title	Halpa polttoaine
+news.fuelDown	Polttoaineen hinta laskee 30 % kolmeksi kierrokseksi.
+news.boomContainer.title	Konttirahtien buumi
+news.boomContainer	Joulusesonki: uudet kontti- ja kylmälastisopimukset maksavat 40 % enemmän.
+news.boomOil.title	Öljyralli
+news.boomOil	OPEC+ leikkasi tuotantoa: öljyrahdit maksavat 40 % enemmän.
+news.boomBulk.title	Ennätyssato
+news.boomBulk	Ennätyksellinen viljasato: bulkkirahdit maksavat 40 % enemmän.
+news.strike.title	Lakko: {0}
+news.strike	Satamatyöläisten lakko ({0}): satama on kiinni kaksi kierrosta.
+news.cyber.title	Kyberhyökkäys: {0}
+news.cyber	Kyberhyökkäys terminaalijärjestelmään ({0}): satama on suljettu yhden kierroksen.
+news.calm	Hiljainen uutispäivä: rahtimarkkinat ovat vakaat.
+# ── Aloitusnäkymä ──
+setup.subtitle	2026 · merirahti · vuoropohjainen strategia
+setup.companies	Yhtiöt
+setup.human	Ihminen
+setup.ai	Tekoäly
+setup.add	+ Yhtiö
+setup.remove	− Poista
+setup.match	Peli
+setup.victory	Voitto
+setup.modeCapital	Pääoma – arvokkain yhtiö
+setup.modeRecord	Ennätys – eniten toimituksia
+setup.rounds	Kierrokset (2 viikkoa kukin)
+setup.modules	Sääntömoduulit
+setup.start	Aloita peli
+setup.defaultName	Yhtiö
+setup.hint.desktop	Hiiri: veto ja rulla – kartta · WASD – vieritys · napsauta korostettua pistettä – siirto
+setup.hint.touch	Kartta: vedä sormella, zoomaa nipistämällä · napauta korostettua pistettä valitaksesi reitin
+opt.events	Tapahtumat ja uutiset
+opt.deadlines	Toimitusajat
+opt.broker	Välittäjä (mikä tahansa tilaus maksusta)
+opt.fees	Maksut ja EU:n hiilivero
+opt.spec	Alusten erikoistuminen
+# ── Pelinäkymä ──
+hud.round	Kierros {0}/{1}  ·  {2}
+hud.roundShort	K{0}
+hud.log	Lokikirja
+hud.aiTag	  · tekoäly
+hud.stats	Toimitukset: {0}
+hud.statsLate	 (+{0} myöhässä)
+hud.ships	  ·  Aluksia: {0}
+chip.nsrOpen	Koillisväylä auki
+chip.nsrClosed	Koillisväylä suljettu
+chip.until	{0} · K{1} asti
+chip.goalCapital	Tavoite: pääoma
+chip.goalRecord	Tavoite: toimitusennätys
+turn.shipLine	”{0}” · {1}
+turn.shipIndex	 · alus {0}/{1}
+turn.inPort	Satamassa: {0}
+turn.atSea	Merellä: {0}
+turn.holds	Ruumat
+turn.free	Tyhjä
+turn.distance	Askelia satamaan: {0} · {1}
+turn.late	myöhässä, vuoroja: {0}
+turn.left	vuoroja jäljellä: {0}
+turn.noDeadline	ei aikarajaa
+turn.roll	Heitä noppaa
+turn.rollHint	Alus liikkuu täsmälleen nopan silmäluvun verran; satamaan saapuminen päättää siirron.
+turn.choose	Valitse korostettu piste kartalta
+turn.chooseHint.desktop	Vie osoitin päälle nähdäksesi reitin. Tab – selaa vaihtoehtoja, Enter – lähde, välilyönti – alukseen.
+turn.chooseHint.touch	Napauta rengasta nähdäksesi reitin; napauta uudelleen tai yllä olevaa painiketta lähteäksesi.
+turn.sail	Purjehdi: {0} · askelia: {1}
+turn.moving	Alus on matkalla…
+turn.next	Seuraava
+turn.end	Lopeta vuoro
+turn.aiRoll	Tekoäly heitti: {0}
+turn.aiPlan	Tekoäly suunnittelee matkaa…
+turn.report	Raportti
+market.title	Rahtipörssi · {0}
+market.closed	Satama suljettu – lastaus ei onnistu
+market.line	{0} · askelia: {1}
+market.deadline	 · aikaraja, vuoroja: {0}
+market.take	Ota
+market.broker	Välittäjä\n{0}
+market.hint	Jonon ensimmäinen tilaus on ilmainen, muut kulkevat välittäjän kautta.
+market.reroll	Uudet tilaukset ({0})
+market.buy	Osta alus ({0})
+market.buySecond	Osta toinen alus ({0})
+market.secondShip	Toinen alus: {0}
+btn.ok	Selvä
+btn.accept	Kuitattu
+toast.turn	Vuorossa: ”{0}”
+toast.newShip	Uusi alus ”{0}” otetaan käyttöön
+over.title	Peli päättyi
+over.winner	Voittaja: {0}!
+over.capital	Pääoma-tila: yhtiön arvo (kassa + laivasto)
+over.record	Ennätys-tila: toimituspisteet (ajallaan – 2, myöhässä – 1)
+over.row	{0}  ·  toimituksia: {1}
+over.again	Uusi peli
+over.map	Näytä kartta
+tip.port	Satama
+tip.event	Tapahtumapiste – tähän pysähtyminen nostaa tapahtumakortin
+tip.strait	Salmi / kapeikko
+tip.sea	Meri
+tip.fee	Maksu {0}
+tip.ets	 + ETS
+tip.closed	SATAMA SULJETTU
+tip.moveHere	Siirry tänne, askelia: {0}
+tip.shipLine	• ”{0}” ({1})
+# ── Satamat (kaupunkien nimet) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hongkong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jidda
+port.PSD	Port Said
+port.PIR	Pireus
+port.IST	Istanbul
+port.NVS	Novorossijsk
+port.LED	Pietari
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hampuri
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Merialueet, salmet ja maamerkit (kartan vihjeet) ──
+wp.MAL	Malakansalmi
+wp.MALN	Andamaninmeri
+wp.SCS	Etelä-Kiinan meri
+wp.SCS2	Etelä-Kiinan meri
+wp.TWS	Taiwaninsalmi
+wp.GDNG	Guangdongin rannikko
+wp.ECS	Itä-Kiinan meri
+wp.ECS2	Itä-Kiinan meri
+wp.KYU	Kyushun eteläpuoli
+wp.KOR	Korean salmi
+wp.KII	Honshun eteläpuoli
+wp.YOKA	Sagaminlahti
+wp.SOJ	Japaninmeri
+wp.SOJ2	Japaninmeri
+wp.LUZ	Luzoninsalmi
+wp.JPE	Japanin itäpuoli
+wp.WPAC	Filippiinienmeri
+wp.KARI	Karimatansalmi
+wp.JAVA	Jaavanmeri
+wp.LOMB	Lombokinsalmi
+wp.TIMR	Timorinmeri
+wp.ARAF	Arafuranmeri
+wp.TORR	Torresinsalmi
+wp.CORL	Korallimeri
+wp.CORL2	Korallimeri
+wp.SYDN	Sydneyn edusta
+wp.SUND	Sundansalmi
+wp.BENG	Bengalinlahti
+wp.LKA	Sri Lankan eteläpuoli
+wp.COM	Komorinniemi
+wp.ARB2	Arabianmeri
+wp.ARB	Arabianmeri
+wp.OMAN	Omaninlahti
+wp.HRM	Hormuzinsalmi
+wp.PGLF	Persianlahti
+wp.ADEN	Adeninlahti
+wp.BAB	Bab el-Mandeb
+wp.RED1	Punainenmeri
+wp.RED2	Punainenmeri
+wp.RED3	Punainenmeri
+wp.GSUZ	Suezinlahti
+wp.SUEZ	Suez
+wp.HORN	Afrikan sarvi
+wp.SOMA	Somalian allas
+wp.MOZ1	Mosambikinkanaali
+wp.MOZ2	Mosambikinkanaali
+wp.NATL	Natalin rannikko
+wp.SIO1	Eteläinen Intian valtameri
+wp.SIO2	Eteläinen Intian valtameri
+wp.SIO3	Suuri Australianlahti
+wp.WAUS	Australian länsipuoli
+wp.SUM	Sumatran eteläpuoli
+wp.GAB	Suuri Australianlahti
+wp.TAS	Tasmanian eteläpuoli
+wp.TASS	Tasmaninmeri
+wp.AGUL	Agulhasniemi
+wp.CAPE	Hyväntoivonniemi
+wp.NAMB	Namibian rannikko
+wp.ANGL	Angolan allas
+wp.GUIN	Guineanlahti
+wp.WAFR	Länsi-Afrikka
+wp.CVRD	Kap Verde
+wp.CANR	Kanariansaaret
+wp.MORC	Marokon rannikko
+wp.GIBW	Gibraltar
+wp.ALBO	Alboraninmeri
+wp.MEDW	Läntinen Välimeri
+wp.SARD	Sardinian eteläpuoli
+wp.SICL	Sisilian salmi
+wp.MEDC	Joonianmeri
+wp.CRET	Peloponnesoksen eteläpuoli
+wp.SARO	Saroninlahti
+wp.AEGS	Aigeianmeri
+wp.AEGN	Aigeianmeri
+wp.DARD	Dardanellit
+wp.MARM	Marmaranmeri
+wp.BOSP	Bosporinsalmi
+wp.BLK1	Mustameri
+wp.BLK2	Mustameri
+wp.MEDE	Levantinmeri
+wp.CSV	São Vicenten niemi
+wp.PORT	Portugalin rannikko
+wp.FIN	Finisterren niemi
+wp.BISC	Biskajanlahti
+wp.USHT	Ouessant
+wp.CHAN	Englannin kanaali
+wp.DOVR	Doverinsalmi
+wp.NSEA	Pohjanmeri
+wp.GBGT	Helgolandinlahti
+wp.NSEN	Pohjanmeri
+wp.SKAG	Skagerrak
+wp.SKGN	Skagenin niemi
+wp.KATT	Kattegat
+wp.ORES	Tanskan salmet
+wp.BAL1	Itämeri
+wp.BAL2	Itämeri
+wp.GOF	Suomenlahti
+wp.GOF2	Suomenlahti
+wp.NORW	Norjanmeri
+wp.NORW2	Norjanmeri
+wp.LOFO	Pohjois-Norja
+wp.NCAP	Nordkapp
+wp.KOLA	Kuolanvuono
+wp.ATL1	Pohjois-Atlantti
+wp.ATL2	Pohjois-Atlantti
+wp.ATL3	Newfoundlandin matalikot
+wp.NYA	New Yorkin edusta
+wp.AZOR	Azorit
+wp.BERM	Bermudan kolmio
+wp.SARG	Sargassomeri
+wp.MONA	Monan salmi
+wp.CARB	Karibianmeri
+wp.ANTL	Pienet Antillit
+wp.GUYA	Guayanan rannikko
+wp.SROQ	São Roquen niemi
+wp.BAHI	Bahian rannikko
+wp.ABRO	Abrolhosin matalikko
+wp.CFRI	Cabo Frio
+wp.MATL	Keski-Atlantti
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Kap Horn
+wp.CHL1	Chilen rannikko
+wp.CHL2	Chilen rannikko
+wp.PERU	Perun rannikko
+wp.ECUA	Ecuadorin rannikko
+wp.BALA	Panamanlahti
+wp.BALB	Balboa
+wp.CRIC	Costa Rican rannikko
+wp.EPAC	Guatemalan rannikko
+wp.MEXP	Meksikon rannikko
+wp.BAJA	Baja California
+wp.LAXA	Los Angelesin edusta
+wp.CALN	Kalifornian rannikko
+wp.YVRA	Juan de Fucan salmi
+wp.NPC4	Pohjoinen Tyynimeri
+wp.NPC3	Pohjoinen Tyynimeri
+wp.NPC2	Pohjoinen Tyynimeri
+wp.NPC1	Pohjoinen Tyynimeri
+wp.HAW	Havaiji
+wp.CPAC	Keskinen Tyynimeri
+wp.EQP	Päiväntasaajan Tyynimeri
+wp.SPAC	Eteläinen Tyynimeri
+wp.SPAC2	Eteläinen Tyynimeri
+wp.WPC2	Läntinen Tyynimeri
+wp.BRNT	Barentsinmeri
+wp.KGAT	Karan portti
+wp.KARA	Karanmeri
+wp.VILK	Vilkitskin salmi
+wp.LAPT	Laptevinmeri
+wp.SANN	Sannikovin salmi
+wp.ESIB	Itä-Siperian meri
+wp.CHUK	Tšuktšimeri
+wp.CHK2	Tšuktšimeri
+wp.BERG	Beringinsalmi
+wp.BERS	Beringinmeri
+# ── v1.1: valikko, opastus, tulokset, matka-arvio, valintatapahtumat ──
+fx.sep	: 
+news.nsrClosing	Huomio: tämä on Koillisväylän merenkulkukauden viimeinen kierros. Seuraavasta kierroksesta lähtien väylä on suljettu heinäkuuhun asti; sille jääneet alukset voivat vain poistua.
+ev.sosCall.title	SOS-hätäkutsu
+ev.sosCall.text	Kalastusalus uppoaa lähistöllä. Auttaminen maksaa sinulle vuoron, mutta pelastettujen vakuutusyhtiö maksaa palkkion.
+ev.sosCall.opt0	Auta (vuoro jää väliin, +70 t$)
+ev.sosCall.opt1	Jatka matkaa
+ev.sosCall.r0	Miehistö on turvassa. Rannikkovartiosto kiittää, ja vakuutusyhtiö maksoi palkkion.
+ev.sosCall.r1	Ilmoitit sijainnin rannikkovartiostolle ja jatkoit matkaa.
+ev.pirateThreat.title	Merirosvouhka
+ev.pirateThreat.text	Nopeat veneet lähestyvät lastattua alustasi. Voit palkata aseistetut vartijat tai ottaa riskin ja jatkaa täyttä vauhtia.
+ev.pirateThreat.opt0	Palkkaa vartijat (−50 t$)
+ev.pirateThreat.opt1	Ota riski
+ev.pirateThreat.r0	Vartijat aluksella – merirosvot kääntyivät pois.
+ev.pirateThreat.hit	Merirosvot saavuttivat aluksen. Vakuutusyhtiö neuvotteli lunnaista, mutta menetit aikaa ja rahaa.
+ev.pirateThreat.lucky	Onnea matkassa: alus pääsi karkuun.
+hud.menu	Valikko
+hud.myShip	Oma alus
+hud.market	Pörssi
+hud.fleet	Laivasto
+hud.recordLine	Pisteet: {0} · {1}
+menu.title	Valikko
+menu.resume	Jatka
+menu.rules	Peliohjeet
+menu.newGame	Uusi peli
+menu.newGameConfirm	Nykyinen peli on tallennettu – voit jatkaa sitä päänäkymästä.
+menu.settings	Asetukset
+set.audio	Ääni ja musiikki
+set.game	Peli
+menu.language	Kieli
+menu.sound	Ääni
+menu.soundVolume	Äänien voimakkuus
+menu.autoEnd	Lopeta vuoro merellä automaattisesti
+menu.aiSpeed	Tekoälyn vuorojen nopeus
+menu.quit	Lopeta peli
+menu.quitSaved	Peli on tallennettu – jatka sitä ensi kerralla.
+btn.close	Sulje
+btn.yes	Kyllä
+btn.no	Ei
+tut.page	{0}/{1}
+tut.prev	Takaisin
+tut.next	Seuraava
+tut.play	Pelaa
+tut.skip	Ohita
+tut.1.title	Tavoite
+tut.1.text	Johdat varustamoa vuonna 2026. Kuljeta lastia 37 maailman sataman välillä ja tee rahaa. Peli kestää sovitun määrän kierroksia; kierros on kaksi viikkoa. Pääoma-tilassa voittaa arvokkain yhtiö, Ennätys-tilassa se, jolla on eniten toimituksia.
+tut.2.title	Sopimukset
+tut.2.text	Avaa satamassa rahtipörssi ja ota sopimus: lasti, määränpää ja rahti. Aluksessasi on kaksi ruumaa. Valitse samaan suuntaan meneviä lasteja – kaksi samaan suuntaan lastattua ruumaa kannattaa parhaiten. Jokaisessa sopimuksessa näkyy, montako vuoroa matka kestää ja paljonko jää käteen polttoaineen ja maksujen jälkeen.
+tut.3.title	Sinun vuorosi
+tut.3.text	Heitä noppaa: alus liikkuu täsmälleen niin monta askelta. Jokainen satama on pakollinen pysähdys. Kartan korostetut renkaat näyttävät, minne voit mennä. Saat maksun, kun saavut määränpään satamaan.
+tut.4.title	Meri ei armahda
+tut.4.text	Punaiset ympyrät ovat tapahtumapisteitä: myrskyjä, hätäkutsuja, merirosvoja, jäätä. Joskus sinun on tehtävä päätös. Suez ja Panama perivät maksuja, ja Koillisväylä on auki vain heinäkuusta lokakuuhun. Joka kolmas kierros tulee markkinauutisia: lakkoja, rahtibuumeja, kuivuutta Panamassa.
+tut.5.title	Pelin loppu
+tut.5.text	Jokainen myöhästynyt vuoro pienentää maksua 10 %. Lasti, jota ei ole toimitettu pelin loppuun mennessä, on arvoton. Toinen alus maksaa 2,5 milj. $ ja lasketaan yhtiön arvoon kulumalla vähennettynä. Myötäisiä tuulia!
+setup.continue	Jatka peliä
+setup.continueHint	Peli tallentuu automaattisesti jokaisen vuoron alussa.
+setup.modeCapitalHint	Arvokkain yhtiö voittaa: kassa plus ostetut alukset kulumalla vähennettynä.
+setup.modeRecordHint	Toimitus ajallaan – 2 pistettä, myöhässä – 1. Tasatilanteessa raha ratkaisee.
+coach.preroll.port	Ota ensin sopimus alla olevasta pörssistä – kortti näyttää reitin kartalla. Heitä sitten noppaa.
+coach.preroll.sea	Heitä noppaa: alus liikkuu täsmälleen niin monta askelta.
+coach.choose.touch	Napauta korostettua rengasta nähdäksesi reitin, napauta sitten uudelleen tai paina Purjehdi.
+coach.choose.desktop	Vie osoitin korostetun renkaan päälle nähdäksesi reitin ja lähde napsauttamalla.
+coach.post.port	Täällä voit purkaa lastin ja ottaa uutta. Kun olet valmis, lopeta vuoro.
+coach.post.sea	Siirto tehty. Lopeta vuoro – seuraavaksi on kilpailijoiden vuoro.
+turn.holdsEmpty	Ruumat ovat tyhjät – ota lastia satamassa.
+turn.oneFree	Toinen ruuma on vapaa.
+turn.eta	Askelia satamaan: {0} · vuoroja ≈ {1} · {2}
+turn.payNow	Maksetaan nyt: {0}, koko summa {1}
+warn.tooLate	Ei ehdi ennen pelin loppua
+warn.likelyLate	Aikaraja ylittyy todennäköisesti
+market.eta	Askelia: {0} · vuoroja ≈ {1}
+market.net	Netto ≈ {0}
+market.sameWay	samaan suuntaan
+market.hint.touch	Napauta korttia nähdäksesi reitin kartalla; napauta uudelleen ottaaksesi sen.
+market.buyHint	Ostettu alus lasketaan yhtiön arvoon, josta vähennetään 2 % kulumaa kierrosta kohden.
+over.results	Tulokset
+over.rematch	Uusintaottelu
+over.points	pisteet: {0}
+over.details1	Kassa {0} · laivasto {1} · toimitukset: {2} ajallaan, {3} myöhässä
+over.details2	Tulot {0} · kulut {1} · paras matka {2}
+over.undelivered	Toimittamaton lasti, arvo {0} – ei lasketa
+over.recordRule	Tasapisteissä korkeammalle sijoittuu arvokkaampi yhtiö.
+toast.saveBroken	Tallennus on vioittunut – aloita uusi peli.
+# ── v1.2: satamien ohitus, tekoälyn taso, värinä, tilastot ──
+opt.passPorts	Satamien ohitus (pysähdy halutessasi)
+setup.aiLevel	Tekoälyn taso
+setup.aiEasy	Helppo
+setup.aiNormal	Normaali
+turn.rollHint.pass	Alus liikkuu täsmälleen nopan silmäluvun verran; satamassa voit pysähtyä tai jatkaa matkaa.
+menu.vibrate	Värinä
+menu.stats	Tilastot
+stats.line1	Pelattuja pelejä: {0} · voittoja: {1}
+stats.line2	Paras yhtiön arvo: {0} · toimituksia yhteensä: {1}
+hud.newsTitle	Uutiset · {0}
+# ── v1.1: uudet satamat, Soolo, päivän peli, skenaariot, laivasto, talous, musiikki ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapkaupunki
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Meksikonlahti
+wp.YUC	Yucatáninsalmi
+wp.FLST	Floridansalmi
+wp.BAHM	Bahama
+log.soloGoal	Soolo: nosta yhtiön arvo tavoitteeseen {0} viimeistään kierroksella {1}.
+log.soloDone	{0} saavutti tavoitteen kierroksella {1}!
+log.soloFail	{0} ei saavuttanut tavoitetta; yhtiön loppuarvo {1}.
+log.upgrade	{0}: ”{1}” – {2} hintaan {3}
+log.sell	{0} myi aluksen ”{1}” hintaan {2}
+log.loan	{0} ottaa lainaa {1}, velka {2}
+log.repay	{0} lyhentää lainaa {1}, velka {2}
+log.insureOn	{0} vakuuttaa laivaston: {1} / kierros
+log.insureOff	{0} lopettaa vakuutuksen
+log.interest	{0}: lainan korot {1}
+log.overdraft	{0}: tili miinuksella – pankki myönsi lainaa {1}, velka {2}
+fx.insured	. −{0} korvattu vakuutuksesta
+scen.None	Ei skenaariota
+scen.None.hint	Tavallinen peli: kanavat ja salmet ovat auki, uutisia tulee pelin edetessä.
+scen.SuezCrisis	Suezin kriisi
+scen.SuezCrisis.hint	Suezin kanava on suljettu 8 ensimmäistä kierrosta, ja Punaisellamerellä tarvitaan sotariskivakuutus kierrokseen 12 asti.
+scen.SuezCrisis.news	Skenaario ”Suezin kriisi”: kanava on tukossa ja alukset kiertävät Afrikan. Punainenmeri on korkean riskin aluetta.
+scen.PanamaDrought	Kuivuus Panamassa
+scen.PanamaDrought.hint	Koko pelin ajan Panaman kanavan läpikulku maksaa 2,5-kertaisesti.
+scen.PanamaDrought.news	Skenaario ”Kuivuus Panamassa”: Gatúnjärven pinta on matalalla, ja kanavalla on rajoituksia koko pelin ajan.
+scen.ArcticSummer	Arktinen kesä
+scen.ArcticSummer.hint	Peli alkaa kesäkuun puolivälissä: Koillisväylä avautuu jo kierroksella 3.
+scen.ArcticSummer.news	Skenaario ”Arktinen kesä”: arktinen merenkulkukausi alkaa pian – Koillisväylä avautuu heinäkuussa.
+scen.ContainerBoom	Konttibuumi
+scen.ContainerBoom.hint	Ensimmäisten 10 kierroksen ajan kontti- ja kylmälastirahdit ovat 40 % korkeammat.
+scen.ContainerBoom.news	Skenaario ”Konttibuumi”: kauppa kukoistaa, ja konttialuksille on kova kysyntä.
+setup.daily	Päivän peli
+setup.dailyHint	Tänään: ”{0}”. Nosta yhtiön arvo tavoitteeseen {1} viimeistään kierroksella {2}. Kaikilla on sama peli.
+setup.dailyBest	Tänään: ”{0}”. Paras tuloksesi: tavoite kierroksella {1}.
+setup.modeSolo	Soolo
+setup.modeSoloHint	Yksi yhtiö, ei kilpailijoita: nosta yhtiön arvo tavoitteeseen {0} mahdollisimman harvoilla kierroksilla. Kierrosmäärä on yläraja.
+setup.soloCompany	Yhtiösi
+setup.scenario	Skenaario
+setup.aiStrong	Vahva
+opt.finance	Lainat ja vakuutus
+chip.goalSolo	Tavoite: {0}
+hud.debt	Velka {0}
+hud.insured	Vakuutettu
+hud.soloProgress	Arvo {0} / {1}
+fleet.open	Laivasto ja talous…
+fleet.title	Laivasto ja talous
+fleet.money	Kassa {0} · yhtiön arvo {1}
+fleet.ships	Alukset
+fleet.shipInfo	Lasti {0}/{1} · {2}
+fleet.bookValue	Kirjanpitoarvo {0}
+fleet.sell	Myy hintaan {0}
+fleet.upgrades	Telakka: paranna alusta ”{0}”
+fleet.owned	Asennettu
+fleet.finance	Pankki ja vakuutus
+fleet.buyShip	Osta alus ({0})
+fleet.buyNo	Uusi alus: {0}
+fin.debt	Velka {0} / {1} · {2} % / kierros
+fin.borrow	Lainaa {0}
+fin.repay	Maksa takaisin {0}
+fin.hint	Korko veloitetaan jokaisen kierroksen alussa; velka vähennetään yhtiön arvosta. Jos tili menee miinukselle, pankki myöntää lainaa automaattisesti.
+fin.insurance	Laivaston vakuutus: {0} / kierros
+fin.insuranceHint	Korvaa rahalliset menetykset myrskyistä, jäistä, konevioista, lastin siirtymisestä ja merirosvoista. Menetettyjä vuoroja ei korvata.
+upg.ExtraHold	Kolmas ruuma
+upg.ExtraHold.hint	Alus ottaa kolme sopimusta kahden sijaan.
+upg.FastEngine	Nopea moottori
+upg.FastEngine.hint	+1 jokaiseen nopanheittoon.
+upg.EcoEngine	LNG-moottori
+upg.EcoEngine.hint	Polttoaine on 40 % halvempaa, eikä EU:n päästömaksua peritä.
+turn.freeHolds	Vapaita ruumia: {0}
+err.upgradeOwned	Jo asennettu
+err.notYourTurn	Ei ole sinun vuorosi
+err.upgradeInPort	Parannukset tehdään telakalla satamassa
+err.sellStarter	Aloitusalusta ei voi myydä
+err.sellActive	Et voi myydä alusta, joka on nyt liikkeellä
+err.sellLast	Et voi myydä viimeistä alustasi
+err.sellCargo	Toimita lasti ensin
+err.sellAtSea	Aluksia voi myydä vain satamassa
+toast.upgrade	Asennettu: {0}
+menu.music	Musiikki
+menu.musicVolume	Musiikin voimakkuus
+menu.glow	Kartan hehku
+over.solo	Soolo-tila: saavuta yhtiön tavoitearvo.
+over.soloDone	Tavoite {1} saavutettu kierroksella {0}!
+over.soloFail	Tavoitetta {0} ei saavutettu kierrosrajan ({1}) puitteissa.
+over.soloRecord	Uusi henkilökohtainen ennätys!
+over.dailyRecord	Paras tuloksesi tämän päivän pelissä!
+over.soloBest	Paras tuloksesi: tavoite kierroksella {0}.
+over.details3	Velka {0} · korot {1} · vakuutus {2} (korvattu {3})
+stats.line3	Soolo-ennätys: tavoite kierroksella {0}
+# ── v1.2: täysversio, saavutukset, Play Pelit ──
+err.fleetMaxFree	Kolmas alus kuuluu täysversioon
+lock.suffix	 · täysversio
+menu.achievements	Saavutukset
+menu.fullVersion	Täysversio…
+menu.fullOwned	Täysversio ostettu
+full.title	Täysversio
+full.ownedTitle	Täysversio avattu
+full.text	Yksi ostos, ikuisesti. Ei mainoksia, ei tilauksia. Avaa:
+full.ownedText	Kiitos! Kaikki tilat, skenaariot ja kolmas alus on avattu tällä laitteella ja muilla laitteilla, joilla on sama Google-tili.
+full.f1	Soolo-tilan ja päivän pelin
+full.f2	4 skenaariota: Suezin kriisi, kuivuus Panamassa, arktinen kesä, konttibuumi
+full.f3	vahvan tekoälyn
+full.f4	kolmannen aluksen laivastoosi
+full.f5	tuen uusien satamien ja tilojen kehitykselle
+full.buy	Osta hintaan {0}
+full.busy	Ostetaan…
+full.loading	Ladataan hintaa…
+full.restore	Palauta ostos
+full.note	Maksu Google Playn kautta. Tavalliset pelit tekoälyä vastaan enintään kahdella aluksella pysyvät ilmaisina.
+full.deferred	Ostos odottaa – se avautuu heti, kun Google Play hyväksyy sen.
+full.unavailable	Google Play -kauppa ei ole juuri nyt käytettävissä. Tarkista yhteys ja yritä myöhemmin uudelleen.
+full.failed	Ostos ei onnistunut. Sinulta ei veloitettu mitään.
+full.thanks	Täysversio avattu. Kiitos!
+toast.achievement	Saavutus: {0}
+ach.title	Saavutukset
+ach.progress	Avattu {0}/{1}
+ach.bestSolo	Soolo-ennätys: tavoite kierroksella {0}
+ach.bestWorth	Paras yhtiön arvo (Pääoma): {0}
+ach.scenariosProgress	 ({0}/{1})
+ach.playGames	Google Play Pelit
+ach.showPgs	Saavutukset Play Peleissä
+ach.showBoards	Tulostaulukot
+ach.signIn	Kirjaudu Play Peleihin
+ach.signInFailed	Kirjautuminen Play Peleihin epäonnistui
+ach.first_delivery.title	Ensimmäinen matka
+ach.first_delivery.text	Toimita ensimmäinen lastisi.
+ach.deliveries_10.title	Kokenut huolitsija
+ach.deliveries_10.text	Toimita 10 lastia yhdessä pelissä.
+ach.punctual.title	Täsmälleen ajallaan
+ach.punctual.text	Toimita 8 lastia yhdessä pelissä ilman yhtään myöhästymistä.
+ach.big_delivery.title	Iso sopimus
+ach.big_delivery.text	Ansaitse vähintään 1,5 milj. $ yhdestä toimituksesta.
+ach.three_ships.title	Laivue
+ach.three_ships.text	Omista kolme alusta yhtä aikaa.
+ach.full_upgrade.title	Viimeistä huutoa
+ach.full_upgrade.text	Varusta yksi alus kolmannella ruumalla, nopealla moottorilla ja LNG-moottorilla.
+ach.canals.title	Kaksi kanavaa
+ach.canals.text	Kulje sekä Suezin että Panaman kanavan kautta yhdessä pelissä.
+ach.nsr.title	Napamatka
+ach.nsr.text	Purjehdi Koillisväylää pitkin.
+ach.world_tour.title	Maailman ympäri
+ach.world_tour.text	Käy 15 eri satamassa yhdessä pelissä.
+ach.tycoon.title	Pohatta
+ach.tycoon.text	Nosta yhtiön arvo 10 miljoonaan dollariin.
+ach.win_game.title	Ensimmäinen voitto
+ach.win_game.text	Voita peli tekoälyä vastaan.
+ach.win_record.title	Ennätyksen haltija
+ach.win_record.text	Voita peli Ennätys-tilassa.
+ach.win_strong.title	Liian kova pala
+ach.win_strong.text	Voita vahva tekoäly.
+ach.solo_done.title	Omin voimin
+ach.solo_done.text	Saavuta tavoite Soolo-tilassa.
+ach.solo_fast.title	Täyttä vauhtia eteenpäin
+ach.solo_fast.text	Saavuta Soolo-tavoite viimeistään kierroksella 25.
+ach.daily_done.title	Päivän vahti
+ach.daily_done.text	Pelaa päivän peli loppuun.
+ach.all_scenarios.title	Vanha merikarhu
+ach.all_scenarios.text	Pelaa läpi kaikki neljä skenaariota.
+turn.slotFree	vapaa
+port.arrive	SATAMAAN
+dice.engine	moottori
+dice.event	tapahtuma
+camp.title	Kampanja
+camp.stars	Tähdet: {0}/{1}
+camp.hint	Jokainen tehtävä on erillinen peli omalla tavoitteellaan. Mitä nopeammin saavutat sen, sitä enemmän tähtiä saat. Vähintään yksi tähti avaa seuraavan tehtävän.
+camp.lockedPrev	Avautuu, kun suoritat edellisen tehtävän
+camp.play	Pelaa
+camp.replay	Pelaa uudelleen
+card.Boost	Täysi vauhti
+card.Boost.hint	+2 seuraavaan heittoon
+card.Pilot	Luotsi
+card.Pilot.hint	Seuraava matka: vaarat eivät haittaa, kanavat ovat ilmaisia
+card.Rush	Kiirerahti
+card.Rush.hint	Satamassa: kiireellinen tilaus kaksinkertaisella maksulla
+card.Shield	Vakuutuskirja
+card.Shield.hint	Korvaa seuraavan menetyksen merellä
+card.fx.boost	Voimassa: +{0} heittoon
+card.fx.pilot	Luotsi aluksella
+card.fx.shield	Vakuutuskirja voimassa
+card.notNow	Kortit pelataan ennen heittoa tai siirron jälkeen
+err.cardActive	Tämä kortti on jo voimassa
+err.rushInPort	Kiirerahdin voi tilata vain avoimessa satamassa
+err.terminalInPort	Terminaalin voi ostaa vain satamassa
+err.terminalMax	Terminaaleja enintään {0}
+err.terminalOwned	Täällä on jo terminaali: {0}
+fx.shield	. −{0} korvattu vakuutuskirjalla
+goal.Worth	Nosta nettovarallisuus tavoitteeseen {0} – aikaa {1} kierrosta
+goal.Cargo	Toimita lastia ”{1}” {0} kertaa – aikaa {2} kierrosta
+goal.Deliveries	Tee {0} toimitusta – aikaa {1} kierrosta
+goal.Terminals	Osta terminaalit {0} satamaan – aikaa {1} kierrosta
+goal.Hot	Nappaa {0} kuumaa rahtia – aikaa {1} kierrosta
+goal.Lead	Ohita kaikki kilpailijat, etumatka {0} – aikaa {1} kierrosta
+guide.offer.title	Ensimmäinen matka
+guide.offer.text	Lyhyt opastus: nuolet näyttävät, miten otat lastin, heität noppaa, valitset reitin ja teet toimituksen. Se vie pari minuuttia.
+guide.offer.yes	Aloita opastus
+guide.offer.no	Pelkät säännöt
+guide.take	Ota tämä lasti
+guide.roll	Heitä noppaa
+guide.sail	Purjehdi tänne – napsauta rengasta
+guide.sail.touch	Purjehdi tänne – napauta rengasta
+guide.confirm	Paina Purjehdi
+guide.end	Lopeta vuoro
+guide.deliver	Vie alus määränpään satamaan – se on merkitty kartalle lastikuvakkeella. Toimituksesta saat rahaa.
+guide.done.title	Ensimmäinen toimitus!
+guide.done.text	Hienoa, kapteeni! Osaat nyt perusasiat: ota kannattavia lasteja, pidä silmällä aikarajoja ja kierrä myrskyt. Loput on sinun käsissäsi. Päänäkymän kampanja esittelee terminaalit ja taktiikkakortit.
+hand.empty	Ei kortteja. Taktiikkakortteja saa toimituksista ja onnekkaista tapahtumista.
+hand.title	Kortit: {0}/{1}
+hot.title	Kuumat rahdit
+hot.text	Ne maksavat puolitoista kertaa tavallisen rahdin, mutta eivät odota kauan – ja kilpailijatkin näkevät ne.
+hot.none	Ei kuumia rahteja juuri nyt.
+hot.tag	KUUMA
+hot.until	kierrokseen {0} asti
+hot.dist	Askelia lastaukseen: {0}
+hot.watch	Seuraa
+hot.unwatch	Lopeta seuraaminen
+hot.watchHint	Kun seuraat rahtia, saat tietää, kuka kilpailija nappasi sen ensin.
+hud.hot	Rahdit: {0}
+hud.cards	  ·  Kortit: {0}
+hud.terminals	  ·  Terminaalit: {0}
+hz.Storm	myrsky
+hz.Ice	jää
+hz.Pirates	merirosvot
+hz.Storm.title	Myrskyn kourissa
+hz.Storm.text	Alus ajoi kartalla näkyvään myrskyyn. Lasti piti sitoa uudelleen, ja osa kansivarusteista vaurioitui.
+hz.Ice.title	Jäiden saartama
+hz.Ice.text	Koillisväylällä on jäätä. Alus odottaa jäänmurtajaa.
+hz.Pirates.title	Merirosvoja!
+hz.Pirates.text	Alus ajautui vesille, joilla merirosvot toimivat, ja joutui hyökkäyksen kohteeksi. Heille jouduttiin maksamaan.
+hz.until	K{0} asti
+log.card	{0} saa kortin ”{1}”
+log.hot	Kuuma rahti: {0}, {1} → {2}, maksu {3}. Voimassa kierrokseen {4} asti
+log.hotTaken	{0} nappaa kuuman rahdin ({1}, {2}), maksu {3}
+log.ice	Jäätä Koillisväylällä: kulku on vaarallista kauden alussa ja lopussa.
+log.missionDone	Tehtävä ”{0}” suoritettu kierroksella {1}! Tähtiä: {2}
+log.missionFail	Tehtävä ”{0}” epäonnistui
+log.pirates	Merirosvoja lähellä: {0}. Vaarallista kierrokseen {1} asti
+log.playCard	{0} pelaa kortin ”{1}”
+log.sniped	{1} ehti ensin – {0} menetti rahdin ({2}, {3})
+log.storm	Myrsky lähellä: {0}. Kestää kierrokseen {1} asti
+log.terminal	{0} ostaa terminaalin ({1}) hintaan {2}
+log.terminalFee	{1} maksaa terminaalimaksun ({2}) yhtiölle {0}: {3}
+log.terminalIncome	{0}: terminaalitulot {1}
+mis.first.title	Oma yritys
+mis.first.text	Yksi yhtiö, ei kilpailijoita: opettele tekemään rahaa.
+mis.reefer.title	Kylmäketju
+mis.reefer.text	Kylmälasti maksaa hyvin, mutta ei siedä viivytyksiä.
+mis.oil.title	Öljymarkkinat
+mis.oil.text	Johdat säiliöalusvarustamoa: alusten erikoistuminen on käytössä.
+mis.berths.title	Omat laiturit
+mis.berths.text	Terminaalit tuottavat tuloja joka kierros ja perivät kilpailijoilta maksun.
+mis.arctic.title	Arktinen kesä
+mis.arctic.text	Koillisväylä on auki pitkään, mutta jäät voivat olla vaarallisia.
+mis.hot.title	Rahtijahti
+mis.hot.text	Kuumat rahdit menevät nopeimmille. Ehdi kilpailijoita ennen.
+mis.suez.title	Suezin kriisi
+mis.suez.text	Kanava on suljettu ja reitit pidempiä. Karkaa kilpailijoilta.
+mis.panama.title	Kuivuus Panamassa
+mis.panama.text	Panaman kanava madaltuu ja kallistuu. Matkojen määrä ratkaisee.
+mis.magnate.title	Pohatta
+mis.magnate.text	Kolme vahvaa kilpailijaa ja pitkä peli. Viimeinen koetus.
+mis.progress	Edistyminen: {0}
+mis.starBy	suorita kierrokseen {0} mennessä
+opt.terminals	Terminaalit
+opt.tactics	Taktiikkakortit
+opt.hazards	Myrskyt, jäät, merirosvot
+over.details4	Terminaalit {0} · terminaalitulot {1} · kuumat rahdit {2}
+over.missionDone	Tehtävä ”{0}” suoritettu kierroksella {1}!
+over.missionFail	Tehtävä ”{0}” epäonnistui
+over.rankUp	Ylennys: {0}!
+over.starRounds	Kaksi tähteä – kierrokseen {0} mennessä, kolme – kierrokseen {1} mennessä
+over.xp	+{0} kapteenin XP
+rank.0	Laivapoika
+rank.1	Kansimies
+rank.2	Puosu
+rank.3	Kolmas perämies
+rank.4	Toinen perämies
+rank.5	Yliperämies
+rank.6	Kapteeni
+rank.7	Merikapteeni
+rank.8	Kommodori
+rank.9	Amiraali
+rank.line	Arvonimi: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Uusi kortti: ”{0}”
+rep.cardLost	Käsi on täynnä – kortti ”{0}” menetettiin
+rep.hazardPassed	Vaaravyöhyke ({0}) ohitettu vahingoitta
+rep.pilotCanal	Luotsi vei kanavan läpi maksutta
+rep.pilotSafe	Luotsi ohjasi vaaran ohi ({0})
+rep.ownBerth	Oma terminaali ({0}): ei satamamaksua
+rep.terminalFee	Terminaali ({0}): −{1}
+rush.tag	KIIRE
+setup.campaign	Kampanja · tähdet {0}/{1}
+setup.guide	Opastus
+sum.hint	Sulje napauttamalla
+sum.title	Kierroksen {0} tulokset
+term.buy	Osta
+term.buyHint	Tuottaa {0} / kierros; kilpailijat maksavat {1} / käynti. Omistat {2}/{3}.
+term.buyTitle	Satamaterminaali: {0}
+term.rival	Terminaali: {0}
+term.rivalHint	Käynti täällä maksaa {0}, joka menee omistajalle
+term.yours	Oma terminaali
+term.yoursHint	Tuottaa {0} / kierros; kilpailijat maksavat sinulle {1}; sinä et maksa täällä satamamaksua
+tip.hazard	Vaara: {0} ({1} %)
+tip.terminal	Terminaali: {0} (maksu {1})
+toast.card	Kortti pelattu: {0}
+toast.terminal	Terminaali ostettu! Kilpailijat maksavat sinulle käynneistään täällä.
+toast.watch	Seurannassa: saat tietää, jos kilpailija vie tämän rahdin
+warn.hazard	Vaara reitillä ({0}): ongelman todennäköisyys {1} %
+warn.hazardPilot	(luotsi suojaa sinua)
+menu.adPrivacy	Mainosten tietosuoja-asetukset
+menu.privacy	Tietosuojakäytäntö
+setup.preset	Säännöt
+setup.preset.quick	Nopea
+setup.preset.classic	Klassinen
+setup.preset.full	Täysi
+setup.preset.quick.hint	16 kierrosta. Tapahtumat, taktiikkakortit ja kartan vaarat – ei aikarajoja, välittäjää, maksuja eikä taloutta.
+setup.preset.classic.hint	26 kierrosta. Kaikki moduulit paitsi alusten erikoistuminen.
+setup.preset.full.hint	40 kierrosta. Kaikki moduulit, myös alusten erikoistuminen.
+setup.preset.custom.hint	Oma sääntöyhdistelmäsi.
+setup.custom	Omat säännöt
+menu.about	Tietoja pelistä
+menu.version	Versio {0}
+btn.back	Takaisin
+card.play	Pelaa kortti
+chip.news	Uutiset: {0}
+market.perTurn	{0}/vuoro
+menu.view	Kartta ja kamera
+menu.mapStyle	Kartan tyyli
+map.night	Yö
+map.antique	Antiikki
+map.nautical	Merikartta
+map.watercolor	Vesiväri
+menu.camera	Kamera vuoron aikana
+camera.off	Älä liikuta
+camera.pan	Pidä alus näkyvissä
+camera.zoom	Seuraa ja zoomaa
+menu.fx	Tehosteet kartan päällä
+fx.portBanner	Satamaan saapumisen banneri
+fx.bigDice	Iso noppa kartalla
+fx.fly	Kolikot ja lasti toimituksessa
+fx.reports	Tapahtuma- ja vuoroyhteenvetokortit
+fx.roundSummary	”Kierroksen tulokset” -ikkuna
+fx.news	”Uutiset”-ikkuna kierroksen alussa

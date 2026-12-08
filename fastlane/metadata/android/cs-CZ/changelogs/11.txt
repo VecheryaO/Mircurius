@@ -1,0 +1,1 @@
+Mapa teď zabírá celou obrazovku a burza i flotila se otevírají tlačítky dole. Čtyři styly mapy: noční, starobylá, navigační a akvarelová. Nová nastavení hlasitosti zvuků a hudby, chování kamery během tahu a efektů nad mapou. Bezplatná verze teď zobrazuje reklamy přes Unity LevelPlay: banner v hlavním menu a krátkou reklamu na celou obrazovku po každých 20 minutách hraní.

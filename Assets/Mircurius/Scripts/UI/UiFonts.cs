@@ -9,10 +9,10 @@ using UnityEngine.UIElements;
 namespace Mircurius.UI
 {
     /// <summary>
-    /// Шрифты и направление письма. Чтобы не возить в APK десятки мегабайт, иероглифы, арабицу и деванагари
-    /// берём из системных шрифтов устройства (в Android это семейство Noto, на ПК — шрифты Windows),
-    /// а не из ресурсов игры. Advanced Text Generator нужен для арабского (связное письмо справа налево)
-    /// и хинди (лигатуры деванагари).
+    /// Шрифты и направление письма. Чтобы не возить в APK десятки мегабайт, иероглифы, арабицу, иврит,
+    /// деванагари, бенгальское и тайское письмо берём из системных шрифтов устройства (в Android это семейство Noto,
+    /// на ПК — шрифты Windows), а не из ресурсов игры. Advanced Text Generator нужен для письма справа налево
+    /// (арабский, иврит) и для сложных письменностей (лигатуры деванагари и бенгальского, знаки тайского).
     /// </summary>
     public static class UiFonts
     {
@@ -20,6 +20,9 @@ namespace Mircurius.UI
         static readonly string[] Latin = { "Roboto", "Noto Sans", "Segoe UI", "Arial", "Helvetica", "Droid Sans" };
         static readonly string[] Arabic = { "Noto Naskh Arabic UI", "Noto Naskh Arabic", "Noto Sans Arabic UI", "Noto Sans Arabic", "Segoe UI", "Tahoma", "Arial" };
         static readonly string[] Devanagari = { "Noto Sans Devanagari UI", "Noto Sans Devanagari", "Nirmala UI", "Mangal" };
+        static readonly string[] Bengali = { "Noto Sans Bengali UI", "Noto Sans Bengali", "Nirmala UI", "Vrinda" };
+        static readonly string[] Thai = { "Noto Sans Thai UI", "Noto Sans Thai", "Leelawadee UI", "Leelawadee", "Tahoma" };
+        static readonly string[] Hebrew = { "Noto Sans Hebrew", "Segoe UI", "Arial", "Tahoma" };
         static readonly Dictionary<string, string[]> Cjk = new Dictionary<string, string[]>
         {
             { "ja", new[] { "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", "MS Gothic" } },
@@ -117,8 +120,11 @@ namespace Mircurius.UI
             void Add(FontAsset f) { if (f != null && f != _primary && !list.Contains(f)) list.Add(f); }
 
             if (Cjk.TryGetValue(Loc.Current, out var own)) Add(Find(own));
-            Add(Find(Arabic));
-            Add(Find(Devanagari));
+            // Письменность текущего языка — раньше остальных (на ПК один шрифт может закрывать несколько письменностей).
+            var scripts = new List<string[]> { Arabic, Devanagari, Bengali, Thai, Hebrew };
+            var ownScript = Loc.Current switch { "ar" => Arabic, "hi" => Devanagari, "bn" => Bengali, "th" => Thai, "he" => Hebrew, _ => null };
+            if (ownScript != null) { scripts.Remove(ownScript); scripts.Insert(0, ownScript); }
+            foreach (var s in scripts) Add(Find(s));
             // Остальные CJK нужны хотя бы для названий языков в списке выбора.
             foreach (var code in new[] { "zh-Hans", "ja", "ko", "zh-Hant" }) Add(Find(Cjk[code]));
             Add(Find(CjkGeneric));

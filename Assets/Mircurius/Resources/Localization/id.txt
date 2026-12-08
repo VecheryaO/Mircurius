@@ -1,0 +1,874 @@
+# Mircurius — Bahasa Indonesia. Format: kunci<TAB>nilai; \n adalah pindah baris.
+# {0}, {1}… adalah placeholder dan wajib dipertahankan. Tanda kutip bahasa ini: “…”.
+# ── Tanggal dan uang ──
+date.fmt	d MMMM yyyy
+money.m	${0} jt
+money.k	${0} rb
+money.u	${0}
+# ── Kargo dan kapal ──
+cargo.Container	Kontainer
+cargo.Oil	Minyak & LNG
+cargo.Bulk	Muatan curah
+cargo.RoRo	Mobil listrik (ro-ro)
+cargo.Reefer	Kargo berpendingin
+cargo.short.Container	KONT
+cargo.short.Oil	MINYAK
+cargo.short.Bulk	CURAH
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	DINGIN
+class.Universal	Serbaguna
+class.Container	Kapal kontainer
+class.Tanker	Kapal tanker
+class.Bulker	Kapal curah
+class.RoRo	Ro-ro
+ship.0	Baikal
+ship.1	Bintang Kutub
+ship.2	Albatros
+ship.3	Kapten Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Yenisei
+ship.7	Angin Utara
+ship.8	Laut Lepas
+ship.9	Angin Pasat
+ship.10	Muson
+ship.11	Bayu
+ship.12	Meridian
+ship.13	Baringan
+ship.14	Alur Pelayaran
+ship.15	Pedoman Laut
+ship.16	Utara
+ship.17	Selatan
+ship.18	Haluan
+ship.19	Jejak Ombak
+ship.fallback	Kapal-{0}
+# ── Nama perusahaan bawaan ──
+co.0	Jalur Utara
+co.1	Atlantik Kargo
+co.2	Timur Ekspres
+co.3	Pelayaran Meridian
+co.4	Lintas Pasat
+co.5	Lloyd Baltik
+# ── Galat dan petunjuk bursa ──
+err.notInPort	Kapal tidak di pelabuhan ini
+err.portClosed	Pelabuhan tutup
+err.holdsFull	Palka penuh
+err.wrongClass	{0} tak bisa mengangkut kargo ini
+err.fleetMax	Armada sudah maksimal
+err.needMoney	Perlu {0}
+err.buyOnlyInPort	Beli hanya di pelabuhan
+# ── Log ── {0} perusahaan, {1} kapal, {2} kargo, {3} asal, {4} tujuan, {5} tarif
+log.start	{0}. Bursa kargo dibuka. Semoga sukses dan selamat berlayar!
+log.take	{0}: “{1}” memuat kargo ({2}) {3} → {4} seharga {5}
+log.take.broker	 (broker {0})
+log.buy	{0} membeli kapal “{1}” ({2}) seharga {3}
+log.reroll	{0}: broker menemukan order baru di {1}
+log.shipMsg	{0}: “{1}” — {2}
+log.over	Permainan selesai. Pemenangnya {0}!
+# ── Laporan giliran ──
+rep.skip	“{0}” diam: giliran dilewati
+rep.skipMore	 ({0} lagi)
+rep.fuel	Bahan bakar: −{0}
+rep.suez	Terusan Suez: −{0}
+rep.panama	Terusan Panama: −{0}
+rep.redsea	Asuransi Bab el-Mandeb: −{0}
+rep.portClosed	Pelabuhan {0} tutup — tak bisa bongkar
+rep.portFee	Biaya pelabuhan {0}: −{1}
+rep.ets	Pungutan karbon UE (ETS): −{0}
+rep.delivered	Terkirim: {0} ({1} → {3}) +{2}
+rep.late	 (terlambat)
+rep.event	Peristiwa: {0}
+rep.noMoves	Tak ada jalan (es atau terusan ditutup) — kapal tetap di tempat.
+fx.skip	. Giliran hilang: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} untuk lemparan berikutnya
+# ── Peristiwa di laut ──
+ev.pirates.title	Serangan bajak laut
+ev.pirates.text	Perahu bersenjata mengejar kapal. Perusahaan asuransi merundingkan uang tebusan.
+ev.piratesGone.title	Bajak laut mundur
+ev.piratesGone.text	Kapal kosong bukan incaran — bajak laut pergi mencari mangsa yang lebih besar.
+ev.ice.title	Kondisi es
+ev.ice.text	Kapal terjepit es. Kapal pemecah es terpaksa dipanggil.
+ev.storm.title	Badai
+ev.storm.text	Badai skala 9. Pagar dek rusak dan perlu diperbaiki.
+ev.sos.title	Sinyal SOS
+ev.sos.text	Anda menanggapi panggilan darurat dan menyelamatkan awak kapal nelayan. Penjaga pantai memberi imbalan.
+ev.engine.title	Mesin induk rusak
+ev.engine.text	Para masinis seharian memperbaiki pompa bahan bakar.
+ev.current.title	Arus menguntungkan
+ev.current.text	Navigator menemukan arus searah yang kuat.
+ev.cyber.title	Serangan siber navigasi
+ev.cyber.text	ECDIS dan AIS bermasalah — berlayar pelan dengan peta kertas.
+ev.inspection.title	Pemeriksaan kargo
+ev.inspection.text	Kapal patroli bea cukai memeriksa kontainer secara mendadak.
+ev.quiet.title	Jaga yang tenang
+ev.quiet.text	Tidak terjadi apa-apa. Awak kapal sedang minum teh.
+ev.fog.title	Kabut tebal
+ev.fog.text	Jarak pandang nol, kapten mengurangi kecepatan.
+ev.medevac.title	Evakuasi medis
+ev.medevac.text	Seorang awak terkena radang usus buntu; helikopter membawanya ke darat.
+ev.cargoShift.title	Kargo bergeser
+ev.cargoShift.text	Kargo diikat asal-asalan — sebagian rusak, dan pengirim menjatuhkan denda.
+ev.drill.title	Latihan darurat
+ev.drill.text	Awak kapal menjalani latihan darurat dengan gemilang.
+ev.eco.title	Kecepatan hemat
+ev.eco.text	Sistem optimasi rute yang baru menghemat bahan bakar.
+ev.forecast.title	Prakiraan satelit
+ev.forecast.text	Prakiraan cuaca yang akurat membuat rute bisa dipersingkat.
+ev.container.title	Tabrakan kontainer
+ev.container.text	Kapal menabrak kontainer yang hanyut. Lambung diperiksa di dok kering.
+ev.spot.title	Carter spot
+ev.spot.text	Sekalian mengangkut kiriman pos yang mendesak.
+ev.satcom.title	Satkom terputus
+ev.satcom.text	Tak ada kontak dengan kantor — menunggu instruksi.
+ev.navy.title	Latihan AL
+ev.navy.text	Area ditutup untuk pelayaran selama latihan.
+ev.wind.title	Angin buritan
+ev.wind.text	Angin dari belakang — kecepatan bertambah satu knot.
+# ── Berita pasar ──
+news.window	Berita · {0}
+news.nsrOpen	Pelayaran musim panas di Rute Laut Utara dibuka.
+news.nsrClosed	Rute Laut Utara ditutup sampai musim panas.
+news.panama.title	Kekeringan di Panama
+news.panama	Kekeringan di Panama: Danau Gatun menyusut, biaya terusan ×2,5 selama 4 ronde.
+news.redsea.title	Risiko Laut Merah
+news.redsea	Risiko perang di Bab el-Mandeb: asuransi {0} per lintasan, 4 ronde.
+news.suez.title	Suez tersumbat
+news.suez	Kapal kontainer kandas di Terusan Suez — terusan ditutup 2 ronde.
+news.fuelUp.title	Bahan bakar mahal
+news.fuelUp	Harga bahan bakar kapal naik 60% selama 3 ronde.
+news.fuelDown.title	Bahan bakar murah
+news.fuelDown	Harga bahan bakar turun 30% selama 3 ronde.
+news.boomContainer.title	Lonjakan tarif kontainer
+news.boomContainer	Musim liburan: kontrak baru kontainer dan kargo berpendingin dibayar 40% lebih tinggi.
+news.boomOil.title	Reli minyak
+news.boomOil	OPEC+ memangkas produksi: tarif angkut minyak naik 40%.
+news.boomBulk.title	Panen rekor
+news.boomBulk	Panen gandum rekor: tarif muatan curah naik 40%.
+news.strike.title	Mogok: {0}
+news.strike	Buruh pelabuhan mogok di {0}: pelabuhan tutup 2 ronde.
+news.cyber.title	Serangan siber: {0}
+news.cyber	Serangan siber pada sistem terminal di {0}: pelabuhan tutup satu ronde.
+news.calm	Berita tenang: pasar kargo stabil.
+# ── Layar persiapan ──
+setup.subtitle	2026 · angkutan laut · strategi bergiliran
+setup.companies	Perusahaan
+setup.human	Manusia
+setup.ai	AI
+setup.add	+ Perusahaan
+setup.remove	− Hapus
+setup.match	Permainan
+setup.victory	Kemenangan
+setup.modeCapital	Modal — perusahaan paling bernilai
+setup.modeRecord	Rekor — pengiriman terbanyak
+setup.rounds	Ronde (masing-masing 2 minggu)
+setup.modules	Modul aturan
+setup.start	Mulai permainan
+setup.defaultName	Perusahaan
+setup.hint.desktop	Mouse: seret dan roda — peta · WASD — gulir · klik petak yang disorot — bergerak
+setup.hint.touch	Peta: geser dengan jari, cubit untuk zoom · ketuk petak yang disorot untuk memilih rute
+opt.events	Peristiwa dan berita
+opt.deadlines	Tenggat pengiriman
+opt.broker	Broker (order apa pun, berbayar)
+opt.fees	Biaya dan pajak karbon UE
+opt.spec	Spesialisasi kapal
+# ── Layar permainan ──
+hud.round	Ronde {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Log kapal
+hud.aiTag	  · AI
+hud.stats	Pengiriman: {0}
+hud.statsLate	 (+{0} terlambat)
+hud.ships	  ·  Kapal: {0}
+chip.nsrOpen	Rute Laut Utara dibuka
+chip.nsrClosed	Rute Laut Utara ditutup
+chip.until	{0} · s.d. R{1}
+chip.goalCapital	Target: modal
+chip.goalRecord	Target: rekor pengiriman
+turn.shipLine	“{0}” · {1}
+turn.shipIndex	 · kapal {0}/{1}
+turn.inPort	Di pelabuhan: {0}
+turn.atSea	Di laut: {0}
+turn.holds	Palka
+turn.free	Kosong
+turn.distance	{0} petak ke pelabuhan · {1}
+turn.late	terlambat, giliran: {0}
+turn.left	sisa giliran: {0}
+turn.noDeadline	tanpa tenggat
+turn.roll	Lempar dadu
+turn.rollHint	Kapal maju tepat sesuai angka dadu; masuk pelabuhan mengakhiri langkah.
+turn.choose	Pilih petak yang disorot di peta
+turn.chooseHint.desktop	Arahkan kursor untuk melihat rute. Tab — ganti pilihan, Enter — berlayar, Spasi — ke kapal.
+turn.chooseHint.touch	Ketuk cincin untuk melihat rute; ketuk lagi atau tombol di atas untuk berlayar.
+turn.sail	Berlayar: {0} · petak: {1}
+turn.moving	Kapal sedang berlayar…
+turn.next	Lanjut
+turn.end	Akhiri giliran
+turn.aiRoll	AI melempar: {0}
+turn.aiPlan	AI merencanakan pelayaran…
+turn.report	Laporan
+market.title	Bursa kargo · {0}
+market.closed	Pelabuhan tutup — tak bisa memuat
+market.line	{0} · {1} petak
+market.deadline	 · tenggat, giliran: {0}
+market.take	Ambil
+market.broker	Broker\n{0}
+market.hint	Order pertama di antrean gratis; sisanya lewat broker.
+market.reroll	Order baru ({0})
+market.buy	Beli kapal ({0})
+market.buySecond	Beli kapal kedua ({0})
+market.secondShip	Kapal kedua: {0}
+btn.ok	Mengerti
+btn.accept	Siap
+toast.turn	Giliran “{0}”
+toast.newShip	Kapal baru “{0}” mulai beroperasi
+over.title	Permainan selesai
+over.winner	Pemenangnya {0}!
+over.capital	Mode “Modal”: nilai perusahaan (kas + armada)
+over.record	Mode “Rekor”: poin pengiriman (tepat waktu — 2, terlambat — 1)
+over.row	{0}  ·  {1} pengiriman
+over.again	Permainan baru
+over.map	Lihat peta
+tip.port	Pelabuhan
+tip.event	Petak peristiwa — berhenti di sini membuka kartu peristiwa
+tip.strait	Selat / perairan sempit
+tip.sea	Laut
+tip.fee	Biaya {0}
+tip.ets	 + ETS
+tip.closed	PELABUHAN TUTUP
+tip.moveHere	Ke sini, petak: {0}
+tip.shipLine	• “{0}” ({1})
+# ── Pelabuhan (nama kota) ──
+port.SHA	Shanghai
+port.SIN	Singapura
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hong Kong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Kolombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Piraeus
+port.IST	Istanbul
+port.NVS	Novorossiysk
+port.LED	Sankt-Peterburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tangier
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Laut, selat, dan penanda (tooltip peta) ──
+wp.MAL	Selat Malaka
+wp.MALN	Laut Andaman
+wp.SCS	Laut China Selatan
+wp.SCS2	Laut China Selatan
+wp.TWS	Selat Taiwan
+wp.GDNG	Pesisir Guangdong
+wp.ECS	Laut China Timur
+wp.ECS2	Laut China Timur
+wp.KYU	Selatan Kyushu
+wp.KOR	Selat Korea
+wp.KII	Selatan Honshu
+wp.YOKA	Teluk Sagami
+wp.SOJ	Laut Jepang
+wp.SOJ2	Laut Jepang
+wp.LUZ	Selat Luzon
+wp.JPE	Timur Jepang
+wp.WPAC	Laut Filipina
+wp.KARI	Selat Karimata
+wp.JAVA	Laut Jawa
+wp.LOMB	Selat Lombok
+wp.TIMR	Laut Timor
+wp.ARAF	Laut Arafura
+wp.TORR	Selat Torres
+wp.CORL	Laut Koral
+wp.CORL2	Laut Koral
+wp.SYDN	Alur masuk Sydney
+wp.SUND	Selat Sunda
+wp.BENG	Teluk Benggala
+wp.LKA	Selatan Sri Lanka
+wp.COM	Tanjung Komorin
+wp.ARB2	Laut Arab
+wp.ARB	Laut Arab
+wp.OMAN	Teluk Oman
+wp.HRM	Selat Hormuz
+wp.PGLF	Teluk Persia
+wp.ADEN	Teluk Aden
+wp.BAB	Bab el-Mandeb
+wp.RED1	Laut Merah
+wp.RED2	Laut Merah
+wp.RED3	Laut Merah
+wp.GSUZ	Teluk Suez
+wp.SUEZ	Suez
+wp.HORN	Tanduk Afrika
+wp.SOMA	Cekungan Somalia
+wp.MOZ1	Selat Mozambik
+wp.MOZ2	Selat Mozambik
+wp.NATL	Pesisir Natal
+wp.SIO1	Samudra Hindia bagian selatan
+wp.SIO2	Samudra Hindia bagian selatan
+wp.SIO3	Teluk Besar Australia
+wp.WAUS	Barat Australia
+wp.SUM	Selatan Sumatra
+wp.GAB	Teluk Besar Australia
+wp.TAS	Selatan Tasmania
+wp.TASS	Laut Tasman
+wp.AGUL	Tanjung Agulhas
+wp.CAPE	Tanjung Harapan
+wp.NAMB	Pesisir Namibia
+wp.ANGL	Cekungan Angola
+wp.GUIN	Teluk Guinea
+wp.WAFR	Afrika Barat
+wp.CVRD	Tanjung Verde
+wp.CANR	Kepulauan Kanari
+wp.MORC	Pesisir Maroko
+wp.GIBW	Gibraltar
+wp.ALBO	Laut Alboran
+wp.MEDW	Mediterania Barat
+wp.SARD	Selatan Sardinia
+wp.SICL	Selat Sisilia
+wp.MEDC	Laut Ionia
+wp.CRET	Selatan Peloponnesos
+wp.SARO	Teluk Saronik
+wp.AEGS	Laut Aegea
+wp.AEGN	Laut Aegea
+wp.DARD	Dardanela
+wp.MARM	Laut Marmara
+wp.BOSP	Bosporus
+wp.BLK1	Laut Hitam
+wp.BLK2	Laut Hitam
+wp.MEDE	Laut Levant
+wp.CSV	Tanjung São Vicente
+wp.PORT	Pesisir Portugal
+wp.FIN	Tanjung Finisterre
+wp.BISC	Teluk Biscay
+wp.USHT	Ouessant
+wp.CHAN	Selat Inggris
+wp.DOVR	Selat Dover
+wp.NSEA	Laut Utara
+wp.GBGT	Teluk Helgoland
+wp.NSEN	Laut Utara
+wp.SKAG	Skagerrak
+wp.SKGN	Tanjung Skagen
+wp.KATT	Kattegat
+wp.ORES	Selat-selat Denmark
+wp.BAL1	Laut Baltik
+wp.BAL2	Laut Baltik
+wp.GOF	Teluk Finlandia
+wp.GOF2	Teluk Finlandia
+wp.NORW	Laut Norwegia
+wp.NORW2	Laut Norwegia
+wp.LOFO	Norwegia Utara
+wp.NCAP	Tanjung Utara (Nordkapp)
+wp.KOLA	Teluk Kola
+wp.ATL1	Atlantik Utara
+wp.ATL2	Atlantik Utara
+wp.ATL3	Grand Banks Newfoundland
+wp.NYA	Alur masuk New York
+wp.AZOR	Azores
+wp.BERM	Segitiga Bermuda
+wp.SARG	Laut Sargasso
+wp.MONA	Selat Mona
+wp.CARB	Laut Karibia
+wp.ANTL	Antillen Kecil
+wp.GUYA	Pesisir Guyana
+wp.SROQ	Tanjung São Roque
+wp.BAHI	Pesisir Bahia
+wp.ABRO	Beting Abrolhos
+wp.CFRI	Cabo Frio
+wp.MATL	Atlantik Tengah
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonia
+wp.HORC	Tanjung Horn
+wp.CHL1	Pesisir Chili
+wp.CHL2	Pesisir Chili
+wp.PERU	Pesisir Peru
+wp.ECUA	Pesisir Ekuador
+wp.BALA	Teluk Panama
+wp.BALB	Balboa
+wp.CRIC	Pesisir Kosta Rika
+wp.EPAC	Pesisir Guatemala
+wp.MEXP	Pesisir Meksiko
+wp.BAJA	Baja California
+wp.LAXA	Alur masuk Los Angeles
+wp.CALN	Pesisir California
+wp.YVRA	Selat Juan de Fuca
+wp.NPC4	Pasifik Utara
+wp.NPC3	Pasifik Utara
+wp.NPC2	Pasifik Utara
+wp.NPC1	Pasifik Utara
+wp.HAW	Hawaii
+wp.CPAC	Pasifik Tengah
+wp.EQP	Pasifik Khatulistiwa
+wp.SPAC	Pasifik Selatan
+wp.SPAC2	Pasifik Selatan
+wp.WPC2	Pasifik Barat
+wp.BRNT	Laut Barents
+wp.KGAT	Selat Kara
+wp.KARA	Laut Kara
+wp.VILK	Selat Vilkitsky
+wp.LAPT	Laut Laptev
+wp.SANN	Selat Sannikov
+wp.ESIB	Laut Siberia Timur
+wp.CHUK	Laut Chukchi
+wp.CHK2	Laut Chukchi
+wp.BERG	Selat Bering
+wp.BERS	Laut Bering
+# ── v1.1: menu, tutorial, hasil, perkiraan perjalanan, peristiwa pilihan ──
+fx.sep	: 
+news.nsrClosing	Perhatian: ini ronde terakhir pelayaran di Rute Laut Utara. Mulai ronde berikutnya rute ditutup sampai Juli; kapal yang masih di sana hanya bisa keluar.
+ev.sosCall.title	Sinyal SOS
+ev.sosCall.text	Sebuah kapal nelayan tenggelam di dekat Anda. Menolong berarti kehilangan satu giliran, tetapi asuransi awak yang diselamatkan akan membayar imbalan.
+ev.sosCall.opt0	Tolong (lewati giliran, +$70 rb)
+ev.sosCall.opt1	Terus berlayar
+ev.sosCall.r0	Awak kapal selamat. Penjaga pantai berterima kasih dan asuransi sudah membayar imbalan.
+ev.sosCall.r1	Anda meneruskan koordinat ke penjaga pantai dan terus berlayar.
+ev.pirateThreat.title	Ancaman bajak laut
+ev.pirateThreat.text	Perahu cepat mendekati kapal Anda yang bermuatan. Sewa penjaga bersenjata atau ambil risiko dengan kecepatan penuh.
+ev.pirateThreat.opt0	Sewa penjaga (−$50 rb)
+ev.pirateThreat.opt1	Ambil risiko
+ev.pirateThreat.r0	Penjaga di atas kapal — bajak laut berbalik arah.
+ev.pirateThreat.hit	Bajak laut berhasil mengejar. Asuransi merundingkan uang tebusan, tetapi Anda kehilangan waktu dan uang.
+ev.pirateThreat.lucky	Beruntung: kapal berhasil lolos.
+hud.menu	Menu
+hud.myShip	Kapalku
+hud.market	Bursa
+hud.fleet	Armada
+hud.recordLine	Poin: {0} · {1}
+menu.title	Menu
+menu.resume	Lanjutkan
+menu.rules	Cara bermain
+menu.newGame	Permainan baru
+menu.newGameConfirm	Permainan saat ini tersimpan — Anda bisa melanjutkannya dari layar utama.
+menu.settings	Pengaturan
+set.audio	Suara dan musik
+set.game	Permainan
+menu.language	Bahasa
+menu.sound	Suara
+menu.soundVolume	Volume suara
+menu.autoEnd	Akhiri giliran di laut otomatis
+menu.aiSpeed	Kecepatan giliran AI
+menu.quit	Keluar dari game
+menu.quitSaved	Permainan tersimpan — lanjutkan lain kali.
+btn.close	Tutup
+btn.yes	Ya
+btn.no	Tidak
+tut.page	{0} dari {1}
+tut.prev	Kembali
+tut.next	Lanjut
+tut.play	Main
+tut.skip	Lewati
+tut.1.title	Tujuan
+tut.1.text	Anda memimpin perusahaan pelayaran pada tahun 2026. Angkut kargo antara 37 pelabuhan dunia dan raih keuntungan. Permainan berlangsung selama sejumlah ronde; satu ronde sama dengan dua minggu. Di mode “Modal”, perusahaan paling bernilai yang menang; di mode “Rekor”, perusahaan dengan pengiriman terbanyak.
+tut.2.title	Kontrak
+tut.2.text	Di pelabuhan, buka bursa kargo dan ambil kontrak: kargo, tujuan, dan tarif. Kapal Anda punya dua palka. Pilih kargo yang searah — dua palka ke arah yang sama paling menguntungkan. Setiap kontrak menunjukkan berapa giliran perjalanannya dan berapa sisa uang setelah bahan bakar dan biaya.
+tut.3.title	Giliran Anda
+tut.3.text	Lempar dadu: kapal maju tepat sebanyak itu petak. Masuk ke pelabuhan mana pun berarti wajib berhenti. Cincin yang disorot di peta menunjukkan ke mana Anda bisa pergi. Anda dibayar saat masuk ke pelabuhan tujuan.
+tut.4.title	Laut tak kenal ampun
+tut.4.text	Lingkaran merah adalah petak peristiwa: badai, sinyal SOS, bajak laut, es. Terkadang Anda harus mengambil keputusan. Suez dan Panama memungut biaya, Rute Laut Utara hanya dibuka Juli sampai Oktober. Setiap tiga ronde ada berita pasar: mogok kerja, lonjakan tarif, kekeringan di Panama.
+tut.5.title	Akhir permainan
+tut.5.text	Setiap giliran keterlambatan memotong pembayaran 10%. Kargo yang belum terkirim saat permainan berakhir tidak bernilai. Kapal kedua seharga $2,5 juta dan dihitung dalam nilai perusahaan dikurangi penyusutan. Selamat berlayar!
+setup.continue	Lanjutkan permainan
+setup.continueHint	Permainan tersimpan otomatis di awal setiap giliran.
+setup.modeCapitalHint	Perusahaan paling bernilai yang menang: kas ditambah kapal yang dibeli, dikurangi penyusutan.
+setup.modeRecordHint	Pengiriman tepat waktu — 2 poin, terlambat — 1. Jika seri, uang yang menentukan.
+coach.preroll.port	Ambil dulu kontrak dari bursa di bawah — kartunya menunjukkan rute di peta. Lalu lempar dadu.
+coach.preroll.sea	Lempar dadu: kapal akan maju tepat sebanyak itu petak.
+coach.choose.touch	Ketuk cincin yang disorot untuk melihat jalurnya, lalu ketuk lagi atau tekan Berlayar.
+coach.choose.desktop	Arahkan kursor ke cincin yang disorot untuk melihat jalurnya, lalu klik untuk berlayar.
+coach.post.port	Di sini Anda bisa membongkar dan mengambil kargo baru. Setelah selesai, akhiri giliran.
+coach.post.sea	Langkah selesai. Akhiri giliran — kini giliran lawan.
+turn.holdsEmpty	Palka kosong — ambil kargo di pelabuhan.
+turn.oneFree	Palka kedua masih kosong.
+turn.eta	Petak ke pelabuhan: {0} · giliran ≈ {1} · {2}
+turn.payNow	Dibayar sekarang: {0} dari {1}
+warn.tooLate	Tak akan sampai sebelum permainan usai
+warn.likelyLate	Kemungkinan melewati tenggat
+market.eta	Petak: {0} · giliran ≈ {1}
+market.net	Bersih ≈ {0}
+market.sameWay	searah
+market.hint.touch	Ketuk kartu untuk melihat rutenya di peta; ketuk lagi untuk mengambil.
+market.buyHint	Kapal yang dibeli dihitung dalam nilai perusahaan, dikurangi penyusutan 2% per ronde.
+over.results	Hasil
+over.rematch	Tanding ulang
+over.points	poin: {0}
+over.details1	Kas {0} · armada {1} · pengiriman: {2} tepat waktu, {3} terlambat
+over.details2	Pendapatan {0} · biaya {1} · perjalanan terbaik {2}
+over.undelivered	Kargo tak terkirim senilai {0} — tidak dihitung
+over.recordRule	Jika poin sama, perusahaan dengan nilai lebih tinggi berada di peringkat lebih atas.
+toast.saveBroken	Data simpanan rusak — silakan mulai permainan baru.
+# ── v1.2: melewati pelabuhan, tingkat AI, getar, statistik ──
+opt.passPorts	Lewati pelabuhan (berhenti jika mau)
+setup.aiLevel	Tingkat AI
+setup.aiEasy	Mudah
+setup.aiNormal	Normal
+turn.rollHint.pass	Kapal maju tepat sesuai angka dadu; di pelabuhan Anda boleh berhenti atau terus berlayar.
+menu.vibrate	Getar
+menu.stats	Statistik
+stats.line1	Permainan dimainkan: {0} · menang: {1}
+stats.line2	Nilai perusahaan terbaik: {0} · total pengiriman: {1}
+hud.newsTitle	Berita · {0}
+# ── v1.1: pelabuhan baru, Solo, permainan harian, skenario, armada, keuangan, musik ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Cape Town
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Teluk Meksiko
+wp.YUC	Selat Yucatán
+wp.FLST	Selat Florida
+wp.BAHM	Bahama
+log.soloGoal	Solo: naikkan nilai perusahaan ke {0} paling lambat ronde {1}.
+log.soloDone	{0} mencapai target di ronde {1}!
+log.soloFail	{0} gagal mencapai target; nilai akhir perusahaan {1}.
+log.upgrade	{0}: “{1}” — {2} seharga {3}
+log.sell	{0} menjual “{1}” seharga {2}
+log.loan	{0} meminjam {1}, utang {2}
+log.repay	{0} melunasi {1}, utang {2}
+log.insureOn	{0} mengasuransikan armada: {1} per ronde
+log.insureOff	{0} membatalkan asuransi
+log.interest	{0}: bunga pinjaman {1}
+log.overdraft	{0}: saldo minus — bank meminjamkan {1}, utang {2}
+fx.insured	. −{0} ditanggung asuransi
+scen.None	Tanpa skenario
+scen.None.hint	Permainan biasa: terusan dan selat terbuka, berita muncul selama permainan.
+scen.SuezCrisis	Krisis Suez
+scen.SuezCrisis.hint	Terusan Suez ditutup selama 8 ronde pertama, dan Laut Merah butuh asuransi risiko perang hingga ronde 12.
+scen.SuezCrisis.news	Skenario “Krisis Suez”: terusan tersumbat dan kapal memutari Afrika. Laut Merah adalah zona berisiko tinggi.
+scen.PanamaDrought	Kekeringan Panama
+scen.PanamaDrought.hint	Sepanjang permainan, Terusan Panama 2,5 kali lebih mahal.
+scen.PanamaDrought.news	Skenario “Kekeringan Panama”: air Danau Gatun surut dan terusan beroperasi terbatas sepanjang permainan.
+scen.ArcticSummer	Musim panas Arktik
+scen.ArcticSummer.hint	Permainan dimulai pertengahan Juni: Rute Laut Utara sudah dibuka di ronde 3.
+scen.ArcticSummer.news	Skenario “Musim panas Arktik”: pelayaran Arktik segera dimulai — Rute Laut Utara dibuka pada bulan Juli.
+scen.ContainerBoom	Ledakan kontainer
+scen.ContainerBoom.hint	Selama 10 ronde pertama, tarif kontainer dan kargo berpendingin 40% lebih tinggi.
+scen.ContainerBoom.news	Skenario “Ledakan kontainer”: perdagangan melesat dan kapal kontainer banyak dicari.
+setup.daily	Permainan harian
+setup.dailyHint	Hari ini: “{0}”. Naikkan nilai perusahaan ke {1} paling lambat ronde {2}. Semua pemain mendapat permainan yang sama.
+setup.dailyBest	Hari ini: “{0}”. Terbaik Anda: target tercapai di ronde {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Satu perusahaan tanpa lawan: capai nilai perusahaan {0} dalam ronde sesedikit mungkin. Jumlah ronde adalah batasnya.
+setup.soloCompany	Perusahaan Anda
+setup.scenario	Skenario
+setup.aiStrong	Kuat
+opt.finance	Pinjaman dan asuransi
+chip.goalSolo	Target: {0}
+hud.debt	Utang {0}
+hud.insured	Diasuransikan
+hud.soloProgress	Nilai {0} dari {1}
+fleet.open	Armada dan keuangan…
+fleet.title	Armada dan keuangan
+fleet.money	Kas {0} · nilai perusahaan {1}
+fleet.ships	Kapal
+fleet.shipInfo	Kargo {0} dari {1} · {2}
+fleet.bookValue	Nilai buku {0}
+fleet.sell	Jual seharga {0}
+fleet.upgrades	Galangan: tingkatkan “{0}”
+fleet.owned	Terpasang
+fleet.finance	Bank dan asuransi
+fleet.buyShip	Beli kapal ({0})
+fleet.buyNo	Kapal baru: {0}
+fin.debt	Utang {0} dari {1} · {2}% per ronde
+fin.borrow	Pinjam {0}
+fin.repay	Lunasi {0}
+fin.hint	Bunga ditagih di awal setiap ronde; utang mengurangi nilai perusahaan. Jika saldo Anda minus, bank otomatis memberi pinjaman.
+fin.insurance	Asuransi armada: {0} per ronde
+fin.insuranceHint	Menanggung kerugian uang akibat badai, es, kerusakan, kargo bergeser, dan bajak laut. Giliran yang hilang tidak diganti.
+upg.ExtraHold	Palka ketiga
+upg.ExtraHold.hint	Kapal membawa tiga kontrak, bukan dua.
+upg.FastEngine	Mesin cepat
+upg.FastEngine.hint	+1 untuk setiap lemparan dadu.
+upg.EcoEngine	Mesin LNG
+upg.EcoEngine.hint	Bahan bakar 40% lebih murah dan bebas pungutan karbon UE.
+turn.freeHolds	Palka kosong: {0}
+err.upgradeOwned	Sudah terpasang
+err.notYourTurn	Bukan giliran Anda
+err.upgradeInPort	Peningkatan dilakukan di galangan pelabuhan
+err.sellStarter	Kapal awal tidak bisa dijual
+err.sellActive	Kapal yang sedang bergerak tidak bisa dijual
+err.sellLast	Kapal terakhir Anda tidak bisa dijual
+err.sellCargo	Kirim dulu kargonya
+err.sellAtSea	Kapal hanya bisa dijual di pelabuhan
+toast.upgrade	Terpasang: {0}
+menu.music	Musik
+menu.musicVolume	Volume musik
+menu.glow	Cahaya peta
+over.solo	Mode Solo: capai target nilai perusahaan.
+over.soloDone	Target {1} tercapai di ronde {0}!
+over.soloFail	Target {0} tidak tercapai dalam batas ronde ({1}).
+over.soloRecord	Rekor pribadi baru!
+over.dailyRecord	Hasil terbaik Anda di permainan harian hari ini!
+over.soloBest	Terbaik Anda: target tercapai di ronde {0}.
+over.details3	Utang {0} · bunga {1} · asuransi {2} (dibayarkan {3})
+stats.line3	Solo terbaik: target di ronde {0}
+# ── v1.2: versi lengkap, pencapaian, Play Games ──
+err.fleetMaxFree	Kapal ketiga ada di versi lengkap
+lock.suffix	 · versi lengkap
+menu.achievements	Pencapaian
+menu.fullVersion	Versi lengkap…
+menu.fullOwned	Versi lengkap dimiliki
+full.title	Versi lengkap
+full.ownedTitle	Versi lengkap terbuka
+full.text	Sekali beli, selamanya. Tanpa iklan, tanpa langganan. Membuka:
+full.ownedText	Terima kasih! Semua mode, skenario, dan kapal ketiga terbuka di perangkat ini dan perangkat lain dengan akun Google yang sama.
+full.f1	mode Solo dan permainan harian
+full.f2	4 skenario: Krisis Suez, Kekeringan Panama, Musim panas Arktik, Ledakan kontainer
+full.f3	AI kuat
+full.f4	kapal ketiga di armada Anda
+full.f5	dukungan untuk pelabuhan dan mode baru
+full.buy	Beli seharga {0}
+full.busy	Memproses pembelian…
+full.loading	Memuat harga…
+full.restore	Pulihkan pembelian
+full.note	Pembayaran melalui Google Play. Permainan biasa melawan AI dengan maksimal dua kapal tetap gratis.
+full.deferred	Pembelian tertunda — akan terbuka setelah disetujui Google Play.
+full.unavailable	Google Play Store sedang tidak tersedia. Periksa koneksi Anda dan coba lagi nanti.
+full.failed	Pembelian gagal. Anda tidak dikenai biaya.
+full.thanks	Versi lengkap terbuka. Terima kasih!
+toast.achievement	Pencapaian: {0}
+ach.title	Pencapaian
+ach.progress	{0} dari {1} terbuka
+ach.bestSolo	Solo terbaik: target di ronde {0}
+ach.bestWorth	Nilai perusahaan terbaik (Modal): {0}
+ach.scenariosProgress	 ({0} dari {1})
+ach.playGames	Google Play Games
+ach.showPgs	Pencapaian di Play Games
+ach.showBoards	Papan peringkat
+ach.signIn	Masuk ke Play Games
+ach.signInFailed	Gagal masuk ke Play Games
+ach.first_delivery.title	Pelayaran perdana
+ach.first_delivery.text	Kirim kargo pertama Anda.
+ach.deliveries_10.title	Ekspeditor andal
+ach.deliveries_10.text	Kirim 10 kargo dalam satu permainan.
+ach.punctual.title	Tepat waktu
+ach.punctual.text	Kirim 8 kargo dalam satu permainan tanpa sekali pun terlambat.
+ach.big_delivery.title	Kontrak besar
+ach.big_delivery.text	Dapatkan $1,5 juta atau lebih dari satu pengiriman.
+ach.three_ships.title	Flotila
+ach.three_ships.text	Miliki tiga kapal sekaligus.
+ach.full_upgrade.title	Teknologi terkini
+ach.full_upgrade.text	Pasang palka ketiga, mesin cepat, dan mesin LNG pada satu kapal.
+ach.canals.title	Dua terusan
+ach.canals.text	Lewati Terusan Suez dan Terusan Panama dalam satu permainan.
+ach.nsr.title	Pelayaran kutub
+ach.nsr.text	Berlayar melalui Rute Laut Utara.
+ach.world_tour.title	Keliling dunia
+ach.world_tour.text	Singgah di 15 pelabuhan berbeda dalam satu permainan.
+ach.tycoon.title	Taipan
+ach.tycoon.text	Naikkan nilai perusahaan hingga $10 juta.
+ach.win_game.title	Kemenangan pertama
+ach.win_game.text	Menangkan permainan melawan AI.
+ach.win_record.title	Pemegang rekor
+ach.win_record.text	Menangkan permainan di mode Rekor.
+ach.win_strong.title	Tak tertandingi
+ach.win_strong.text	Kalahkan AI kuat.
+ach.solo_done.title	Berdiri sendiri
+ach.solo_done.text	Capai target di mode Solo.
+ach.solo_fast.title	Maju kecepatan penuh
+ach.solo_fast.text	Capai target Solo paling lambat ronde 25.
+ach.daily_done.title	Jaga hari ini
+ach.daily_done.text	Selesaikan permainan harian.
+ach.all_scenarios.title	Pelaut kawakan
+ach.all_scenarios.text	Selesaikan keempat skenario.
+turn.slotFree	kosong
+port.arrive	SINGGAH DI PELABUHAN
+dice.engine	mesin
+dice.event	peristiwa
+camp.title	Kampanye
+camp.stars	Bintang: {0} dari {1}
+camp.hint	Setiap misi adalah permainan tersendiri dengan targetnya sendiri. Makin cepat tercapai, makin banyak bintang. Minimal satu bintang membuka misi berikutnya.
+camp.lockedPrev	Terbuka setelah Anda menyelesaikan misi sebelumnya
+camp.play	Main
+camp.replay	Main lagi
+card.Boost	Kecepatan Penuh
+card.Boost.hint	+2 untuk lemparan berikutnya
+card.Pilot	Pandu
+card.Pilot.hint	Pelayaran berikutnya: bahaya tak berpengaruh, terusan gratis
+card.Rush	Carter Kilat
+card.Rush.hint	Di pelabuhan: order mendesak dengan bayaran ganda
+card.Shield	Polis
+card.Shield.hint	Menanggung kerugian berikutnya di laut
+card.fx.boost	Aktif: +{0} untuk lemparan
+card.fx.pilot	Pandu di atas kapal
+card.fx.shield	Polis aktif
+card.notNow	Kartu dimainkan sebelum melempar dadu atau setelah bergerak
+err.cardActive	Kartu ini sudah aktif
+err.rushInPort	Carter kilat hanya bisa dipesan di pelabuhan yang buka
+err.terminalInPort	Terminal hanya bisa dibeli di pelabuhan
+err.terminalMax	Maksimal {0} terminal
+err.terminalOwned	{0} sudah memiliki terminal di sini
+fx.shield	. −{0} ditanggung polis
+goal.Worth	Naikkan nilai bersih ke {0} dalam {1} ronde
+goal.Cargo	Kirim kargo “{1}” {0} kali dalam {2} ronde
+goal.Deliveries	Lakukan {0} pengiriman dalam {1} ronde
+goal.Terminals	Beli terminal di {0} pelabuhan dalam {1} ronde
+goal.Hot	Rebut {0} carter panas dalam {1} ronde
+goal.Lead	Unggul {0} dari semua lawan dalam {1} ronde
+guide.offer.title	Pelayaran perdana
+guide.offer.text	Tutorial singkat: panah akan menunjukkan cara mengambil kargo, melempar dadu, memilih rute, dan melakukan pengiriman. Hanya butuh beberapa menit.
+guide.offer.yes	Mulai tutorial
+guide.offer.no	Aturannya saja
+guide.take	Ambil kargo ini
+guide.roll	Lempar dadu
+guide.sail	Berlayar ke sini — klik cincinnya
+guide.sail.touch	Berlayar ke sini — ketuk cincinnya
+guide.confirm	Tekan Berlayar
+guide.end	Akhiri giliran
+guide.deliver	Bawa kapal ke pelabuhan tujuan — ditandai di peta dengan ikon kargo. Pengiriman akan menghasilkan uang.
+guide.done.title	Pengiriman pertama!
+guide.done.text	Bagus, Kapten! Anda sudah tahu dasarnya: ambil kargo yang menguntungkan, perhatikan tenggat, dan hindari badai. Selebihnya terserah Anda. Kampanye di layar utama akan memperkenalkan terminal dan kartu taktik.
+hand.empty	Tidak ada kartu. Kartu taktik didapat dari pengiriman dan peristiwa yang beruntung.
+hand.title	Kartu: {0} dari {1}
+hot.title	Carter panas
+hot.text	Bayarannya satu setengah kali tarif biasa, tetapi tidak menunggu lama — dan lawan Anda juga melihatnya.
+hot.none	Belum ada carter panas saat ini.
+hot.tag	PANAS
+hot.until	s.d. ronde {0}
+hot.dist	{0} petak ke tempat muat
+hot.watch	Pantau
+hot.unwatch	Berhenti pantau
+hot.watchHint	Pantau carter dan Anda akan tahu lawan mana yang merebutnya lebih dulu.
+hud.hot	Carter: {0}
+hud.cards	  ·  Kartu: {0}
+hud.terminals	  ·  Terminal: {0}
+hz.Storm	badai
+hz.Ice	es
+hz.Pirates	bajak laut
+hz.Storm.title	Diterjang badai
+hz.Storm.text	Kapal memasuki badai yang ditandai di peta. Kargo harus diikat ulang dan sebagian peralatan dek rusak.
+hz.Ice.title	Terjebak es
+hz.Ice.text	Ada es di Rute Laut Utara. Kapal menunggu kapal pemecah es.
+hz.Pirates.title	Bajak laut!
+hz.Pirates.text	Kapal memasuki perairan rawan bajak laut dan diserang. Anda terpaksa membayar mereka.
+hz.until	s.d. R{0}
+log.card	{0} mendapat kartu “{1}”
+log.hot	Carter panas: {0}, {1} → {2} seharga {3}. Berlaku sampai ronde {4}
+log.hotTaken	{0} merebut carter panas ({1}) di {2} seharga {3}
+log.ice	Es di Rute Laut Utara: pelayaran berbahaya di awal dan akhir musim.
+log.missionDone	Misi “{0}” selesai di ronde {1}! Bintang: {2}
+log.missionFail	Misi “{0}” gagal
+log.pirates	Bajak laut di dekat {0}. Berbahaya sampai ronde {1}
+log.playCard	{0} memainkan kartu “{1}”
+log.sniped	{1} mendahului {0}: carter ({2}) di {3} sudah diambil
+log.storm	Badai di dekat {0}. Berlangsung sampai ronde {1}
+log.terminal	{0} membeli terminal di {1} seharga {2}
+log.terminalFee	{1} membayar {0} untuk terminal di {2}: {3}
+log.terminalIncome	{0}: pendapatan terminal {1}
+mis.first.title	Usaha sendiri
+mis.first.text	Satu perusahaan, tanpa lawan: belajar menghasilkan uang.
+mis.reefer.title	Rantai dingin
+mis.reefer.text	Kargo berpendingin dibayar mahal, tetapi tak boleh terlambat.
+mis.oil.title	Pasar minyak
+mis.oil.text	Anda memimpin perusahaan kapal tanker: spesialisasi kapal aktif.
+mis.berths.title	Dermaga sendiri
+mis.berths.text	Terminal menghasilkan pendapatan setiap ronde dan memungut biaya dari lawan.
+mis.arctic.title	Musim panas Arktik
+mis.arctic.text	Rute Laut Utara terbuka lama, tetapi esnya bisa berbahaya.
+mis.hot.title	Pemburu carter
+mis.hot.text	Carter panas jatuh ke tangan yang tercepat. Dahului lawan Anda.
+mis.suez.title	Krisis Suez
+mis.suez.text	Terusan ditutup dan rute jadi lebih panjang. Tinggalkan lawan Anda.
+mis.panama.title	Kekeringan Panama
+mis.panama.text	Terusan Panama makin dangkal dan mahal. Jumlah perjalanan yang menentukan.
+mis.magnate.title	Raja kapal
+mis.magnate.text	Tiga lawan kuat dan permainan panjang. Ujian terakhir.
+mis.progress	Progres: {0}
+mis.starBy	selesaikan paling lambat ronde {0}
+opt.terminals	Terminal
+opt.tactics	Kartu taktik
+opt.hazards	Badai, es, bajak laut
+over.details4	Terminal {0} · pendapatan terminal {1} · carter panas {2}
+over.missionDone	Misi “{0}” selesai di ronde {1}!
+over.missionFail	Misi “{0}” gagal
+over.rankUp	Pangkat baru: {0}!
+over.starRounds	Dua bintang — paling lambat ronde {0}, tiga — ronde {1}
+over.xp	+{0} XP kapten
+rank.0	Taruna
+rank.1	Kelasi
+rank.2	Serang
+rank.3	Mualim III
+rank.4	Mualim II
+rank.5	Mualim I
+rank.6	Kapten
+rank.7	Kapten samudra
+rank.8	Komodor
+rank.9	Laksamana
+rank.line	Pangkat: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Kartu baru: “{0}”
+rep.cardLost	Tangan penuh — kartu “{0}” hangus
+rep.hazardPassed	Melewati zona bahaya ({0}) tanpa kerugian
+rep.pilotCanal	Pandu membawa kapal melewati terusan secara gratis
+rep.pilotSafe	Pandu menghindarkan kapal dari bahaya ({0})
+rep.ownBerth	Terminal sendiri di {0}: bebas biaya pelabuhan
+rep.terminalFee	Terminal {0}: −{1}
+rush.tag	KILAT
+setup.campaign	Kampanye · bintang {0}/{1}
+setup.guide	Tutorial
+sum.hint	Ketuk untuk menutup
+sum.title	Hasil ronde {0}
+term.buy	Beli
+term.buyHint	Menghasilkan {0} per ronde; lawan membayar {1} tiap singgah. Anda memiliki {2} dari {3}.
+term.buyTitle	Terminal pelabuhan: {0}
+term.rival	Terminal {0}
+term.rivalHint	Singgah di sini dikenai {0}, dibayarkan ke pemiliknya
+term.yours	Terminal Anda
+term.yoursHint	Menghasilkan {0} per ronde; lawan membayar Anda {1}; Anda bebas biaya pelabuhan di sini
+tip.hazard	Bahaya: {0} ({1}%)
+tip.terminal	Terminal: {0} (biaya {1})
+toast.card	Kartu dimainkan: {0}
+toast.terminal	Terminal dibeli! Lawan akan membayar Anda saat singgah di sini.
+toast.watch	Dipantau: Anda akan tahu jika lawan mengambil carter ini
+warn.hazard	Bahaya di rute ({0}): peluang masalah {1}%
+warn.hazardPilot	(pandu akan melindungi Anda)
+menu.adPrivacy	Opsi privasi iklan
+menu.privacy	Kebijakan privasi
+setup.preset	Aturan
+setup.preset.quick	Cepat
+setup.preset.classic	Klasik
+setup.preset.full	Lengkap
+setup.preset.quick.hint	16 ronde. Peristiwa, kartu taktik, dan bahaya di peta — tanpa tenggat, broker, biaya, atau keuangan.
+setup.preset.classic.hint	26 ronde. Semua modul kecuali spesialisasi kapal.
+setup.preset.full.hint	40 ronde. Semua modul, termasuk spesialisasi kapal.
+setup.preset.custom.hint	Kumpulan aturan Anda sendiri.
+setup.custom	Aturan kustom
+menu.about	Tentang
+menu.version	Versi {0}
+btn.back	Kembali
+card.play	Mainkan kartu
+chip.news	Berita: {0}
+market.perTurn	{0}/giliran
+menu.view	Peta dan kamera
+menu.mapStyle	Gaya peta
+map.night	Malam
+map.antique	Antik
+map.nautical	Peta laut
+map.watercolor	Cat air
+menu.camera	Kamera saat giliran
+camera.off	Jangan gerakkan
+camera.pan	Jaga kapal tetap terlihat
+camera.zoom	Ikuti dan perbesar
+menu.fx	Efek di atas peta
+fx.portBanner	Banner “Masuk pelabuhan”
+fx.bigDice	Dadu besar di peta
+fx.fly	Koin dan kargo saat pengiriman
+fx.reports	Kartu peristiwa dan ringkasan giliran
+fx.roundSummary	Jendela “Hasil ronde”
+fx.news	Jendela “Berita” di awal ronde

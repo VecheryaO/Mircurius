@@ -1,0 +1,874 @@
+# Mircurius — svenska. Format: nyckel<TAB>värde; \n är en radbrytning.
+# {0}, {1}… är platshållare och måste behållas. Svenska citattecken: ”…”.
+# ── Datum och pengar ──
+date.fmt	d MMMM yyyy
+money.m	{0} mn $
+money.k	{0} tusen $
+money.u	{0} $
+# ── Last och fartyg ──
+cargo.Container	Containrar
+cargo.Oil	Olja och LNG
+cargo.Bulk	Torrbulk
+cargo.RoRo	Elbilar (ro-ro)
+cargo.Reefer	Kylgods
+cargo.short.Container	CONT
+cargo.short.Oil	OLJA
+cargo.short.Bulk	BULK
+cargo.short.RoRo	RO-RO
+cargo.short.Reefer	KYL
+class.Universal	Universalfartyg
+class.Container	Containerfartyg
+class.Tanker	Tankfartyg
+class.Bulker	Bulkfartyg
+class.RoRo	Ro-ro-fartyg
+ship.0	Bajkal
+ship.1	Polstjärnan
+ship.2	Albatross
+ship.3	Kapten Grant
+ship.4	Ladoga
+ship.5	Onega
+ship.6	Jenisej
+ship.7	Nordanvind
+ship.8	Öppet vatten
+ship.9	Passaden
+ship.10	Monsun
+ship.11	Bris
+ship.12	Meridian
+ship.13	Bäring
+ship.14	Farleden
+ship.15	Sjökortet
+ship.16	Nord
+ship.17	Syd
+ship.18	Bidevind
+ship.19	Kölvatten
+ship.fallback	Fartyg-{0}
+# ── Standardnamn på rederier ──
+co.0	Nordlinjen
+co.1	Atlantic Cargo
+co.2	Östexpressen
+co.3	Meridian Shipping
+co.4	Passadlinjen
+co.5	Baltiska Lloyd
+# ── Fel och tips på börsen ──
+err.notInPort	Fartyget är inte i den här hamnen
+err.portClosed	Hamnen är stängd
+err.holdsFull	Lastrummen är fulla
+err.wrongClass	{0} kan inte ta den här lasten
+err.fleetMax	Flottan är redan maximal
+err.needMoney	Kräver {0}
+err.buyOnlyInPort	Köp bara i hamn
+# ── Loggbok ── {0} rederi, {1} fartyg, {2} last, {3} från, {4} till, {5} frakt
+log.start	{0}. Fraktbörsen är öppen. Lycka till och god vind!
+log.take	{0}: ”{1}” tog last ({2}) {3} → {4} för {5}
+log.take.broker	 (mäklare {0})
+log.buy	{0} köpte fartyget ”{1}” ({2}) för {3}
+log.reroll	{0}: mäklaren hittade nya uppdrag i {1}
+log.shipMsg	{0}: ”{1}” – {2}
+log.over	Spelet är slut. Vinnare: {0}!
+# ── Dragrapport ──
+rep.skip	”{0}” ligger still: draget står över
+rep.skipMore	 ({0} till)
+rep.fuel	Bränsle: −{0}
+rep.suez	Suezkanalen: −{0}
+rep.panama	Panamakanalen: −{0}
+rep.redsea	Försäkring för Bab el-Mandeb: −{0}
+rep.portClosed	Hamnen {0} är stängd – kan inte lossa
+rep.portFee	Hamnavgift {0}: −{1}
+rep.ets	EU:s koldioxidavgift (ETS): −{0}
+rep.delivered	Levererat: {0} ({1} → {3}) +{2}
+rep.late	 (försenat)
+rep.event	Händelse: {0}
+rep.noMoves	Ingenstans att segla (is eller stängd kanal) – fartyget ligger kvar.
+fx.skip	. Förlorade drag: {0}
+fx.plus	. +{0}
+fx.minus	. −{0}
+fx.bonus	. +{0} på nästa kast
+# ── Händelser till sjöss ──
+ev.pirates.title	Piratattack
+ev.pirates.text	Beväpnade skiffar hann ikapp fartyget. Försäkringsbolaget förhandlade fram en lösensumma.
+ev.piratesGone.title	Piraterna drar sig undan
+ev.piratesGone.text	Ett tomt fartyg är inget byte – piraterna gav sig av för att leta efter rikare rov.
+ev.ice.title	Isläge
+ev.ice.text	Fartyget frös fast i isen. En isbrytare fick kallas in.
+ev.storm.title	Storm
+ev.storm.text	Halv storm, vindstyrka 9. Relingen är skadad och måste lagas.
+ev.sos.title	SOS-signal
+ev.sos.text	Ni besvarade ett nödanrop och räddade besättningen på en fiskebåt. Kustbevakningen betalade ut en belöning.
+ev.engine.title	Huvudmaskinen havererade
+ev.engine.text	Maskinisterna lagar bränslepumpen ett helt dygn.
+ev.current.title	Medström
+ev.current.text	Navigatören fångade en stark medström.
+ev.cyber.title	Cyberattack mot navigationen
+ev.cyber.text	ECDIS och AIS krånglar – det går långsamt på papperssjökort.
+ev.inspection.title	Lastkontroll
+ev.inspection.text	En tullbåt gjorde en oanmäld kontroll av containrarna.
+ev.quiet.title	Lugn vakt
+ev.quiet.text	Ingenting hände. Besättningen dricker te.
+ev.fog.title	Tät dimma
+ev.fog.text	Ingen sikt, kaptenen sänkte farten.
+ev.medevac.title	Medicinsk evakuering
+ev.medevac.text	En besättningsman fick blindtarmsinflammation; en helikopter flög honom i land.
+ev.cargoShift.title	Lasten förskjuten
+ev.cargoShift.text	Dåligt surrad last – en del skadades och avsändaren kräver vite.
+ev.drill.title	Nödövning
+ev.drill.text	Besättningen klarade nödövningen galant.
+ev.eco.title	Ekofart
+ev.eco.text	Ett nytt system för ruttoptimering sparade bränsle.
+ev.forecast.title	Satellitprognos
+ev.forecast.text	En exakt väderprognos gjorde att ni kunde gena.
+ev.container.title	Kollision med container
+ev.container.text	Fartyget träffade en drivande container. Skrovet inspekteras i torrdocka.
+ev.spot.title	Spotcharter
+ev.spot.text	Tog med en brådskande postsändning på vägen.
+ev.satcom.title	Satellitlänken nere
+ev.satcom.text	Ingen kontakt med kontoret – väntar på instruktioner.
+ev.navy.title	Marinövning
+ev.navy.text	Området är stängt för sjöfart under övningen.
+ev.wind.title	Medvind
+ev.wind.text	Vind akterifrån – en extra knop.
+# ── Marknadsnyheter ──
+news.window	Nyheter · {0}
+news.nsrOpen	Sommarsjöfarten genom Nordostpassagen har börjat.
+news.nsrClosed	Nordostpassagen är stängd till sommaren.
+news.panama.title	Torka i Panama
+news.panama	Torka i Panama: Gatúnsjön sjunker, kanalavgifterna ×2,5 i 4 rundor.
+news.redsea.title	Risker i Röda havet
+news.redsea	Krigsrisk vid Bab el-Mandeb: försäkring {0} per passage, 4 rundor.
+news.suez.title	Suez blockerat
+news.suez	Ett containerfartyg har gått på grund i Suezkanalen – kanalen är stängd i 2 rundor.
+news.fuelUp.title	Dyrt bränsle
+news.fuelUp	Bunkerpriserna stiger med 60 % i 3 rundor.
+news.fuelDown.title	Billigt bränsle
+news.fuelDown	Bränslepriserna sjunker med 30 % i 3 rundor.
+news.boomContainer.title	Containerfrakterna rusar
+news.boomContainer	Julhandeln: nya container- och kylkontrakt betalar 40 % mer.
+news.boomOil.title	Oljerally
+news.boomOil	OPEC+ minskar produktionen: oljefrakter betalar 40 % mer.
+news.boomBulk.title	Rekordskörd
+news.boomBulk	Rekordskörd av spannmål: bulkfrakter betalar 40 % mer.
+news.strike.title	Strejk: {0}
+news.strike	Hamnarbetarstrejk i {0}: hamnen är stängd i 2 rundor.
+news.cyber.title	Cyberattack: {0}
+news.cyber	Cyberattack mot terminalsystemet i {0}: hamnen är stängd i en runda.
+news.calm	Lugnt i nyhetsflödet: fraktmarknaden är stabil.
+# ── Startskärm ──
+setup.subtitle	2026 · sjöfrakt · turordningsbaserad strategi
+setup.companies	Rederier
+setup.human	Människa
+setup.ai	AI
+setup.add	+ Rederi
+setup.remove	− Ta bort
+setup.match	Spel
+setup.victory	Seger
+setup.modeCapital	Kapital – mest värt rederi
+setup.modeRecord	Rekord – flest leveranser
+setup.rounds	Rundor (2 veckor var)
+setup.modules	Regelmoduler
+setup.start	Starta spelet
+setup.defaultName	Rederi
+setup.hint.desktop	Mus: dra och hjul – karta · WASD – scrolla · klicka på en markerad punkt – flytta
+setup.hint.touch	Karta: dra med fingret, nyp för att zooma · tryck på en markerad punkt för att välja rutt
+opt.events	Händelser och nyheter
+opt.deadlines	Leveranstider
+opt.broker	Mäklare (valfritt uppdrag, mot avgift)
+opt.fees	Avgifter och EU:s koldioxidskatt
+opt.spec	Fartygsspecialisering
+# ── Spelskärm ──
+hud.round	Runda {0}/{1}  ·  {2}
+hud.roundShort	R{0}
+hud.log	Loggbok
+hud.aiTag	  · AI
+hud.stats	Leveranser: {0}
+hud.statsLate	 (+{0} försenade)
+hud.ships	  ·  Fartyg: {0}
+chip.nsrOpen	Nordostpassagen öppen
+chip.nsrClosed	Nordostpassagen stängd
+chip.until	{0} · till R{1}
+chip.goalCapital	Mål: kapital
+chip.goalRecord	Mål: leveransrekord
+turn.shipLine	”{0}” · {1}
+turn.shipIndex	 · fartyg {0}/{1}
+turn.inPort	I hamn: {0}
+turn.atSea	Till sjöss: {0}
+turn.holds	Lastrum
+turn.free	Tomt
+turn.distance	{0} steg till hamn · {1}
+turn.late	försenad, drag: {0}
+turn.left	drag kvar: {0}
+turn.noDeadline	ingen tidsgräns
+turn.roll	Slå tärningen
+turn.rollHint	Fartyget flyttar exakt så många steg som tärningen visar; anlöps en hamn tar draget slut.
+turn.choose	Välj en markerad punkt på kartan
+turn.chooseHint.desktop	Hovra för att se rutten. Tab – bläddra, Enter – segla, mellanslag – till fartyget.
+turn.chooseHint.touch	Tryck på en ring för att se rutten; tryck igen eller på knappen ovanför för att segla.
+turn.sail	Segla: {0} · steg: {1}
+turn.moving	Fartyget är på väg…
+turn.next	Nästa
+turn.end	Avsluta draget
+turn.aiRoll	AI slog: {0}
+turn.aiPlan	AI planerar en resa…
+turn.report	Rapport
+market.title	Fraktbörs · {0}
+market.closed	Hamnen är stängd – ingen lastning
+market.line	{0} · {1} steg
+market.deadline	 · tidsgräns, drag: {0}
+market.take	Ta
+market.broker	Mäklare\n{0}
+market.hint	Första uppdraget i kön är gratis; resten går via mäklaren.
+market.reroll	Nya uppdrag ({0})
+market.buy	Köp fartyg ({0})
+market.buySecond	Köp ett andra fartyg ({0})
+market.secondShip	Andra fartyget: {0}
+btn.ok	Okej
+btn.accept	Uppfattat
+toast.turn	”{0}” på tur
+toast.newShip	Nytt fartyg ”{0}” sätts i trafik
+over.title	Spelet är slut
+over.winner	Vinnare: {0}!
+over.capital	Läget ”Kapital”: rederiets värde (kassa + flotta)
+over.record	Läget ”Rekord”: leveranspoäng (i tid – 2, sent – 1)
+over.row	{0}  ·  {1} leveranser
+over.again	Nytt spel
+over.map	Visa kartan
+tip.port	Hamn
+tip.event	Händelsepunkt – stannar du här drar du ett händelsekort
+tip.strait	Sund / trångt farvatten
+tip.sea	Hav
+tip.fee	Avgift {0}
+tip.ets	 + ETS
+tip.closed	HAMNEN STÄNGD
+tip.moveHere	Flytta hit, steg: {0}
+tip.shipLine	• ”{0}” ({1})
+# ── Hamnar (städernas namn) ──
+port.SHA	Shanghai
+port.SIN	Singapore
+port.PUS	Busan
+port.YOK	Yokohama
+port.HKG	Hongkong
+port.VVO	Vladivostok
+port.BOM	Mumbai
+port.CMB	Colombo
+port.DXB	Dubai
+port.JED	Jeddah
+port.PSD	Port Said
+port.PIR	Pireus
+port.IST	Istanbul
+port.NVS	Novorossijsk
+port.LED	Sankt Petersburg
+port.MMK	Murmansk
+port.RTM	Rotterdam
+port.HAM	Hamburg
+port.TNG	Tanger
+port.LOS	Lagos
+port.DUR	Durban
+port.SSZ	Santos
+port.ONX	Colón
+port.NYC	New York
+port.LAX	Los Angeles
+port.YVR	Vancouver
+port.SYD	Sydney
+# ── Havsområden, sund och landmärken (kartans verktygstips) ──
+wp.MAL	Malackasundet
+wp.MALN	Andamansjön
+wp.SCS	Sydkinesiska sjön
+wp.SCS2	Sydkinesiska sjön
+wp.TWS	Taiwansundet
+wp.GDNG	Guangdongs kust
+wp.ECS	Östkinesiska sjön
+wp.ECS2	Östkinesiska sjön
+wp.KYU	Söder om Kyushu
+wp.KOR	Koreasundet
+wp.KII	Söder om Honshu
+wp.YOKA	Sagamibukten
+wp.SOJ	Japanska havet
+wp.SOJ2	Japanska havet
+wp.LUZ	Luzonsundet
+wp.JPE	Öster om Japan
+wp.WPAC	Filippinska sjön
+wp.KARI	Karimatasundet
+wp.JAVA	Javasjön
+wp.LOMB	Lomboksundet
+wp.TIMR	Timorsjön
+wp.ARAF	Arafurasjön
+wp.TORR	Torressundet
+wp.CORL	Korallhavet
+wp.CORL2	Korallhavet
+wp.SYDN	Inloppet till Sydney
+wp.SUND	Sundasundet
+wp.BENG	Bengaliska viken
+wp.LKA	Söder om Sri Lanka
+wp.COM	Kap Komorin
+wp.ARB2	Arabiska havet
+wp.ARB	Arabiska havet
+wp.OMAN	Omanviken
+wp.HRM	Hormuzsundet
+wp.PGLF	Persiska viken
+wp.ADEN	Adenviken
+wp.BAB	Bab el-Mandeb
+wp.RED1	Röda havet
+wp.RED2	Röda havet
+wp.RED3	Röda havet
+wp.GSUZ	Suezviken
+wp.SUEZ	Suez
+wp.HORN	Afrikas horn
+wp.SOMA	Somaliabassängen
+wp.MOZ1	Moçambiquekanalen
+wp.MOZ2	Moçambiquekanalen
+wp.NATL	Natals kust
+wp.SIO1	Södra Indiska oceanen
+wp.SIO2	Södra Indiska oceanen
+wp.SIO3	Stora Australiska bukten
+wp.WAUS	Väster om Australien
+wp.SUM	Söder om Sumatra
+wp.GAB	Stora Australiska bukten
+wp.TAS	Söder om Tasmanien
+wp.TASS	Tasmanhavet
+wp.AGUL	Kap Agulhas
+wp.CAPE	Godahoppsudden
+wp.NAMB	Namibias kust
+wp.ANGL	Angolabassängen
+wp.GUIN	Guineabukten
+wp.WAFR	Västafrika
+wp.CVRD	Kap Verde
+wp.CANR	Kanarieöarna
+wp.MORC	Marockos kust
+wp.GIBW	Gibraltar
+wp.ALBO	Alboránsjön
+wp.MEDW	Västra Medelhavet
+wp.SARD	Söder om Sardinien
+wp.SICL	Siciliensundet
+wp.MEDC	Joniska havet
+wp.CRET	Söder om Peloponnesos
+wp.SARO	Saroniska viken
+wp.AEGS	Egeiska havet
+wp.AEGN	Egeiska havet
+wp.DARD	Dardanellerna
+wp.MARM	Marmarasjön
+wp.BOSP	Bosporen
+wp.BLK1	Svarta havet
+wp.BLK2	Svarta havet
+wp.MEDE	Levantinska havet
+wp.CSV	Kap São Vicente
+wp.PORT	Portugals kust
+wp.FIN	Kap Finisterre
+wp.BISC	Biscayabukten
+wp.USHT	Ouessant
+wp.CHAN	Engelska kanalen
+wp.DOVR	Doversundet
+wp.NSEA	Nordsjön
+wp.GBGT	Helgolandsbukten
+wp.NSEN	Nordsjön
+wp.SKAG	Skagerrak
+wp.SKGN	Skagen
+wp.KATT	Kattegatt
+wp.ORES	Danska sunden
+wp.BAL1	Östersjön
+wp.BAL2	Östersjön
+wp.GOF	Finska viken
+wp.GOF2	Finska viken
+wp.NORW	Norska havet
+wp.NORW2	Norska havet
+wp.LOFO	Nordnorge
+wp.NCAP	Nordkap
+wp.KOLA	Kolafjorden
+wp.ATL1	Nordatlanten
+wp.ATL2	Nordatlanten
+wp.ATL3	Newfoundlandsbankarna
+wp.NYA	Inloppet till New York
+wp.AZOR	Azorerna
+wp.BERM	Bermudatriangeln
+wp.SARG	Sargassohavet
+wp.MONA	Monapassagen
+wp.CARB	Karibiska havet
+wp.ANTL	Små Antillerna
+wp.GUYA	Guyanakusten
+wp.SROQ	Kap São Roque
+wp.BAHI	Bahias kust
+wp.ABRO	Abrolhosbanken
+wp.CFRI	Cabo Frio
+wp.MATL	Mellersta Atlanten
+wp.PLAT	Río de la Plata
+wp.PATG	Patagonien
+wp.HORC	Kap Horn
+wp.CHL1	Chiles kust
+wp.CHL2	Chiles kust
+wp.PERU	Perus kust
+wp.ECUA	Ecuadors kust
+wp.BALA	Panamabukten
+wp.BALB	Balboa
+wp.CRIC	Costa Ricas kust
+wp.EPAC	Guatemalas kust
+wp.MEXP	Mexikos kust
+wp.BAJA	Baja California
+wp.LAXA	Inloppet till Los Angeles
+wp.CALN	Kaliforniens kust
+wp.YVRA	Juan de Fuca-sundet
+wp.NPC4	Norra Stilla havet
+wp.NPC3	Norra Stilla havet
+wp.NPC2	Norra Stilla havet
+wp.NPC1	Norra Stilla havet
+wp.HAW	Hawaii
+wp.CPAC	Mellersta Stilla havet
+wp.EQP	Ekvatoriala Stilla havet
+wp.SPAC	Södra Stilla havet
+wp.SPAC2	Södra Stilla havet
+wp.WPC2	Västra Stilla havet
+wp.BRNT	Barents hav
+wp.KGAT	Karaporten
+wp.KARA	Karahavet
+wp.VILK	Vilkitskijsundet
+wp.LAPT	Laptevhavet
+wp.SANN	Sannikovsundet
+wp.ESIB	Östsibiriska havet
+wp.CHUK	Tjuktjerhavet
+wp.CHK2	Tjuktjerhavet
+wp.BERG	Berings sund
+wp.BERS	Berings hav
+# ── v1.1: meny, introduktion, resultat, reseuppskattning, valhändelser ──
+fx.sep	: 
+news.nsrClosing	Obs: det här är sista rundan med sjöfart genom Nordostpassagen. Från nästa runda är den stängd till juli; fartyg som är kvar där kan bara segla ut.
+ev.sosCall.title	SOS-signal
+ev.sosCall.text	En fiskebåt håller på att sjunka i närheten. Att hjälpa kostar ett drag, men de räddades försäkringsbolag betalar en belöning.
+ev.sosCall.opt0	Hjälp (stå över ett drag, +70 tusen $)
+ev.sosCall.opt1	Segla vidare
+ev.sosCall.r0	Besättningen är räddad. Kustbevakningen tackar och försäkringsbolaget har betalat belöningen.
+ev.sosCall.r1	Ni gav kustbevakningen positionen och seglade vidare.
+ev.pirateThreat.title	Pirathot
+ev.pirateThreat.text	Snabba båtar närmar sig ditt lastade fartyg. Du kan hyra beväpnade vakter eller chansa i full fart.
+ev.pirateThreat.opt0	Hyr vakter (−50 tusen $)
+ev.pirateThreat.opt1	Chansa
+ev.pirateThreat.r0	Vakter ombord – piraterna vände.
+ev.pirateThreat.hit	Piraterna hann ikapp. Försäkringsbolaget förhandlade fram en lösensumma, men du förlorade tid och pengar.
+ev.pirateThreat.lucky	Tur: fartyget kom undan.
+hud.menu	Meny
+hud.myShip	Mitt fartyg
+hud.market	Börs
+hud.fleet	Flotta
+hud.recordLine	Poäng: {0} · {1}
+menu.title	Meny
+menu.resume	Fortsätt
+menu.rules	Så spelar du
+menu.newGame	Nytt spel
+menu.newGameConfirm	Det pågående spelet är sparat – du kan fortsätta det från huvudskärmen.
+menu.settings	Inställningar
+set.audio	Ljud och musik
+set.game	Spel
+menu.language	Språk
+menu.sound	Ljud
+menu.soundVolume	Ljudvolym
+menu.autoEnd	Avsluta draget till sjöss automatiskt
+menu.aiSpeed	AI:ns speltempo
+menu.quit	Avsluta spelet
+menu.quitSaved	Spelet är sparat – fortsätt nästa gång.
+btn.close	Stäng
+btn.yes	Ja
+btn.no	Nej
+tut.page	{0} av {1}
+tut.prev	Tillbaka
+tut.next	Nästa
+tut.play	Spela
+tut.skip	Hoppa över
+tut.1.title	Mål
+tut.1.text	Du driver ett rederi år 2026. Frakta last mellan 37 hamnar runt om i världen och tjäna pengar. Ett spel pågår ett bestämt antal rundor; en runda är två veckor. I läget ”Kapital” vinner det mest värda rederiet, i läget ”Rekord” det med flest leveranser.
+tut.2.title	Kontrakt
+tut.2.text	Öppna fraktbörsen i hamn och ta ett kontrakt: last, destination och frakt. Ditt fartyg har två lastrum. Välj last som ska åt samma håll – två lastrum åt samma riktning lönar sig bäst. Varje kontrakt visar hur många drag resan tar och vad som blir kvar efter bränsle och avgifter.
+tut.3.title	Ditt drag
+tut.3.text	Slå tärningen: fartyget flyttar exakt så många steg. Varje hamn du anlöper är ett obligatoriskt stopp. Markerade ringar på kartan visar vart du kan segla. Du får betalt när du anlöper destinationshamnen.
+tut.4.title	Havet är obarmhärtigt
+tut.4.text	Röda cirklar är händelsepunkter: stormar, nödanrop, pirater, is. Ibland måste du fatta ett beslut. Suez och Panama kostar avgifter, och Nordostpassagen är bara öppen från juli till oktober. Var tredje runda kommer marknadsnyheter: strejker, fraktboom, torka i Panama.
+tut.5.title	Spelets slut
+tut.5.text	Varje drags försening sänker betalningen med 10 %. Last som inte levererats när spelet tar slut är värdelös. Ett andra fartyg kostar 2,5 mn $ och räknas in i rederiets värde minus slitage. God vind!
+setup.continue	Fortsätt spelet
+setup.continueHint	Spelet sparas automatiskt i början av varje drag.
+setup.modeCapitalHint	Det mest värda rederiet vinner: kassa plus köpta fartyg minus slitage.
+setup.modeRecordHint	Leverans i tid – 2 poäng, sent – 1. Vid lika avgör pengarna.
+coach.preroll.port	Ta först ett kontrakt på börsen nedan – kortet visar rutten på kartan. Slå sedan tärningen.
+coach.preroll.sea	Slå tärningen: fartyget flyttar exakt så många steg.
+coach.choose.touch	Tryck på en markerad ring för att se rutten, tryck sedan igen eller på Segla.
+coach.choose.desktop	Hovra över en markerad ring för att se rutten och klicka för att segla.
+coach.post.port	Här kan du lossa och ta ny last. När du är klar avslutar du draget.
+coach.post.sea	Draget är gjort. Avsluta det – sedan är det motståndarnas tur.
+turn.holdsEmpty	Lastrummen är tomma – ta last i hamn.
+turn.oneFree	Det andra lastrummet är ledigt.
+turn.eta	Steg till hamn: {0} · drag ≈ {1} · {2}
+turn.payNow	Betalas nu: {0} av {1}
+warn.tooLate	Hinns inte före spelets slut
+warn.likelyLate	Missar troligen tidsgränsen
+market.eta	Steg: {0} · drag ≈ {1}
+market.net	Netto ≈ {0}
+market.sameWay	samma håll
+market.hint.touch	Tryck på ett kort för att se rutten på kartan; tryck igen för att ta det.
+market.buyHint	Ett köpt fartyg räknas in i rederiets värde, minus 2 % slitage per runda.
+over.results	Resultat
+over.rematch	Revansch
+over.points	poäng: {0}
+over.details1	Kassa {0} · flotta {1} · leveranser: {2} i tid, {3} sena
+over.details2	Intäkter {0} · kostnader {1} · bästa resa {2}
+over.undelivered	Olevererad last värd {0} – räknas inte
+over.recordRule	Vid lika poäng placeras rederiet med högst värde före.
+toast.saveBroken	Sparfilen är skadad – starta ett nytt spel.
+# ── v1.2: passera hamnar, AI-nivå, vibration, statistik ──
+opt.passPorts	Passera hamnar (stanna om du vill)
+setup.aiLevel	AI-nivå
+setup.aiEasy	Lätt
+setup.aiNormal	Normal
+turn.rollHint.pass	Fartyget flyttar exakt så många steg som tärningen visar; i hamn kan du stanna eller segla vidare.
+menu.vibrate	Vibration
+menu.stats	Statistik
+stats.line1	Spelade spel: {0} · segrar: {1}
+stats.line2	Högsta rederivärde: {0} · leveranser totalt: {1}
+hud.newsTitle	Nyheter · {0}
+# ── v1.1: nya hamnar, Solo, dagens spel, scenarier, flotta, ekonomi, musik ──
+port.HOU	Houston
+port.BUE	Buenos Aires
+port.VAP	Valparaíso
+port.CLL	Callao
+port.DKR	Dakar
+port.CPT	Kapstaden
+port.MBA	Mombasa
+port.FRE	Fremantle
+port.JKT	Jakarta
+port.MNL	Manila
+wp.GOMX	Mexikanska golfen
+wp.YUC	Yucatánkanalen
+wp.FLST	Floridasundet
+wp.BAHM	Bahamas
+log.soloGoal	Solo: öka rederiets värde till {0} senast runda {1}.
+log.soloDone	{0} nådde målet i runda {1}!
+log.soloFail	{0} nådde inte målet; rederiets slutvärde {1}.
+log.upgrade	{0}: ”{1}” – {2} för {3}
+log.sell	{0} sålde ”{1}” för {2}
+log.loan	{0} lånar {1}, skuld {2}
+log.repay	{0} amorterar {1}, skuld {2}
+log.insureOn	{0} försäkrar flottan: {1} per runda
+log.insureOff	{0} säger upp försäkringen
+log.interest	{0}: låneränta {1}
+log.overdraft	{0}: kontot övertrasserat – banken lånade ut {1}, skuld {2}
+fx.insured	. −{0} täckt av försäkringen
+scen.None	Inget scenario
+scen.None.hint	Ett vanligt spel: kanaler och sund är öppna, nyheterna kommer under spelets gång.
+scen.SuezCrisis	Suezkrisen
+scen.SuezCrisis.hint	Suezkanalen är stängd de första 8 rundorna, och i Röda havet krävs krigsriskförsäkring till runda 12.
+scen.SuezCrisis.news	Scenario ”Suezkrisen”: kanalen är blockerad och fartygen går runt Afrika. Röda havet är en högriskzon.
+scen.PanamaDrought	Torka i Panama
+scen.PanamaDrought.hint	Hela spelet kostar Panamakanalen 2,5 gånger mer.
+scen.PanamaDrought.news	Scenario ”Torka i Panama”: Gatúnsjön är låg och kanalen har restriktioner hela spelet.
+scen.ArcticSummer	Arktisk sommar
+scen.ArcticSummer.hint	Spelet börjar i mitten av juni: Nordostpassagen öppnar redan i runda 3.
+scen.ArcticSummer.news	Scenario ”Arktisk sommar”: sjöfarten i Arktis ska snart börja – Nordostpassagen öppnar i juli.
+scen.ContainerBoom	Containerboom
+scen.ContainerBoom.hint	De första 10 rundorna är container- och kylfrakterna 40 % högre.
+scen.ContainerBoom.news	Scenario ”Containerboom”: handeln blomstrar och containerfartyg är eftertraktade.
+setup.daily	Dagens spel
+setup.dailyHint	I dag: ”{0}”. Öka rederiets värde till {1} senast runda {2}. Alla får samma spel.
+setup.dailyBest	I dag: ”{0}”. Ditt bästa: målet nått i runda {1}.
+setup.modeSolo	Solo
+setup.modeSoloHint	Ett rederi, inga motståndare: nå ett rederivärde på {0} på så få rundor som möjligt. Antalet rundor är gränsen.
+setup.soloCompany	Ditt rederi
+setup.scenario	Scenario
+setup.aiStrong	Svår
+opt.finance	Lån och försäkring
+chip.goalSolo	Mål: {0}
+hud.debt	Skuld {0}
+hud.insured	Försäkrad
+hud.soloProgress	Värde {0} av {1}
+fleet.open	Flotta och ekonomi…
+fleet.title	Flotta och ekonomi
+fleet.money	Kassa {0} · rederiets värde {1}
+fleet.ships	Fartyg
+fleet.shipInfo	Last {0} av {1} · {2}
+fleet.bookValue	Bokfört värde {0}
+fleet.sell	Sälj för {0}
+fleet.upgrades	Varv: uppgradera ”{0}”
+fleet.owned	Installerad
+fleet.finance	Bank och försäkring
+fleet.buyShip	Köp ett fartyg ({0})
+fleet.buyNo	Nytt fartyg: {0}
+fin.debt	Skuld {0} av {1} · {2} % per runda
+fin.borrow	Låna {0}
+fin.repay	Amortera {0}
+fin.hint	Räntan dras i början av varje runda; skulden dras av från rederiets värde. Om kontot blir negativt lånar banken ut pengar automatiskt.
+fin.insurance	Flottförsäkring: {0} per runda
+fin.insuranceHint	Täcker ekonomiska förluster från stormar, is, haverier, förskjuten last och pirater. Förlorade drag ersätts inte.
+upg.ExtraHold	Tredje lastrum
+upg.ExtraHold.hint	Fartyget tar tre kontrakt i stället för två.
+upg.FastEngine	Snabb motor
+upg.FastEngine.hint	+1 på varje tärningsslag.
+upg.EcoEngine	LNG-motor
+upg.EcoEngine.hint	Bränslet är 40 % billigare och EU:s koldioxidavgift gäller inte.
+turn.freeHolds	Lediga lastrum: {0}
+err.upgradeOwned	Redan installerad
+err.notYourTurn	Det är inte din tur
+err.upgradeInPort	Uppgraderingar görs på ett varv i hamn
+err.sellStarter	Startfartyget kan inte säljas
+err.sellActive	Du kan inte sälja fartyget som rör sig nu
+err.sellLast	Du kan inte sälja ditt sista fartyg
+err.sellCargo	Leverera lasten först
+err.sellAtSea	Fartyg kan bara säljas i hamn
+toast.upgrade	Installerad: {0}
+menu.music	Musik
+menu.musicVolume	Musikvolym
+menu.glow	Kartans glöd
+over.solo	Läget Solo: nå målvärdet för rederiet.
+over.soloDone	Målet {1} nått i runda {0}!
+over.soloFail	Målet {0} nåddes inte inom rundgränsen ({1}).
+over.soloRecord	Nytt personligt rekord!
+over.dailyRecord	Ditt bästa resultat i dagens spel!
+over.soloBest	Ditt bästa: målet nått i runda {0}.
+over.details3	Skuld {0} · ränta {1} · försäkring {2} (utbetalt {3})
+stats.line3	Bästa Solo: målet i runda {0}
+# ── v1.2: fullversion, prestationer, Play Spel ──
+err.fleetMaxFree	Ett tredje fartyg ingår i fullversionen
+lock.suffix	 · fullversion
+menu.achievements	Prestationer
+menu.fullVersion	Fullversion…
+menu.fullOwned	Fullversion köpt
+full.title	Fullversion
+full.ownedTitle	Fullversionen är upplåst
+full.text	Ett köp, för alltid. Ingen reklam, inga prenumerationer. Låser upp:
+full.ownedText	Tack! Alla lägen, scenarier och det tredje fartyget är upplåsta på den här enheten och på andra med samma Google-konto.
+full.f1	läget Solo och dagens spel
+full.f2	4 scenarier: Suezkrisen, torka i Panama, arktisk sommar, containerboom
+full.f3	den svåra AI:n
+full.f4	ett tredje fartyg i flottan
+full.f5	stöd för utvecklingen av nya hamnar och lägen
+full.buy	Köp för {0}
+full.busy	Köper…
+full.loading	Hämtar pris…
+full.restore	Återställ köp
+full.note	Betalning via Google Play. Vanliga spel mot AI med upp till två fartyg förblir gratis.
+full.deferred	Köpet väntar – det låses upp så snart Google Play godkänner det.
+full.unavailable	Google Play-butiken är inte tillgänglig just nu. Kontrollera anslutningen och försök igen senare.
+full.failed	Köpet gick inte igenom. Du har inte debiterats.
+full.thanks	Fullversionen är upplåst. Tack!
+toast.achievement	Prestation: {0}
+ach.title	Prestationer
+ach.progress	{0} av {1} upplåsta
+ach.bestSolo	Bästa Solo: målet i runda {0}
+ach.bestWorth	Högsta rederivärde (Kapital): {0}
+ach.scenariosProgress	 ({0} av {1})
+ach.playGames	Google Play Spel
+ach.showPgs	Prestationer i Play Spel
+ach.showBoards	Topplistor
+ach.signIn	Logga in på Play Spel
+ach.signInFailed	Det gick inte att logga in på Play Spel
+ach.first_delivery.title	Första resan
+ach.first_delivery.text	Leverera din första last.
+ach.deliveries_10.title	Rutinerad speditör
+ach.deliveries_10.text	Leverera 10 laster i ett spel.
+ach.punctual.title	Prick i tid
+ach.punctual.text	Leverera 8 laster i ett spel utan en enda försening.
+ach.big_delivery.title	Stort kontrakt
+ach.big_delivery.text	Tjäna 1,5 mn $ eller mer på en enda leverans.
+ach.three_ships.title	Flottilj
+ach.three_ships.text	Äg tre fartyg samtidigt.
+ach.full_upgrade.title	Toppmodernt
+ach.full_upgrade.text	Utrusta ett fartyg med tredje lastrum, snabb motor och LNG-motor.
+ach.canals.title	Två kanaler
+ach.canals.text	Passera både Suez- och Panamakanalen i ett spel.
+ach.nsr.title	Polarresa
+ach.nsr.text	Segla genom Nordostpassagen.
+ach.world_tour.title	Jorden runt
+ach.world_tour.text	Anlöp 15 olika hamnar i ett spel.
+ach.tycoon.title	Magnat
+ach.tycoon.text	Öka rederiets värde till 10 mn $.
+ach.win_game.title	Första segern
+ach.win_game.text	Vinn ett spel mot AI.
+ach.win_record.title	Rekordhållare
+ach.win_record.text	Vinn ett spel i läget Rekord.
+ach.win_strong.title	För svår att slå
+ach.win_strong.text	Besegra den svåra AI:n.
+ach.solo_done.title	Egen kraft
+ach.solo_done.text	Nå målet i läget Solo.
+ach.solo_fast.title	Full fart framåt
+ach.solo_fast.text	Nå Solo-målet senast runda 25.
+ach.daily_done.title	Dagens vakt
+ach.daily_done.text	Spela klart dagens spel.
+ach.all_scenarios.title	Gammal sjöbjörn
+ach.all_scenarios.text	Klara alla fyra scenarier.
+turn.slotFree	ledigt
+port.arrive	ANLÖPER HAMN
+dice.engine	motor
+dice.event	händelse
+camp.title	Kampanj
+camp.stars	Stjärnor: {0} av {1}
+camp.hint	Varje uppdrag är ett eget spel med ett eget mål. Ju snabbare du når det, desto fler stjärnor. Minst en stjärna låser upp nästa uppdrag.
+camp.lockedPrev	Låses upp när du klarat föregående uppdrag
+camp.play	Spela
+camp.replay	Spela igen
+card.Boost	Full fart
+card.Boost.hint	+2 på nästa kast
+card.Pilot	Lots
+card.Pilot.hint	Nästa resa: faror kan inte skada dig, kanaler är gratis
+card.Rush	Expressfrakt
+card.Rush.hint	I hamn: ett brådskande uppdrag med dubbel betalning
+card.Shield	Försäkringsbrev
+card.Shield.hint	Täcker nästa förlust till sjöss
+card.fx.boost	Aktiv: +{0} på kastet
+card.fx.pilot	Lots ombord
+card.fx.shield	Försäkringsbrev aktivt
+card.notNow	Kort spelas före kastet eller efter förflyttningen
+err.cardActive	Det här kortet är redan aktivt
+err.rushInPort	Expressfrakt kan bara beställas i en öppen hamn
+err.terminalInPort	Terminaler kan bara köpas i hamn
+err.terminalMax	Högst {0} terminaler
+err.terminalOwned	{0} äger redan terminalen här
+fx.shield	. −{0} täckt av försäkringsbrevet
+goal.Worth	Öka nettovärdet till {0} inom {1} rundor
+goal.Cargo	Leverera lasten ”{1}” {0} gånger inom {2} rundor
+goal.Deliveries	Gör {0} leveranser inom {1} rundor
+goal.Terminals	Köp terminaler i {0} hamnar inom {1} rundor
+goal.Hot	Kamma hem {0} heta frakter inom {1} rundor
+goal.Lead	Led med {0} över alla motståndare inom {1} rundor
+guide.offer.title	Första resan
+guide.offer.text	En kort introduktion: pilar visar hur du tar last, slår tärningen, väljer rutt och levererar. Det tar ett par minuter.
+guide.offer.yes	Starta introduktionen
+guide.offer.no	Bara reglerna
+guide.take	Ta den här lasten
+guide.roll	Slå tärningen
+guide.sail	Segla hit – klicka på ringen
+guide.sail.touch	Segla hit – tryck på ringen
+guide.confirm	Tryck på Segla
+guide.end	Avsluta draget
+guide.deliver	Styr fartyget till destinationshamnen – den är markerad på kartan med lastikonen. Leveransen ger pengar.
+guide.done.title	Första leveransen!
+guide.done.text	Bra jobbat, kapten! Nu kan du grunderna: ta lönsam last, håll koll på tidsgränserna och undvik stormar. Resten är upp till dig. Kampanjen på huvudskärmen introducerar terminaler och taktikkort.
+hand.empty	Inga kort. Taktikkort får du från leveranser och lyckliga händelser.
+hand.title	Kort: {0} av {1}
+hot.title	Heta frakter
+hot.text	De betalar en och en halv gång vanlig frakt, men de väntar inte länge – och motståndarna ser dem också.
+hot.none	Inga heta frakter just nu.
+hot.tag	HETT
+hot.until	till runda {0}
+hot.dist	{0} steg till lastning
+hot.watch	Bevaka
+hot.unwatch	Sluta bevaka
+hot.watchHint	Bevakar du en frakt får du veta vilken motståndare som tog den först.
+hud.hot	Frakter: {0}
+hud.cards	  ·  Kort: {0}
+hud.terminals	  ·  Terminaler: {0}
+hz.Storm	storm
+hz.Ice	is
+hz.Pirates	pirater
+hz.Storm.title	Fast i stormen
+hz.Storm.text	Fartyget seglade in i stormen som visas på kartan. Lasten fick surras om och en del däcksutrustning är skadad.
+hz.Ice.title	Infrusen
+hz.Ice.text	Det ligger is i Nordostpassagen. Fartyget väntar på en isbrytare.
+hz.Pirates.title	Pirater!
+hz.Pirates.text	Fartyget kom in i farvatten där pirater härjar och blev attackerat. Ni fick köpa er fria.
+hz.until	till R{0}
+log.card	{0} får kortet ”{1}”
+log.hot	Het frakt: {0}, {1} → {2} för {3}. Öppen till runda {4}
+log.hotTaken	{0} kammar hem en het frakt ({1}) i {2} för {3}
+log.ice	Is i Nordostpassagen: passagen är farlig i början och slutet av säsongen.
+log.missionDone	Uppdraget ”{0}” klart i runda {1}! Stjärnor: {2}
+log.missionFail	Uppdraget ”{0}” misslyckades
+log.pirates	Pirater nära {0}. Farligt till runda {1}
+log.playCard	{0} spelar kortet ”{1}”
+log.sniped	{1} hann före {0}: frakten ({2}) i {3} är borta
+log.storm	Storm nära {0}. Varar till runda {1}
+log.terminal	{0} köper en terminal i {1} för {2}
+log.terminalFee	{1} betalar {0} för terminalen i {2}: {3}
+log.terminalIncome	{0}: terminalintäkter {1}
+mis.first.title	Eget företag
+mis.first.text	Ett rederi, inga motståndare: lär dig tjäna pengar.
+mis.reefer.title	Kylkedjan
+mis.reefer.text	Kylgods betalar bra men tål inga förseningar.
+mis.oil.title	Oljemarknaden
+mis.oil.text	Du driver ett tankrederi: fartygsspecialisering är på.
+mis.berths.title	Egna kajer
+mis.berths.text	Terminaler ger intäkter varje runda och tar avgift av motståndarna.
+mis.arctic.title	Arktisk sommar
+mis.arctic.text	Nordostpassagen är öppen länge, men isen kan vara farlig.
+mis.hot.title	Fraktjägaren
+mis.hot.text	Heta frakter går till de snabbaste. Hinn före motståndarna.
+mis.suez.title	Suezkrisen
+mis.suez.text	Kanalen är stängd och rutterna längre. Dra ifrån motståndarna.
+mis.panama.title	Torka i Panama
+mis.panama.text	Panamakanalen blir grund och dyr. Det är antalet resor som räknas.
+mis.magnate.title	Magnaten
+mis.magnate.text	Tre svåra motståndare och ett långt spel. Det slutliga provet.
+mis.progress	Framsteg: {0}
+mis.starBy	klart senast runda {0}
+opt.terminals	Terminaler
+opt.tactics	Taktikkort
+opt.hazards	Stormar, is, pirater
+over.details4	Terminaler {0} · terminalintäkter {1} · heta frakter {2}
+over.missionDone	Uppdraget ”{0}” klart i runda {1}!
+over.missionFail	Uppdraget ”{0}” misslyckades
+over.rankUp	Ny grad: {0}!
+over.starRounds	Två stjärnor – senast runda {0}, tre – senast runda {1}
+over.xp	+{0} kapten-XP
+rank.0	Skeppspojke
+rank.1	Däcksman
+rank.2	Båtsman
+rank.3	Tredjestyrman
+rank.4	Andrestyrman
+rank.5	Överstyrman
+rank.6	Kapten
+rank.7	Sjökapten
+rank.8	Kommendör
+rank.9	Amiral
+rank.line	Grad: {0}
+rank.xp	XP {0} / {1}
+rank.xpMax	XP {0}
+rep.card	Nytt kort: ”{0}”
+rep.cardLost	Handen är full – kortet ”{0}” gick förlorat
+rep.hazardPassed	Passerade farozonen ({0}) oskadd
+rep.pilotCanal	Lotsen tog dig gratis genom kanalen
+rep.pilotSafe	Lotsen styrde förbi faran ({0})
+rep.ownBerth	Egen terminal i {0}: ingen hamnavgift
+rep.terminalFee	Terminal ({0}): −{1}
+rush.tag	EXPRESS
+setup.campaign	Kampanj · stjärnor {0}/{1}
+setup.guide	Introduktion
+sum.hint	Tryck för att stänga
+sum.title	Resultat för runda {0}
+term.buy	Köp
+term.buyHint	Ger {0} per runda; motståndarna betalar {1} per anlöp. Du äger {2} av {3}.
+term.buyTitle	Hamnterminal: {0}
+term.rival	Terminal: {0}
+term.rivalHint	Ett anlöp här kostar {0}, som går till ägaren
+term.yours	Din terminal
+term.yoursHint	Ger {0} per runda; motståndarna betalar dig {1}; ingen hamnavgift för dig här
+tip.hazard	Fara: {0} ({1} %)
+tip.terminal	Terminal: {0} (avgift {1})
+toast.card	Kort spelat: {0}
+toast.terminal	Terminalen är köpt! Motståndarna betalar dig när de anlöper här.
+toast.watch	Bevakas: du får veta om en motståndare tar frakten
+warn.hazard	Fara på rutten ({0}): {1} % risk för problem
+warn.hazardPilot	(lotsen skyddar dig)
+menu.adPrivacy	Integritetsval för annonser
+menu.privacy	Integritetspolicy
+setup.preset	Regler
+setup.preset.quick	Snabb
+setup.preset.classic	Klassisk
+setup.preset.full	Full
+setup.preset.quick.hint	16 rundor. Händelser, taktikkort och faror på kartan – inga tidsgränser, mäklare, avgifter eller ekonomi.
+setup.preset.classic.hint	26 rundor. Alla moduler utom fartygsspecialisering.
+setup.preset.full.hint	40 rundor. Alla moduler, inklusive fartygsspecialisering.
+setup.preset.custom.hint	Din egen uppsättning regler.
+setup.custom	Egna regler
+menu.about	Om spelet
+menu.version	Version {0}
+btn.back	Tillbaka
+card.play	Spela kort
+chip.news	Nyheter: {0}
+market.perTurn	{0}/drag
+menu.view	Karta och kamera
+menu.mapStyle	Kartstil
+map.night	Natt
+map.antique	Antik
+map.nautical	Sjökort
+map.watercolor	Akvarell
+menu.camera	Kamera under draget
+camera.off	Rör inte
+camera.pan	Håll fartyget i bild
+camera.zoom	Följ och zooma
+menu.fx	Effekter över kartan
+fx.portBanner	Banderollen ”Anlöper hamn”
+fx.bigDice	Stor tärning på kartan
+fx.fly	Mynt och last vid leverans
+fx.reports	Kort med händelser och dragsammanfattning
+fx.roundSummary	Fönstret ”Rundans resultat”
+fx.news	Fönstret ”Nyheter” i början av rundan

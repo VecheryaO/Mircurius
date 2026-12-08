@@ -46,16 +46,23 @@ foreach ($k in $ruKeys) {
     if ((Placeholders $a) -ne (Placeholders $b)) { $errors.Add("Placeholders differ in $k : ru=[$(Placeholders $a)] $Lang=[$(Placeholders $b)]") }
     if ($a.Contains('\n') -and -not $b.Contains('\n')) { $errors.Add("Lost \n escape in $k") }
     if ($a.StartsWith(' ') -and -not $b.StartsWith(' ') -and $Lang -notin @('ja','zh-Hans','zh-Hant')) { $errors.Add("Lost leading space in $k (it is appended to another string)") }
+    if ($a.EndsWith(' ') -and -not $b.EndsWith(' ') -and $Lang -notin @('ja','zh-Hans','zh-Hant')) { $errors.Add("Lost trailing space in $k (another string is appended to it)") }
 }
 if ($tr.Contains('date.fmt')) {
-    try { $culture = [System.Globalization.CultureInfo]::GetCultureInfo(@{ru='ru-RU';en='en-US';de='de-DE';fr='fr-FR';es='es-ES';pt='pt-BR';it='it-IT';pl='pl-PL';tr='tr-TR';ja='ja-JP';ko='ko-KR';'zh-Hans'='zh-CN';'zh-Hant'='zh-TW';ar='ar-EG';hi='hi-IN'}[$Lang])
+    $cultures = @{ru='ru-RU';en='en-US';de='de-DE';fr='fr-FR';es='es-ES';pt='pt-BR';it='it-IT';pl='pl-PL';tr='tr-TR';ja='ja-JP';ko='ko-KR';'zh-Hans'='zh-CN';'zh-Hant'='zh-TW';ar='ar-EG';hi='hi-IN'
+                  id='id-ID';ms='ms-MY';fil='fil-PH';vi='vi-VN';th='th-TH';nl='nl-NL';sv='sv-SE';da='da-DK';fi='fi-FI';cs='cs-CZ';hu='hu-HU';ro='ro-RO';el='el-GR';he='he-IL';bn='bn-BD'}
+    try { $culture = [System.Globalization.CultureInfo]::GetCultureInfo($cultures[$Lang])
           $sample = (Get-Date -Year 2026 -Month 7 -Day 5).ToString($tr['date.fmt'], $culture)
           Write-Output "date.fmt sample: $sample" }
     catch { $errors.Add("date.fmt is not a valid .NET date format: $($tr['date.fmt'])") }
 }
 
 $play = Join-Path $repo "fastlane\metadata\android\$PlayLocale"
-$limits = @{ 'title.txt' = 30; 'short_description.txt' = 80; 'full_description.txt' = 4000; 'changelogs\1.txt' = 500 }
+$limits = @{ 'title.txt' = 30; 'short_description.txt' = 80; 'full_description.txt' = 4000 }
+# Заметки к выпуску: обязательны для последней версии (по en-US), лимит 500 — для всех.
+$latest = Get-ChildItem (Join-Path $repo 'fastlane\metadata\android\en-US\changelogs') -Filter *.txt | Sort-Object { [int]$_.BaseName } | Select-Object -Last 1
+$limits["changelogs\$($latest.Name)"] = 500
+if (Test-Path (Join-Path $play 'changelogs')) { Get-ChildItem (Join-Path $play 'changelogs') -Filter *.txt | ForEach-Object { $limits["changelogs\$($_.Name)"] = 500 } }
 foreach ($f in $limits.Keys) {
     $p = Join-Path $play $f
     if (-not (Test-Path $p)) { $errors.Add("Missing listing file $f"); continue }

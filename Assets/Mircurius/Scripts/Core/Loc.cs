@@ -20,11 +20,14 @@ namespace Mircurius.Core
             { Code = code; NativeName = nativeName; Culture = culture; PlayLocale = playLocale; Rtl = rtl; }
         }
 
-        /// <summary>Поддерживаемые языки (украинского нет по решению владельца проекта).</summary>
+        /// <summary>
+        /// Поддерживаемые языки (украинского нет по решению владельца проекта).
+        /// Основной язык — английский: он первый в списке и подставляется, когда язык не найден.
+        /// </summary>
         public static readonly Language[] Languages =
         {
-            new Language("ru", "Русский", "ru-RU", "ru-RU"),
             new Language("en", "English", "en-US", "en-US"),
+            new Language("ru", "Русский", "ru-RU", "ru-RU"),
             new Language("de", "Deutsch", "de-DE", "de-DE"),
             new Language("fr", "Français", "fr-FR", "fr-FR"),
             new Language("es", "Español", "es-ES", "es-ES"),
@@ -38,13 +41,28 @@ namespace Mircurius.Core
             new Language("zh-Hant", "繁體中文", "zh-TW", "zh-TW"),
             new Language("ar", "العربية", "ar-EG", "ar", true),
             new Language("hi", "हिन्दी", "hi-IN", "hi-IN"),
+            new Language("id", "Bahasa Indonesia", "id-ID", "id"),
+            new Language("ms", "Bahasa Melayu", "ms-MY", "ms"),
+            new Language("fil", "Filipino", "fil-PH", "fil"),
+            new Language("vi", "Tiếng Việt", "vi-VN", "vi"),
+            new Language("th", "ไทย", "th-TH", "th"),
+            new Language("nl", "Nederlands", "nl-NL", "nl-NL"),
+            new Language("sv", "Svenska", "sv-SE", "sv-SE"),
+            new Language("da", "Dansk", "da-DK", "da-DK"),
+            new Language("fi", "Suomi", "fi-FI", "fi-FI"),
+            new Language("cs", "Čeština", "cs-CZ", "cs-CZ"),
+            new Language("hu", "Magyar", "hu-HU", "hu-HU"),
+            new Language("ro", "Română", "ro-RO", "ro"),
+            new Language("el", "Ελληνικά", "el-GR", "el-GR"),
+            new Language("he", "עברית", "he-IL", "iw-IL", true),
+            new Language("bn", "বাংলা", "bn-BD", "bn-BD"),
         };
 
         static readonly Dictionary<string, Dictionary<string, string>> Tables = new Dictionary<string, Dictionary<string, string>>();
 
-        public static string Current { get; private set; } = "ru";
+        public static string Current { get; private set; } = "en";
         public static Language CurrentLanguage => Find(Current) ?? Languages[0];
-        public static CultureInfo Culture { get; private set; } = SafeCulture("ru-RU");
+        public static CultureInfo Culture { get; private set; } = SafeCulture("en-US");
         public static bool Rtl => CurrentLanguage.Rtl;
         public static event Action Changed;
 
@@ -100,7 +118,7 @@ namespace Mircurius.Core
             var fmt = T(key);
             if (Rtl && args != null && args.Length > 0)
             {
-                // Арабский: каждую подстановку изолируем (FSI … PDI), чтобы числа, скобки и латиница
+                // Арабский и иврит: каждую подстановку изолируем (FSI … PDI), чтобы числа, скобки и латиница
                 // внутри не перемешивались с окружающим текстом справа налево.
                 var iso = new object[args.Length];
                 for (int i = 0; i < args.Length; i++) iso[i] = "⁨" + Convert.ToString(args[i], Culture) + "⁩";

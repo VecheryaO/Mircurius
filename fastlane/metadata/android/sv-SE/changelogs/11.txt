@@ -1,0 +1,1 @@
+Kartan fyller nu hela skärmen, och börsen och flottan öppnas med knappar längst ner. Fyra kartstilar: natt, antik, sjökort och akvarell. Nya inställningar för ljud- och musikvolym, kamerans beteende under draget och effekterna över kartan. Gratisversionen visar nu reklam via Unity LevelPlay: en banner i huvudmenyn och en kort helskärmsannons efter var 20:e minuts spel.

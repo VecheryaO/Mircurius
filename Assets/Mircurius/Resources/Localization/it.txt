@@ -469,7 +469,7 @@ tut.next	Avanti
 tut.play	Gioca
 tut.skip	Salta
 tut.1.title	Obiettivo
-tut.1.text	Guidi una compagnia di navigazione nel 2026. Trasporta merci tra 27 porti del mondo e guadagna. Una partita dura un numero prefissato di round; ogni round equivale a due settimane. In modalità «Capitale» vince la compagnia di maggior valore, in modalità «Record» quella con più consegne.
+tut.1.text	Guidi una compagnia di navigazione nel 2026. Trasporta merci tra 37 porti del mondo e guadagna. Una partita dura un numero prefissato di round; ogni round equivale a due settimane. In modalità «Capitale» vince la compagnia di maggior valore, in modalità «Record» quella con più consegne.
 tut.2.title	Contratti
 tut.2.text	In porto apri la borsa noli e prendi un contratto: merce, destinazione e nolo. La tua nave ha due stive. Scegli carichi nella stessa direzione: due stive verso la stessa meta rendono di più. Ogni contratto mostra quanti turni dura il viaggio e quanto resta dopo carburante e diritti.
 tut.3.title	Il tuo turno
