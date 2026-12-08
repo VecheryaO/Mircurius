@@ -441,6 +441,9 @@ ev.pirateThreat.r0	护卫登船——海盗掉头离开了。
 ev.pirateThreat.hit	海盗追上了货船。保险公司谈妥了赎金，但你损失了时间和金钱。
 ev.pirateThreat.lucky	运气不错：货船甩掉了海盗。
 hud.menu	菜单
+hud.myShip	我的船
+hud.market	交易所
+hud.fleet	船队
 hud.recordLine	积分：{0} · {1}
 menu.title	菜单
 menu.resume	继续
@@ -448,8 +451,11 @@ menu.rules	玩法说明
 menu.newGame	新对局
 menu.newGameConfirm	当前对局已保存，可以在主界面继续。
 menu.settings	设置
+set.audio	声音与音乐
+set.game	游戏
 menu.language	语言
 menu.sound	声音
+menu.soundVolume	音效音量
 menu.autoEnd	在海上自动结束回合
 menu.aiSpeed	AI回合速度
 menu.quit	退出游戏
@@ -602,6 +608,7 @@ err.sellCargo	请先交付货物
 err.sellAtSea	只能在港口卖船
 toast.upgrade	已安装：{0}
 menu.music	音乐
+menu.musicVolume	音乐音量
 menu.glow	地图光效
 over.solo	“单人”模式：目标为公司价值。
 over.soloDone	在第{0}轮达成{1}的目标！
@@ -849,3 +856,20 @@ btn.back	返回
 card.play	使用卡牌
 chip.news	新闻：{0}
 market.perTurn	{0}/回合
+menu.view	地图与镜头
+menu.mapStyle	地图样式
+map.night	夜间
+map.antique	古地图
+map.nautical	航海图
+map.watercolor	水彩
+menu.camera	回合中的镜头
+camera.off	不移动
+camera.pan	保持船只在画面内
+camera.zoom	跟随并缩放
+menu.fx	地图上的特效
+fx.portBanner	“进港”横幅
+fx.bigDice	地图上的大骰子
+fx.fly	交付时的金币和货物
+fx.reports	事件与回合总结卡片
+fx.roundSummary	“轮次结算”窗口
+fx.news	每轮开始时的“新闻”窗口

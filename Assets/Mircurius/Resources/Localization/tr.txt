@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Korumalar gemide — korsanlar geri döndü.
 ev.pirateThreat.hit	Korsanlar gemiye yetişti. Sigortacı fidye için anlaştı, ama zaman ve para kaybettin.
 ev.pirateThreat.lucky	Şanslıydın: Gemi kovalayanlardan kurtuldu.
 hud.menu	Menü
+hud.myShip	Gemim
+hud.market	Borsa
+hud.fleet	Filo
 hud.recordLine	Puan: {0} · {1}
 menu.title	Menü
 menu.resume	Devam et
@@ -448,8 +451,11 @@ menu.rules	Nasıl oynanır
 menu.newGame	Yeni oyun
 menu.newGameConfirm	Mevcut oyun kaydedildi — ana ekrandan devam edebilirsin.
 menu.settings	Ayarlar
+set.audio	Ses ve müzik
+set.game	Oyun
 menu.language	Dil
 menu.sound	Ses
+menu.soundVolume	Ses efektleri seviyesi
 menu.autoEnd	Denizde sırayı otomatik bitir
 menu.aiSpeed	YZ hamle hızı
 menu.quit	Oyundan çık
@@ -601,6 +607,7 @@ err.sellCargo	Önce yükü teslim et
 err.sellAtSea	Gemi yalnızca limanda satılabilir
 toast.upgrade	Takıldı: {0}
 menu.music	Müzik
+menu.musicVolume	Müzik seviyesi
 menu.glow	Harita parıltısı
 over.solo	“Solo” modu: hedef şirket değeri.
 over.soloDone	{1} hedefine {0}. turda ulaşıldı!
@@ -848,3 +855,20 @@ btn.back	Geri
 card.play	Kartı oyna
 chip.news	Haberler: {0}
 market.perTurn	{0}/hamle
+menu.view	Harita ve kamera
+menu.mapStyle	Harita stili
+map.night	Gece
+map.antique	Antika
+map.nautical	Deniz haritası
+map.watercolor	Suluboya
+menu.camera	Hamleler sırasında kamera
+camera.off	Hareket ettirme
+camera.pan	Gemiyi kadrajda tut
+camera.zoom	Takip et ve yakınlaştır
+menu.fx	Harita üstü efektler
+fx.portBanner	"Limana giriş" bandı
+fx.bigDice	Haritada büyük zar
+fx.fly	Teslimatta paralar ve yükler
+fx.reports	Olay ve hamle özeti kartları
+fx.roundSummary	"Tur sonuçları" penceresi
+fx.news	Tur başında "Haberler" penceresi

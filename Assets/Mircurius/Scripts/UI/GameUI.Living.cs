@@ -115,7 +115,8 @@ namespace Mircurius.UI
                 else show = key == "log.sniped" || key == "log.terminalFee";
                 if (!c.IsAI && key == "log.sniped") { Toast(e.Text.ToString(), 3.5f); Sfx.Play(SfxKind.Bad, 0.6f); }
             }
-            if (!show) return;
+            // Лента поверх карты — только если карточки включены в настройках; всё это есть и в судовом журнале.
+            if (!show || !ViewPrefs.ReportCards) return;
 
             var col = e.Company >= 0 ? Palette.Company(e.Company) : Palette.Accent;
             var item = Row("feed-item");
@@ -381,17 +382,17 @@ namespace Mircurius.UI
         {
             var g = _game;
             if (g == null) return;
-            var box = Panel("modal", "menu");
+            var box = Panel("modal", "menu", "menu-wide");
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
+            box.Add(WinHead(T("hot.title"), Close));
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("menu-scroll");
             box.Add(scroll);
-            VisualElement back = null;
-            void Close() => back.RemoveFromHierarchy();
             void Render()
             {
                 scroll.Clear();
                 var me = HumanCompany;
-                scroll.Add(L(T("hot.title"), "event-title", "accent"));
                 scroll.Add(L(T("hot.text"), "muted"));
                 var list = g.HotContracts.ToList();
                 if (list.Count == 0) scroll.Add(L(T("hot.none"), "hint"));
@@ -433,7 +434,6 @@ namespace Mircurius.UI
                 scroll.Add(L(T("hot.watchHint"), "hint"));
             }
             Render();
-            box.Add(B(T("btn.close"), Close, "btn-primary", "gap-top"));
             back = AddModal(box, Close);
         }
 
@@ -569,19 +569,19 @@ namespace Mircurius.UI
         {
             var info = CampaignData;
             if (info == null) return;
-            var box = Panel("modal", "menu", "campaign");
+            var box = Panel("modal", "menu", "menu-wide", "campaign");
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
+            box.Add(WinHead(T("camp.title"), Close));
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("menu-scroll");
             box.Add(scroll);
-            scroll.Add(L(T("camp.title"), "event-title", "accent"));
             var head = Row();
             head.Add(StarsRow(1, 1));
             head.Add(L(F("camp.stars", CampaignStarsTotal(), Campaign.MaxStars), "label", "gap-left"));
             scroll.Add(head);
             scroll.Add(RankBlock(info.Xp));
             scroll.Add(L(T("camp.hint"), "hint"));
-            VisualElement back = null;
-            void Close() => back.RemoveFromHierarchy();
             bool full = FullOwned();
             for (int i = 0; i < Campaign.Missions.Length; i++)
             {
@@ -618,7 +618,6 @@ namespace Mircurius.UI
                 row.Add(bottom);
                 scroll.Add(row);
             }
-            box.Add(B(T("btn.close"), Close, "btn", "gap-top"));
             back = AddModal(box, Close);
         }
 

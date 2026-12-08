@@ -441,6 +441,9 @@ ev.pirateThreat.r0	الحراسة على متن السفينة — ابتعد ا
 ev.pirateThreat.hit	لحق القراصنة بالسفينة. تفاوضت شركة التأمين على الفدية، لكنك خسرت الوقت والمال.
 ev.pirateThreat.lucky	حالفك الحظ: أفلتت السفينة من المطاردة.
 hud.menu	القائمة
+hud.myShip	سفينتي
+hud.market	البورصة
+hud.fleet	الأسطول
 hud.recordLine	النقاط: {0} · {1}
 menu.title	القائمة
 menu.resume	متابعة
@@ -448,8 +451,11 @@ menu.rules	طريقة اللعب
 menu.newGame	مباراة جديدة
 menu.newGameConfirm	المباراة الحالية محفوظة — يمكنك متابعتها من الشاشة الرئيسية.
 menu.settings	الإعدادات
+set.audio	الصوت والموسيقى
+set.game	اللعبة
 menu.language	اللغة
 menu.sound	الصوت
+menu.soundVolume	مستوى صوت المؤثرات
 menu.autoEnd	إنهاء الدور في البحر تلقائيًا
 menu.aiSpeed	سرعة أدوار الكمبيوتر
 menu.quit	الخروج من اللعبة
@@ -601,6 +607,7 @@ err.sellCargo	سلِّم الشحنة أولًا
 err.sellAtSea	لا تُباع السفن إلا في الميناء
 toast.upgrade	تم التركيب: {0}
 menu.music	الموسيقى
+menu.musicVolume	مستوى صوت الموسيقى
 menu.glow	توهج الخريطة
 over.solo	وضع «فردي»: الهدف قيمة الشركة.
 over.soloDone	تحقق هدف {1} في الجولة {0}!
@@ -848,3 +855,20 @@ btn.back	رجوع
 card.play	العب البطاقة
 chip.news	الأخبار: {0}
 market.perTurn	{0}/دور
+menu.view	الخريطة والكاميرا
+menu.mapStyle	نمط الخريطة
+map.night	ليلي
+map.antique	عتيق
+map.nautical	خريطة ملاحية
+map.watercolor	ألوان مائية
+menu.camera	الكاميرا أثناء الأدوار
+camera.off	لا تتحرك
+camera.pan	إبقاء السفينة في الإطار
+camera.zoom	تتبع وتكبير
+menu.fx	تأثيرات فوق الخريطة
+fx.portBanner	شريط «الدخول إلى الميناء»
+fx.bigDice	نرد كبير على الخريطة
+fx.fly	العملات والبضائع عند التسليم
+fx.reports	بطاقات الأحداث وملخص الدور
+fx.roundSummary	نافذة «نتائج الجولة»
+fx.news	نافذة «الأخبار» في بداية الجولة

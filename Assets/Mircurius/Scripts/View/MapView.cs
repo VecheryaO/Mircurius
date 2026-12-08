@@ -55,18 +55,48 @@ namespace Mircurius.View
             return p;
         }
 
+        MapLook _look;
+        Material _paper;
+        readonly List<Material> _decorMaterials = new List<Material>();
+        /// <summary>Все слои карты лежат под одним узлом: смена стиля пересобирает только их, фишки судов остаются.</summary>
+        Transform _layers;
+
+        /// <summary>Стиль, которым нарисована карта сейчас.</summary>
+        public MapLook Look => _look ?? MapLook.Current;
+
         public void Build(Game game)
         {
             _game = game;
             foreach (Transform t in transform) Destroy(t.gameObject);
+            _layers = null;
+            BuildLayers();
+        }
+
+        /// <summary>Перерисовать карту в текущем стиле, не трогая фишки судов.</summary>
+        public void Restyle()
+        {
+            if (_game == null) return;
+            BuildLayers();
+        }
+
+        void BuildLayers()
+        {
+            _look = MapLook.Current;
+            if (_layers != null) Destroy(_layers.gameObject);
+            _layers = new GameObject("Layers").transform;
+            _layers.SetParent(transform, false);
+            DestroyMaterials();
 
             var shader = Shader.Find("Mircurius/Unlit Vertex Color");
             if (shader == null) { Debug.LogError("[Mircurius] Шейдер Mircurius/Unlit Vertex Color не найден"); return; }
             _base = new Material(shader) { name = "MapBase" };
             _glow = new Material(shader) { name = "MapGlow" };
-            _glow.SetFloat("_Intensity", 2.4f);
+            _glow.SetFloat("_Intensity", _look.Glow);
+            var cam = Camera.main;
+            if (cam != null) cam.backgroundColor = _look.Background;
 
             BuildOcean();
+            BuildDecor();
             BuildLand();
             BuildRoutes();
             BuildNodes();
@@ -84,7 +114,7 @@ namespace Mircurius.View
             for (int i = 0; i < 3; i++)
             {
                 var go = new GameObject(i == 0 ? name : $"{name} {(i == 1 ? "-360" : "+360")}");
-                go.transform.SetParent(transform, false);
+                go.transform.SetParent(_layers != null ? _layers : transform, false);
                 go.transform.localPosition = new Vector3(i == 0 ? 0 : i == 1 ? -Period : Period, 0, 0);
                 var mf = go.AddComponent<MeshFilter>();
                 var mr = go.AddComponent<MeshRenderer>();
@@ -115,19 +145,108 @@ namespace Mircurius.View
             var r = WorldRect;
             float pad = 40f * Scale;
             // Градиент «экрана»: к полюсам темнее. По горизонтали без запаса — копии стыкуются встык.
-            var top = Palette.OceanDeep; var mid = Palette.Ocean;
+            var top = _look.OceanTop; var mid = _look.Ocean;
             AddGradientBand(r.xMin, r.xMax, r.yMax + pad, 50f * Scale, top, mid);
             AddGradientBand(r.xMin, r.xMax, 50f * Scale, -40f * Scale, mid, mid);
             AddGradientBand(r.xMin, r.xMax, -40f * Scale, r.yMin - pad, mid, top);
+            Material oceanMat = _base;
+            var paper = PaperTexture();
+            if (paper != null)
+            {
+                // Светлые стили: океан — бумага, тонированная цветом вершин.
+                _paper = new Material(_base) { name = "MapPaper" };
+                _paper.EnableKeyword("PAPER");
+                SetPaper(_paper, paper);
+                oceanMat = _paper;
+            }
+            Commit("Ocean", -2, oceanMat);
 
+            // Сетка — отдельным слоем поверх бумаги.
             for (int lon = -180; lon < 180; lon += 15)
-                _mb.Line(ToWorld(lon, MinLat), ToWorld(lon, MaxLat), lon % 45 == 0 ? 0.018f : 0.01f, Palette.Grid);
+                _mb.Line(ToWorld(lon, MinLat), ToWorld(lon, MaxLat), lon % 45 == 0 ? 0.018f : 0.01f, lon % 45 == 0 ? _look.GridMajor : _look.Grid);
             for (int lat = -60; lat <= 80; lat += 15)
-                _mb.Line(ToWorld(-180, lat), ToWorld(180, lat), lat == 0 ? 0.02f : 0.01f, Palette.Grid);
+                _mb.Line(ToWorld(-180, lat), ToWorld(180, lat), lat == 0 ? 0.02f : 0.01f, lat == 0 ? _look.GridMajor : _look.Grid);
             // Верхний и нижний край карты (боковых краёв больше нет).
-            _mb.Line(ToWorld(-180, MinLat), ToWorld(180, MinLat), 0.03f, Palette.WithA(Palette.Route, 0.35f));
-            _mb.Line(ToWorld(-180, MaxLat), ToWorld(180, MaxLat), 0.03f, Palette.WithA(Palette.Route, 0.35f));
-            Commit("Ocean", 0, _base);
+            _mb.Line(ToWorld(-180, MinLat), ToWorld(180, MinLat), 0.03f, _look.Edge);
+            _mb.Line(ToWorld(-180, MaxLat), ToWorld(180, MaxLat), 0.03f, _look.Edge);
+            Commit("Grid", -1, _base);
+        }
+
+        Texture2D PaperTexture()
+        {
+            if (string.IsNullOrEmpty(_look.Paper)) return null;
+            var tex = Resources.Load<Texture2D>(_look.Paper);
+            // Зеркальный повтор: края листа всегда совпадают, шва нет.
+            if (tex != null) tex.wrapMode = TextureWrapMode.Mirror;
+            return tex;
+        }
+
+        void SetPaper(Material m, Texture2D paper)
+        {
+            m.SetTexture("_Paper", paper);
+            m.SetFloat("_PaperTiles", _look.PaperTiles);
+            m.SetFloat("_PaperAmount", _look.PaperAmount);
+            m.SetFloat("_WorldWidth", Period);
+        }
+
+        /// <summary>
+        /// Украшения светлых стилей: розы ветров с румбами, морской змей, галеон. Картинки умножаются на бумагу,
+        /// поэтому их белый фон исчезает. Лежат под сушей, чтобы не закрывать берега.
+        /// </summary>
+        void BuildDecor()
+        {
+            if (_look.Decorations.Length == 0) return;
+            foreach (var d in _look.Decorations)
+            {
+                if (!d.Rose || _look.Rhumb.a <= 0f) continue;
+                var c = ToWorld(d.Lon, d.Lat);
+                for (int i = 0; i < 16; i++)
+                {
+                    float a = i * Mathf.PI / 8f;
+                    var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    float len = (i % 2 == 0 ? 60f : 38f) * Scale;
+                    _mb.Line(c + dir * d.Size * Scale * 0.42f, c + dir * len, i % 4 == 0 ? 0.016f : 0.01f, _look.Rhumb);
+                }
+            }
+            Commit("Rhumbs", 0, _base);
+
+            var shader = _base.shader;
+            foreach (var d in _look.Decorations)
+            {
+                var tex = Resources.Load<Texture2D>(d.Texture);
+                if (tex == null) continue;
+                tex.wrapMode = TextureWrapMode.Clamp;
+                var mat = new Material(shader) { name = "MapDecor " + tex.name };
+                mat.EnableKeyword("DECOR");
+                mat.SetTexture("_MainTex", tex);
+                mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.DstColor);
+                mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.Zero);
+                _decorMaterials.Add(mat);
+
+                float h = d.Size * Scale, w = h * tex.width / Mathf.Max(1f, tex.height);
+                var center = ToWorld(d.Lon, d.Lat);
+                var rot = Quaternion.Euler(0, 0, d.Angle);
+                var mesh = new Mesh { name = "Decor" };
+                var corners = new[] { new Vector2(-w, -h), new Vector2(-w, h), new Vector2(w, h), new Vector2(w, -h) };
+                var verts = new Vector3[4];
+                for (int i = 0; i < 4; i++) verts[i] = center + (Vector2)(rot * (corners[i] * 0.5f));
+                mesh.vertices = verts;
+                mesh.uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) };
+                var col = new Color(1, 1, 1, d.Alpha);
+                mesh.colors = new[] { col, col, col, col };
+                mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                var layer = MakeLayer("Decor " + tex.name, 1, mat);
+                layer.Set(mesh);
+            }
+        }
+
+        void DestroyMaterials()
+        {
+            foreach (var m in new[] { _base, _glow, _landMaterial, _paper })
+                if (m != null) Destroy(m);
+            foreach (var m in _decorMaterials) if (m != null) Destroy(m);
+            _decorMaterials.Clear();
+            _base = _glow = _landMaterial = _paper = null;
         }
 
         void AddGradientBand(float x0, float x1, float yTop, float yBottom, Color cTop, Color cBottom)
@@ -153,16 +272,27 @@ namespace Mircurius.View
             var relief = Resources.Load<Texture2D>("Art/LandRelief");
             if (coast != null && relief != null)
             {
-                if (_landMaterial == null)
+                _landMaterial = new Material(_base) { name = "Coast and relief" };
+                _landMaterial.EnableKeyword("LAND_RELIEF");
+                _landMaterial.SetTexture("_LandRelief", relief);
+                _landMaterial.SetTexture("_CoastDistance", coast);
+                _landMaterial.SetFloat("_WorldWidth", Period);
+                var paper = PaperTexture();
+                if (paper != null)
                 {
-                    _landMaterial = new Material(_base) { name = "Coast and relief" };
-                    _landMaterial.EnableKeyword("LAND_RELIEF");
-                    _landMaterial.SetTexture("_LandRelief", relief);
-                    _landMaterial.SetTexture("_CoastDistance", coast);
-                    _landMaterial.SetFloat("_WorldWidth", Period);
+                    SetPaper(_landMaterial, paper);
+                    _landMaterial.SetFloat("_Style", 1f);
+                    _landMaterial.SetColor("_LandTint", _look.LandTint);
+                    _landMaterial.SetColor("_Ink", _look.Ink);
+                    _landMaterial.SetColor("_Shallow", _look.Shallow);
+                    _landMaterial.SetFloat("_ShallowWidth", _look.ShallowWidth);
+                    _landMaterial.SetVector("_Ripples", _look.Ripples);
+                    _landMaterial.SetFloat("_ReliefAmount", _look.ReliefAmount);
+                    // Средняя яркость равнин на текстуре рельефа (линейное пространство): отмывка вокруг неё.
+                    _landMaterial.SetFloat("_ReliefBase", 0.063f);
                 }
-                _mb.Quad(ToWorld(-180, -90), ToWorld(-180, 90), ToWorld(180, 90), ToWorld(180, -90), Palette.Coast);
-                Commit("Land", 1, _landMaterial);
+                _mb.Quad(ToWorld(-180, -90), ToWorld(-180, 90), ToWorld(180, 90), ToWorld(180, -90), _look.Coast);
+                Commit("Land", 2, _landMaterial);
                 return;
             }
 
@@ -173,7 +303,7 @@ namespace Mircurius.View
                 for (int i = 0; i + 1 < poly.Length; i += 2) pts.Add(ToWorld((float)poly[i], (float)poly[i + 1]));
                 _mb.Polygon(pts, Palette.Land);
             }
-            Commit("Land", 1, _base);
+            Commit("Land", 2, _base);
 
             foreach (var poly in WorldData.Land)
             {
@@ -186,19 +316,16 @@ namespace Mircurius.View
             Commit("Coast", 2, _base);
         }
 
-        void OnDestroy()
-        {
-            if (_landMaterial != null) Destroy(_landMaterial);
-        }
+        void OnDestroy() => DestroyMaterials();
 
         void BuildRoutes()
         {
             foreach (var e in _game.Map.Edges)
             {
                 var a = _game.Map.Nodes[e.A]; var b = _game.Map.Nodes[e.B];
-                var col = e.Tag == "nsr" ? Palette.WithA(Palette.Nsr, 0.55f) : Palette.WithA(Palette.Route, 0.55f);
+                var col = e.Tag == "nsr" ? _look.Nsr : _look.Route;
                 float w = e.Tag == "suez" || e.Tag == "panama" ? 0.07f : 0.035f;
-                if (e.Tag == "suez" || e.Tag == "panama") col = Palette.Accent;
+                if (e.Tag == "suez" || e.Tag == "panama") col = _look.Canal;
                 foreach (var (p, q) in WrappedSegment(a.Lon, a.Lat, b.Lon, b.Lat))
                 {
                     if (e.Tag == "nsr") _mb.DashedLine(p, q, w, 0.08f, 0.06f, col);
@@ -231,16 +358,16 @@ namespace Mircurius.View
                 switch (n.Kind)
                 {
                     case NodeKind.Sea:
-                        _mb.Circle(p, 0.075f, Palette.OceanDeep, 12);
-                        _mb.Ring(p, 0.075f, 0.025f, Palette.Route, 16);
+                        _mb.Circle(p, 0.075f, _look.NodeFill, 12);
+                        _mb.Ring(p, 0.075f, 0.025f, _look.NodeRing, 16);
                         break;
                     case NodeKind.Event:
-                        _mb.Circle(p, 0.095f, Palette.WithA(Palette.Danger, 0.9f), 14);
-                        _mb.Ring(p, 0.095f, 0.02f, Palette.Text, 16);
+                        _mb.Circle(p, 0.095f, _look.EventFill, 14);
+                        _mb.Ring(p, 0.095f, 0.02f, _look.EventRing, 16);
                         break;
                     case NodeKind.Strait:
-                        _mb.Diamond(p, 0.12f, Palette.Route);
-                        _mb.Diamond(p, 0.06f, Palette.OceanDeep);
+                        _mb.Diamond(p, 0.12f, _look.StraitOuter);
+                        _mb.Diamond(p, 0.06f, _look.StraitInner);
                         break;
                 }
             }
@@ -255,11 +382,11 @@ namespace Mircurius.View
                 var p = ToWorld(n.Lon, n.Lat);
                 int size = WorldData.Ports[n.Port].Size;
                 float r = 0.12f + 0.03f * size;
-                _mb.Circle(p, r + 0.055f, Palette.OceanDeep, 24);
-                _mb.Ring(p, r + 0.04f, 0.018f, Palette.WithA(Palette.Accent, 0.5f), 24);
-                _mb.Circle(p, r, Palette.Panel, 20);
-                _mb.Ring(p, r, 0.04f, Palette.Accent, 24);
-                _mb.Circle(p, r * 0.4f, Palette.Accent, 12);
+                _mb.Circle(p, r + 0.055f, _look.PortHalo, 24);
+                _mb.Ring(p, r + 0.04f, 0.018f, _look.PortOuterRing, 24);
+                _mb.Circle(p, r, _look.PortFill, 20);
+                _mb.Ring(p, r, 0.04f, _look.PortRing, 24);
+                _mb.Circle(p, r * 0.4f, _look.PortDot, 12);
             }
             Commit("Ports", 5, _glow);
         }

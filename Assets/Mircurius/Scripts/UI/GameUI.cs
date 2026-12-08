@@ -24,6 +24,8 @@ namespace Mircurius.UI
         public bool InGame;
         public bool Music = true, Glow = true;
         public Action<bool> OnMusic, OnGlow;
+        /// <summary>Смена стиля карты (номер MapTheme): контроллер перерисовывает карту.</summary>
+        public Action<int> OnMapStyle;
         public bool FullOwned;
         public Action OnFullVersion, OnAchievements;
 #if MIRCURIUS_REVIEW_GUEST
@@ -62,7 +64,7 @@ namespace Mircurius.UI
     /// <summary>Весь интерфейс игры на UI Toolkit, собранный из кода. Все тексты — через Loc.</summary>
     public sealed partial class GameUI : MonoBehaviour
     {
-        public event Action OnRoll, OnEndTurn, OnReroll, OnConfirmMove, OnMenu, OnShowResults, OnRematch, OnNewGame, OnFleet;
+        public event Action OnRoll, OnEndTurn, OnReroll, OnConfirmMove, OnMenu, OnShowResults, OnRematch, OnNewGame, OnFleet, OnFocusShip;
         /// <summary>Игрок выбрал то, что есть только в полной версии: показать окно покупки.</summary>
         public event Action OnUpsell;
         /// <summary>Куплена ли полная версия (задаёт контроллер).</summary>
@@ -165,6 +167,16 @@ namespace Mircurius.UI
             _root.RegisterCallback<ClickEvent>(e => { if (e.target is Button) Sfx.Play(SfxKind.Click, 0.6f); }, TrickleDown.TrickleDown);
         }
 
+        Color _labelColor = new Color(1f, 0.89f, 0.7f), _labelHot = Palette.Accent;
+
+        /// <summary>Стиль карты: на светлой (пергамент, лоцманская) подписи портов — тёмные.</summary>
+        public void SetMapLook(MapLook look)
+        {
+            _root?.EnableInClassList("map-light", look.Light);
+            _labelColor = look.Label;
+            _labelHot = look.LabelHot;
+        }
+
         /// <summary>Направление письма: арабский — справа налево.</summary>
         void ApplyDirection()
         {
@@ -197,6 +209,18 @@ namespace Mircurius.UI
             return l;
         }
 
+        /// <summary>Ползунок громкости 0–100 %. Значение применяется сразу, настройки сохраняются по отпусканию.</summary>
+        static Slider VolumeSlider(string key, float value, Action<float> set, Action preview)
+        {
+            var s = new Slider(T(key), 0f, 1f) { value = value };
+            s.AddToClassList("vol-slider");
+            s.RegisterValueChangedCallback(e => set(e.newValue));
+            // Ловим отпускание на пути вниз: ползунок захватывает указатель своим внутренним элементом.
+            s.RegisterCallback<PointerUpEvent>(_ => { PlayerPrefs.Save(); preview?.Invoke(); }, TrickleDown.TrickleDown);
+            s.RegisterCallback<DetachFromPanelEvent>(_ => PlayerPrefs.Save());
+            return s;
+        }
+
         static Button B(string text, Action click, params string[] cls)
         {
             var b = new Button(click) { text = text };
@@ -226,6 +250,152 @@ namespace Mircurius.UI
             var v = new VisualElement();
             v.AddToClassList("spacer");
             return v;
+        }
+
+        /// <summary>
+        /// Шапка окна, одинаковая у всех листов: «назад» (если есть куда вернуться), заголовок и круглый крестик.
+        /// </summary>
+        VisualElement WinHead(string title, Action close, Action back = null)
+        {
+            var head = Row("win-head");
+            if (back != null)
+            {
+                var b = new Button(back);
+                b.AddToClassList("btn"); b.AddToClassList("round-btn"); b.AddToClassList("back-btn");
+                b.tooltip = T("btn.back");
+                b.Add(IconBox(Icons.Back, Palette.Hex(0x5A4030), "round-icon"));
+                head.Add(b);
+            }
+            head.Add(L(title, "event-title", "accent", "win-title"));
+            head.Add(Spacer());
+            if (close != null)
+            {
+                var x = new Button(close);
+                x.AddToClassList("btn"); x.AddToClassList("round-btn"); x.AddToClassList("x-btn");
+                x.tooltip = T("btn.close");
+                x.Add(IconBox(Icons.Close, Palette.Hex(0x5A4030), "round-icon"));
+                head.Add(x);
+            }
+            return head;
+        }
+
+        /// <summary>Группа настроек: подпись над светлой карточкой; строки складываются внутрь.</summary>
+        static VisualElement Group(VisualElement parent, string title)
+        {
+            parent.Add(L(title, "group-title"));
+            var g = new VisualElement();
+            g.AddToClassList("group");
+            parent.Add(g);
+            return g;
+        }
+
+        /// <summary>
+        /// Строка группы: подпись слева, галочка справа; нажатие на всю строку переключает.
+        /// Галочка своя: встроенный Toggle в такой строке сжимается до нуля и пропадает.
+        /// </summary>
+        static void SetToggle(VisualElement group, string text, bool value, Action<bool> set)
+        {
+            var row = Row("set-row", "set-toggle-row");
+            row.Add(L(text, "set-label", "grow", "shrink"));
+            var box = new VisualElement();
+            box.AddToClassList("check");
+            var mark = IconBox(Icons.Check, Palette.Hex(0xFFF8E6), "check-mark");
+            box.Add(mark);
+            row.Add(box);
+            bool on = value;
+            void Show()
+            {
+                box.EnableInClassList("check-on", on);
+                mark.style.visibility = on ? Visibility.Visible : Visibility.Hidden;
+            }
+            Show();
+            row.RegisterCallback<ClickEvent>(_ => { on = !on; Show(); Sfx.Play(SfxKind.Click, 0.6f); set(on); });
+            group.Add(row);
+        }
+
+        /// <summary>Выбор языка плитками (вместо выпадающего списка — удобнее пальцем).</summary>
+        void ShowLanguagePicker(Action<string> pick)
+        {
+            var box = Panel("modal", "menu", "menu-wide");
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
+            box.Add(WinHead(T("menu.language"), Close));
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("menu-scroll");
+            box.Add(scroll);
+            var grid = new VisualElement();
+            grid.AddToClassList("menu-grid");
+            foreach (var lang in Loc.Languages)
+            {
+                var code = lang.Code;
+                var b = B(lang.NativeName, () => { Close(); if (code != Loc.Current) pick(code); }, "menu-tile", "lang-tile");
+                if (code == Loc.Current) b.AddToClassList("seg-on");
+                grid.Add(b);
+            }
+            scroll.Add(grid);
+            back = AddModal(box, Close);
+        }
+
+        /// <summary>Переключатель из нескольких кнопок (скорость ИИ, камера): выбранная — латунная.</summary>
+        static VisualElement Segmented(IList<string> options, int selected, Action<int> pick)
+        {
+            var row = Row("seg");
+            var buttons = new List<Button>();
+            for (int i = 0; i < options.Count; i++)
+            {
+                int idx = i;
+                var b = B(options[i], null, "btn-small", "seg-btn", "grow");
+                b.clicked += () =>
+                {
+                    for (int j = 0; j < buttons.Count; j++) buttons[j].EnableInClassList("seg-on", j == idx);
+                    pick(idx);
+                };
+                b.EnableInClassList("seg-on", i == selected);
+                buttons.Add(b);
+                row.Add(b);
+            }
+            return row;
+        }
+
+        /// <summary>Выбор стиля карты образцами: море, суша и линия маршрута в цветах самого стиля.</summary>
+        static VisualElement MapStylePicker(Action<int> pick)
+        {
+            var names = new[] { T("map.night"), T("map.antique"), T("map.nautical"), T("map.watercolor") };
+            var colors = new[] { (0x0B2233, 0x1D3A4C, 0xFFB547), (0xE4E2C9, 0xEFDFB9, 0x9A3B2B),
+                                 (0xF4F8FA, 0xF2DFA6, 0xB0307A), (0xBFDCE6, 0xDCE3BC, 0x34506B) };
+            var row = Row("style-grid");
+            var cards = new List<Button>();
+            int current = (int)ViewPrefs.MapStyle;
+            for (int i = 0; i < names.Length; i++)
+            {
+                int idx = i;
+                var card = new Button();
+                card.AddToClassList("btn"); card.AddToClassList("style-card");
+                var swatch = new VisualElement();
+                swatch.AddToClassList("style-swatch");
+                swatch.style.backgroundColor = Palette.Hex(colors[i].Item1);
+                var land = new VisualElement();
+                land.AddToClassList("style-land");
+                land.style.backgroundColor = Palette.Hex(colors[i].Item2);
+                var route = new VisualElement();
+                route.AddToClassList("style-route");
+                route.style.backgroundColor = Palette.Hex(colors[i].Item3);
+                swatch.Add(land); swatch.Add(route);
+                swatch.pickingMode = PickingMode.Ignore;
+                card.Add(swatch);
+                var name = L(names[i], "style-name");
+                name.pickingMode = PickingMode.Ignore;
+                card.Add(name);
+                card.EnableInClassList("style-on", i == current);
+                card.clicked += () =>
+                {
+                    for (int j = 0; j < cards.Count; j++) cards[j].EnableInClassList("style-on", j == idx);
+                    pick(idx);
+                };
+                cards.Add(card);
+                row.Add(card);
+            }
+            return row;
         }
 
         /// <summary>Кружок цвета компании с её номером — для тех, кто плохо различает цвета.</summary>
@@ -418,89 +588,106 @@ namespace Mircurius.UI
             box.Add(scroll);
             VisualElement back = null;
             int page = 0;   // 0 — главное меню, 1 — «Настройки», 2 — «Об игре»
+            VisualElement head = null;
             void Close() { back.RemoveFromHierarchy(); m.OnResume?.Invoke(); }
             void Leave(Action next) { back.RemoveFromHierarchy(); next?.Invoke(); }
             void Show(int p)
             {
                 page = p;
+                // Шапка с крестиком закреплена над прокруткой; подстраницы — шире, главное меню — компактная карточка.
+                if (head != null) head.RemoveFromHierarchy();
+                head = p == 1 ? WinHead(T("menu.settings"), Close, () => Show(0))
+                     : p == 2 ? WinHead(T("menu.about"), Close, () => Show(0))
+                     : WinHead(T("menu.title"), Close);
+                box.Insert(0, head);
+                box.EnableInClassList("menu-wide", p != 0);
                 scroll.Clear();
                 if (p == 1) SettingsPage(); else if (p == 2) AboutPage(); else MainPage();
                 scroll.scrollOffset = Vector2.zero;
             }
 
-            // Главное: только действия; настройки и сведения об игре — на отдельных страницах.
+            // Главное: одна главная кнопка и плитки по две в ряд; настройки и сведения об игре — на отдельных страницах.
             void MainPage()
             {
-                scroll.Add(L(T("menu.title"), "event-title", "accent"));
                 if (m.InGame) scroll.Add(B(T("menu.resume"), Close, "btn-primary"));
-                scroll.Add(B(T("menu.rules"), () => Leave(m.OnRules)));
-                if (m.InGame) scroll.Add(B(T("menu.newGame"), () => Leave(m.OnNewGame)));
-                if (m.OnAchievements != null) scroll.Add(B(T("menu.achievements"), () => Leave(m.OnAchievements)));
-                scroll.Add(B(T("menu.settings"), () => Show(1)));
-                scroll.Add(B(T("menu.about"), () => Show(2)));
+                var grid = new VisualElement();
+                grid.AddToClassList("menu-grid");
+                void Tile(string text, Action click) => grid.Add(B(text, click, "menu-tile"));
+                Tile(T("menu.rules"), () => Leave(m.OnRules));
+                if (m.InGame) Tile(T("menu.newGame"), () => Leave(m.OnNewGame));
+                if (m.OnAchievements != null) Tile(T("menu.achievements"), () => Leave(m.OnAchievements));
+                Tile(T("menu.settings"), () => Show(1));
+                Tile(T("menu.about"), () => Show(2));
                 if (m.OnFullVersion != null)
-                    scroll.Add(B(T(m.FullOwned ? "menu.fullOwned" : "menu.fullVersion"), () => Leave(m.OnFullVersion)));
+                    Tile(T(m.FullOwned ? "menu.fullOwned" : "menu.fullVersion"), () => Leave(m.OnFullVersion));
+                scroll.Add(grid);
 #if MIRCURIUS_REVIEW_GUEST
                 if (!m.InGame && !m.FullOwned && m.OnGuestSignIn != null)
                     scroll.Add(B("Google Play guest sign-in", () => Leave(() => ShowGuestSignIn(m.OnGuestSignIn)), "btn-link"));
 #endif
-                if (m.OnQuit != null) scroll.Add(B(T("menu.quit"), () => Leave(m.OnQuit), "gap-top"));
-                if (!m.InGame) scroll.Add(B(T("btn.close"), Close, "gap-top"));
+                if (m.OnQuit != null) scroll.Add(B(T("menu.quit"), () => Leave(m.OnQuit), "btn-link", "menu-quit"));
             }
 
             void SettingsPage()
             {
-                scroll.Add(L(T("menu.settings"), "event-title", "accent"));
-                var langNames = Loc.Languages.Select(l => l.NativeName).ToList();
-                int langIndex = Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current);
-                var lang = new DropdownField(T("menu.language"), langNames, Mathf.Max(0, langIndex));
-                lang.RegisterValueChangedCallback(e =>
+                // «Звук и музыка»: переключатель и громкость рядом.
+                var audio = Group(scroll, T("set.audio"));
+                SetToggle(audio, T("menu.sound"), m.Sound, v => { m.Sound = v; m.OnSound?.Invoke(v); });
+                audio.Add(VolumeSlider("menu.soundVolume", Sfx.Volume, v => Sfx.Volume = v, () => Sfx.Play(SfxKind.Coins)));
+                SetToggle(audio, T("menu.music"), m.Music, v => { m.Music = v; m.OnMusic?.Invoke(v); });
+                audio.Add(VolumeSlider("menu.musicVolume", Mircurius.View.Music.Level, v => Mircurius.View.Music.Level = v, null));
+                if (Touch) SetToggle(audio, T("menu.vibrate"), m.Vibrate, v => { m.Vibrate = v; m.OnVibrate?.Invoke(v); });
+
+                // «Карта и камера»: стиль карты — образцами, камера — кнопками.
+                var view = Group(scroll, T("menu.view"));
+                view.Add(L(T("menu.mapStyle"), "set-label"));
+                view.Add(MapStylePicker(i => m.OnMapStyle?.Invoke(i)));
+                view.Add(L(T("menu.camera"), "set-label"));
+                view.Add(Segmented(new[] { T("camera.off"), T("camera.pan"), T("camera.zoom") }, (int)ViewPrefs.Camera,
+                    i => ViewPrefs.Camera = (CameraFollow)i));
+                SetToggle(view, T("menu.glow"), m.Glow, v => { m.Glow = v; m.OnGlow?.Invoke(v); });
+
+                // «Игра»: язык, автозавершение хода, скорость соперников.
+                var game = Group(scroll, T("set.game"));
+                int langIndex = Mathf.Max(0, Array.FindIndex(Loc.Languages, l => l.Code == Loc.Current));
+                var langRow = Row("set-row");
+                langRow.Add(L(T("menu.language"), "set-label", "grow", "shrink"));
+                var langBtn = B("", () => ShowLanguagePicker(code => Leave(() => m.OnLanguage?.Invoke(code))), "btn-small", "fold-btn", "lang-btn");
+                langBtn.Add(L(Loc.Languages[langIndex].NativeName, "fold-label"));
+                langBtn.Add(IconBox(Icons.Down, Palette.Hex(0x75603F), "fold-icon"));
+                langRow.Add(langBtn);
+                game.Add(langRow);
+                SetToggle(game, T("menu.autoEnd"), m.AutoEnd, v => { m.AutoEnd = v; m.OnAutoEnd?.Invoke(v); });
+                var speedRow = Row("set-row");
+                speedRow.Add(L(T("menu.aiSpeed"), "set-label", "grow", "shrink"));
+                speedRow.Add(Segmented(new[] { "×1", "×2", "×4" }, m.AiSpeed >= 4 ? 2 : m.AiSpeed >= 2 ? 1 : 0, i =>
                 {
-                    int i = langNames.IndexOf(e.newValue);
-                    if (i >= 0) Leave(() => m.OnLanguage?.Invoke(Loc.Languages[i].Code));
-                });
-                scroll.Add(lang);
-                var sound = new Toggle(T("menu.sound")) { value = m.Sound };
-                sound.RegisterValueChangedCallback(e => { m.Sound = e.newValue; m.OnSound?.Invoke(e.newValue); });
-                scroll.Add(sound);
-                var music = new Toggle(T("menu.music")) { value = m.Music };
-                music.RegisterValueChangedCallback(e => { m.Music = e.newValue; m.OnMusic?.Invoke(e.newValue); });
-                scroll.Add(music);
-                var glow = new Toggle(T("menu.glow")) { value = m.Glow };
-                glow.RegisterValueChangedCallback(e => { m.Glow = e.newValue; m.OnGlow?.Invoke(e.newValue); });
-                scroll.Add(glow);
-                var auto = new Toggle(T("menu.autoEnd")) { value = m.AutoEnd };
-                auto.RegisterValueChangedCallback(e => { m.AutoEnd = e.newValue; m.OnAutoEnd?.Invoke(e.newValue); });
-                scroll.Add(auto);
-                if (Touch)
-                {
-                    var vib = new Toggle(T("menu.vibrate")) { value = m.Vibrate };
-                    vib.RegisterValueChangedCallback(e => { m.Vibrate = e.newValue; m.OnVibrate?.Invoke(e.newValue); });
-                    scroll.Add(vib);
-                }
-                var speeds = new List<string> { "×1", "×2", "×4" };
-                var speed = new DropdownField(T("menu.aiSpeed"), speeds, m.AiSpeed >= 4 ? 2 : m.AiSpeed >= 2 ? 1 : 0);
-                speed.RegisterValueChangedCallback(e =>
-                {
-                    m.AiSpeed = speed.index == 2 ? 4 : speed.index == 1 ? 2 : 1;
+                    m.AiSpeed = i == 2 ? 4 : i == 1 ? 2 : 1;
                     m.OnAiSpeed?.Invoke(m.AiSpeed);
-                });
-                scroll.Add(speed);
-                scroll.Add(B(T("btn.back"), () => Show(0), "gap-top"));
+                }));
+                game.Add(speedRow);
+
+                // «Эффекты и окна поверх карты».
+                var fx = Group(scroll, T("menu.fx"));
+                void Fx(string key, bool value, Action<bool> set) => SetToggle(fx, T(key), value, set);
+                Fx("fx.portBanner", ViewPrefs.PortBanner, v => ViewPrefs.PortBanner = v);
+                Fx("fx.bigDice", ViewPrefs.BigDice, v => ViewPrefs.BigDice = v);
+                Fx("fx.fly", ViewPrefs.FlyFx, v => ViewPrefs.FlyFx = v);
+                Fx("fx.reports", ViewPrefs.ReportCards, v => ViewPrefs.ReportCards = v);
+                Fx("fx.roundSummary", ViewPrefs.RoundSummary, v => ViewPrefs.RoundSummary = v);
+                Fx("fx.news", ViewPrefs.NewsWindow, v => ViewPrefs.NewsWindow = v);
             }
 
             void AboutPage()
             {
-                scroll.Add(L(T("menu.about"), "event-title", "accent"));
-                scroll.Add(L(F("menu.version", Application.version), "muted"));
+                var info = Group(scroll, F("menu.version", Application.version));
                 if (m.Stats != null)
                 {
-                    scroll.Add(L(T("menu.stats"), "h2"));
-                    scroll.Add(L(m.Stats, "muted"));
+                    info.Add(L(T("menu.stats"), "set-label"));
+                    info.Add(L(m.Stats, "muted"));
                 }
                 scroll.Add(B(T("menu.privacy"), () => Application.OpenURL(PrivacyPolicyUrl), "gap-top"));
                 AddAdPrivacyOptions(scroll);
-                scroll.Add(B(T("btn.back"), () => Show(0), "gap-top"));
             }
 
             Show(0);
@@ -654,7 +841,7 @@ namespace Mircurius.UI
             var setupBack = AddModal(box, onMenu);
             _bannerSetup = setupBack;
 #if UNITY_ANDROID && !UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
-            _bannerPlaced = false;
+            _bannerSafe = default; // новое окно — заново отвести место под баннер
 #endif
             var bg = Art.MenuBackground();
             if (bg != null)
@@ -855,13 +1042,15 @@ namespace Mircurius.UI
             custom.Add(L(T("setup.modules"), "h2"));
             custom.Add(opts);
             bool customOpen = MatchPreset() < 0;
-            Button customBtn = null;
+            var customIcon = IconBox(Icons.Down, Palette.Hex(0x8A5A12), "fold-icon");
+            var customBtn = B("", () => { customOpen = !customOpen; ShowCustom(); }, "btn-small", "btn-link", "custom-toggle", "fold-btn");
+            customBtn.Add(L(T("setup.custom"), "fold-label"));
+            customBtn.Add(customIcon);
             void ShowCustom()
             {
                 custom.style.display = customOpen ? DisplayStyle.Flex : DisplayStyle.None;
-                customBtn.text = T("setup.custom") + (customOpen ? "  ▴" : "  ▾");
+                customIcon.style.backgroundImage = new StyleBackground(customOpen ? Icons.Up : Icons.Down);
             }
-            customBtn = B("", () => { customOpen = !customOpen; ShowCustom(); }, "btn-small", "btn-link", "custom-toggle");
             scroll.Add(customBtn);
             scroll.Add(custom);
             ShowCustom();
@@ -972,14 +1161,48 @@ namespace Mircurius.UI
             _logPanel.Add(_log);
             _hud.Add(_logPanel);
 
-            _turnPanel = Panel("turn");
+            // Карта — на весь экран. Всё о ходе — в выдвижном листе справа (биржа, трюмы, карты, терминал):
+            // он сам открывается в порту, когда можно взять груз, и закрывается крестиком.
+            _turnPanel = Panel("turn", "sheet");
+            _sheetHead = Row("sheet-head");
+            _turnPanel.Add(_sheetHead);
             _turnBody = new ScrollView(ScrollViewMode.Vertical);
             _turnBody.AddToClassList("turn-body");
             _turnPanel.Add(_turnBody);
-            _turnFooter = new VisualElement();
-            _turnFooter.AddToClassList("turn-footer");
-            _turnPanel.Add(_turnFooter);
             _hud.Add(_turnPanel);
+            _sheetOpen = false;
+            _sheetSig = null;
+            ApplySheet();
+
+            // Внизу справа — кубик и главное действие хода; рядом «Биржа» и «Флот».
+            _dock = Row("action-dock");
+            _dockTools = Row("dock-tools");
+            _marketBtn = B(T("hud.market"), () => { _sheetOpen = !_sheetOpen; ApplySheet(); }, "dock-btn");
+            _fleetBtn = B(T("hud.fleet"), () => OnFleet?.Invoke(), "dock-btn");
+            _dockTools.Add(_marketBtn);
+            _dockTools.Add(_fleetBtn);
+            _dock.Add(_dockTools);
+            _turnFooter = Panel("dock-main");
+            _dock.Add(_turnFooter);
+            _hud.Add(_dock);
+
+            // Внизу слева — карточка судна: трюмы одним взглядом; нажатие открывает лист, прицел — камера к судну.
+            _shipDock = Row("ship-dock");
+            var focus = new Button(() => OnFocusShip?.Invoke());
+            focus.AddToClassList("btn"); focus.AddToClassList("round-btn"); focus.AddToClassList("focus-btn");
+            focus.tooltip = T("hud.myShip");
+            focus.Add(IconBox(Icons.Target, Palette.Hex(0x8A5A12), "round-icon"));
+            _shipDock.Add(focus);
+            _shipCard = new Button(() => { _sheetOpen = !_sheetOpen; ApplySheet(); });
+            _shipCard.AddToClassList("btn"); _shipCard.AddToClassList("ship-card");
+            _shipDock.Add(_shipCard);
+            _hud.Add(_shipDock);
+
+            // Подсказка-наставник — лентой под верхней полосой, по центру свободной части карты.
+            _coachRibbon = L("", "coach-ribbon");
+            _coachRibbon.pickingMode = PickingMode.Ignore;
+            _coachRibbon.style.display = DisplayStyle.None;
+            _hud.Add(_coachRibbon);
 
             BuildFeed();
             _replaying = true;
@@ -1009,13 +1232,14 @@ namespace Mircurius.UI
             if (_log == null) return;
             string color = e.Kind switch
             {
-                LogKind.Good => Palette.Html(Palette.Company(e.Company)),
-                LogKind.Bad => Palette.Html(Palette.Danger),
-                LogKind.News => Palette.Html(Palette.Accent),
-                LogKind.Money => "#C9D6DD",
-                _ => "#9FB3BE"
+                // Журнал лежит на бумаге — цвета компаний притемняем, остальное пишем «чернилами».
+                LogKind.Good => Palette.Html(Color.Lerp(Palette.Company(e.Company), Color.black, 0.4f)),
+                LogKind.Bad => "#A8382F",
+                LogKind.News => "#8A5A12",
+                LogKind.Money => "#3B2A1A",
+                _ => "#5A4630"
             };
-            var l = new Label($"<color=#5F7785>{F("hud.roundShort", e.Round)}</color>  <color={color}>{e.Text}</color>");
+            var l = new Label($"<color=#9A8562>{F("hud.roundShort", e.Round)}</color>  <color={color}>{e.Text}</color>");
             l.enableRichText = true;
             l.AddToClassList("log-line");
             if (e.Kind == LogKind.News)
@@ -1070,14 +1294,17 @@ namespace Mircurius.UI
                 toggle.tooltip = T("setup.companies");
                 toggle.Add(Swatch(g.Active.Index));
                 toggle.Add(_companiesExpanded ? L(T("setup.companies"), "small") : MoneyLabel(g.Active));
-                toggle.Add(L(_companiesExpanded ? "▴" : "▾", "small"));
+                // Стрелка — значком: в шрифтах телефонов ▴ ▾ часто нет (рисуется «�»).
+                toggle.Add(IconBox(_companiesExpanded ? Icons.Up : Icons.Down, Palette.Hex(0x75603F), "fold-icon"));
                 _companies.Add(toggle);
                 if (!_companiesExpanded) return;
             }
             else
             {
                 // На компьютере — коротко: имя и деньги; подробности по нажатию на заголовок или строку.
-                var head = B(T("setup.companies") + (_companyDetails ? "  ▴" : "  ▾"), ToggleCompanyDetails, "btn-link", "companies-head");
+                var head = B("", ToggleCompanyDetails, "btn-link", "companies-head", "fold-btn");
+                head.Add(L(T("setup.companies"), "fold-label"));
+                head.Add(IconBox(_companyDetails ? Icons.Up : Icons.Down, Palette.Hex(0x75603F), "fold-icon"));
                 _companies.Add(head);
             }
             bool details = Touch || _companyDetails;
@@ -1142,32 +1369,41 @@ namespace Mircurius.UI
                 _summary = null;
             }
             _turnPanel.EnableInClassList("turn-over", phase == TurnPhase.Over);
-            _turnPanel.EnableInClassList("sailing", phase == TurnPhase.Choose || phase == TurnPhase.Moving || phase == TurnPhase.Ai);
+            _dock.EnableInClassList("dock-over", phase == TurnPhase.Over);
+
+            // Лист открывается сам в начале каждого этапа хода, когда в порту можно взять груз (и в конце партии);
+            // в остальное время карта свободна. Если игрок закрыл лист — до следующего этапа он закрыт.
+            bool human = !comp.IsAI;
+            bool canAct = human && (phase == TurnPhase.PreRoll || phase == TurnPhase.PostMove || phase == TurnPhase.Skipped);
+            bool market = human && node.Port >= 0 && (phase == TurnPhase.PreRoll || phase == TurnPhase.PostMove);
+            string sig = $"{g.Round}:{comp.Index}:{g.CurrentShip}:{phase}";
+            if (sig != _sheetSig)
+            {
+                _sheetSig = sig;
+                _sheetOpen = phase == TurnPhase.Over || (market && !g.PortClosed(node.Port) && ship.FreeHolds > 0);
+            }
+            if (GuideStep == "take" && market) _sheetOpen = true;
+            _marketBtn.style.display = market ? DisplayStyle.Flex : DisplayStyle.None;
+            _fleetBtn.style.display = canAct ? DisplayStyle.Flex : DisplayStyle.None;
+            RenderSheetHead(phase);
+            RenderShipCard();
+            ApplySheet();
 
             if (phase == TurnPhase.Over)
             {
+                SetCoach(null);
                 RenderOverSummary();
                 SetupGuide();
                 return;
             }
 
-            var head = new VisualElement();
-            head.AddToClassList("ship-head");
-            head.Add(Swatch(comp.Index));
-            var thumb = Art.Image(Art.Ship(ship.Class), "ship-thumb");
-            if (thumb != null) head.Add(thumb);
-            var headText = new VisualElement();
-            headText.AddToClassList("grow");
-            headText.Add(L(comp.Name, "title"));
-            // Шапка в две короткие строки: компания; судно, тип и где оно. Модернизации видны на самой фишке
-            // и в окне «Флот и финансы».
+            // Где судно и какое оно — строкой в начале листа (компания и картинка — в шапке листа).
             string shipLine = F("turn.shipLine", ship.Name, CargoInfo.ClassName(ship.Class));
             if (comp.Ships.Count > 1) shipLine += F("turn.shipIndex", g.CurrentShip + 1, comp.Ships.Count);
             shipLine += " · " + F(node.Port >= 0 ? "turn.inPort" : "turn.atSea", node.Name);
-            headText.Add(L(shipLine, "muted", "ship-line"));
-            head.Add(headText);
-            _turnBody.Add(head);
+            _turnBody.Add(L(shipLine, "muted", "ship-line"));
 
+            string coach = null;
             if (Coach && phase != TurnPhase.Ai)
             {
                 string key = phase switch
@@ -1177,13 +1413,14 @@ namespace Mircurius.UI
                     TurnPhase.PostMove => node.Port >= 0 ? "coach.post.port" : "coach.post.sea",
                     _ => null
                 };
-                if (key != null) _turnBody.Add(L(T(key), "coach"));
+                if (key != null) coach = T(key);
             }
-            // Обучение: шаг без кнопки (доплыть до порта назначения) — подсказка в панели.
-            if (GuideStep != null && ship.HasCargo && phase != TurnPhase.Ai) _turnBody.Add(L(T("guide.deliver"), "coach"));
+            // Обучение: шаг без кнопки (доплыть до порта назначения) — подсказка лентой над картой.
+            if (GuideStep != null && ship.HasCargo && phase != TurnPhase.Ai) coach = T("guide.deliver");
+            SetCoach(coach);
 
-            // Итоги хода игрока — всплывающей карточкой над картой; ход ИИ — в панели, где больше ничего нет.
-            if (!comp.IsAI) FeedReport(report, comp.Index);
+            // Итоги хода: карточкой над картой, если она включена в настройках, иначе — строками в панели хода.
+            if (!comp.IsAI && ViewPrefs.ReportCards) FeedReport(report, comp.Index);
             else if (report != null && report.Count > 0)
             {
                 SkipReport(report);
@@ -1208,11 +1445,124 @@ namespace Mircurius.UI
             if (!comp.IsAI) RenderHand(phase, ship);
 
             // Флот и финансы: модернизация, покупка и продажа судов, кредит, страховка.
-            if (!comp.IsAI && (phase == TurnPhase.PreRoll || phase == TurnPhase.PostMove || phase == TurnPhase.Skipped))
-                _turnBody.Add(B(T("fleet.open"), () => OnFleet?.Invoke(), "btn-small", "gap-top"));
+            if (canAct) _turnBody.Add(B(T("fleet.open"), () => OnFleet?.Invoke(), "btn-small", "gap-top"));
 
             RenderFooter(phase, roll, selected);
             SetupGuide();
+        }
+
+        // ───────────────────────── лист хода, карточка судна, наставник ─────────────────────────
+
+        VisualElement _sheetHead, _dock, _dockTools, _shipDock;
+        Button _marketBtn, _fleetBtn, _shipCard;
+        Label _coachRibbon;
+        bool _sheetOpen;
+        string _sheetSig;
+
+        /// <summary>Показать или спрятать лист хода; лента наставника и лента событий встают по центру свободной карты.</summary>
+        void ApplySheet()
+        {
+            if (_turnPanel == null) return;
+            _turnPanel.style.display = _sheetOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            _marketBtn?.EnableInClassList("seg-on", _sheetOpen);
+            _shipCard?.EnableInClassList("ship-card-on", _sheetOpen);
+            _turnPanel.schedule.Execute(PlaceRibbons).StartingIn(30);
+        }
+
+        void PlaceRibbons()
+        {
+            if (_root?.panel == null) return;
+            float x = FreeCenter().x;
+            if (_feed != null && _feed.childCount > 0) _feed.style.left = x;
+            if (_coachRibbon == null) return;
+            // Лента наставника — в промежутке между панелью компаний и листом хода (в RTL они меняются местами).
+            float w = PanelSize.x;
+            if (float.IsNaN(w) || w <= 0) { _coachRibbon.style.left = x; return; }
+            float lo = 0f, hi = w;
+            void Fence(VisualElement e)
+            {
+                if (e == null || e.resolvedStyle.display == DisplayStyle.None) return;
+                var r = e.worldBound;
+                if (float.IsNaN(r.width) || r.width <= 0) return;
+                if (r.center.x < w * 0.5f) lo = Mathf.Max(lo, r.xMax); else hi = Mathf.Min(hi, r.xMin);
+            }
+            Fence(_companies);
+            Fence(_turnPanel);
+            if (hi - lo < 200f) { lo = 0f; hi = w; }
+            _coachRibbon.style.left = (lo + hi) * 0.5f;
+            _coachRibbon.style.maxWidth = Mathf.Min(hi - lo - 16f, 560f);
+        }
+
+        void SetCoach(string text)
+        {
+            if (_coachRibbon == null) return;
+            _coachRibbon.text = text ?? "";
+            _coachRibbon.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+            _coachRibbon.schedule.Execute(PlaceRibbons).StartingIn(30);
+        }
+
+        /// <summary>Шапка листа: цвет и картинка судна, компания, крестик.</summary>
+        void RenderSheetHead(TurnPhase phase)
+        {
+            var g = _game;
+            _sheetHead.Clear();
+            if (phase == TurnPhase.Over)
+            {
+                _sheetHead.Add(L(T("over.title"), "event-title", "accent", "win-title", "grow", "shrink"));
+            }
+            else
+            {
+                var comp = g.Active;
+                _sheetHead.Add(Swatch(comp.Index));
+                var thumb = Art.Image(Art.Ship(g.ActiveShip.Class), "ship-thumb");
+                if (thumb != null) _sheetHead.Add(thumb);
+                _sheetHead.Add(L(comp.Name, "title", "grow", "shrink", "sheet-title"));
+            }
+            var x = new Button(() => { _sheetOpen = false; ApplySheet(); });
+            x.AddToClassList("btn"); x.AddToClassList("round-btn"); x.AddToClassList("x-btn");
+            x.tooltip = T("btn.close");
+            x.Add(IconBox(Icons.Close, Palette.Hex(0x5A4030), "round-icon"));
+            _sheetHead.Add(x);
+        }
+
+        /// <summary>Карточка судна игрока внизу слева: название и трюмы (груз и порт назначения или пусто).</summary>
+        void RenderShipCard()
+        {
+            var g = _game;
+            _shipCard.Clear();
+            var me = HumanCompany;
+            var ship = me == null ? null : g.Active == me ? g.ActiveShip : me.Ships.FirstOrDefault(s => !s.Sunk);
+            _shipDock.style.display = ship == null || g.IsOver ? DisplayStyle.None : DisplayStyle.Flex;
+            if (ship == null) return;
+            var top = Row("ship-card-top");
+            top.Add(Swatch(me.Index));
+            top.Add(L(ship.Name, "ship-card-name", "shrink"));
+            _shipCard.Add(top);
+            var holds = Row("ship-card-holds");
+            for (int i = 0; i < ship.HoldCount; i++)
+            {
+                var h = ship.Holds[i];
+                var slot = Row("mini-hold");
+                if (h == null)
+                {
+                    slot.AddToClassList("mini-hold-empty");
+                    slot.Add(L(T("turn.slotFree"), "mini-hold-text"));
+                }
+                else
+                {
+                    var thumb = CargoThumb(h.Cargo, "mini-hold-thumb");
+                    slot.Add(thumb);
+                    slot.Add(L(Game.PortName(h.To), "mini-hold-text", h.IsLate ? "danger" : "label"));
+                    Border(slot, Palette.Cargo(h.Cargo));
+                }
+                slot.pickingMode = PickingMode.Ignore;
+                foreach (var c in slot.Children()) c.pickingMode = PickingMode.Ignore;
+                holds.Add(slot);
+            }
+            _shipCard.Add(holds);
+            foreach (var c in top.Children()) c.pickingMode = PickingMode.Ignore;
+            top.pickingMode = PickingMode.Ignore;
+            holds.pickingMode = PickingMode.Ignore;
         }
 
         void RenderHolds(Ship ship)
@@ -1353,11 +1703,12 @@ namespace Mircurius.UI
             var g = _game;
             if (g == null) return;
             var box = Panel("modal", "fleet");
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
+            box.Add(WinHead(T("fleet.title"), Close));
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("menu-scroll");
             box.Add(scroll);
-            VisualElement back = null;
-            void Close() => back.RemoveFromHierarchy();
 
             void Render()
             {
@@ -1368,7 +1719,6 @@ namespace Mircurius.UI
                 bool inPort = port >= 0 && !g.PortClosed(port);
                 void Act(Action act) { act(); Render(); }
 
-                scroll.Add(L(T("fleet.title"), "event-title", "accent"));
                 scroll.Add(L(F("fleet.money", Money.Fmt(comp.Money), Money.Fmt(comp.NetWorth)), "label"));
 
                 // Суда компании.
@@ -1462,7 +1812,6 @@ namespace Mircurius.UI
             }
 
             Render();
-            box.Add(B(T("btn.close"), Close, "btn-primary", "gap-top"));
             back = AddModal(box, Close);
         }
 
@@ -1502,12 +1851,14 @@ namespace Mircurius.UI
 
         public void ShowAchievements(AchievementsModel m)
         {
-            var box = Panel("modal", "menu");
+            var box = Panel("modal", "menu", "menu-wide");
+            VisualElement back = null;
+            void Close() => back.RemoveFromHierarchy();
+            box.Add(WinHead(T("ach.title"), Close));
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("menu-scroll");
             box.Add(scroll);
             int got = Achievements.All.Count(id => m.IsUnlocked(id));
-            scroll.Add(L(T("ach.title"), "event-title", "accent"));
             scroll.Add(L(F("ach.progress", got, Achievements.All.Length), "muted"));
             if (m.BestSolo > 0) scroll.Add(L(F("ach.bestSolo", m.BestSolo), "label"));
             if (m.BestWorth > 0) scroll.Add(L(F("ach.bestWorth", Money.Fmt(m.BestWorth)), "label"));
@@ -1539,9 +1890,6 @@ namespace Mircurius.UI
                 }
                 else scroll.Add(B(T("ach.signIn"), () => m.OnSignIn?.Invoke(), "btn-small"));
             }
-            VisualElement back = null;
-            void Close() => back.RemoveFromHierarchy();
-            box.Add(B(T("btn.close"), Close, "btn-primary", "gap-top"));
             back = AddModal(box, Close);
         }
 
@@ -1593,7 +1941,8 @@ namespace Mircurius.UI
             else if (phase == TurnPhase.Moving) col.Add(L(T("turn.moving"), "label"));
             else if (phase == TurnPhase.PostMove || phase == TurnPhase.Skipped)
             {
-                _endBtn = B(T(phase == TurnPhase.Skipped ? "turn.next" : "turn.end"), () => OnEndTurn?.Invoke(), "btn-primary");
+                // Конец своего хода — естественная пауза: здесь бесплатная версия может показать полноэкранную рекламу.
+                _endBtn = B(T(phase == TurnPhase.Skipped ? "turn.next" : "turn.end"), () => { OnEndTurn?.Invoke(); OfferFullScreenAd(); }, "btn-primary");
                 col.Add(_endBtn);
             }
             diceRow.Add(col);
@@ -1604,7 +1953,6 @@ namespace Mircurius.UI
         {
             var g = _game;
             var w = g.Winner();
-            _turnBody.Add(L(T("over.title"), "title", "accent"));
             _turnBody.Add(L(SoloOrWinnerLine(), "label"));
             AddCareer(_turnBody, true);
             int place = 1;
@@ -1718,7 +2066,7 @@ namespace Mircurius.UI
                 lab.EnableInClassList("port-hot", hot);
                 lab.style.left = pos.x;
                 lab.style.top = pos.y;
-                lab.style.color = _game.PortClosed(p) ? Palette.Danger : hot ? Palette.Accent : new Color(1f, 0.89f, 0.7f);
+                lab.style.color = _game.PortClosed(p) ? Palette.Danger : hot ? _labelHot : _labelColor;
             }
 
             if (string.IsNullOrEmpty(tooltip) && _tapTip != null && Time.unscaledTime < _tipUntil)

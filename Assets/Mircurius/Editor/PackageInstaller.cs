@@ -13,6 +13,9 @@ namespace Mircurius.EditorTools
     {
         public static void AddPurchasing() => Add("com.unity.purchasing");
 
+        /// <summary>Ads Mediation (Unity LevelPlay): вся реклама бесплатной версии.</summary>
+        public static void AddLevelPlay() => Add("com.unity.services.levelplay");
+
         /// <summary>Проверка компиляции в пакетном режиме: при ошибках скриптов Unity сюда не дойдёт.</summary>
         public static void CompileCheck() => Debug.Log("[Mircurius] Compile OK");
 

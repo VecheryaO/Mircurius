@@ -562,3 +562,287 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .mobile .contract-details { display: none; }
 .mobile .contract.previewed .contract-details { display: flex; }
 .mobile .chip-btn { font-size: 13px; min-height: 32px; }
+/* ── v1.4: светлые стили карты (старинная, морская) — тёмные подписи портов ── */
+.map-light .port-label { color: #3B2A1A; text-shadow: 0 0 3px rgba(255, 246, 225, 0.95); }
+.map-light .port-label.port-hot { color: #8A2E1F; }
+/* ── Кнопка «Моё судно» (справа от журнала; на телефоне — в левом нижнем углу карты) ── */
+.focus-ship { position: absolute; left: 444px; bottom: 12px; flex-direction: row; align-items: center; padding: 4px 10px; background-color: rgba(19, 32, 43, 0.92); }
+.focus-icon { width: 20px; height: 20px; margin-right: 6px; }
+.focus-label { font-size: 13px; }
+.mobile .focus-ship { left: 6px; bottom: 6px; min-height: 48px; padding: 4px 12px; }
+.mobile .focus-icon { width: 26px; height: 26px; }
+.mobile .focus-label { font-size: 15px; }
+.rtl .focus-ship { left: auto; right: 444px; flex-direction: row-reverse; }
+.rtl .focus-icon { margin-right: 0; margin-left: 6px; }
+.mobile.rtl .focus-ship { left: auto; right: 6px; }
+/* ── Ползунки громкости в настройках ── */
+.vol-slider { margin: 2px 0 6px 0; }
+.vol-slider .unity-base-slider__tracker { background-color: var(--line); border-width: 0; }
+.vol-slider .unity-base-slider__dragger { background-color: var(--accent); border-width: 0; border-radius: 4px; }
+.mobile .vol-slider { min-height: 44px; }
+
+/* ══════════ v1.5 «Бумага и латунь»: окна — светлые листы, тёмные чернила, латунные рамки и кнопки ══════════ */
+/* Внутри листов переопределяем переменные: всё, что берёт цвета из них, само становится «бумажным». */
+.panel, .topbar, .toast, .tooltip, .feed-item, .round-summary {
+    --text: #3B2A1A; --muted: #75603F; --line: #CDB68A; --accent: #8A5A12; --route: #A9803A;
+    --danger: #A8382F; --good: #3F7A3A; --panel-2: #EFE3C4; --ocean-deep: #FBF5E6;
+}
+.panel {
+    background-color: #F3E8CC;
+    background-image: resource("Art/Map/AntiquePaper");
+    -unity-background-scale-mode: scale-and-crop;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.45);
+    border-color: #A9803A; border-width: 2px; border-radius: 10px;
+}
+.modal-back { background-color: rgba(10, 18, 24, 0.55); }
+.port-sheet-back { background-color: rgba(10, 18, 24, 0.14); }
+.port-sheet { background-color: #F3E8CC; border-color: #A9803A; }
+
+/* Кнопки: бумажные с латунной каймой; главная — латунная */
+.btn { background-color: #EFE3C4; border-color: #A9803A; color: #3B2A1A; border-radius: 8px; }
+.btn:hover { background-color: #E6D5AC; }
+.btn:active { background-color: #D9C595; }
+.btn-primary { background-color: #A9803A; border-color: #7A5A22; color: #FFF8E6; }
+.btn-primary:hover { background-color: #B88E46; }
+.btn-primary:active { background-color: #96702F; }
+.btn-link { background-color: rgba(0, 0, 0, 0); color: #75603F; }
+.btn-link:hover { background-color: rgba(169, 128, 58, 0.12); }
+.pulse { border-color: #FFE7C2; border-width: 3px; }
+.hot-btn { border-color: #A9803A; color: #8A5A12; }
+.watching { border-color: #8A5A12; color: #8A5A12; }
+.preset-on { background-color: #A9803A; border-color: #7A5A22; color: #FFF8E6; }
+
+/* Шапка окна: заголовок, «назад» и крестик */
+.win-head { flex-shrink: 0; align-items: center; padding-bottom: 6px; margin-bottom: 6px; border-bottom-width: 1px; border-color: #CDB68A; }
+.win-title { margin: 0; flex-shrink: 1; }
+.round-btn { width: 40px; height: 40px; min-height: 0; padding: 0; margin: 0; border-radius: 20px; align-items: center; justify-content: center; flex-shrink: 0; }
+.round-icon { width: 20px; height: 20px; }
+.back-btn { margin-right: 8px; }
+.x-btn { margin-left: 8px; }
+.mobile .round-btn { width: 52px; height: 52px; min-height: 0; border-radius: 26px; padding: 0; }
+.mobile .round-icon { width: 24px; height: 24px; }
+.rtl .win-head { flex-direction: row-reverse; }
+.rtl .back-btn { margin-right: 0; margin-left: 8px; }
+.rtl .x-btn { margin-left: 0; margin-right: 8px; }
+.rtl .back-btn .round-icon { scale: -1 1; }
+
+/* Меню: компактная карточка, плитки по две в ряд */
+.menu { width: 460px; }
+.menu-wide { width: 620px; }
+.menu-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin-top: 6px; }
+.menu-tile { width: 49%; min-height: 52px; margin: 4px 0; }
+.menu-quit { margin-top: 8px; align-self: center; }
+.mobile .menu { width: 58%; }
+.mobile .menu-wide { width: 86%; }
+.mobile .menu-tile { min-height: 60px; }
+
+/* Настройки: группы-карточки, подписи слева, переключатели справа */
+.group-title { font-size: 13px; color: #75603F; -unity-font-style: bold; letter-spacing: 1px; margin: 10px 2px 3px 2px; }
+.group { background-color: rgba(251, 245, 230, 0.75); border-width: 1px; border-color: #CDB68A; border-radius: 8px; padding: 4px 10px 6px 10px; }
+.group Toggle { margin: 2px 0; min-height: 36px; }
+.group .unity-base-field__label { color: #3B2A1A; flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.group Toggle > .unity-base-field__label { min-width: 0; }
+.group Toggle > .unity-toggle__input { flex-grow: 0; }
+.group DropdownField > .unity-base-field__input { flex-grow: 0; width: 200px; }
+.set-label { font-size: 14px; color: #3B2A1A; margin: 6px 0 3px 0; }
+.set-row { margin: 4px 0; }
+.seg { flex-direction: row; margin: 0 0 4px 0; }
+.seg-btn { margin: 0 0 0 4px; min-width: 52px; }
+.seg-on { background-color: #A9803A; border-color: #7A5A22; color: #FFF8E6; -unity-font-style: bold; }
+.seg-on:hover { background-color: #B88E46; }
+.set-row .seg { margin: 0; flex-grow: 0; }
+.style-grid { flex-direction: row; margin: 0 0 6px 0; }
+.style-card { flex-grow: 1; flex-basis: 0; margin: 0 3px; padding: 5px; border-width: 2px; border-color: #CDB68A; align-items: stretch; }
+.style-on { border-color: #8A5A12; border-width: 3px; background-color: #E6D5AC; }
+.style-swatch { height: 42px; border-radius: 5px; overflow: hidden; border-width: 1px; border-color: rgba(59, 42, 26, 0.35); }
+.style-land { position: absolute; right: 0; top: 0; bottom: 0; width: 38%; border-top-left-radius: 14px; border-bottom-left-radius: 22px; }
+.style-route { position: absolute; left: 10%; right: 30%; top: 55%; height: 3px; border-radius: 2px; }
+.style-name { font-size: 12px; -unity-text-align: middle-center; margin-top: 3px; white-space: normal; }
+.vol-slider > .unity-base-field__label { min-width: 190px; max-width: 190px; flex-grow: 0; }
+.mobile .group Toggle { min-height: 48px; }
+.mobile .set-label { font-size: 15px; }
+.mobile .seg-btn { min-height: 48px; }
+.mobile .style-swatch { height: 46px; }
+.mobile .style-name { font-size: 13px; }
+.mobile .vol-slider > .unity-base-field__label { min-width: 200px; max-width: 200px; }
+.rtl .set-row, .rtl .seg, .rtl .style-grid { flex-direction: row-reverse; }
+.rtl .seg-btn { margin: 0 4px 0 0; }
+
+/* Поля ввода и переключатели на бумаге */
+.unity-toggle__checkmark { background-color: #FBF5E6; border-color: #A9803A; -unity-background-image-tint-color: #5A3A12; }
+.unity-base-popup-field__arrow { -unity-background-image-tint-color: #75603F; }
+.unity-base-slider__tracker { background-color: #DCC9A0; border-color: #CDB68A; }
+.unity-base-slider__dragger { background-color: #A9803A; border-color: #7A5A22; }
+.unity-scroller .unity-base-slider__tracker { background-color: rgba(117, 96, 63, 0.12); }
+.unity-scroller .unity-base-slider__dragger { background-color: #CDB68A; border-width: 0; }
+.vol-slider .unity-base-slider__tracker { background-color: #DCC9A0; }
+.vol-slider .unity-base-slider__dragger { background-color: #A9803A; }
+
+/* Карточки внутри листов: светлее бумаги, рамки — тонкие латунные */
+.hold, .report, .terminal-box, .rank, .mission { background-color: rgba(251, 245, 230, 0.75); border-color: #CDB68A; }
+.contract { background-color: rgba(251, 245, 230, 0.8); border-color: #CDB68A; }
+.contract:hover, .contract.previewed { border-color: #8A5A12; background-color: rgba(169, 128, 58, 0.16); }
+.contract-hot { border-color: #A9803A; background-color: rgba(169, 128, 58, 0.12); }
+.hold-slot { border-color: #CDB68A; background-color: rgba(251, 245, 230, 0.75); }
+.hold-slot-empty { border-color: rgba(117, 96, 63, 0.35); background-color: rgba(251, 245, 230, 0.35); }
+.fleet-ship { border-color: rgba(169, 128, 58, 0.45); }
+.fleet-ship.current { border-color: #8A5A12; background-color: rgba(169, 128, 58, 0.12); }
+.company-row.active { border-color: #A9803A; background-color: rgba(169, 128, 58, 0.14); }
+.tactic { background-color: rgba(251, 245, 230, 0.85); }
+.tactic:hover { background-color: #EFE3C4; }
+.tactic-chip { background-color: rgba(251, 245, 230, 0.85); }
+.tactic-chip:hover { background-color: #EFE3C4; }
+.tactic-hint, .hand-count { color: #75603F; }
+.coach { color: #4A3424; background-color: rgba(169, 128, 58, 0.16); border-color: #A9803A; }
+.warn { color: #9A5B12; }
+.reason, .contract-loss { color: #A8382F; }
+.tag-good { color: #FFFFFF; background-color: #3F7A3A; }
+.tag-active { color: #FFFFFF; background-color: #3F7A3A; }
+.time-seg { background-color: rgba(117, 96, 63, 0.18); }
+.time-used { background-color: rgba(117, 96, 63, 0.5); }
+.time-need { background-color: #4E9A4A; }
+.time-late { background-color: #C0392B; }
+.rank-bar { background-color: rgba(117, 96, 63, 0.2); }
+.rank-fill { background-color: #A9803A; }
+.ach-dot { border-color: #A08A66; }
+.ach-on { background-color: #A9803A; border-color: #A9803A; }
+.dice { border-color: #A9803A; background-color: #FFFDF6; color: #3B2A1A; }
+.art { background-color: rgba(117, 96, 63, 0.2); }
+
+/* Верхняя полоса, плашки, лента событий, всплывающие подсказки — тоже бумага */
+.topbar { background-color: rgba(243, 232, 204, 0.96); border-bottom-width: 2px; border-color: #A9803A; }
+.chip { background-color: #EFE3C4; border-color: #CDB68A; color: #3B2A1A; }
+.chip-bad { border-color: #A8382F; color: #8A2E1F; }
+.chip-good { border-color: #3F7A3A; color: #2F5E2B; }
+.chip-mission { border-color: #A9803A; }
+.feed-item { background-color: rgba(243, 232, 204, 0.96); border-color: #CDB68A; }
+.feed-hot { border-color: #A9803A; }
+.toast { background-color: #F3E8CC; border-color: #A9803A; border-width: 2px; color: #3B2A1A; }
+.tooltip { background-color: #F3E8CC; border-color: #A9803A; color: #3B2A1A; }
+.round-summary { background-color: #F3E8CC; border-color: #A9803A; }
+.sum-place { color: #8A5A12; }
+.focus-ship { background-color: #F3E8CC; border-color: #A9803A; }
+.focus-label { color: #3B2A1A; }/* Поля в группах: подпись забирает место, но поле справа не сжимается до нуля */
+.group .unity-base-field__label { flex-basis: 0; }
+.group Toggle > .unity-toggle__input, .group .unity-toggle__input { flex-grow: 0; flex-shrink: 0; margin-left: 10px; }
+.group DropdownField > .unity-base-field__input { flex-shrink: 0; flex-grow: 0; width: 200px; }
+.vol-slider > .unity-base-field__label { flex-basis: auto; }
+.vol-slider > .unity-base-field__input { flex-grow: 1; flex-shrink: 1; }
+.unity-toggle__checkmark { border-width: 2px; border-radius: 4px; width: 22px; height: 22px; }
+.mobile .unity-toggle__checkmark { width: 28px; height: 28px; }
+.win-title { font-size: 22px; }
+.mobile .win-title { font-size: 21px; }
+.rtl .group .unity-toggle__input { margin-left: 0; margin-right: 10px; }/* Стрелки «свернуть/развернуть» — значками */
+.fold-btn { flex-direction: row; align-items: center; }
+.fold-icon { width: 14px; height: 14px; margin-left: 6px; }
+.mobile .fold-icon { width: 16px; height: 16px; }
+.custom-toggle .fold-label { color: #8A5A12; font-size: 14px; }
+.companies-head .fold-label { font-size: 15px; -unity-font-style: bold; }
+.rtl .fold-btn { flex-direction: row-reverse; }
+.rtl .fold-icon { margin-left: 0; margin-right: 6px; }
+/* В плавании от панели хода остаётся только низ — без пустой полосы сверху */
+.mobile .turn.sailing .turn-footer { border-top-width: 0; margin-top: 0; padding-top: 0; }/* Строки настроек собраны вручную: подпись — слева, галочка или список — справа */
+.set-row > .set-label { margin: 0; }
+.set-toggle-row { min-height: 42px; margin: 1px 0; }
+.mobile .set-toggle-row { min-height: 50px; }
+.group .set-toggle { flex-grow: 0; flex-shrink: 0; margin: 0 0 0 10px; min-height: 0; }
+.group .set-toggle > .unity-toggle__input { flex-grow: 0; }
+.group .set-dropdown { flex-grow: 0; flex-shrink: 0; width: 210px; margin: 0 0 0 10px; }
+.rtl .group .set-toggle, .rtl .group .set-dropdown { margin: 0 10px 0 0; }
+/* У галочек и ползунков нет «поля» под ними — только сама галочка или дорожка */
+.unity-toggle > .unity-toggle__input { background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.unity-base-slider > .unity-base-slider__input { background-color: rgba(0, 0, 0, 0); border-width: 0; }/* Своя галочка в строках настроек */
+.check { width: 26px; height: 26px; margin-left: 10px; flex-shrink: 0; border-width: 2px; border-radius: 5px; border-color: #A9803A; background-color: #FBF5E6; align-items: center; justify-content: center; }
+.check-on { background-color: #A9803A; border-color: #7A5A22; }
+.check-mark { width: 20px; height: 20px; }
+.mobile .check { width: 32px; height: 32px; border-radius: 6px; }
+.mobile .check-mark { width: 24px; height: 24px; }
+.rtl .check { margin-left: 0; margin-right: 10px; }
+.lang-btn { flex-shrink: 0; min-width: 150px; justify-content: space-between; margin: 0 0 0 10px; }
+.rtl .lang-btn { margin: 0 10px 0 0; }
+.lang-tile { -unity-font-style: normal; }/* Справа налево: плитки меню и подписи ползунков тоже зеркалим */
+.rtl .menu-grid { flex-direction: row-reverse; }
+.rtl .vol-slider { flex-direction: row-reverse; }
+
+/* ══════════ v1.5 Раскладка «карта прежде всего»: выдвижной лист, док действий, карточка судна, лента наставника ══════════ */
+/* Лист хода — справа над доком, закрывается крестиком */
+.turn.sheet { bottom: 104px; padding: 8px 10px; }
+.mobile .turn.sheet { top: 54px; bottom: 82px; padding: 6px 8px; }
+.sheet-head { flex-shrink: 0; align-items: center; padding-bottom: 6px; margin-bottom: 4px; border-bottom-width: 1px; border-color: #CDB68A; }
+.sheet-head .ship-thumb { margin: 0 8px 0 0; }
+.sheet-title { font-size: 19px; margin: 0; }
+.mobile .sheet-title { font-size: 18px; }
+.ship-line { margin: 2px 0 4px 0; }
+.rtl .sheet-head { flex-direction: row-reverse; }
+.rtl .sheet-head .ship-thumb { margin: 0 0 0 8px; }
+
+/* Док действий — внизу справа: «Биржа» и «Флот», затем кубик с главной кнопкой */
+.action-dock { position: absolute; right: 12px; bottom: 12px; flex-direction: row; align-items: flex-end; }
+.mobile .action-dock { right: 6px; bottom: 6px; }
+.dock-tools { flex-direction: row; align-items: flex-end; margin-right: 2px; }
+.dock-btn { min-width: 96px; min-height: 48px; margin: 0 6px 0 0; background-color: #F3E8CC; border-width: 2px; -unity-font-style: bold; }
+.mobile .dock-btn { min-width: 104px; min-height: 52px; }
+.dock-main { padding: 6px 10px; min-width: 300px; max-width: 440px; }
+.mobile .dock-main { padding: 5px 8px; min-width: 280px; max-width: 420px; }
+.dock-main .dice-row { margin-top: 0; align-items: center; }
+.dock-main .h2 { margin: 6px 4px; }
+.dock-main .hint { white-space: normal; }
+.dock-over .dock-main { flex-direction: row; align-items: center; max-width: 560px; }
+.dock-over .dock-main .btn { margin: 0 3px; }
+.dock-over .dock-tools { display: none; }
+.rtl .action-dock { right: auto; left: 12px; flex-direction: row-reverse; }
+.mobile.rtl .action-dock { right: auto; left: 6px; }
+.rtl .dock-tools { margin-right: 0; margin-left: 2px; flex-direction: row-reverse; }
+.rtl .dock-btn { margin: 0 0 0 6px; }
+.dock-btn.seg-on { background-color: #A9803A; border-color: #7A5A22; color: #FFF8E6; }
+.rtl .dock-main .dice-row, .rtl .dock-over .dock-main { flex-direction: row-reverse; }
+.rtl .turn.sheet { right: auto; left: 12px; }
+.mobile.rtl .turn.sheet { right: auto; left: 6px; }
+
+/* Карточка судна — внизу слева: прицел и трюмы одним взглядом */
+.ship-dock { position: absolute; left: 444px; bottom: 12px; flex-direction: row; align-items: flex-end; }
+.mobile .ship-dock { left: 6px; bottom: 6px; }
+.focus-btn { margin: 0 6px 0 0; background-color: #F3E8CC; border-width: 2px; }
+.ship-card {
+    flex-direction: column; align-items: stretch; padding: 5px 8px; margin: 0;
+    background-color: #F3E8CC; border-width: 2px; border-color: #A9803A; border-radius: 10px;
+}
+.ship-card-on { border-color: #8A5A12; border-width: 3px; background-color: #E6D5AC; }
+.ship-card-top { flex-direction: row; align-items: center; margin-bottom: 3px; }
+.ship-card-top .swatch { width: 16px; height: 16px; border-radius: 8px; margin-right: 6px; }
+.ship-card-name { font-size: 14px; -unity-font-style: bold; color: #3B2A1A; margin: 0; }
+.ship-card-holds { flex-direction: row; }
+.mini-hold {
+    flex-direction: row; align-items: center; border-width: 2px; border-radius: 6px; border-color: #CDB68A;
+    padding: 2px 5px 2px 3px; margin: 0 4px 0 0; max-width: 140px; background-color: rgba(251, 245, 230, 0.8);
+}
+.mini-hold-thumb { width: 24px; height: 24px; margin-right: 4px; flex-shrink: 0; }
+.mini-hold-text { font-size: 13px; margin: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-hold-empty { border-color: rgba(117, 96, 63, 0.35); background-color: rgba(251, 245, 230, 0.35); }
+.mini-hold-empty .mini-hold-text { color: #75603F; -unity-font-style: italic; }
+.mobile .mini-hold { min-height: 34px; max-width: 150px; }
+.mobile .mini-hold-thumb { width: 26px; height: 26px; }
+.mobile .mini-hold-text { font-size: 14px; }
+.mobile .ship-card-name { font-size: 15px; }
+.rtl .ship-dock { left: auto; right: 444px; flex-direction: row-reverse; }
+.mobile.rtl .ship-dock { left: auto; right: 6px; }
+.rtl .focus-btn { margin: 0 0 0 6px; }
+.rtl .ship-card-top, .rtl .ship-card-holds, .rtl .mini-hold { flex-direction: row-reverse; }
+.rtl .ship-card-top .swatch { margin-right: 0; margin-left: 6px; }
+.rtl .mini-hold { margin: 0 0 0 4px; padding: 2px 3px 2px 5px; }
+.rtl .mini-hold-thumb { margin-right: 0; margin-left: 4px; }
+
+/* Наставник — лентой под верхней полосой, по центру свободной карты */
+.coach-ribbon {
+    position: absolute; top: 62px; translate: -50% 0; max-width: 540px; white-space: normal;
+    font-size: 15px; color: #3B2A1A; -unity-text-align: middle-center;
+    background-color: rgba(243, 232, 204, 0.96); border-width: 2px; border-color: #A9803A; border-radius: 10px; padding: 6px 14px;
+}
+.mobile .coach-ribbon { top: 54px; max-width: 460px; font-size: 15px; padding: 4px 12px; }
+
+/* Лента событий — над доком и карточкой судна */
+.feed { bottom: 96px; }
+.mobile .feed { bottom: 82px; width: 380px; }
+.ship-card, .dock-btn, .coach-ribbon, .focus-btn { --text: #3B2A1A; --muted: #75603F; --line: #CDB68A; --accent: #8A5A12; --danger: #A8382F; --good: #3F7A3A; }
+.ship-card .label, .mini-hold-text { color: #3B2A1A; }
+.ship-card .danger { color: #A8382F; }

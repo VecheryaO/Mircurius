@@ -39,13 +39,17 @@ namespace Mircurius.View
             Apply();
         }
 
+        /// <summary>Переприменить после смены стиля карты: на светлой бумаге свечение выключено.</summary>
+        public static void Refresh() => Apply();
+
         static void Apply()
         {
-            if (_volume != null) _volume.enabled = Enabled;
+            bool on = Enabled && !MapLook.Current.Light;
+            if (_volume != null) _volume.enabled = on;
             if (_camera != null)
             {
                 var data = _camera.GetUniversalAdditionalCameraData();
-                if (data != null) data.renderPostProcessing = Enabled;
+                if (data != null) data.renderPostProcessing = on;
             }
         }
     }

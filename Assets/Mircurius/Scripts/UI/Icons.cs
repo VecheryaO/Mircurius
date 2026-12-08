@@ -67,6 +67,28 @@ namespace Mircurius.UI
             return (frame && !hole) || InPoly((x - 0.5f) * 1.8f + 0.5f, (y - 0.5f) * 1.8f + 0.5f, StarPoly);
         });
 
+        /// <summary>Прицел: кольцо, точка в центре и четыре риски — «показать моё судно».</summary>
+        public static Texture2D Target => Get("target", (x, y) =>
+        {
+            float r = Dist(x, y, 0.5f, 0.5f);
+            bool ring = Mathf.Abs(r - 0.3f) < 0.05f, dot = r < 0.09f;
+            bool ticks = (Mathf.Abs(x - 0.5f) < 0.045f && (y < 0.2f || y > 0.8f) && (y > 0.04f && y < 0.96f))
+                      || (Mathf.Abs(y - 0.5f) < 0.045f && (x < 0.2f || x > 0.8f) && (x > 0.04f && x < 0.96f));
+            return ring || dot || ticks;
+        });
+
+        /// <summary>Крестик «закрыть окно».</summary>
+        public static Texture2D Close => Get("close", (x, y) =>
+            SegDist(x, y, 0.24f, 0.24f, 0.76f, 0.76f) < 0.07f || SegDist(x, y, 0.76f, 0.24f, 0.24f, 0.76f) < 0.07f);
+
+        /// <summary>Галочка «включено».</summary>
+        public static Texture2D Check => Get("check", (x, y) =>
+            SegDist(x, y, 0.2f, 0.52f, 0.42f, 0.74f) < 0.08f || SegDist(x, y, 0.42f, 0.74f, 0.82f, 0.28f) < 0.08f);
+
+        /// <summary>Уголок «назад» (‹).</summary>
+        public static Texture2D Back => Get("back", (x, y) =>
+            SegDist(x, y, 0.62f, 0.2f, 0.34f, 0.5f) < 0.07f || SegDist(x, y, 0.34f, 0.5f, 0.62f, 0.8f) < 0.07f);
+
         public static Texture2D For(Core.HazardKind k) => k == Core.HazardKind.Storm ? Storm : k == Core.HazardKind.Ice ? Ice : Pirates;
 
         static readonly Vector2[] StarPoly = MakeStar();

@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Guardie a bordo — i pirati hanno desistito.
 ev.pirateThreat.hit	I pirati ti hanno raggiunto. L'assicurazione ha trattato il riscatto, ma hai perso tempo e denaro.
 ev.pirateThreat.lucky	Che fortuna: la nave li ha seminati.
 hud.menu	Menu
+hud.myShip	La mia nave
+hud.market	Borsa
+hud.fleet	Flotta
 hud.recordLine	Punti: {0} · {1}
 menu.title	Menu
 menu.resume	Riprendi
@@ -448,8 +451,11 @@ menu.rules	Come si gioca
 menu.newGame	Nuova partita
 menu.newGameConfirm	La partita in corso è salvata: potrai riprenderla dalla schermata principale.
 menu.settings	Impostazioni
+set.audio	Suoni e musica
+set.game	Gioco
 menu.language	Lingua
 menu.sound	Audio
+menu.soundVolume	Volume dei suoni
 menu.autoEnd	Termina il turno in mare automaticamente
 menu.aiSpeed	Velocità dei turni dell'IA
 menu.quit	Esci dal gioco
@@ -601,6 +607,7 @@ err.sellCargo	Prima consegna il carico
 err.sellAtSea	Le navi si vendono solo in porto
 toast.upgrade	Installato: {0}
 menu.music	Musica
+menu.musicVolume	Volume della musica
 menu.glow	Bagliore della mappa
 over.solo	Modalità «Solo»: obiettivo valore della compagnia.
 over.soloDone	Obiettivo di {1} raggiunto al round {0}!
@@ -848,3 +855,20 @@ btn.back	Indietro
 card.play	Gioca la carta
 chip.news	Notizie: {0}
 market.perTurn	{0}/turno
+menu.view	Mappa e telecamera
+menu.mapStyle	Stile della mappa
+map.night	Notturna
+map.antique	Antica
+map.nautical	Carta nautica
+map.watercolor	Acquerello
+menu.camera	Telecamera durante i turni
+camera.off	Non muovere
+camera.pan	Tieni la nave in vista
+camera.zoom	Segui e ingrandisci
+menu.fx	Effetti sulla mappa
+fx.portBanner	Banner «Arrivo in porto»
+fx.bigDice	Dado grande sulla mappa
+fx.fly	Monete e carichi alla consegna
+fx.reports	Schede di eventi e riepilogo del turno
+fx.roundSummary	Finestra «Risultati del round»
+fx.news	Finestra «Notizie» a inizio round

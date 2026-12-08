@@ -1,19 +1,19 @@
 # Mircurius — Privacy Policy / Политика конфиденциальности
 
-_Last updated / Обновлено: 2026-12-07_
+_Last updated / Обновлено: 2026-12-08_
 
 ## English
-Mircurius: Sea Freight is a single-player game for Android by EquilibrioDev. The free version shows one banner ad in the main menu. Ads and two optional Google Play features rely on third-party services, described below. The developer does not receive any personal data: AdMob gives the developer only aggregated reports.
+Mircurius: Sea Freight is a single-player game for Android by EquilibrioDev. The free version shows a banner ad in the main menu and, after every 20 minutes of play, one full-screen ad between turns. Ads and two optional Google Play features rely on third-party services, described below. The developer does not receive any personal data: the ad services give the developer only aggregated reports.
 
 **Kept only on your device**
 - Company names you type, your settings, the autosaved game, game statistics and local achievements stay in the app's local storage. They are deleted when you uninstall the game.
 
 **Advertising (free version)**
-- The banner in the main menu is served by Google AdMob (Google Mobile Ads SDK, Google LLC). It is not shown during a game, and it disappears after you buy the full version.
-- To show and measure ads and to prevent fraud, Google may collect your device's advertising ID, IP address and the approximate location derived from it, device and app information (model, OS version, language, app version), and how you interact with ads (views, clicks). Diagnostics may be collected too.
-- Users in the European Economic Area, the United Kingdom and Switzerland are asked for consent before ads load, through Google's consent form (User Messaging Platform). You can change your choice at any time with "Ad privacy options" in the game menu. Without consent, Google shows only non-personalized or limited ads.
+- Ads are delivered through Unity LevelPlay (ad mediation by Unity Technologies and its subsidiary ironSource), which picks each ad from the ad networks Unity Ads (Unity Technologies) and Google AdMob (Google LLC): a banner in the main menu and, after every 20 minutes of play, one full-screen ad shown when you end your turn. There are no ads during the tutorial or on top of your moves, and all ads disappear after you buy the full version.
+- To show and measure ads and to prevent fraud, Unity and these ad networks may collect your device's advertising ID and other device identifiers, IP address and the approximate location derived from it, device and app information (model, OS version, language, app version), and how you interact with ads (views, clicks). Diagnostics may be collected too.
+- Users in the European Economic Area, the United Kingdom and Switzerland are asked for consent before ads load, through Google's consent form (User Messaging Platform); the choice is passed on to LevelPlay and the ad networks. You can change it at any time with "Ad privacy options" in the game menu. Without consent, only non-personalized or limited ads are shown.
 - Elsewhere you can reset or delete your advertising ID and opt out of ad personalization in your Android settings (Settings → Privacy → Ads).
-- How Google uses this data: https://policies.google.com/technologies/partner-sites and https://policies.google.com/privacy.
+- How this data is used: Unity — https://unity.com/legal/game-player-and-app-user-privacy-policy; Google — https://policies.google.com/technologies/partner-sites and https://policies.google.com/privacy.
 
 **Purchase of the full version (optional)**
 - The one-time "Full version" purchase is processed by Google Play Billing through the Unity In-App Purchasing library (Unity Technologies).
@@ -35,17 +35,17 @@ Mircurius: Sea Freight is a single-player game for Android by EquilibrioDev. The
 Contact: open an issue at https://github.com/VecheryaO/Mircurius/issues
 
 ## Русский
-Mircurius: Sea Freight — однопользовательская игра для Android от EquilibrioDev. В бесплатной версии в главном меню показывается один рекламный баннер. Реклама и две необязательные функции Google Play работают через сторонние сервисы, описанные ниже. Разработчик не получает никаких личных данных: AdMob передаёт ему только обобщённые отчёты.
+Mircurius: Sea Freight — однопользовательская игра для Android от EquilibrioDev. В бесплатной версии в главном меню показывается рекламный баннер, а после каждых 20 минут игры — одна полноэкранная реклама между ходами. Реклама и две необязательные функции Google Play работают через сторонние сервисы, описанные ниже. Разработчик не получает никаких личных данных: рекламные сервисы передают ему только обобщённые отчёты.
 
 **Хранится только на устройстве**
 - Названия компаний, которые вы вводите, настройки, автосохранение партии, статистика и локальные достижения хранятся в локальном хранилище приложения. Они удаляются вместе с игрой.
 
 **Реклама (бесплатная версия)**
-- Баннер в главном меню показывает Google AdMob (Google Mobile Ads SDK, Google LLC). Во время партии реклама не показывается, а после покупки полной версии баннер исчезает.
-- Чтобы показывать и измерять рекламу и защищаться от мошенничества, Google может собирать рекламный идентификатор устройства, IP-адрес и определённое по нему примерное местоположение, сведения об устройстве и приложении (модель, версия ОС, язык, версия приложения) и ваши действия с рекламой (показы, нажатия). Также может собираться диагностика.
-- Пользователей из Европейской экономической зоны, Великобритании и Швейцарии перед загрузкой рекламы спрашивают согласие через форму Google (User Messaging Platform). Изменить решение можно в любой момент: пункт «Настройки конфиденциальности рекламы» в меню игры. Без согласия Google показывает только неперсонализированную или ограниченную рекламу.
+- Рекламу доставляет Unity LevelPlay (рекламная медиация Unity Technologies и её дочерней компании ironSource): она выбирает каждое объявление у рекламных сетей Unity Ads (Unity Technologies) и Google AdMob (Google LLC). Это баннер в главном меню и после каждых 20 минут игры одна полноэкранная реклама в момент, когда вы завершаете ход. В обучении и поверх ваших действий реклама не показывается, а после покупки полной версии вся реклама исчезает.
+- Чтобы показывать и измерять рекламу и защищаться от мошенничества, Unity и эти рекламные сети могут собирать рекламный идентификатор и другие идентификаторы устройства, IP-адрес и определённое по нему примерное местоположение, сведения об устройстве и приложении (модель, версия ОС, язык, версия приложения) и ваши действия с рекламой (показы, нажатия). Также может собираться диагностика.
+- Пользователей из Европейской экономической зоны, Великобритании и Швейцарии перед загрузкой рекламы спрашивают согласие через форму Google (User Messaging Platform); выбор передаётся LevelPlay и рекламным сетям. Изменить его можно в любой момент: пункт «Настройки конфиденциальности рекламы» в меню игры. Без согласия показывается только неперсонализированная или ограниченная реклама.
 - В других странах рекламный идентификатор можно сбросить или удалить и отключить персонализацию рекламы в настройках Android (Настройки → Конфиденциальность → Реклама).
-- Как Google использует эти данные: https://policies.google.com/technologies/partner-sites и https://policies.google.com/privacy.
+- Как используются эти данные: Unity — https://unity.com/legal/game-player-and-app-user-privacy-policy; Google — https://policies.google.com/technologies/partner-sites и https://policies.google.com/privacy.
 
 **Покупка полной версии (необязательно)**
 - Разовую покупку «Полная версия» обрабатывает Google Play Billing через библиотеку Unity In-App Purchasing (Unity Technologies).

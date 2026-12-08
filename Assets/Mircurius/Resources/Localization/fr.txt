@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Gardes à bord — les pirates ont fait demi-tour.
 ev.pirateThreat.hit	Les pirates vous ont rattrapés. L'assureur a négocié la rançon, mais vous avez perdu du temps et de l'argent.
 ev.pirateThreat.lucky	Coup de chance : le navire les a distancés.
 hud.menu	Menu
+hud.myShip	Mon navire
+hud.market	Bourse
+hud.fleet	Flotte
 hud.recordLine	Points : {0} · {1}
 menu.title	Menu
 menu.resume	Reprendre
@@ -448,8 +451,11 @@ menu.rules	Comment jouer
 menu.newGame	Nouvelle partie
 menu.newGameConfirm	La partie en cours est sauvegardée — vous pourrez la reprendre depuis l'écran principal.
 menu.settings	Paramètres
+set.audio	Son et musique
+set.game	Jeu
 menu.language	Langue
 menu.sound	Son
+menu.soundVolume	Volume des sons
 menu.autoEnd	Finir le tour en mer automatiquement
 menu.aiSpeed	Vitesse des tours de l'IA
 menu.quit	Quitter le jeu
@@ -601,6 +607,7 @@ err.sellCargo	Livrez d'abord la cargaison
 err.sellAtSea	Vente de navire au port uniquement
 toast.upgrade	Installé : {0}
 menu.music	Musique
+menu.musicVolume	Volume de la musique
 menu.glow	Lueur de la carte
 over.solo	Mode « Solo » : atteindre la valeur de compagnie visée.
 over.soloDone	Objectif de {1} atteint à la manche {0} !
@@ -848,3 +855,20 @@ btn.back	Retour
 card.play	Jouer la carte
 chip.news	Actualités : {0}
 market.perTurn	{0}/tour
+menu.view	Carte et caméra
+menu.mapStyle	Style de carte
+map.night	Nuit
+map.antique	Ancienne
+map.nautical	Carte marine
+map.watercolor	Aquarelle
+menu.camera	Caméra pendant les tours
+camera.off	Ne pas bouger
+camera.pan	Garder le navire visible
+camera.zoom	Suivre et zoomer
+menu.fx	Effets sur la carte
+fx.portBanner	Bandeau « Entrée au port »
+fx.bigDice	Grand dé sur la carte
+fx.fly	Pièces et cargaisons à la livraison
+fx.reports	Cartes d'événements et bilan du tour
+fx.roundSummary	Fenêtre « Bilan de la manche »
+fx.news	Fenêtre « Actualités » en début de manche

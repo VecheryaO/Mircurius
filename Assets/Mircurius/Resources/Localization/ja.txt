@@ -441,6 +441,9 @@ ev.pirateThreat.r0	警備員が乗船——海賊は引き返しました。
 ev.pirateThreat.hit	海賊に追いつかれました。保険会社が身代金の交渉をまとめましたが、時間とお金を失いました。
 ev.pirateThreat.lucky	運よく振り切りました。
 hud.menu	メニュー
+hud.myShip	自分の船
+hud.market	取引所
+hud.fleet	船団
 hud.recordLine	ポイント：{0} · {1}
 menu.title	メニュー
 menu.resume	再開
@@ -448,8 +451,11 @@ menu.rules	遊び方
 menu.newGame	新しいゲーム
 menu.newGameConfirm	現在のゲームは保存されています。メイン画面から続きを遊べます。
 menu.settings	設定
+set.audio	サウンドと音楽
+set.game	ゲーム
 menu.language	言語
 menu.sound	サウンド
+menu.soundVolume	効果音の音量
 menu.autoEnd	海上ではターンを自動で終了
 menu.aiSpeed	AIのターン速度
 menu.quit	ゲームを終了
@@ -602,6 +608,7 @@ err.sellCargo	先に貨物を届けてください
 err.sellAtSea	船の売却は港でのみ可能です
 toast.upgrade	装備完了：{0}
 menu.music	音楽
+menu.musicVolume	音楽の音量
 menu.glow	マップの光彩
 over.solo	「ソロ」モード：目標は企業価値。
 over.soloDone	ラウンド{0}で目標{1}を達成！
@@ -849,3 +856,20 @@ btn.back	戻る
 card.play	カードを使う
 chip.news	ニュース: {0}
 market.perTurn	{0}/ターン
+menu.view	マップとカメラ
+menu.mapStyle	マップのスタイル
+map.night	夜間
+map.antique	古地図
+map.nautical	海図
+map.watercolor	水彩
+menu.camera	手番中のカメラ
+camera.off	動かさない
+camera.pan	船を画面内に保つ
+camera.zoom	追従してズーム
+menu.fx	マップ上の演出
+fx.portBanner	「入港」バナー
+fx.bigDice	マップ上の大きなサイコロ
+fx.fly	配達時のコインと貨物
+fx.reports	出来事と手番結果のカード
+fx.roundSummary	「ラウンド結果」ウィンドウ
+fx.news	ラウンド開始時の「ニュース」ウィンドウ

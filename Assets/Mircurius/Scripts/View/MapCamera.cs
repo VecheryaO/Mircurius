@@ -40,7 +40,42 @@ namespace Mircurius.View
 
         public void FrameRoutes(MapView map, IEnumerable<MapGraph.Move> routes, float minimumSize)
         {
-            Bounds bounds = default;
+            if (!TryBounds(map, routes, out var bounds)) return;
+            Rect area = Viewport;
+            // Запас по краям для корпуса, кольца прибытия и счётчика шагов.
+            float needX = (bounds.extents.x + 0.60f) / (_cam.aspect * Mathf.Max(0.1f, area.width));
+            float needY = (bounds.extents.y + 0.68f) / Mathf.Max(0.1f, area.height);
+            FlyTo(bounds.center, Mathf.Clamp(Mathf.Max(needX, needY), Mathf.Max(MinSize, minimumSize), MaxZoom));
+        }
+
+        /// <summary>
+        /// Автоматическое сопровождение хода (своего или соперника) по настройке «Камера во время хода»:
+        /// «Не двигать» — ничего; «Держать в кадре» — только сдвиг, если путь выходит из видимой области;
+        /// «Следить и приближать» — прежнее поведение с масштабом.
+        /// </summary>
+        public void AutoFrame(MapView map, IEnumerable<MapGraph.Move> routes, float minimumSize)
+        {
+            switch (ViewPrefs.Camera)
+            {
+                case CameraFollow.Zoom: FrameRoutes(map, routes, minimumSize); return;
+                case CameraFollow.Pan:
+                    if (TryBounds(map, routes, out var b)) KeepInView(b);
+                    return;
+            }
+        }
+
+        public void AutoFocus(Vector2 world)
+        {
+            switch (ViewPrefs.Camera)
+            {
+                case CameraFollow.Zoom: FlyTo(world); return;
+                case CameraFollow.Pan: KeepInView(new Bounds(MapView.NearX(world, transform.position.x), Vector3.zero)); return;
+            }
+        }
+
+        bool TryBounds(MapView map, IEnumerable<MapGraph.Move> routes, out Bounds bounds)
+        {
+            bounds = default;
             bool initialized = false;
             foreach (var route in routes)
             {
@@ -53,12 +88,24 @@ namespace Mircurius.View
                     previousX = p.x;
                 }
             }
-            if (!initialized) return;
+            return initialized;
+        }
+
+        /// <summary>Сдвинуть камеру (без масштаба) ровно настолько, чтобы область попала в свободную часть экрана.</summary>
+        void KeepInView(Bounds b)
+        {
             Rect area = Viewport;
-            // Запас по краям для корпуса, кольца прибытия и счётчика шагов.
-            float needX = (bounds.extents.x + 0.60f) / (_cam.aspect * Mathf.Max(0.1f, area.width));
-            float needY = (bounds.extents.y + 0.68f) / Mathf.Max(0.1f, area.height);
-            FlyTo(bounds.center, Mathf.Clamp(Mathf.Max(needX, needY), Mathf.Max(MinSize, minimumSize), MaxZoom));
+            float h = _flySize ?? _cam.orthographicSize, w = h * _cam.aspect;
+            Vector3 pos = _flyTarget ?? transform.position;
+            // Видимая свободная область в мировых координатах, с запасом под фишку и кольцо прибытия.
+            float margin = Mathf.Min(0.6f, h * 0.15f);
+            float left = pos.x - w + area.xMin * 2f * w + margin, right = pos.x - w + area.xMax * 2f * w - margin;
+            float bottom = pos.y - h + area.yMin * 2f * h + margin, top = pos.y - h + area.yMax * 2f * h - margin;
+            // Всё в кадре — камера стоит. Иначе область ставится в центр свободной части экрана
+            // (сдвиг «до края» оставлял судно у самой кромки, особенно на телефоне).
+            if (b.min.x >= left && b.max.x <= right && b.min.y >= bottom && b.max.y <= top) return;
+            float dx = b.center.x - (left + right) * 0.5f, dy = b.center.y - (bottom + top) * 0.5f;
+            _flyTarget = new Vector3(pos.x + dx, pos.y + dy, transform.position.z);
         }
 
         public void FlyTo(Vector2 world, float? size = null)

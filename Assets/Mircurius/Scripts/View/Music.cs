@@ -30,6 +30,15 @@ namespace Mircurius.View
             }
         }
 
+        /// <summary>Громкость музыки, 0..1 (ползунок в настройках); умножается на базовую громкость.</summary>
+        public static float Level
+        {
+            get { if (_level < 0) _level = Mathf.Clamp01(PlayerPrefs.GetFloat(LevelPref, 1f)); return _level; }
+            set { _level = Mathf.Clamp01(value); PlayerPrefs.SetFloat(LevelPref, _level); }
+        }
+        const string LevelPref = "mircurius.musicVolume";
+        static float _level = -1f;
+
         public static void Init(GameObject host)
         {
             if (_inst != null) return;
@@ -80,7 +89,7 @@ namespace Mircurius.View
                 }
                 else if (_fadeDir > 0 && _fade >= 1) _fadeDir = 0;
             }
-            _src.volume = Volume * _fade;
+            _src.volume = Volume * Level * _fade;
             // Трек кончился — следующий из списка (в партии треки чередуются).
             if (Enabled && !_src.isPlaying && _fadeDir == 0 && _playlist.Length > 0 && Application.isFocused) StartNext();
         }

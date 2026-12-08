@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Ochrona na pokładzie — piraci zawrócili.
 ev.pirateThreat.hit	Piraci dogonili statek. Ubezpieczyciel wynegocjował okup, ale stracono czas i pieniądze.
 ev.pirateThreat.lucky	Udało się: statek uciekł przed pościgiem.
 hud.menu	Menu
+hud.myShip	Mój statek
+hud.market	Giełda
+hud.fleet	Flota
 hud.recordLine	Punkty: {0} · {1}
 menu.title	Menu
 menu.resume	Wróć do gry
@@ -448,8 +451,11 @@ menu.rules	Jak grać
 menu.newGame	Nowa partia
 menu.newGameConfirm	Bieżąca partia jest zapisana — możesz ją dokończyć z ekranu głównego.
 menu.settings	Ustawienia
+set.audio	Dźwięk i muzyka
+set.game	Gra
 menu.language	Język
 menu.sound	Dźwięk
+menu.soundVolume	Głośność dźwięków
 menu.autoEnd	Automatycznie kończ turę na morzu
 menu.aiSpeed	Szybkość tur SI
 menu.quit	Wyjdź z gry
@@ -601,6 +607,7 @@ err.sellCargo	Najpierw dostarcz ładunek
 err.sellAtSea	Statek można sprzedać tylko w porcie
 toast.upgrade	Zamontowano: {0}
 menu.music	Muzyka
+menu.musicVolume	Głośność muzyki
 menu.glow	Poświata mapy
 over.solo	Tryb „Solo”: celem jest wartość firmy.
 over.soloDone	Cel {1} osiągnięty w rundzie {0}!
@@ -848,3 +855,20 @@ btn.back	Wstecz
 card.play	Zagraj kartę
 chip.news	Wiadomości: {0}
 market.perTurn	{0}/turę
+menu.view	Mapa i kamera
+menu.mapStyle	Styl mapy
+map.night	Nocna
+map.antique	Dawna
+map.nautical	Mapa morska
+map.watercolor	Akwarela
+menu.camera	Kamera podczas tur
+camera.off	Nie ruszaj
+camera.pan	Trzymaj statek w kadrze
+camera.zoom	Śledź i przybliżaj
+menu.fx	Efekty na mapie
+fx.portBanner	Baner „Wejście do portu”
+fx.bigDice	Duża kostka na mapie
+fx.fly	Monety i ładunki przy dostawie
+fx.reports	Karty zdarzeń i podsumowania tury
+fx.roundSummary	Okno „Wyniki rundy”
+fx.news	Okno „Wiadomości” na początku rundy

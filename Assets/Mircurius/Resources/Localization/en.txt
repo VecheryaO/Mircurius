@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Guards on board — the pirates turned away.
 ev.pirateThreat.hit	The pirates caught up. The insurer negotiated a ransom, but you lost time and money.
 ev.pirateThreat.lucky	Lucky: the ship outran them.
 hud.menu	Menu
+hud.myShip	My ship
+hud.market	Market
+hud.fleet	Fleet
 hud.recordLine	Points: {0} · {1}
 menu.title	Menu
 menu.resume	Resume
@@ -448,8 +451,11 @@ menu.rules	How to play
 menu.newGame	New game
 menu.newGameConfirm	The current game is saved — you can continue it from the main screen.
 menu.settings	Settings
+set.audio	Sound and music
+set.game	Game
 menu.language	Language
 menu.sound	Sound
+menu.soundVolume	Sound volume
 menu.autoEnd	End turn at sea automatically
 menu.aiSpeed	AI turn speed
 menu.quit	Quit game
@@ -601,6 +607,7 @@ err.sellCargo	Deliver the cargo first
 err.sellAtSea	Ships can only be sold in port
 toast.upgrade	Installed: {0}
 menu.music	Music
+menu.musicVolume	Music volume
 menu.glow	Map glow
 over.solo	Solo mode: reach the target company value.
 over.soloDone	Goal of {1} reached in round {0}!
@@ -848,3 +855,20 @@ btn.back	Back
 card.play	Play card
 chip.news	News: {0}
 market.perTurn	{0}/turn
+menu.view	Map and camera
+menu.mapStyle	Map style
+map.night	Night
+map.antique	Antique
+map.nautical	Nautical chart
+map.watercolor	Watercolor
+menu.camera	Camera during turns
+camera.off	Don't move
+camera.pan	Keep ship in view
+camera.zoom	Follow and zoom
+menu.fx	Effects over the map
+fx.portBanner	"Entering port" banner
+fx.bigDice	Big die on the map
+fx.fly	Coins and cargo on delivery
+fx.reports	Event and turn summary cards
+fx.roundSummary	"Round results" window
+fx.news	"News" window at the start of a round

@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Wachleute an Bord – die Piraten drehen ab.
 ev.pirateThreat.hit	Die Piraten haben aufgeholt. Der Versicherer hat ein Lösegeld ausgehandelt, aber du hast Zeit und Geld verloren.
 ev.pirateThreat.lucky	Glück gehabt: Das Schiff ist entkommen.
 hud.menu	Menü
+hud.myShip	Mein Schiff
+hud.market	Börse
+hud.fleet	Flotte
 hud.recordLine	Punkte: {0} · {1}
 menu.title	Menü
 menu.resume	Fortsetzen
@@ -448,8 +451,11 @@ menu.rules	Spielanleitung
 menu.newGame	Neue Partie
 menu.newGameConfirm	Die aktuelle Partie ist gespeichert – du kannst sie im Hauptbildschirm fortsetzen.
 menu.settings	Einstellungen
+set.audio	Ton und Musik
+set.game	Spiel
 menu.language	Sprache
 menu.sound	Ton
+menu.soundVolume	Lautstärke der Effekte
 menu.autoEnd	Zug auf See automatisch beenden
 menu.aiSpeed	Tempo der KI-Züge
 menu.quit	Spiel beenden
@@ -601,6 +607,7 @@ err.sellCargo	Liefere zuerst die Ladung ab
 err.sellAtSea	Schiffe lassen sich nur im Hafen verkaufen
 toast.upgrade	Eingebaut: {0}
 menu.music	Musik
+menu.musicVolume	Lautstärke der Musik
 menu.glow	Kartenleuchten
 over.solo	Modus „Solo“: Ziel ist der Firmenwert.
 over.soloDone	Ziel {1} in Runde {0} erreicht!
@@ -848,3 +855,20 @@ btn.back	Zurück
 card.play	Ausspielen
 chip.news	Nachrichten: {0}
 market.perTurn	{0}/Zug
+menu.view	Karte und Kamera
+menu.mapStyle	Kartenstil
+map.night	Nacht
+map.antique	Historisch
+map.nautical	Seekarte
+map.watercolor	Aquarell
+menu.camera	Kamera während der Züge
+camera.off	Nicht bewegen
+camera.pan	Schiff im Bild halten
+camera.zoom	Folgen und zoomen
+menu.fx	Effekte über der Karte
+fx.portBanner	Banner „Einlaufen in den Hafen“
+fx.bigDice	Großer Würfel auf der Karte
+fx.fly	Münzen und Fracht bei Lieferung
+fx.reports	Karten mit Ereignissen und Zugergebnis
+fx.roundSummary	Fenster „Bilanz der Runde“
+fx.news	Fenster „Nachrichten“ zu Rundenbeginn

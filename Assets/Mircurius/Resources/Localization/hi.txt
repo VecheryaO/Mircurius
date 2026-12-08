@@ -441,6 +441,9 @@ ev.pirateThreat.r0	जहाज़ पर गार्ड हैं — डा�
 ev.pirateThreat.hit	डाकुओं ने जहाज़ को पकड़ लिया। बीमा कंपनी ने फिरौती तय की, लेकिन आपका समय और पैसा दोनों गए।
 ev.pirateThreat.lucky	क़िस्मत अच्छी थी: जहाज़ पीछा छुड़ाकर निकल गया।
 hud.menu	मेन्यू
+hud.myShip	मेरा जहाज़
+hud.market	बाज़ार
+hud.fleet	बेड़ा
 hud.recordLine	अंक: {0} · {1}
 menu.title	मेन्यू
 menu.resume	जारी रखें
@@ -448,8 +451,11 @@ menu.rules	कैसे खेलें
 menu.newGame	नया मैच
 menu.newGameConfirm	मौजूदा मैच सेव है — आप इसे मुख्य स्क्रीन से जारी रख सकते हैं।
 menu.settings	सेटिंग्स
+set.audio	ध्वनि और संगीत
+set.game	खेल
 menu.language	भाषा
 menu.sound	आवाज़
+menu.soundVolume	ध्वनि की आवाज़
 menu.autoEnd	समुद्र में चाल अपने-आप ख़त्म करें
 menu.aiSpeed	AI की चालों की रफ़्तार
 menu.quit	गेम से बाहर निकलें
@@ -601,6 +607,7 @@ err.sellCargo	पहले माल पहुँचाएँ
 err.sellAtSea	जहाज़ केवल बंदरगाह में बेचा जा सकता है
 toast.upgrade	लगाया गया: {0}
 menu.music	संगीत
+menu.musicVolume	संगीत की आवाज़
 menu.glow	मैप की चमक
 over.solo	“सोलो” मोड: लक्ष्य कंपनी का मूल्य।
 over.soloDone	राउंड {0} में {1} का लक्ष्य पूरा!
@@ -848,3 +855,20 @@ btn.back	वापस
 card.play	कार्ड खेलें
 chip.news	समाचार: {0}
 market.perTurn	{0}/चाल
+menu.view	मैप और कैमरा
+menu.mapStyle	मैप की शैली
+map.night	रात
+map.antique	पुराना नक्शा
+map.nautical	समुद्री चार्ट
+map.watercolor	जलरंग
+menu.camera	चाल के दौरान कैमरा
+camera.off	न हिलाएँ
+camera.pan	जहाज़ को फ़्रेम में रखें
+camera.zoom	पीछा करें और ज़ूम करें
+menu.fx	मैप के ऊपर इफ़ेक्ट
+fx.portBanner	"बंदरगाह में प्रवेश" बैनर
+fx.bigDice	मैप पर बड़ा पासा
+fx.fly	डिलीवरी पर सिक्के और माल
+fx.reports	घटनाओं और चाल के नतीजे के कार्ड
+fx.roundSummary	"राउंड के नतीजे" विंडो
+fx.news	राउंड की शुरुआत में "समाचार" विंडो

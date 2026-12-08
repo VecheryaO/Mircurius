@@ -441,6 +441,9 @@ ev.pirateThreat.r0	경비원이 승선하자 해적이 물러갔어요.
 ev.pirateThreat.hit	해적에게 따라잡혔어요. 보험사가 몸값 협상을 마쳤지만, 시간과 돈을 잃었어요.
 ev.pirateThreat.lucky	운이 좋았어요: 선박이 해적을 따돌렸어요.
 hud.menu	메뉴
+hud.myShip	내 배
+hud.market	거래소
+hud.fleet	선단
 hud.recordLine	점수: {0} · {1}
 menu.title	메뉴
 menu.resume	계속하기
@@ -448,8 +451,11 @@ menu.rules	게임 방법
 menu.newGame	새 게임
 menu.newGameConfirm	현재 게임은 저장돼요. 메인 화면에서 이어서 할 수 있어요.
 menu.settings	설정
+set.audio	소리와 음악
+set.game	게임
 menu.language	언어
 menu.sound	사운드
+menu.soundVolume	효과음 음량
 menu.autoEnd	바다에서 자동으로 턴 종료
 menu.aiSpeed	AI 턴 속도
 menu.quit	게임 종료
@@ -602,6 +608,7 @@ err.sellCargo	먼저 화물을 배송하세요
 err.sellAtSea	선박은 항구에서만 팔 수 있어요
 toast.upgrade	설치 완료: {0}
 menu.music	음악
+menu.musicVolume	음악 음량
 menu.glow	지도 빛 효과
 over.solo	‘솔로’ 모드: 목표는 회사 가치.
 over.soloDone	{0}라운드에 목표 {1} 달성!
@@ -849,3 +856,20 @@ btn.back	뒤로
 card.play	카드 사용
 chip.news	뉴스: {0}
 market.perTurn	{0}/턴
+menu.view	지도와 카메라
+menu.mapStyle	지도 스타일
+map.night	야간
+map.antique	고지도
+map.nautical	해도
+map.watercolor	수채화
+menu.camera	턴 중 카메라
+camera.off	움직이지 않음
+camera.pan	배를 화면 안에 유지
+camera.zoom	따라가며 확대
+menu.fx	지도 위 효과
+fx.portBanner	'입항' 배너
+fx.bigDice	지도 위 큰 주사위
+fx.fly	배달 시 동전과 화물
+fx.reports	이벤트 및 턴 결과 카드
+fx.roundSummary	'라운드 결과' 창
+fx.news	라운드 시작 시 '뉴스' 창

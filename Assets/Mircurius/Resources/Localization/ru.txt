@@ -441,6 +441,9 @@ ev.pirateThreat.r0	Охрана на борту — пираты отверну�
 ev.pirateThreat.hit	Пираты догнали судно. Страховщик договорился о выкупе, но вы потеряли время и деньги.
 ev.pirateThreat.lucky	Повезло: судно ушло от погони.
 hud.menu	Меню
+hud.myShip	Моё судно
+hud.market	Биржа
+hud.fleet	Флот
 hud.recordLine	Очки: {0} · {1}
 menu.title	Меню
 menu.resume	Продолжить
@@ -448,8 +451,11 @@ menu.rules	Как играть
 menu.newGame	Новая партия
 menu.newGameConfirm	Текущая партия сохранена — её можно будет продолжить с главного экрана.
 menu.settings	Настройки
+set.audio	Звук и музыка
+set.game	Игра
 menu.language	Язык
 menu.sound	Звук
+menu.soundVolume	Громкость звуков
 menu.autoEnd	Завершать ход в море автоматически
 menu.aiSpeed	Скорость ходов ИИ
 menu.quit	Выйти из игры
@@ -601,6 +607,7 @@ err.sellCargo	Сначала доставьте груз
 err.sellAtSea	Продать судно можно только в порту
 toast.upgrade	Установлено: {0}
 menu.music	Музыка
+menu.musicVolume	Громкость музыки
 menu.glow	Свечение карты
 over.solo	Режим «Соло»: цель — стоимость компании.
 over.soloDone	Цель {1} достигнута в раунде {0}!
@@ -848,3 +855,20 @@ btn.back	Назад
 card.play	Разыграть
 chip.news	Новости: {0}
 market.perTurn	{0}/ход
+menu.view	Карта и камера
+menu.mapStyle	Стиль карты
+map.night	Ночная
+map.antique	Старинная
+map.nautical	Морская навигационная
+map.watercolor	Акварельная
+menu.camera	Камера во время хода
+camera.off	Не двигать
+camera.pan	Держать судно в кадре
+camera.zoom	Следить и приближать
+menu.fx	Эффекты поверх карты
+fx.portBanner	Плашка «Заход в порт»
+fx.bigDice	Большой кубик на карте
+fx.fly	Монеты и грузы при доставке
+fx.reports	Карточки событий и итогов хода
+fx.roundSummary	Окно «Итоги раунда»
+fx.news	Окно «Новости» в начале раунда

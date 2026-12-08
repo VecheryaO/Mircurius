@@ -28,6 +28,26 @@ namespace Mircurius.View
             }
         }
 
+        /// <summary>Громкость звуков и шума моря, 0..1 (ползунок в настройках).</summary>
+        public static float Volume
+        {
+            get => Mathf.Clamp01(PlayerPrefs.GetFloat("mircurius.soundVolume", 1f));
+            set
+            {
+                // Без PlayerPrefs.Save: ползунок меняет значение каждый кадр, сохраняет настройки по отпусканию.
+                PlayerPrefs.SetFloat("mircurius.soundVolume", Mathf.Clamp01(value));
+                if (_inst != null) _inst.ApplyVolume();
+            }
+        }
+
+        void ApplyVolume()
+        {
+            if (_fx == null) return;
+            float v = Volume;
+            _fx.volume = 0.7f * v;
+            _sea.volume = 0.13f * v;
+        }
+
         public static void Init(GameObject host)
         {
             if (_inst != null) return;
@@ -87,6 +107,7 @@ namespace Mircurius.View
                 float ph = 2 * Mathf.PI * 110 * t;
                 return (Mathf.Sin(ph) * 0.6f + Mathf.Sin(ph * 2) * 0.25f + Mathf.Sin(ph * 3) * 0.12f) * env * 0.3f;
             });
+            ApplyVolume();
             ApplyEnabled();
         }
 
