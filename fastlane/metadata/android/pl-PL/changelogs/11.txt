@@ -1,0 +1,1 @@
+Mapa zajmuje teraz cały ekran, a giełdę frachtów i flotę otwierają przyciski na dole. Cztery style mapy: nocna, dawna, mapa morska i akwarela. Nowe ustawienia głośności dźwięków i muzyki, zachowania kamery podczas tury oraz efektów na mapie. Wersja bezpłatna wyświetla teraz reklamy przez Unity LevelPlay: baner w menu głównym i krótką reklamę pełnoekranową co 20 minut gry.
