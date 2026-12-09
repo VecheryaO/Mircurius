@@ -872,3 +872,10 @@ fx.fly	Tiền xu và hàng khi giao hàng
 fx.reports	Thẻ sự kiện và tóm tắt lượt
 fx.roundSummary	Cửa sổ “Kết quả vòng”
 fx.news	Cửa sổ “Tin tức” đầu vòng
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} nhận {1} nhờ xem video
+hud.adBonus	Video: +{0}
+full.trialVideo	Xem video: một ván ở chế độ bất kỳ
+full.trialReady	Đã mở ván thử: ván tiếp theo có thể dùng mọi chế độ, kịch bản hoặc AI.
+ad.unavailable	Hiện chưa có video. Hãy thử lại sau.
+toast.adBonus	+{0} nhờ xem video

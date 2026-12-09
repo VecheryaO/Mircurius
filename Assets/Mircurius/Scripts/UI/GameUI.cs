@@ -39,6 +39,9 @@ namespace Mircurius.UI
         public bool Owned, Busy, Ready;
         public string Price;
         public Action OnBuy, OnRestore;
+        /// <summary>Пробная партия уже открыта видео; Video — можно предложить видео за пробную партию.</summary>
+        public bool Trial, Video;
+        public Action OnVideo;
     }
 
     /// <summary>Окно «Достижения»: локальный список и кнопки Play Games.</summary>
@@ -67,8 +70,12 @@ namespace Mircurius.UI
         public event Action OnRoll, OnEndTurn, OnReroll, OnConfirmMove, OnMenu, OnShowResults, OnRematch, OnNewGame, OnFleet, OnFocusShip;
         /// <summary>Игрок выбрал то, что есть только в полной версии: показать окно покупки.</summary>
         public event Action OnUpsell;
+        /// <summary>Бесплатная версия: «деньги за видео» в партии против ИИ.</summary>
+        public event Action OnAdBonus;
         /// <summary>Куплена ли полная версия (задаёт контроллер).</summary>
         public Func<bool> FullOwned = () => true;
+        /// <summary>Бесплатная версия: за видео открыта одна партия в платном режиме (задаёт контроллер).</summary>
+        public Func<bool> TrialPending = () => false;
         public event Action<Contract> OnTake, OnPreviewContract;
         public event Action<string> OnLanguageChanged;
 
@@ -429,26 +436,34 @@ namespace Mircurius.UI
         void Update()
         {
             if (_toast != null && Time.unscaledTime > _toastUntil) _toast.AddToClassList("hidden");
+            UpdateAds();
             ApplySafeArea();
-            UpdateMenuBanner();
         }
 
-        /// <summary>На телефонах с вырезом/скруглениями держим интерфейс внутри безопасной зоны.</summary>
+        float _lastInset = -1f;
+
+        /// <summary>
+        /// На телефонах с вырезом/скруглениями держим интерфейс внутри безопасной зоны.
+        /// Бесплатная версия: снизу ещё полоса под баннер (_adInset), чтобы он не закрывал кнопки.
+        /// </summary>
         void ApplySafeArea()
         {
             if (_root?.panel == null) return;
             var safe = Screen.safeArea;
-            if (safe == _lastSafe) return;
+            if (safe == _lastSafe && _adInset == _lastInset) return;
             _lastSafe = safe;
+            _lastInset = _adInset;
             var tl = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(safe.xMin, Screen.height - safe.yMax));
             var br = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(safe.xMax, Screen.height - safe.yMin));
             var full = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(Screen.width, Screen.height));
+            float inset = _adInset <= 0f ? 0f : RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(0, _adInset)).y
+                                              - RuntimePanelUtils.ScreenToPanel(_root.panel, Vector2.zero).y;
             foreach (var layer in new[] { _hud, _modals })
             {
                 layer.style.left = Mathf.Max(0, tl.x);
                 layer.style.top = Mathf.Max(0, tl.y);
                 layer.style.right = Mathf.Max(0, full.x - br.x);
-                layer.style.bottom = Mathf.Max(0, full.y - br.y);
+                layer.style.bottom = Mathf.Max(0, full.y - br.y) + Mathf.Abs(inset);
             }
         }
 
@@ -840,9 +855,6 @@ namespace Mircurius.UI
             box.Add(scroll);
             var setupBack = AddModal(box, onMenu);
             _bannerSetup = setupBack;
-#if UNITY_ANDROID && !UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
-            _bannerSafe = default; // новое окно — заново отвести место под баннер
-#endif
             var bg = Art.MenuBackground();
             if (bg != null)
             {
@@ -864,6 +876,7 @@ namespace Mircurius.UI
 
             scroll.Add(L("MIRCURIUS", "setup-title"));
             scroll.Add(L(T("setup.subtitle"), "setup-sub"));
+            if (TrialPending()) scroll.Add(L(T("full.trialReady"), "accent", "center"));
 
             if (onContinue != null)
             {
@@ -1179,6 +1192,9 @@ namespace Mircurius.UI
             _dockTools = Row("dock-tools");
             _marketBtn = B(T("hud.market"), () => { _sheetOpen = !_sheetOpen; ApplySheet(); }, "dock-btn");
             _fleetBtn = B(T("hud.fleet"), () => OnFleet?.Invoke(), "dock-btn");
+            _bonusBtn = B(F("hud.adBonus", Money.Fmt(Rules.AdBonus)), () => OnAdBonus?.Invoke(), "dock-btn", "ad-bonus-btn");
+            _bonusBtn.style.display = DisplayStyle.None;
+            _dockTools.Add(_bonusBtn);
             _dockTools.Add(_marketBtn);
             _dockTools.Add(_fleetBtn);
             _dock.Add(_dockTools);
@@ -1385,6 +1401,9 @@ namespace Mircurius.UI
             if (GuideStep == "take" && market) _sheetOpen = true;
             _marketBtn.style.display = market ? DisplayStyle.Flex : DisplayStyle.None;
             _fleetBtn.style.display = canAct ? DisplayStyle.Flex : DisplayStyle.None;
+            // Бесплатная версия, партия против ИИ: деньги за видео раз в 5 раундов.
+            bool bonus = canAct && RewardedOffered && InTutorial?.Invoke() != true && g.CanTakeAdBonus(comp);
+            _bonusBtn.style.display = bonus ? DisplayStyle.Flex : DisplayStyle.None;
             RenderSheetHead(phase);
             RenderShipCard();
             ApplySheet();
@@ -1454,7 +1473,7 @@ namespace Mircurius.UI
         // ───────────────────────── лист хода, карточка судна, наставник ─────────────────────────
 
         VisualElement _sheetHead, _dock, _dockTools, _shipDock;
-        Button _marketBtn, _fleetBtn, _shipCard;
+        Button _marketBtn, _fleetBtn, _bonusBtn, _shipCard;
         Label _coachRibbon;
         bool _sheetOpen;
         string _sheetSig;
@@ -1838,6 +1857,9 @@ namespace Mircurius.UI
                 var restore = B(T("full.restore"), () => m.OnRestore?.Invoke(), "btn-link");
                 restore.SetEnabled(!m.Busy);
                 box.Add(restore);
+                // Бесплатная версия: одна партия в платном режиме за видео.
+                if (m.Trial) box.Add(L(T("full.trialReady"), "accent"));
+                else if (m.Video) box.Add(B(T("full.trialVideo"), () => m.OnVideo?.Invoke(), "gap-top"));
                 box.Add(L(T("full.note"), "hint"));
             }
             VisualElement back = null;
@@ -1966,8 +1988,8 @@ namespace Mircurius.UI
                 _turnBody.Add(row);
             }
             _turnFooter.Add(B(T("over.results"), () => OnShowResults?.Invoke(), "btn-small"));
-            _turnFooter.Add(B(T("over.rematch"), () => OnRematch?.Invoke(), "btn-primary"));
-            _turnFooter.Add(B(T("over.again"), () => OnNewGame?.Invoke()));
+            _turnFooter.Add(B(T("over.rematch"), () => { OfferEndGameAd(); OnRematch?.Invoke(); }, "btn-primary"));
+            _turnFooter.Add(B(T("over.again"), () => { OfferEndGameAd(); OnNewGame?.Invoke(); }));
         }
 
         string ScoreText(Company c) => _game.Settings.Mode == VictoryMode.Record
@@ -2030,8 +2052,9 @@ namespace Mircurius.UI
             void Close() => back.RemoveFromHierarchy();
             var btns = Row("btn-row");
             btns.Add(B(T("over.map"), Close, "grow"));
-            btns.Add(B(T("over.again"), () => { Close(); onNewGame?.Invoke(); }, "grow", "gap-left"));
-            btns.Add(B(T("over.rematch"), () => { Close(); onRematch?.Invoke(); }, "btn-primary", "grow", "gap-left"));
+            // Конец партии — естественная пауза для полноэкранной рекламы бесплатной версии (как в Encaja).
+            btns.Add(B(T("over.again"), () => { Close(); OfferEndGameAd(); onNewGame?.Invoke(); }, "grow", "gap-left"));
+            btns.Add(B(T("over.rematch"), () => { Close(); OfferEndGameAd(); onRematch?.Invoke(); }, "btn-primary", "grow", "gap-left"));
             box.Add(btns);
             back = AddModal(box, Close);
         }

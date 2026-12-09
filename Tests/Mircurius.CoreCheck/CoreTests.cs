@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -330,8 +330,8 @@ namespace Mircurius.CoreCheck
             var g = new Game(AiDriver.Settings(3, 1));
             string s = g.Serialize();
             Check.True(Game.Deserialize(s.Substring(0, s.Length / 2)) == null, "обрезанный файл");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n5\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n5\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n6\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n6\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
         }
 
         // ───────────────────────── целые партии ─────────────────────────

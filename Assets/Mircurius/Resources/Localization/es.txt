@@ -872,3 +872,10 @@ fx.fly	Monedas y carga al entregar
 fx.reports	Tarjetas de eventos y resumen del turno
 fx.roundSummary	Ventana «Resultados de la ronda»
 fx.news	Ventana «Noticias» al empezar la ronda
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} recibe {1} por ver un vídeo
+hud.adBonus	Vídeo: +{0}
+full.trialVideo	Ver un vídeo: una partida en cualquier modo
+full.trialReady	Partida de prueba desbloqueada: en la próxima partida puedes usar cualquier modo, escenario o IA.
+ad.unavailable	No hay ningún vídeo disponible ahora. Inténtalo más tarde.
+toast.adBonus	+{0} por ver el vídeo

@@ -872,3 +872,10 @@ fx.fly	Monete e carichi alla consegna
 fx.reports	Schede di eventi e riepilogo del turno
 fx.roundSummary	Finestra «Risultati del round»
 fx.news	Finestra «Notizie» a inizio round
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} riceve {1} per aver guardato un video
+hud.adBonus	Video: +{0}
+full.trialVideo	Guarda un video: una partita in qualsiasi modalità
+full.trialReady	Partita di prova sbloccata: nella prossima partita puoi usare qualsiasi modalità, scenario o IA.
+ad.unavailable	Nessun video disponibile al momento. Riprova più tardi.
+toast.adBonus	+{0} per aver guardato il video

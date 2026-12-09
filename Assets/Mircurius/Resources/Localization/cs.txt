@@ -872,3 +872,10 @@ fx.fly	Mince a náklad při doručení
 fx.reports	Karty událostí a shrnutí tahu
 fx.roundSummary	Okno „Výsledky kola“
 fx.news	Okno „Zprávy“ na začátku kola
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} dostává {1} za zhlédnutí videa
+hud.adBonus	Video: +{0}
+full.trialVideo	Pusťte si video: jedna hra v libovolném režimu
+full.trialReady	Zkušební hra odemčena: v příští hře můžete použít jakýkoli režim, scénář i AI.
+ad.unavailable	Teď není k dispozici žádné video. Zkuste to později.
+toast.adBonus	+{0} za zhlédnutí videa

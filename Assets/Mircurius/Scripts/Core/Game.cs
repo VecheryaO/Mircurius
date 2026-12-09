@@ -51,6 +51,10 @@ namespace Mircurius.Core
         public const int HandSize = 3;
         public const int HotPayPct = 150, HotLifeRounds = 6, MaxHot = 2;
         public const int RushPayPct = 200, RushPayPctNoDeadlines = 150;
+
+        // ── v1.3.4: бесплатная версия — деньги за видео в партии против ИИ ──
+        public const long AdBonus = 150_000;           // 10% стартового капитала
+        public const int AdBonusEvery = 5;             // не чаще раза в 5 раундов
     }
 
     public enum GlobalEffect { PanamaDrought, RedSeaRisk, SuezBlocked, FuelSpike, FuelDrop, CargoBoom, PortClosed }

@@ -85,5 +85,69 @@ namespace Mircurius.CoreCheck
         }
 
         public const int KnownCrossings = 0;
+
+        /// <summary>
+        /// Короткие петли графа: кольца не длиннее maxSteps шагов. По такому кольцу судно за один бросок
+        /// обходит круг (например, выходит из порта и возвращается в него же), а на карте видны две почти
+        /// параллельные линии. Возвращает кольца ориентирами (порты и точки WorldData) с длиной в шагах.
+        /// </summary>
+        public static List<string> ShortLoops(int maxSteps)
+        {
+            var map = new MapGraph();
+            var found = new Dictionary<string, string>();
+            foreach (var e in map.Edges)
+            {
+                // Кратчайший обход без этого ребра: вместе с ним — кольцо.
+                var path = map.ShortestPath(e.A, e.B, x => x.Id == e.Id);
+                if (path == null || path.PathEdges.Count + 1 > maxSteps) continue;
+                var edges = path.PathEdges.Append(e.Id).OrderBy(x => x).ToList();
+                string sig = string.Join(",", edges);
+                if (found.ContainsKey(sig)) continue;
+                var keys = path.Path.Select(n => map.Nodes[n].Key).Where(k => k != null).Distinct();
+                found[sig] = $"{edges.Count} шагов: {string.Join(" → ", keys)}";
+            }
+            return found.Values.Distinct().OrderBy(s => s).ToList();
+        }
+
+        /// <summary>Самая короткая допустимая петля: дальше, чем судно уходит за один бросок (6 + скоростной двигатель).</summary>
+        public const int MinLoopSteps = 8;
+
+        [Test]
+        public static void Moves_NeverRepeatANode()
+        {
+            var map = new MapGraph();
+            for (int start = 0; start < map.Nodes.Count; start += 3)
+                foreach (int steps in new[] { 3, 6, 9, 12 })
+                    foreach (var m in map.Destinations(start, steps, null))
+                    {
+                        Check.Equal(m.Path.Count, m.Path.Distinct().Count(), $"петля в ходе из {Name(map.Nodes[start])} на {steps}");
+                        Check.True(m.End != start, "ход не возвращается в точку выхода");
+                    }
+        }
+
+        [Test]
+        public static void OldSaves_ShipsMoveToNearestNodeOfNewMap()
+        {
+            var map = new MapGraph();
+            var old = MapLegacy.V5;
+            Check.Equal(map.FixedNodes, old.FixedNodes, "порты и ориентиры те же");
+            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(i, MapLegacy.RemapV5(map, i), "порт/ориентир сохраняет номер");
+            for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
+            {
+                int n = MapLegacy.RemapV5(map, i);
+                Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0, "узел " + i + " переносится в море");
+                var a = old.Nodes[i]; var b = map.Nodes[n];
+                float d = MathF.Sqrt(MapGraph.WrapLon(a.Lon - b.Lon) * MapGraph.WrapLon(a.Lon - b.Lon) + (a.Lat - b.Lat) * (a.Lat - b.Lat));
+                Check.True(d <= MapGraph.StepDegrees * 1.5f, $"узел {i} переносится недалеко ({d:0.0}°)");
+            }
+            Check.Equal(-1, MapLegacy.RemapV5(map, old.Nodes.Count + 5), "чужой номер не переносится");
+        }
+
+        [Test]
+        public static void Map_HasNoShortLoops()
+        {
+            var loops = ShortLoops(MinLoopSteps - 1);
+            Check.True(loops.Count == 0, $"коротких петель: {loops.Count}:\n" + string.Join("\n", loops));
+        }
     }
 }

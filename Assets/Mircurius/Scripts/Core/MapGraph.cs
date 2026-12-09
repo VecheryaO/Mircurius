@@ -31,6 +31,23 @@ namespace Mircurius.Core
         public readonly List<MapEdge> Edges = new List<MapEdge>();
         public readonly int[] PortNode;                         // порт → узел
         public readonly Dictionary<string, int> ByKey = new Dictionary<string, int>();
+        /// <summary>Порты и ориентиры идут первыми, их номера не зависят от линий; дальше — промежуточные узлы.</summary>
+        public readonly int FixedNodes;
+
+        /// <summary>Ближайший к точке узел (кроме портов) — куда переносится судно со старой карты.</summary>
+        public int NearestSeaNode(float lon, float lat)
+        {
+            int best = -1;
+            float bestD = float.MaxValue;
+            foreach (var n in Nodes)
+            {
+                if (n.Port >= 0) continue;
+                float dLon = WrapLon(n.Lon - lon) * MathF.Cos(lat * MathF.PI / 180f), dLat = n.Lat - lat;
+                float d = dLon * dLon + dLat * dLat;
+                if (d < bestD) { bestD = d; best = n.Id; }
+            }
+            return best;
+        }
 
         static readonly HashSet<string> Straits = new HashSet<string>
         {
@@ -38,7 +55,10 @@ namespace Mircurius.Core
             "LUZ", "TWS", "KOR", "BERG", "VILK", "MONA", "KGAT", "SKAG", "SUEZ", "BALB", "HORC", "CAPE"
         };
 
-        public MapGraph()
+        public MapGraph() : this(WorldData.Waypoints, WorldData.Routes) { }
+
+        /// <summary>Граф по заданным ориентирам и линиям (прежние версии карты — для чтения старых сохранений).</summary>
+        public MapGraph(WaypointDef[] waypoints, RouteDef[] routes)
         {
             PortNode = new int[WorldData.Ports.Length];
             for (int i = 0; i < WorldData.Ports.Length; i++)
@@ -46,12 +66,13 @@ namespace Mircurius.Core
                 var p = WorldData.Ports[i];
                 PortNode[i] = AddNode(p.Lon, p.Lat, NodeKind.Port, "port." + p.Id, p.Id, i);
             }
-            foreach (var w in WorldData.Waypoints)
+            foreach (var w in waypoints)
                 AddNode(w.Lon, w.Lat, Straits.Contains(w.Id) ? NodeKind.Strait : NodeKind.Sea, "wp." + w.Id, w.Id, -1);
+            FixedNodes = Nodes.Count;
 
             int generated = 0;
             var seen = new HashSet<(int, int)>();
-            foreach (var r in WorldData.Routes)
+            foreach (var r in routes)
             {
                 for (int i = 0; i + 1 < r.Points.Length; i++)
                 {
@@ -182,7 +203,7 @@ namespace Mircurius.Core
         }
 
         /// <summary>
-        /// Куда может прийти судно ровно за steps шагов (без разворота на месте).
+        /// Куда может прийти судно ровно за steps шагов (без разворота на месте и без петель — каждая точка пути одна).
         /// Заход в порт — обязательная остановка. Если ровно steps не выходит (тупик), берутся самые длинные пути.
         /// </summary>
         public List<Move> Destinations(int start, int steps, Func<MapEdge, bool> blocked, bool passPorts = false)
@@ -211,6 +232,8 @@ namespace Mircurius.Core
                     var e = Edges[ei];
                     if (blocked != null && blocked(e)) continue;
                     int m = e.Other(node);
+                    // Без петель: за один ход судно не проходит одну точку дважды и не возвращается в порт выхода.
+                    if (path.Contains(m)) continue;
                     moved = true;
                     path.Add(m); pathEdges.Add(ei);
                     Dfs(m, ei, depth + 1);

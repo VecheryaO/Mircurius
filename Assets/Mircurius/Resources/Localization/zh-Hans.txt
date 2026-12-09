@@ -873,3 +873,10 @@ fx.fly	交付时的金币和货物
 fx.reports	事件与回合总结卡片
 fx.roundSummary	“轮次结算”窗口
 fx.news	每轮开始时的“新闻”窗口
+# 1.3.4: video rewards (free version)
+log.adBonus	{0}观看视频获得{1}
+hud.adBonus	视频：+{0}
+full.trialVideo	观看视频：任意模式畅玩一局
+full.trialReady	试玩对局已解锁：下一局可以选择任意模式、剧本或AI。
+ad.unavailable	暂时没有可观看的视频，请稍后再试。
+toast.adBonus	观看视频获得+{0}

@@ -872,3 +872,10 @@ fx.fly	Koin dan kargo saat pengiriman
 fx.reports	Kartu peristiwa dan ringkasan giliran
 fx.roundSummary	Jendela “Hasil ronde”
 fx.news	Jendela “Berita” di awal ronde
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} menerima {1} karena menonton video
+hud.adBonus	Video: +{0}
+full.trialVideo	Tonton video: satu permainan di mode apa pun
+full.trialReady	Permainan uji coba terbuka: permainan berikutnya bisa memakai mode, skenario, atau AI apa pun.
+ad.unavailable	Belum ada video yang tersedia. Coba lagi nanti.
+toast.adBonus	+{0} karena menonton video

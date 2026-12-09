@@ -14,8 +14,8 @@ namespace Mircurius.EditorTools
     public static class MircuriusBuild
     {
         public const string PackageName = "com.equilibriodev.mircurius";
-        public const string Version = "1.3.3";
-        public const int VersionCode = 12;
+        public const string Version = "1.3.4";
+        public const int VersionCode = 13;
         // The launcher has precedence over permissions contributed by advertising libraries.
         internal sealed class BetaManifest : UnityEditor.Android.IPostGenerateGradleAndroidProject
         {
@@ -110,6 +110,14 @@ namespace Mircurius.EditorTools
             string b = BuildApk();
             Debug.Log("[Mircurius] Batch: " + a + " || " + b);
             if (!a.StartsWith("Succeeded") || !b.StartsWith("Succeeded")) EditorApplication.Exit(1);
+        }
+
+        /// <summary>Рабочая версия для всех (Production): реклама с рекламным ID, без гостевого входа.</summary>
+        [MenuItem("Mircurius/Android/Собрать AAB (Production)")]
+        public static void BuildProduction()
+        {
+            if (!Build(true).StartsWith("Succeeded"))
+                EditorApplication.Exit(1);
         }
 
         [MenuItem("Mircurius/Android/Собрать AAB (закрытая Alpha)")]

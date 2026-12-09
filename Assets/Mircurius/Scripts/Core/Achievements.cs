@@ -44,7 +44,7 @@ namespace Mircurius.Core
             if (c.UsedSuez && c.UsedPanama) r.Add(Canals);
             if (c.UsedNsr) r.Add(Nsr);
             if (c.PortsVisited.Count >= WorldTourPorts) r.Add(WorldTour);
-            if (c.NetWorth >= TycoonWorth) r.Add(Tycoon);
+            if (c.EarnedWorth >= TycoonWorth) r.Add(Tycoon);
 
             if (!g.IsOver) return r;
             bool solo = g.Settings.Mode == VictoryMode.Solo;
@@ -82,7 +82,7 @@ namespace Mircurius.Core
             if (!g.IsOver || c.IsAI) return r;
             if (g.Settings.Mode == VictoryMode.Solo && g.SoloRound > 0)
                 r[g.Settings.Daily ? BoardDaily : BoardSolo] = g.SoloRound;
-            if (g.Settings.Mode == VictoryMode.Capital && c.NetWorth > 0) r[BoardWorth] = c.NetWorth;
+            if (g.Settings.Mode == VictoryMode.Capital && c.EarnedWorth > 0) r[BoardWorth] = c.EarnedWorth;
             return r;
         }
     }

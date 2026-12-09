@@ -872,3 +872,10 @@ fx.fly	Coins and cargo on delivery
 fx.reports	Event and turn summary cards
 fx.roundSummary	"Round results" window
 fx.news	"News" window at the start of a round
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} receives {1} for watching a video
+hud.adBonus	Video: +{0}
+full.trialVideo	Watch a video: one game in any mode
+full.trialReady	Trial game unlocked: your next game can use any mode, scenario or AI.
+ad.unavailable	No video is available right now. Try again later.
+toast.adBonus	+{0} for watching the video

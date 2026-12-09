@@ -873,3 +873,10 @@ fx.fly	배달 시 동전과 화물
 fx.reports	이벤트 및 턴 결과 카드
 fx.roundSummary	'라운드 결과' 창
 fx.news	라운드 시작 시 '뉴스' 창
+# 1.3.4: video rewards (free version)
+log.adBonus	{0}: 동영상 시청으로 {1} 획득
+hud.adBonus	동영상: +{0}
+full.trialVideo	동영상 보기: 원하는 모드로 1게임
+full.trialReady	체험 게임이 열렸어요: 다음 게임에서는 모든 모드, 시나리오, AI를 고를 수 있어요.
+ad.unavailable	지금은 볼 수 있는 동영상이 없어요. 나중에 다시 시도하세요.
+toast.adBonus	동영상 시청으로 +{0}

@@ -46,6 +46,38 @@ namespace Mircurius.CoreCheck
         }
 
         [Test]
+        public static void AdBonus_OnlyHumanVsAi_EveryFiveRounds_SavedAndNotInRecords()
+        {
+            var g = NewGame(s => s.Players[0].IsAI = false);
+            var me = g.Active;
+            long money = me.Money;
+            Check.True(g.CanTakeAdBonus(me), "человек против ИИ, свой ход — можно");
+            Check.True(g.TakeAdBonus(me), "взяли бонус");
+            Check.Equal(money + Rules.AdBonus, me.Money, "деньги зачислены");
+            Check.True(!g.CanTakeAdBonus(me), "второй раз в том же раунде нельзя");
+            Check.Equal(g.Round + Rules.AdBonusEvery, g.NextAdBonusRound(me), "следующий — через 5 раундов");
+            Check.Equal(me.NetWorth - Rules.AdBonus, me.EarnedWorth, "в рекорды бонус не идёт");
+
+            var g2 = Game.Deserialize(g.Serialize());
+            Check.True(g2 != null, "сохранение читается");
+            Check.Equal(Rules.AdBonus, g2.Companies[0].AdBonus, "бонус сохранён");
+            Check.Equal(me.AdBonusRound, g2.Companies[0].AdBonusRound, "раунд бонуса сохранён");
+
+            int start = g.Round;
+            while (g.Round < start + Rules.AdBonusEvery && !g.IsOver) g.EndShipTurn();
+            while (g.Active != me && !g.IsOver) g.EndShipTurn();
+            Check.True(g.CanTakeAdBonus(me), "через 5 раундов снова можно");
+            Check.True(!g.CanTakeAdBonus(g.Companies[1]), "ИИ не берёт");
+
+            var hotseat = NewGame(s => { s.Players[0].IsAI = false; s.Players[1].IsAI = false; });
+            Check.True(!hotseat.CanTakeAdBonus(hotseat.Active), "против живого соперника нельзя");
+            var solo = NewGame(s => { s.Players[0].IsAI = false; s.Mode = VictoryMode.Solo; }, players: 1);
+            Check.True(!solo.CanTakeAdBonus(solo.Active), "в «Соло» нельзя");
+            var daily = NewGame(s => { s.Players[0].IsAI = false; s.Daily = true; });
+            Check.True(!daily.CanTakeAdBonus(daily.Active), "в партии дня нельзя");
+        }
+
+        [Test]
         public static void Upgrades_OnlyInPortAndOnOwnTurn()
         {
             var g = NewGame();

@@ -107,6 +107,31 @@ namespace Mircurius.Core
             AddLog(c.Index, LogKind.Money, new LocText("log.repay", c.Name, new Cash(v), new Cash(c.Debt)));
         }
 
+        // ───────────────────────── деньги за видео (бесплатная версия) ─────────────────────────
+
+        /// <summary>
+        /// Видео за деньги: только человек в обычной партии против ИИ (не «Соло», не партия дня, не задание кампании),
+        /// в свой ход и не чаще раза в <see cref="Rules.AdBonusEvery"/> раундов.
+        /// </summary>
+        public bool CanTakeAdBonus(Company c) =>
+            c != null && c == Active && !c.IsAI && !IsOver
+            && Settings.Mode != VictoryMode.Solo && !Settings.Daily && Settings.Mission < 0
+            && Companies.All(o => o == c || o.IsAI)
+            && (c.AdBonusRound == 0 || Round - c.AdBonusRound >= Rules.AdBonusEvery);
+
+        /// <summary>Раунд, с которого снова можно взять деньги за видео.</summary>
+        public int NextAdBonusRound(Company c) => c.AdBonusRound == 0 ? Round : c.AdBonusRound + Rules.AdBonusEvery;
+
+        public bool TakeAdBonus(Company c)
+        {
+            if (!CanTakeAdBonus(c)) return false;
+            c.Money += Rules.AdBonus;
+            c.AdBonus += Rules.AdBonus;
+            c.AdBonusRound = Round;
+            AddLog(c.Index, LogKind.Money, new LocText("log.adBonus", c.Name, new Cash(Rules.AdBonus)));
+            return true;
+        }
+
         public long InsurancePremium(Company c) => (long)Rules.InsurancePerShip * c.Ships.Count(s => !s.Sunk);
 
         public void SetInsured(Company c, bool on)

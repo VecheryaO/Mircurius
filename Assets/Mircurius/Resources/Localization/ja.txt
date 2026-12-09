@@ -873,3 +873,10 @@ fx.fly	配達時のコインと貨物
 fx.reports	出来事と手番結果のカード
 fx.roundSummary	「ラウンド結果」ウィンドウ
 fx.news	ラウンド開始時の「ニュース」ウィンドウ
+# 1.3.4: video rewards (free version)
+log.adBonus	{0}が動画視聴で{1}を獲得
+hud.adBonus	動画：+{0}
+full.trialVideo	動画を見る：好きなモードで1ゲーム
+full.trialReady	お試しゲームが解放されました：次のゲームではどのモード・シナリオ・AIも選べます。
+ad.unavailable	現在視聴できる動画はありません。後でもう一度お試しください。
+toast.adBonus	動画視聴で+{0}

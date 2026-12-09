@@ -166,8 +166,10 @@ namespace Mircurius
             _ui.InTutorial = () => _guide;
 
             // v1.2: полная версия (Google Play Billing) и достижения (на устройстве + Play Games).
-            _ui.FullOwned = () => FullVersion.Owned;
+            _ui.FullOwned = () => FullVersion.Unlocked;
+            _ui.TrialPending = () => FullVersion.TrialPending;
             _ui.OnUpsell += ShowUpsell;
+            _ui.OnAdBonus += WatchAdBonus;
             FullVersion.Changed += OnFullVersionChanged;
             FullVersion.Failed += code => _ui.Toast(Loc.T(code == "deferred" ? "full.deferred" : code == "unavailable" ? "full.unavailable" : "full.failed"), 3f);
             Games.Unlocked += id =>
@@ -243,7 +245,48 @@ namespace Mircurius
         {
             Owned = FullVersion.Owned, Busy = FullVersion.Busy, Ready = FullVersion.Ready, Price = FullVersion.Price,
             OnBuy = FullVersion.Buy, OnRestore = FullVersion.Restore,
+            Trial = FullVersion.TrialPending, Video = _ui.RewardedOffered, OnVideo = WatchTrialVideo,
         });
+
+        /// <summary>Бесплатная версия: видео за одну партию в платном режиме («Соло», сценарий, сильный ИИ, партия дня).</summary>
+        void WatchTrialVideo()
+        {
+            if (FullVersion.Owned || FullVersion.TrialPending) return;
+            bool shown = _ui.ShowRewarded(() =>
+            {
+                FullVersion.GrantTrial();
+                Sfx.Play(SfxKind.Coins);
+                _ui.Toast(Loc.T("full.trialReady"), 4f);
+                // Снять замки на экране настройки; в партии — обновить открытое окно.
+                if (_game == null) ShowSetupScreen();
+                else if (_ui.UpsellOpen) ShowUpsell();
+            });
+            if (!shown) _ui.Toast(Loc.T("ad.unavailable"), 3f);
+        }
+
+        /// <summary>Бесплатная версия, партия против ИИ: деньги за видео раз в несколько раундов.</summary>
+        void WatchAdBonus()
+        {
+            if (!HumanCanAct() || !_game.CanTakeAdBonus(_game.Active)) return;
+            var game = _game;
+            var me = game.Active;
+            bool shown = _ui.ShowRewarded(() =>
+            {
+                // Награда приходит после видео: партия и ход должны быть те же.
+                if (_game != game || !game.TakeAdBonus(me)) return;
+                Sfx.Play(SfxKind.Coins);
+                _ui.Toast(Loc.F("toast.adBonus", Money.Fmt(Rules.AdBonus)), 3f);
+                RefreshAll();
+            });
+            if (!shown) _ui.Toast(Loc.T("ad.unavailable"), 3f);
+        }
+
+        /// <summary>Партия использует то, что есть только в полной версии (или в пробной партии за видео).</summary>
+        static bool NeedsFull(GameSettings s)
+        {
+            if (s.Mission >= 0) return s.Mission < Campaign.Missions.Length && !Campaign.Missions[s.Mission].Free;
+            return s.Mode == VictoryMode.Solo || s.Daily || s.Scenario != Scenario.None || s.AiLevel >= 2;
+        }
 
         void ShowAchievements() => _ui.ShowAchievements(new AchievementsModel
         {
@@ -374,7 +417,7 @@ namespace Mircurius
         {
             if (index < 0 || index >= Campaign.Missions.Length) return;
             var m = Campaign.Missions[index];
-            if (!m.Free && !FullVersion.Owned) { ShowUpsell(); return; }
+            if (!m.Free && !FullVersion.Unlocked) { ShowUpsell(); return; }
             StartGame(m.Build(string.IsNullOrEmpty(playerName) ? Loc.T("setup.defaultName") : playerName, Environment.TickCount, index));
         }
 
@@ -455,7 +498,11 @@ namespace Mircurius
 
         void StartGame(GameSettings settings)
         {
-            settings.FullVersion = FullVersion.Owned;            DeleteSave();
+            // Пробная партия за видео расходуется только партией в платном режиме и открывает её целиком (и третье судно).
+            bool trial = !FullVersion.Owned && FullVersion.TrialPending && NeedsFull(settings);
+            if (trial) FullVersion.ConsumeTrial();
+            settings.FullVersion = FullVersion.Owned || trial;
+            DeleteSave();
             _lastSettings = settings;
             Begin(new Game(settings));
         }
@@ -492,6 +539,8 @@ namespace Mircurius
                 Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards,
                 Players = s.Players.Select(p => new PlayerSetup { Name = p.Name, IsAI = p.IsAI, StartClass = p.StartClass, AiLevel = p.AiLevel }).ToList()
             };
+            // Пробная партия кончилась — платный режим снова за покупку или новое видео.
+            if (NeedsFull(copy) && !FullVersion.Unlocked) { ShowUpsell(); return; }
             StopGame();
             StartGame(copy);
         }

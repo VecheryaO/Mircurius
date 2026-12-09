@@ -47,6 +47,27 @@ namespace Mircurius.Services
 #else
         public static bool Owned => StoreOwned;
 #endif
+        // ── пробная партия за видео (бесплатная версия, с 1.3.4) ──
+        const string TrialPref = "mircurius.trial";
+
+        /// <summary>За видео открыта одна партия в платном режиме; расходуется, когда такая партия начинается.</summary>
+        public static bool TrialPending => !Owned && PlayerPrefs.GetInt(TrialPref, 0) == 1;
+        /// <summary>Платные режимы доступны: куплено или есть пробная партия.</summary>
+        public static bool Unlocked => Owned || TrialPending;
+
+        public static void GrantTrial()
+        {
+            PlayerPrefs.SetInt(TrialPref, 1);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        public static void ConsumeTrial()
+        {
+            PlayerPrefs.SetInt(TrialPref, 0);
+            PlayerPrefs.Save();
+        }
+
         /// <summary>Магазин подключён и товар загружен — можно покупать.</summary>
         public static bool Ready => _product != null && _product.availableToPurchase;
         /// <summary>Цена в валюте игрока («299 ₽»); null — магазин ещё не ответил.</summary>

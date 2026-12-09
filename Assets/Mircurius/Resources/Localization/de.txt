@@ -872,3 +872,10 @@ fx.fly	Münzen und Fracht bei Lieferung
 fx.reports	Karten mit Ereignissen und Zugergebnis
 fx.roundSummary	Fenster „Bilanz der Runde“
 fx.news	Fenster „Nachrichten“ zu Rundenbeginn
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} erhält {1} für ein angesehenes Video
+hud.adBonus	Video: +{0}
+full.trialVideo	Video ansehen: eine Partie in jedem Modus
+full.trialReady	Probepartie freigeschaltet: In der nächsten Partie sind alle Modi, Szenarien und KI-Stufen verfügbar.
+ad.unavailable	Gerade ist kein Video verfügbar. Versuche es später erneut.
+toast.adBonus	+{0} für das Video

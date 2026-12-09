@@ -872,3 +872,10 @@ fx.fly	Pièces et cargaisons à la livraison
 fx.reports	Cartes d'événements et bilan du tour
 fx.roundSummary	Fenêtre « Bilan de la manche »
 fx.news	Fenêtre « Actualités » en début de manche
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} reçoit {1} pour avoir regardé une vidéo
+hud.adBonus	Vidéo : +{0}
+full.trialVideo	Regarder une vidéo : une partie dans n’importe quel mode
+full.trialReady	Partie d’essai débloquée : votre prochaine partie peut utiliser n’importe quel mode, scénario ou IA.
+ad.unavailable	Aucune vidéo disponible pour le moment. Réessayez plus tard.
+toast.adBonus	+{0} pour avoir regardé la vidéo

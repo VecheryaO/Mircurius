@@ -180,7 +180,12 @@ namespace Mircurius.Core
         public long TerminalIncome;   // заработано терминалами за партию
         public int HotTaken;          // взято выгодных фрахтов
         public readonly int[] DeliveredCargo = new int[5];        // доставок по типам груза
+        // v1.3.4: деньги за видео (бесплатная версия) — в рекорды и достижения не идут.
+        public long AdBonus;
+        public int AdBonusRound;      // раунд последнего бонуса (0 — не брали)
         public long NetWorth => Money + FleetValue + TerminalValue - Debt;
+        /// <summary>Стоимость компании без денег за видео — для таблиц рекордов и достижений.</summary>
+        public long EarnedWorth => NetWorth - AdBonus;
         /// <summary>Очки режима «Рекорд»: доставка в срок — 2, с опозданием — 1.</summary>
         public int RecordPoints => Delivered * 2 + DeliveredLate;
     }

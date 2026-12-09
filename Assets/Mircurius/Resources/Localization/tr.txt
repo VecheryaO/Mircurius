@@ -872,3 +872,10 @@ fx.fly	Teslimatta paralar ve yükler
 fx.reports	Olay ve hamle özeti kartları
 fx.roundSummary	"Tur sonuçları" penceresi
 fx.news	Tur başında "Haberler" penceresi
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} video izlediği için {1} kazandı
+hud.adBonus	Video: +{0}
+full.trialVideo	Video izle: istediğin modda bir oyun
+full.trialReady	Deneme oyunu açıldı: sonraki oyununda istediğin modu, senaryoyu veya yapay zekâyı seçebilirsin.
+ad.unavailable	Şu anda video yok. Daha sonra tekrar dene.
+toast.adBonus	Video için +{0}

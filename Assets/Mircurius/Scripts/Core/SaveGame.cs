@@ -15,7 +15,8 @@ namespace Mircurius.Core
         /// <summary>v3 (игра 1.1): 37 портов — номера узлов карты сдвинулись, сохранения v1–v2 не читаются.</summary>
         // v4 (1.2): полная версия, посещённые порты и пройденные каналы для достижений.
         // v5 (1.3): терминалы, выгодные фрахты, тактические карты, опасности, кампания.
-        const int SaveVersion = 5;
+        // v6 (1.3.4): деньги за видео у компании; карта без коротких петель (узлы v3–v5 переносятся через MapLegacy).
+        const int SaveVersion = 6;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -47,6 +48,7 @@ namespace Mircurius.Core
                 w.I(c.Hand.Count); foreach (var t in c.Hand) w.I((int)t);
                 w.I(c.WatchId); w.L(c.TerminalIncome); w.I(c.HotTaken);
                 foreach (int n in c.DeliveredCargo) w.I(n);
+                w.L(c.AdBonus); w.I(c.AdBonusRound);
                 w.I(c.Ships.Count);
                 foreach (var sh in c.Ships)
                 {
@@ -106,6 +108,7 @@ namespace Mircurius.Core
                     for (int k = 0; k < hz; k++)
                     {
                         var h = new Hazard { Kind = (HazardKind)r.I(), Center = r.I(), Radius = r.I(), UntilRound = r.I() };
+                        if (version < 6) h.Center = MapLegacy.RemapV5(g.Map, h.Center);   // карта до 1.3.4
                         if (h.Center < 0 || h.Center >= g.Map.Nodes.Count) return null;
                         g.RebuildHazard(h);
                         g.Hazards.Add(h);
@@ -125,6 +128,7 @@ namespace Mircurius.Core
                         c.WatchId = r.I(); c.TerminalIncome = r.L(); c.HotTaken = r.I();
                         for (int k = 0; k < c.DeliveredCargo.Length; k++) c.DeliveredCargo[k] = r.I();
                     }
+                    if (version >= 6) { c.AdBonus = r.L(); c.AdBonusRound = r.I(); }
                     int ships = r.I();
                     for (int k = 0; k < ships; k++)
                     {
@@ -134,6 +138,8 @@ namespace Mircurius.Core
                             Sunk = r.B(), BoughtRound = r.I(), Upgrades = (Upgrade)r.I(), UpgradeSpent = r.L(), Owner = i
                         };
                         if (version >= 5) { sh.Pilot = r.B(); sh.Shield = r.B(); }
+                        // Карта до 1.3.4: промежуточные узлы пронумерованы иначе — судно ставим в ближайшую точку новой карты.
+                        if (version < 6) sh.Node = MapLegacy.RemapV5(g.Map, sh.Node);
                         for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
                         c.Ships.Add(sh);
                     }

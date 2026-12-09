@@ -872,3 +872,10 @@ fx.fly	מטבעות ומטענים במסירה
 fx.reports	כרטיסי אירועים וסיכום התור
 fx.roundSummary	חלון "תוצאות הסבב"
 fx.news	חלון "חדשות" בתחילת סבב
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} מקבלת {1} על צפייה בסרטון
+hud.adBonus	סרטון: +{0}
+full.trialVideo	צפו בסרטון: משחק אחד בכל מצב
+full.trialReady	משחק ניסיון נפתח: במשחק הבא אפשר לבחור כל מצב, תרחיש או בינה מלאכותית.
+ad.unavailable	אין כרגע סרטון זמין. נסו שוב מאוחר יותר.
+toast.adBonus	+{0} על צפייה בסרטון

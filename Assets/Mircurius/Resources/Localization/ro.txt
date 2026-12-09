@@ -872,3 +872,10 @@ fx.fly	Monede și mărfuri la livrare
 fx.reports	Fișe de eveniment și rezumatul turei
 fx.roundSummary	Fereastra „Rezultatele rundei”
 fx.news	Fereastra „Știri” la începutul rundei
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} primește {1} pentru vizionarea unui videoclip
+hud.adBonus	Video: +{0}
+full.trialVideo	Urmărește un videoclip: o partidă în orice mod
+full.trialReady	Partidă de probă deblocată: în următoarea partidă poți folosi orice mod, scenariu sau IA.
+ad.unavailable	Nu e disponibil niciun videoclip acum. Încearcă mai târziu.
+toast.adBonus	+{0} pentru vizionarea videoclipului

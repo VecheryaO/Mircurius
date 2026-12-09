@@ -872,3 +872,10 @@ fx.fly	Mynt och last vid leverans
 fx.reports	Kort med händelser och dragsammanfattning
 fx.roundSummary	Fönstret ”Rundans resultat”
 fx.news	Fönstret ”Nyheter” i början av rundan
+# 1.3.4: video rewards (free version)
+log.adBonus	{0} får {1} för att ha sett en video
+hud.adBonus	Video: +{0}
+full.trialVideo	Se en video: ett spel i valfritt läge
+full.trialReady	Provspel upplåst: i ditt nästa spel kan du välja valfritt läge, scenario eller AI.
+ad.unavailable	Det finns ingen video just nu. Försök igen senare.
+toast.adBonus	+{0} för att du såg videon
