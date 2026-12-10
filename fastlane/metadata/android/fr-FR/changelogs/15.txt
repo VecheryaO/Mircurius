@@ -1,0 +1,3 @@
+Navires : capacités des classes, expérience d'équipage, 4 nouvelles améliorations (coque renforcée, gardes armés, classe glace, groupe frigorifique) et nouveau module « Usure et réparation ».
+Version gratuite : une courte vidéo offre une partie en mode payant ou +150 000 contre l'IA (une fois tous les 5 tours). Version complète sans publicité.
+Carte : plus de boucles inutiles près du Cap et d'autres ports — un navire ne revient plus au port qu'il vient de quitter.

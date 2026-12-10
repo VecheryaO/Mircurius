@@ -1,0 +1,3 @@
+Hajók: osztályképességek, legénységi tapasztalat, 4 új fejlesztés (megerősített hajótest, fegyveres őrség, jégosztály, hűtőberendezés) és új „Kopás és javítás” modul.
+Ingyenes verzió: egy rövid videóért játssz egy játékot bármelyik fizetős módban, vagy kapj +150 000-et az MI ellen (5 körönként egyszer). A teljes verzió reklámmentes.
+Térkép: eltávolítottuk a felesleges hurkokat Fokváros és más kikötők közelében — a hajó már nem kanyarodik vissza oda, ahonnan kifutott.
