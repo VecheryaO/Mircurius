@@ -1,0 +1,3 @@
+Alukset: luokkien kyvyt, miehistön kokemus, 4 uutta parannusta (vahvistettu runko, aseistetut vartijat, jääluokka, kylmälaitteisto) ja uusi Kuluminen ja korjaus -moduuli.
+Ilmaisversio: katso lyhyt video ja pelaa yksi peli maksullisessa tilassa tai saa +150 000 tekoälyä vastaan (kerran 5 kierroksen välein). Täysversiossa ei ole mainoksia.
+Kartta: turhat silmukat poistettu Kapkaupungin ja muiden satamien läheltä — laiva ei enää kierrä takaisin satamaan, josta se juuri lähti.

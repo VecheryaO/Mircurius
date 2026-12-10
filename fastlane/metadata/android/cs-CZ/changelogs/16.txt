@@ -1,0 +1,3 @@
+Lodě: schopnosti tříd, zkušenosti posádky, 4 nová vylepšení (zesílený trup, ozbrojená ochrana, ledová třída, chladicí zařízení) a nový modul „Opotřebení a opravy“.
+Bezplatná verze: podívejte se na krátké video a zahrajte si jednu hru v libovolném placeném režimu, nebo získejte +150 000 ve hře proti AI (jednou za 5 kol). Plná verze je bez reklam.
+Mapa: odstraněny zbytečné smyčky u Kapského Města a dalších přístavů — loď se už nevrací oklikou do přístavu, ze kterého vyplula.

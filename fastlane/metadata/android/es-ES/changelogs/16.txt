@@ -1,0 +1,3 @@
+Buques: habilidades de clase, experiencia de la tripulación, 4 mejoras nuevas (casco reforzado, escolta armada, clase hielo, planta frigorífica) y un nuevo módulo «Desgaste y reparación».
+Versión gratuita: un vídeo corto te da una partida en un modo de pago o +150.000 contra la IA (una vez cada 5 rondas). Versión completa sin anuncios.
+Mapa: sin bucles sobrantes cerca de Ciudad del Cabo y otros puertos: los barcos ya no vuelven al puerto que acaban de dejar.
