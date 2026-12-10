@@ -879,3 +879,47 @@ full.trialVideo	Obejrzyj wideo: jedna partia w dowolnym trybie
 full.trialReady	Partia próbna odblokowana: w następnej partii możesz wybrać dowolny tryb, scenariusz i SI.
 ad.unavailable	Teraz nie ma dostępnego wideo. Spróbuj później.
 toast.adBonus	+{0} za obejrzenie wideo
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Umiejętności klas —
+perk.Universal	bierze każdy ładunek, ale dostaje 85% stawki.
+perk.Container	żegluga liniowa: na kostce zawsze co najmniej 2.
+perk.Tanker	+10% za rejsy na 20 i więcej węzłów.
+perk.Bulker	paliwo −25%, opłaty portowe o połowę niższe.
+perk.RoRo	+2 do następnego rzutu po dostawie.
+upg.StrongHull	Wzmocniony kadłub
+upg.StrongHull.hint	Sztorm, przesunięcie ładunku i utrata kontenerów kosztują o połowę mniej; sztorm nie zabiera tury.
+upg.Security	Uzbrojona ochrona
+upg.Security.hint	Piraci nie atakują — ani w strefie zagrożenia, ani w węzłach zdarzeń.
+upg.IceClass	Klasa lodowa
+upg.IceClass.hint	Lód na Północnej Drodze Morskiej i na zimnych morzach nie jest groźny.
+upg.ReeferPlant	Instalacja chłodnicza
+upg.ReeferPlant.hint	Ładunki chłodzone płacą o 25% więcej.
+err.upgradeNoReefer	Ten statek nie przewozi ładunków chłodzonych
+err.repairInPort	Naprawa — tylko w stoczni w porcie
+crew.rank0	Nowa załoga
+crew.rank1	Doświadczona załoga
+crew.rank2	Załoga weteranów
+fleet.crew	{0} · dostawy na czas: {1}
+fleet.crewNext	{0} · dostawy na czas: {1} z {2}
+fleet.wear	Zużycie {0}% · ryzyko awarii {1}% na przejście
+fleet.repairTitle	Naprawa „{0}”
+fleet.repairHint	Zużycie rośnie z każdą milą i po sztormach. Zużyty statek może ulec awarii na morzu i stracić turę.
+fleet.repair	Napraw za {0}
+fleet.repaired	Sprawny
+card.wear	Zużycie {0}%
+toast.repair	Statek naprawiony
+opt.wear	Zużycie i naprawy statków
+dice.line	linia
+rep.crewRank	„{0}” — {1}!
+log.crewRank	{0}: „{1}” — {2}
+log.repair	{0} naprawia „{1}” za {2}
+rep.roroQuick	Szybki rozładunek: +{0} do następnego rzutu
+rep.hazardImmune	Zagrożenie ({0}) niestraszne — {1}
+ev.breakdown.title	Awaria na morzu
+ev.breakdown.text	Zużyty silnik odmówił posłuszeństwa w połowie przejścia. Holownik i części zamienne na koszt firmy.
+ev.iceSafe.title	Przez lód
+ev.iceSafe.text	Klasa lodowa się opłaciła: statek przeszedł przez lód bez lodołamacza.
+ev.guarded.title	Uzbrojona ochrona
+ev.guarded.text	Pirackie łodzie podpłynęły, zobaczyły uzbrojoną ochronę na pokładzie i zawróciły.
+tut.6.title	Stocznia i załoga
+tut.6.text	W stoczni w porcie możesz zmodernizować statek: trzecia ładownia, silniki, wzmocniony kadłub, uzbrojona ochrona, klasa lodowa, instalacja chłodnicza. Za dostawy na czas załoga zdobywa doświadczenie: doświadczona załoga rzadziej obrywa od zagrożeń, a weterani dostają +5% do zapłaty. Z modułem „Zużycie” statki zużywają się w rejsach i mogą ulec awarii — naprawiaj je w porcie. Przy specjalizacji każda klasa statków ma własną umiejętność.

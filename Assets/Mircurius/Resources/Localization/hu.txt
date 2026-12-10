@@ -879,3 +879,47 @@ full.trialVideo	Nézz meg egy videót: egy játszma bármelyik módban
 full.trialReady	Próbajátszma feloldva: a következő játszmában bármelyik mód, forgatókönyv és MI választható.
 ad.unavailable	Most nincs elérhető videó. Próbáld újra később.
 toast.adBonus	+{0} a videó megnézéséért
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Osztályképességek —
+perk.Universal	bármilyen rakományt elvisz, de csak a díj 85%-át kapja.
+perk.Container	menetrend szerinti járat: a kocka legalább 2-t mutat.
+perk.Tanker	+10% a legalább 20 mezős utakért.
+perk.Bulker	üzemanyag −25%, fele annyi kikötői díj.
+perk.RoRo	+2 a következő dobáshoz szállítás után.
+upg.StrongHull	Megerősített hajótest
+upg.StrongHull.hint	A vihar, az elmozdult rakomány és az elveszett konténerek fele annyiba kerülnek; a vihar már nem visz el kört.
+upg.Security	Fegyveres őrség
+upg.Security.hint	A kalózok nem támadnak – sem veszélyzónában, sem eseménymezőn.
+upg.IceClass	Jégosztály
+upg.IceClass.hint	Az Északi-tengeri útvonal és a hideg tengerek jege nem jelent veszélyt.
+upg.ReeferPlant	Hűtőberendezés
+upg.ReeferPlant.hint	A hűtött áruért 25%-kal többet fizetnek.
+err.upgradeNoReefer	Ez a hajó nem szállít hűtött árut
+err.repairInPort	Javítás csak kikötői hajógyárban
+crew.rank0	Új legénység
+crew.rank1	Tapasztalt legénység
+crew.rank2	Veterán legénység
+fleet.crew	{0} · időben leszállítva: {1}
+fleet.crewNext	{0} · időben leszállítva: {1}/{2}
+fleet.wear	Kopás: {0}% · meghibásodás esélye: {1}% utanként
+fleet.repairTitle	„{0}” javítása
+fleet.repairHint	A kopás minden mérfölddel és minden vihar után nő. A kopott hajó elromolhat a tengeren, és egy kört veszít.
+fleet.repair	Javítás: {0}
+fleet.repaired	Jó állapotban
+card.wear	Kopás: {0}%
+toast.repair	Hajó megjavítva
+opt.wear	Hajók kopása és javítása
+dice.line	járat
+rep.crewRank	„{0}” – {1}!
+log.crewRank	{0}: „{1}” – {2}
+log.repair	{0} megjavíttatta a hajót: „{1}”, ár: {2}
+rep.roroQuick	Gyors kirakodás: +{0} a következő dobáshoz
+rep.hazardImmune	Nem jelent veszélyt: {0} – {1}
+ev.breakdown.title	Meghibásodás a tengeren
+ev.breakdown.text	A kopott motor az út közepén felmondta a szolgálatot. A vontatóhajó és az alkatrészek a céget terhelik.
+ev.iceSafe.title	Át a jégen
+ev.iceSafe.text	Megérte a jégosztály: a hajó jégtörő nélkül tört át a jégen.
+ev.guarded.title	Fegyveres őrség
+ev.guarded.text	Kalózcsónakok jöttek közel, de meglátták a fedélzeten a fegyveres őröket, és elfordultak.
+tut.6.title	Hajógyár és legénység
+tut.6.text	A kikötői hajógyárban fejlesztheted a hajót: harmadik raktér, motorok, megerősített hajótest, fegyveres őrség, jégosztály, hűtőberendezés. Az időben teljesített szállítások tapasztalatot adnak a legénységnek: a tapasztalt legénységet ritkábban sújtják a veszélyek, a veteránok pedig +5%-ot kapnak minden szállításért. A „Kopás” modullal a hajók kopnak az utakon, és elromolhatnak – javítsd őket kikötőben. Specializációval minden hajóosztálynak saját képessége van.

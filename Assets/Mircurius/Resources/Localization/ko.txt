@@ -880,3 +880,47 @@ full.trialVideo	동영상 보기: 원하는 모드로 1게임
 full.trialReady	체험 게임이 열렸어요: 다음 게임에서는 모든 모드, 시나리오, AI를 고를 수 있어요.
 ad.unavailable	지금은 볼 수 있는 동영상이 없어요. 나중에 다시 시도하세요.
 toast.adBonus	동영상 시청으로 +{0}
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	선종별 능력 —
+perk.Universal	어떤 화물이든 싣지만 운임은 85%만 받아요.
+perk.Container	정기선 운항: 주사위 눈은 최소 2.
+perk.Tanker	20칸 이상 항해하면 +10%.
+perk.Bulker	연료비 −25%, 항만 사용료 절반.
+perk.RoRo	배송 후 다음 주사위 +2.
+upg.StrongHull	강화 선체
+upg.StrongHull.hint	폭풍, 화물 쏠림, 컨테이너 유실 피해가 절반으로 줄고, 폭풍으로 턴을 잃지 않아요.
+upg.Security	무장 경비원
+upg.Security.hint	해적이 공격하지 않아요. 위험 구역에서도, 이벤트 칸에서도요.
+upg.IceClass	내빙 선급
+upg.IceClass.hint	북극항로와 추운 바다의 얼음도 문제없어요.
+upg.ReeferPlant	냉동 설비
+upg.ReeferPlant.hint	냉동 화물 운임이 25% 더 높아요.
+err.upgradeNoReefer	이 선박은 냉동 화물을 싣지 않아요
+err.repairInPort	수리는 항구의 조선소에서만 가능해요
+crew.rank0	신참 선원
+crew.rank1	숙련 선원
+crew.rank2	베테랑 선원
+fleet.crew	{0} · 기한 내 배송: {1}
+fleet.crewNext	{0} · 기한 내 배송: {1}/{2}
+fleet.wear	마모 {0}% · 항해당 고장 위험 {1}%
+fleet.repairTitle	‘{0}’ 수리
+fleet.repairHint	마모는 항해한 거리만큼, 그리고 폭풍을 겪을 때마다 늘어요. 마모된 선박은 바다에서 고장 나 턴을 잃을 수 있어요.
+fleet.repair	{0}에 수리
+fleet.repaired	양호
+card.wear	마모 {0}%
+toast.repair	선박 수리 완료
+opt.wear	선박 마모와 수리
+dice.line	정기선
+rep.crewRank	‘{0}’ — {1}!
+log.crewRank	{0}: ‘{1}’ — {2}
+log.repair	{0}: ‘{1}’ 수리, {2}
+rep.roroQuick	신속 하역: 다음 주사위 +{0}
+rep.hazardImmune	{0}도 문제없어요 — {1}
+ev.breakdown.title	해상 고장
+ev.breakdown.text	마모된 엔진이 항해 도중 멈췄어요. 예인선과 예비 부품 비용은 회사가 부담해요.
+ev.iceSafe.title	얼음 돌파
+ev.iceSafe.text	내빙 선급이 제값을 했어요. 쇄빙선 없이 얼음을 헤치고 나아갔어요.
+ev.guarded.title	무장 경비원
+ev.guarded.text	해적 보트가 다가왔다가 갑판의 무장 경비원을 보고 돌아갔어요.
+tut.6.title	조선소와 선원
+tut.6.text	항구의 조선소에서 선박을 개조할 수 있어요: 세 번째 화물창, 엔진, 강화 선체, 무장 경비원, 내빙 선급, 냉동 설비. 기한 내에 배송하면 선원들이 경험을 쌓아요: 숙련 선원은 위험에 덜 휘말리고, 베테랑 선원은 배송마다 운임 +5%를 받아요. ‘마모’ 모듈을 켜면 선박이 항해 중 마모되어 고장 날 수 있으니 항구에서 수리하세요. 전문화를 켜면 선종마다 고유한 능력이 생겨요.

@@ -879,3 +879,47 @@ full.trialVideo	Tonton video: satu permainan dalam apa-apa mod
 full.trialReady	Permainan percubaan dibuka: permainan seterusnya boleh guna apa-apa mod, senario atau AI.
 ad.unavailable	Tiada video tersedia sekarang. Cuba lagi kemudian.
 toast.adBonus	+{0} kerana menonton video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Kebolehan kelas —
+perk.Universal	membawa apa-apa kargo, tetapi hanya menerima 85% kadar.
+perk.Container	jadual tetap: dadu tidak pernah kurang daripada 2.
+perk.Tanker	+10% untuk pelayaran 20 petak atau lebih.
+perk.Bulker	bahan api −25%, caj pelabuhan separuh.
+perk.RoRo	+2 untuk balingan seterusnya selepas penghantaran.
+upg.StrongHull	Badan kapal diperkukuh
+upg.StrongHull.hint	Ribut, kargo teranjak dan kontena hilang hanya merugikan separuh; ribut tidak lagi menghabiskan giliran.
+upg.Security	Pengawal bersenjata
+upg.Security.hint	Lanun tidak menyerang — sama ada di zon bahaya atau di petak peristiwa.
+upg.IceClass	Kelas ais
+upg.IceClass.hint	Ais di Laluan Laut Utara dan laut sejuk tidak lagi berbahaya.
+upg.ReeferPlant	Unit penyejuk beku
+upg.ReeferPlant.hint	Kargo sejuk beku dibayar 25% lebih tinggi.
+err.upgradeNoReefer	Kapal ini tidak membawa kargo sejuk beku
+err.repairInPort	Pembaikan hanya di limbungan di pelabuhan
+crew.rank0	Anak kapal baharu
+crew.rank1	Anak kapal berpengalaman
+crew.rank2	Anak kapal veteran
+fleet.crew	{0} · penghantaran tepat pada masa: {1}
+fleet.crewNext	{0} · penghantaran tepat pada masa: {1} daripada {2}
+fleet.wear	Kehausan {0}% · risiko rosak {1}% setiap pelayaran
+fleet.repairTitle	Baiki “{0}”
+fleet.repairHint	Kehausan bertambah setiap batu dan selepas ribut. Kapal yang haus boleh rosak di laut dan kehilangan giliran.
+fleet.repair	Baiki dengan harga {0}
+fleet.repaired	Dalam keadaan baik
+card.wear	Kehausan {0}%
+toast.repair	Kapal telah dibaiki
+opt.wear	Kehausan dan pembaikan kapal
+dice.line	jadual tetap
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	{0} membaiki “{1}” dengan harga {2}
+rep.roroQuick	Punggah cepat: +{0} untuk balingan seterusnya
+rep.hazardImmune	{0} tidak lagi menakutkan — {1}
+ev.breakdown.title	Rosak di laut
+ev.breakdown.text	Enjin yang haus mati di tengah pelayaran. Bot tunda dan alat ganti ditanggung syarikat.
+ev.iceSafe.title	Menembusi ais
+ev.iceSafe.text	Kelas ais berbaloi: kapal menembusi ais tanpa kapal pemecah ais.
+ev.guarded.title	Pengawal bersenjata
+ev.guarded.text	Bot lanun menghampiri, ternampak pengawal bersenjata di dek lalu berpatah balik.
+tut.6.title	Limbungan dan anak kapal
+tut.6.text	Di limbungan pelabuhan anda boleh menaik taraf kapal: ruang kargo ketiga, enjin, badan kapal diperkukuh, pengawal bersenjata, kelas ais, unit penyejuk beku. Penghantaran tepat pada masa menambah pengalaman anak kapal: anak kapal berpengalaman lebih jarang terjejas oleh bahaya, dan anak kapal veteran menerima +5% bagi setiap penghantaran. Dengan modul “Kehausan”, kapal menjadi haus semasa belayar dan boleh rosak — baikinya di pelabuhan. Dengan pengkhususan, setiap kelas kapal mempunyai kebolehan sendiri.

@@ -879,3 +879,47 @@ full.trialVideo	Tonton video: satu permainan di mode apa pun
 full.trialReady	Permainan uji coba terbuka: permainan berikutnya bisa memakai mode, skenario, atau AI apa pun.
 ad.unavailable	Belum ada video yang tersedia. Coba lagi nanti.
 toast.adBonus	+{0} karena menonton video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Kemampuan kelas —
+perk.Universal	membawa kargo apa pun, tetapi hanya mendapat 85% tarif.
+perk.Container	jadwal tetap: dadu tidak pernah kurang dari 2.
+perk.Tanker	+10% untuk pelayaran 20 petak atau lebih.
+perk.Bulker	bahan bakar −25%, biaya pelabuhan separuh.
+perk.RoRo	+2 untuk lemparan berikutnya setelah pengiriman.
+upg.StrongHull	Lambung diperkuat
+upg.StrongHull.hint	Badai, kargo bergeser, dan kontainer hilang hanya merugikan separuhnya; badai tidak lagi menghabiskan giliran.
+upg.Security	Penjaga bersenjata
+upg.Security.hint	Bajak laut tidak menyerang — baik di zona bahaya maupun di petak peristiwa.
+upg.IceClass	Kelas es
+upg.IceClass.hint	Es di Rute Laut Utara dan laut dingin tidak lagi berbahaya.
+upg.ReeferPlant	Unit pendingin
+upg.ReeferPlant.hint	Kargo berpendingin dibayar 25% lebih tinggi.
+err.upgradeNoReefer	Kapal ini tidak membawa kargo berpendingin
+err.repairInPort	Perbaikan hanya di galangan pelabuhan
+crew.rank0	Awak baru
+crew.rank1	Awak berpengalaman
+crew.rank2	Awak veteran
+fleet.crew	{0} · pengiriman tepat waktu: {1}
+fleet.crewNext	{0} · pengiriman tepat waktu: {1} dari {2}
+fleet.wear	Keausan {0}% · risiko rusak {1}% per pelayaran
+fleet.repairTitle	Perbaiki “{0}”
+fleet.repairHint	Keausan bertambah setiap mil dan setelah badai. Kapal yang aus bisa rusak di laut dan kehilangan giliran.
+fleet.repair	Perbaiki seharga {0}
+fleet.repaired	Kondisi baik
+card.wear	Keausan {0}%
+toast.repair	Kapal diperbaiki
+opt.wear	Keausan dan perbaikan kapal
+dice.line	jadwal tetap
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	{0} memperbaiki “{1}” seharga {2}
+rep.roroQuick	Bongkar cepat: +{0} untuk lemparan berikutnya
+rep.hazardImmune	{0} tak lagi berbahaya — {1}
+ev.breakdown.title	Rusak di laut
+ev.breakdown.text	Mesin yang aus mati di tengah pelayaran. Kapal tunda dan suku cadang ditanggung perusahaan.
+ev.iceSafe.title	Menembus es
+ev.iceSafe.text	Kelas es terbukti berguna: kapal menembus es tanpa kapal pemecah es.
+ev.guarded.title	Penjaga bersenjata
+ev.guarded.text	Perahu bajak laut mendekat, melihat penjaga bersenjata di dek, lalu berbalik arah.
+tut.6.title	Galangan dan awak
+tut.6.text	Di galangan pelabuhan Anda bisa meningkatkan kapal: palka ketiga, mesin, lambung diperkuat, penjaga bersenjata, kelas es, unit pendingin. Pengiriman tepat waktu menambah pengalaman awak: awak berpengalaman lebih jarang terkena bahaya, dan awak veteran mendapat +5% dari setiap pengiriman. Dengan modul “Keausan”, kapal menjadi aus selama berlayar dan bisa rusak — perbaiki di pelabuhan. Dengan spesialisasi, setiap kelas kapal punya kemampuan sendiri.

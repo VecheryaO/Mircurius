@@ -879,3 +879,47 @@ full.trialVideo	Video ansehen: eine Partie in jedem Modus
 full.trialReady	Probepartie freigeschaltet: In der nächsten Partie sind alle Modi, Szenarien und KI-Stufen verfügbar.
 ad.unavailable	Gerade ist kein Video verfügbar. Versuche es später erneut.
 toast.adBonus	+{0} für das Video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Klassenfähigkeiten –
+perk.Universal	nimmt jede Fracht, erhält aber nur 85 % der Rate.
+perk.Container	Liniendienst: Der Würfel zeigt nie weniger als 2.
+perk.Tanker	+10 % für Fahrten ab 20 Knoten.
+perk.Bulker	Treibstoff −25 %, Hafengebühren halbiert.
+perk.RoRo	+2 auf den nächsten Wurf nach einer Lieferung.
+upg.StrongHull	Verstärkter Rumpf
+upg.StrongHull.hint	Stürme, verrutschte Ladung und verlorene Container kosten nur die Hälfte; ein Sturm kostet keinen Zug mehr.
+upg.Security	Bewaffnete Wachleute
+upg.Security.hint	Piraten greifen nie an – weder in einer Gefahrenzone noch auf Ereignisknoten.
+upg.IceClass	Eisklasse
+upg.IceClass.hint	Eis auf dem Nördlichen Seeweg und in kalten Meeren ist keine Gefahr.
+upg.ReeferPlant	Kühlanlage
+upg.ReeferPlant.hint	Kühlgut bringt 25 % mehr ein.
+err.upgradeNoReefer	Dieses Schiff lädt kein Kühlgut
+err.repairInPort	Reparatur nur in einer Werft im Hafen
+crew.rank0	Neue Besatzung
+crew.rank1	Erfahrene Besatzung
+crew.rank2	Veteranenbesatzung
+fleet.crew	{0} · pünktliche Lieferungen: {1}
+fleet.crewNext	{0} · pünktliche Lieferungen: {1} von {2}
+fleet.wear	Verschleiß {0} % · Pannenrisiko {1} % pro Fahrt
+fleet.repairTitle	„{0}“ reparieren
+fleet.repairHint	Der Verschleiß wächst mit jeder Meile und nach Stürmen. Ein verschlissenes Schiff kann auf See ausfallen und einen Zug verlieren.
+fleet.repair	Reparieren für {0}
+fleet.repaired	Einsatzbereit
+card.wear	Verschleiß {0} %
+toast.repair	Schiff repariert
+opt.wear	Schiffsverschleiß und Reparaturen
+dice.line	Linie
+rep.crewRank	„{0}“ – {1}!
+log.crewRank	{0}: „{1}“ – {2}
+log.repair	{0} repariert „{1}“ für {2}
+rep.roroQuick	Schnelle Entladung: +{0} auf den nächsten Wurf
+rep.hazardImmune	Gefahr ({0}) gebannt – {1}
+ev.breakdown.title	Panne auf See
+ev.breakdown.text	Der verschlissene Motor ist mitten auf der Fahrt ausgefallen. Schlepper und Ersatzteile gehen auf Kosten der Reederei.
+ev.iceSafe.title	Durch das Eis
+ev.iceSafe.text	Die Eisklasse hat sich bezahlt gemacht: Das Schiff kam ohne Eisbrecher durch das Eis.
+ev.guarded.title	Bewaffnete Wachleute
+ev.guarded.text	Piratenboote kamen heran, sahen die bewaffneten Wachleute an Deck und drehten ab.
+tut.6.title	Werft und Besatzung
+tut.6.text	In einer Werft im Hafen kannst du ein Schiff modernisieren: dritter Laderaum, Motoren, verstärkter Rumpf, bewaffnete Wachleute, Eisklasse, Kühlanlage. Pünktliche Lieferungen bringen der Besatzung Erfahrung: Eine erfahrene Besatzung wird seltener von Gefahren getroffen, Veteranen erhalten +5 % auf jede Lieferung. Mit dem Modul „Verschleiß“ nutzen sich Schiffe auf See ab und können ausfallen – repariere sie im Hafen. Mit Spezialisierung hat jede Schiffsklasse ihre eigene Fähigkeit.

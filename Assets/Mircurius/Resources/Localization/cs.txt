@@ -879,3 +879,47 @@ full.trialVideo	Pusťte si video: jedna hra v libovolném režimu
 full.trialReady	Zkušební hra odemčena: v příští hře můžete použít jakýkoli režim, scénář i AI.
 ad.unavailable	Teď není k dispozici žádné video. Zkuste to později.
 toast.adBonus	+{0} za zhlédnutí videa
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Schopnosti tříd —
+perk.Universal	vezme jakýkoli náklad, ale dostane 85 % sazby.
+perk.Container	linková doprava: na kostce padne vždy aspoň 2.
+perk.Tanker	+10 % za plavby o 20 a více polích.
+perk.Bulker	palivo −25 %, poloviční přístavní poplatky.
+perk.RoRo	+2 k příštímu hodu po doručení.
+upg.StrongHull	Zesílený trup
+upg.StrongHull.hint	Bouře, posun nákladu a ztráta kontejnerů stojí jen polovinu; bouře už nebere tah.
+upg.Security	Ozbrojená ochrana
+upg.Security.hint	Piráti neútočí – ani v nebezpečné zóně, ani na polích událostí.
+upg.IceClass	Ledová třída
+upg.IceClass.hint	Led na Severní mořské cestě a v chladných mořích vás neohrozí.
+upg.ReeferPlant	Chladicí zařízení
+upg.ReeferPlant.hint	Chlazený náklad se platí o 25 % lépe.
+err.upgradeNoReefer	Tato loď nevozí chlazený náklad
+err.repairInPort	Oprava jen v loděnici v přístavu
+crew.rank0	Nová posádka
+crew.rank1	Zkušená posádka
+crew.rank2	Veteránská posádka
+fleet.crew	{0} · doručení včas: {1}
+fleet.crewNext	{0} · doručení včas: {1} z {2}
+fleet.wear	Opotřebení {0} % · riziko poruchy {1} % na plavbu
+fleet.repairTitle	Oprava lodi „{0}“
+fleet.repairHint	Opotřebení roste s každou mílí a po bouřích. Opotřebovaná loď se může na moři porouchat a přijít o tah.
+fleet.repair	Opravit za {0}
+fleet.repaired	V pořádku
+card.wear	Opotřebení {0} %
+toast.repair	Loď opravena
+opt.wear	Opotřebení a opravy lodí
+dice.line	linka
+rep.crewRank	„{0}“ – {1}!
+log.crewRank	{0}: „{1}“ – {2}
+log.repair	{0} opravuje loď „{1}“ za {2}
+rep.roroQuick	Rychlá vykládka: +{0} k příštímu hodu
+rep.hazardImmune	Nebezpečí ({0}) nehrozí – {1}
+ev.breakdown.title	Porucha na moři
+ev.breakdown.text	Opotřebovaný motor selhal uprostřed plavby. Remorkér a náhradní díly platí společnost.
+ev.iceSafe.title	Skrz led
+ev.iceSafe.text	Ledová třída se vyplatila: loď proplula ledem bez ledoborce.
+ev.guarded.title	Ozbrojená ochrana
+ev.guarded.text	Pirátské čluny se přiblížily, uviděly na palubě ozbrojenou ochranu a otočily se.
+tut.6.title	Loděnice a posádka
+tut.6.text	V přístavní loděnici můžete loď vylepšit: třetí podpalubí, motory, zesílený trup, ozbrojená ochrana, ledová třída, chladicí zařízení. Za doručení včas získává posádka zkušenosti: zkušenou posádku zasáhnou nebezpečí méně často a veteráni dostávají +5 % k platbě. S modulem „Opotřebení“ se lodě na plavbách opotřebovávají a mohou se porouchat – opravujte je v přístavu. Při specializaci má každá třída lodí vlastní schopnost.

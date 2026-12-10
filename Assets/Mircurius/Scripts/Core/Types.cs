@@ -13,7 +13,15 @@ namespace Mircurius.Core
 
     /// <summary>Модернизация судна (флаги, можно несколько).</summary>
     [Flags]
-    public enum Upgrade { None = 0, ExtraHold = 1, FastEngine = 2, EcoEngine = 4 }
+    public enum Upgrade
+    {
+        None = 0, ExtraHold = 1, FastEngine = 2, EcoEngine = 4,
+        // v1.3.5
+        IceClass = 8,       // ледовый класс: лёд не страшен
+        Security = 16,      // охрана на борту: пираты не нападают
+        StrongHull = 32,    // усиленный корпус: шторм вдвое слабее и без потери хода
+        ReeferPlant = 64,   // рефустановка: рефгрузы дороже
+    }
 
     /// <summary>
     /// Тактическая карта (v1.3). Форсаж — +2 к следующему броску; Лоцман — один переход без опасностей,
@@ -102,6 +110,8 @@ namespace Mircurius.Core
         public bool Terminals = true;       // терминалы в портах: сбор с соперников и доход причала
         public bool Tactics = true;         // тактические карты
         public bool Hazards = true;         // шторма, лёд и пираты на карте
+        /// <summary>v1.3.5: износ судов, поломки и ремонт в порту.</summary>
+        public bool Wear = true;
         /// <summary>Задание кампании (индекс в Campaign.Missions), −1 — обычная партия.</summary>
         public int Mission = -1;
     }
@@ -144,6 +154,12 @@ namespace Mircurius.Core
         public long UpgradeSpent;     // сколько вложено в модернизацию (в стоимость компании идёт половина)
         public bool Pilot;            // карта «Лоцман» на следующий переход
         public bool Shield;           // карта «Полис»: следующий денежный ущерб покрыт
+        // v1.3.5
+        public int Xp;                // доставки в срок — опыт экипажа
+        public int Wear;              // износ 0…100 (модуль «Износ»)
+
+        /// <summary>Звание экипажа: 0 — новички, 1 — опытный (≥3 доставок в срок), 2 — ветераны (≥7).</summary>
+        public int CrewRank => Xp >= Rules.CrewVeteranXp ? 2 : Xp >= Rules.CrewSkilledXp ? 1 : 0;
 
         public bool Has(Upgrade u) => (Upgrades & u) != 0;
         public int HoldCount => Has(Upgrade.ExtraHold) ? 3 : 2;

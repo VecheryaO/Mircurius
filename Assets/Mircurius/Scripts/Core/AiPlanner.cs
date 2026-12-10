@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -15,6 +15,7 @@ namespace Mircurius.Core
     {
         /// <summary>Оценки для решений «сильного» ИИ (подобраны по симуляции, Tests/balance-report.md).</summary>
         const long ShipEarnPerRound = 80_000, HoldEarnPerRound = 16_000, FastEarnPerRound = 32_000, EcoEarnPerRound = 8_500;
+        const long HullEarnPerRound = 9_000, SecurityEarnPerRound = 8_000, IceEarnPerRound = 2_000, ReeferEarnPerRound = 5_000;
         const long CashReserve = 300_000, ShipReserve = 600_000;
 
         static int Level(Game g, Ship ship) => g.Companies[ship.Owner].AiLevel;
@@ -29,6 +30,8 @@ namespace Mircurius.Core
 
             int port = g.Map.Nodes[ship.Node].Port;
             if (port < 0 || g.PortClosed(port)) return;
+
+            Repair(g, comp, ship, level);
 
             if (level == 1)
             {
@@ -56,6 +59,19 @@ namespace Mircurius.Core
                         if (ship.FreeHolds > 0 && g.TakeCost(ship, c, out _) == 0) g.TakeContract(ship, c);
             }
             if (level >= 2) Insurance(g, comp);
+        }
+
+        /// <summary>
+        /// Ремонт (модуль «Износ»): лёгкий ИИ чинится поздно, сильный — раньше, пока поломки редки.
+        /// В последних раундах не чинимся — не окупится.
+        /// </summary>
+        static void Repair(Game g, Company comp, Ship ship, int level)
+        {
+            if (!g.CanRepair(ship, out _) || g.RoundsLeft <= 2) return;
+            int from = level == 0 ? 75 : level == 1 ? 60 : 50;
+            if (ship.Wear < from) return;
+            if (comp.Money - g.RepairCost(ship) < (level >= 2 ? CashReserve : 150_000)) return;
+            g.Repair(ship);
         }
 
         // ───────────────────────── v1.3: карты и терминалы ─────────────────────────
@@ -273,7 +289,7 @@ namespace Mircurius.Core
             order = null; bestTurns = 1;
             double bestNet = double.MinValue;
             float speed = Game.AvgNodesPerTurn + (ship.Has(Upgrade.FastEngine) ? 1f : 0f);
-            long fuelPerNode = Rules.FuelPerStep * (ship.Has(Upgrade.EcoEngine) ? Rules.EcoFuelPct : 100) / 100;
+            long fuelPerNode = (long)Rules.FuelPerStep * g.ShipFuelPct(ship) / 100;
             foreach (var perm in Permutations(ports))
             {
                 double net = 0; int node = ship.Node; int dist = 0;
@@ -293,7 +309,7 @@ namespace Mircurius.Core
                     }
                     if (g.Settings.Fees)
                     {
-                        net -= WorldData.Ports[p].Fee;
+                        net -= g.PortFeeFor(ship, p);
                         if (WorldData.Ports[p].Eu && !ship.Has(Upgrade.EcoEngine)) net -= Rules.EuEtsFee;
                     }
                     int turns = Math.Max(1, (int)Math.Ceiling(dist / speed));
@@ -303,7 +319,7 @@ namespace Mircurius.Core
                         double pay = c.Pay;
                         int late = turns - c.TurnsLeft;
                         if (g.Settings.Deadlines && late > 0) pay *= Math.Max(0.3, 1 - 0.1 * late);
-                        if (g.Settings.Specialization && ship.Class == ShipClass.Universal) pay = pay * Rules.UniversalPayPct / 100;
+                        pay = pay * g.PayPct(ship, c) / 100;
                         // Режим «Рекорд»: доставка в срок даёт очки — ценим её выше.
                         if (g.Settings.Mode == VictoryMode.Record) pay += (late > 0 && g.Settings.Deadlines ? 1 : 2) * 150_000;
                         pay += MissionBonus(g, ship, c);
@@ -361,12 +377,28 @@ namespace Mircurius.Core
                 if (!g.CanUpgrade(ship, u, out _)) continue;
                 long price = Game.UpgradePrice(u);
                 if (comp.Money - price < CashReserve) continue;
-                long perRound = u == Upgrade.ExtraHold ? HoldEarnPerRound
-                              : u == Upgrade.FastEngine ? FastEarnPerRound
-                              : EcoEarnPerRound;
+                long perRound = UpgradeEarnPerRound(g, ship, u);
                 long gain = perRound * Math.Max(0, left - 1) - price / 2;   // половина цены остаётся в стоимости компании
-                if (record && u != Upgrade.EcoEngine) gain += left * 10_000;
+                if (record && (u == Upgrade.ExtraHold || u == Upgrade.FastEngine)) gain += left * 10_000;
                 if (gain > 100_000) g.BuyUpgrade(ship, u);
+            }
+        }
+
+        /// <summary>Сколько модернизация приносит за раунд (оценка, Tests/balance-report.md).</summary>
+        static long UpgradeEarnPerRound(Game g, Ship ship, Upgrade u)
+        {
+            var s = g.Settings;
+            switch (u)
+            {
+                case Upgrade.ExtraHold: return HoldEarnPerRound;
+                case Upgrade.FastEngine: return FastEarnPerRound;
+                case Upgrade.EcoEngine: return EcoEarnPerRound;
+                case Upgrade.StrongHull: return (s.Hazards ? HullEarnPerRound : 0) + (s.Events ? HullEarnPerRound / 2 : 0);
+                case Upgrade.Security: return s.Hazards || s.Events ? SecurityEarnPerRound : 0;
+                case Upgrade.IceClass: return s.Hazards || s.Events ? IceEarnPerRound : 0;
+                case Upgrade.ReeferPlant:
+                    return s.Specialization && ship.Class == ShipClass.Container ? ReeferEarnPerRound * 2 : ReeferEarnPerRound;
+                default: return 0;
             }
         }
 
@@ -413,9 +445,9 @@ namespace Mircurius.Core
                 // Опасная зона: обычный и сильный ИИ обходят её, если обход не слишком длинный.
                 var hz = ship.Pilot ? null : g.HazardOnPath(m);
                 if (hz != null)
-                    s += level == 0 ? 0.5f
+                    s += (level == 0 ? 0.5f
                        : hz == HazardKind.Pirates ? 1f + ship.CargoValue / 400_000f
-                       : hz == HazardKind.Storm ? 2f : 1.8f;
+                       : hz == HazardKind.Storm ? (ship.Has(Upgrade.StrongHull) ? 0.8f : 2f) : 1.8f) * g.HazardRisk(ship, hz.Value);
                 s += (float)g.Rng.NextDouble() * (level == 0 ? 2.5f : 0.1f);
                 if (s < bestScore) { bestScore = s; best = m; }
             }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -325,6 +325,10 @@ namespace Mircurius
                 {
                     if (_game.BuyUpgrade(_game.ActiveShip, u)) { Sfx.Play(SfxKind.Take); RefreshAll(); Games.Check(_game); _ui.Toast(Loc.F("toast.upgrade", Loc.T("upg." + u))); }
                 },
+                Repair = () =>
+                {
+                    if (_game.Repair(_game.ActiveShip)) { Sfx.Play(SfxKind.Take); RefreshAll(); _ui.Toast(Loc.T("toast.repair")); }
+                },
                 Sell = s =>
                 {
                     if (_game.SellShip(s) <= 0) return;
@@ -434,7 +438,7 @@ namespace Mircurius
             var s = new GameSettings
             {
                 Mode = VictoryMode.Capital, Rounds = 20, Events = true, Deadlines = true, Broker = false, Fees = true,
-                Finance = false, Specialization = false, AiLevel = 0, Terminals = true, Tactics = true, Hazards = true,
+                Finance = false, Specialization = false, AiLevel = 0, Terminals = true, Tactics = true, Hazards = true, Wear = false,
                 Seed = 20261203,
             };
             s.Players.Add(new PlayerSetup { Name = string.IsNullOrEmpty(playerName) ? Loc.T("setup.defaultName") : playerName, IsAI = false });
@@ -536,7 +540,7 @@ namespace Mircurius
                 // «Партия дня» переигрывается той же самой раскладкой — можно улучшить свой результат.
                 Seed = s.Daily ? s.Seed : Environment.TickCount, Daily = s.Daily,
                 PassPorts = s.PassPorts, AiLevel = s.AiLevel, Scenario = s.Scenario, Finance = s.Finance,
-                Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards,
+                Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards, Wear = s.Wear,
                 Players = s.Players.Select(p => new PlayerSetup { Name = p.Name, IsAI = p.IsAI, StartClass = p.StartClass, AiLevel = p.AiLevel }).ToList()
             };
             // Пробная партия кончилась — платный режим снова за покупку или новое видео.
@@ -1004,7 +1008,7 @@ namespace Mircurius
         /// </summary>
         IEnumerator AnimateDice(Color tint, bool fast)
         {
-            int die = _game.LastDie, engine = _game.LastEngineBonus, bonus = _game.LastEventBonus;
+            int die = _game.LastDie, engine = _game.LastEngineBonus, bonus = _game.LastEventBonus, line = _game.LastClassBonus;
             Sfx.Play(SfxKind.Dice);
             if (!ViewPrefs.BigDice)
             {
@@ -1054,10 +1058,11 @@ namespace Mircurius
             }
             _ui.DiceFrame(die, 0, 1f, 0);
             _ui.SetDiceFace(_roll, false);
-            if (engine != 0 || bonus != 0)
+            if (engine != 0 || bonus != 0 || line != 0)
             {
                 yield return new WaitForSeconds(fast ? 0.1f : 0.2f);
                 if (engine != 0) { _ui.DiceChip(engine, Loc.T("dice.engine")); Sfx.Play(SfxKind.Take, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
+                if (line != 0) { _ui.DiceChip(line, Loc.T("dice.line")); Sfx.Play(SfxKind.Take, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
                 if (bonus != 0) { _ui.DiceChip(bonus, Loc.T("dice.event")); Sfx.Play(bonus > 0 ? SfxKind.Take : SfxKind.Bad, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
                 _ui.DiceTotal(_roll);
             }

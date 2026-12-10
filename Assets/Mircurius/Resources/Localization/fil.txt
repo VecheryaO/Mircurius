@@ -879,3 +879,47 @@ full.trialVideo	Manood ng video: isang laro sa anumang mode
 full.trialReady	Bukas na ang trial game: puwedeng gumamit ang susunod mong laro ng anumang mode, scenario o AI.
 ad.unavailable	Walang available na video ngayon. Subukan ulit mamaya.
 toast.adBonus	+{0} sa panonood ng video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Kakayahan ng bawat klase —
+perk.Universal	kumukuha ng kahit anong karga pero 85% lang ng rate ang kita.
+perk.Container	liner schedule: hindi bababa sa 2 ang dice.
+perk.Tanker	+10% sa biyaheng 20 node pataas.
+perk.Bulker	fuel −25%, kalahati lang ang port fee.
+perk.RoRo	+2 sa susunod na roll pagkatapos maghatid.
+upg.StrongHull	Pinatibay na katawan
+upg.StrongHull.hint	Kalahati na lang ang lugi sa bagyo, gumalaw na karga at nawalang container; hindi na nakakaubos ng turn ang bagyo.
+upg.Security	Armadong guwardiya
+upg.Security.hint	Hindi umaatake ang mga pirata — sa mapanganib na lugar man o sa mga event node.
+upg.IceClass	Ice class
+upg.IceClass.hint	Hindi problema ang yelo sa Ruta ng Hilagang Dagat at sa malalamig na dagat.
+upg.ReeferPlant	Reefer plant
+upg.ReeferPlant.hint	25% mas malaki ang bayad sa reefer na karga.
+err.upgradeNoReefer	Hindi nagdadala ng reefer na karga ang barkong ito
+err.repairInPort	Sa shipyard sa port lang puwedeng magpaayos
+crew.rank0	Bagong crew
+crew.rank1	Bihasang crew
+crew.rank2	Beteranong crew
+fleet.crew	{0} · on-time na delivery: {1}
+fleet.crewNext	{0} · on-time na delivery: {1} sa {2}
+fleet.wear	Pagkaluma {0}% · {1}% tsansang masira bawat daan
+fleet.repairTitle	Ipaayos ang “{0}”
+fleet.repairHint	Lumalala ang pagkaluma sa bawat milya at pagkatapos ng bagyo. Puwedeng masira sa dagat ang lumang barko at mawalan ng turn.
+fleet.repair	Ipaayos sa {0}
+fleet.repaired	Maayos ang kondisyon
+card.wear	Pagkaluma {0}%
+toast.repair	Naayos ang barko
+opt.wear	Pagkaluma at pag-aayos ng barko
+dice.line	liner
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	Ipinaayos ng {0} ang “{1}” sa halagang {2}
+rep.roroQuick	Mabilis na pagbaba ng karga: +{0} sa susunod na roll
+rep.hazardImmune	Hindi problema ang {0} — {1}
+ev.breakdown.title	Nasiraan sa dagat
+ev.breakdown.text	Bumigay ang lumang makina sa gitna ng daan. Sagot ng kompanya ang tugboat at mga piyesa.
+ev.iceSafe.title	Nalampasan ang yelo
+ev.iceSafe.text	Sulit ang ice class: nakalusot ang barko sa yelo nang walang icebreaker.
+ev.guarded.title	Armadong guwardiya
+ev.guarded.text	Lumapit ang mga bangka ng pirata, nakita ang armadong guwardiya sa deck at umatras.
+tut.6.title	Shipyard at crew
+tut.6.text	Sa shipyard sa port, puwede mong i-upgrade ang barko: ikatlong bodega, makina, pinatibay na katawan, armadong guwardiya, ice class, reefer plant. Nagkakaroon ng karanasan ang crew sa bawat on-time na delivery: mas bihirang tamaan ng panganib ang bihasang crew, at +5% ang kita ng beteranong crew sa bawat delivery. Kapag naka-on ang module na “Pagkaluma”, naluluma ang barko sa biyahe at puwedeng masira — ipaayos ito sa port. Kapag may espesyalisasyon, may sariling kakayahan ang bawat klase ng barko.

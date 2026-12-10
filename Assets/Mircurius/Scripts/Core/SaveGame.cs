@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -16,7 +16,8 @@ namespace Mircurius.Core
         // v4 (1.2): полная версия, посещённые порты и пройденные каналы для достижений.
         // v5 (1.3): терминалы, выгодные фрахты, тактические карты, опасности, кампания.
         // v6 (1.3.4): деньги за видео у компании; карта без коротких петель (узлы v3–v5 переносятся через MapLegacy).
-        const int SaveVersion = 6;
+        // v7 (1.3.5): модуль «Износ», опыт экипажа и износ судна.
+        const int SaveVersion = 7;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -31,6 +32,7 @@ namespace Mircurius.Core
             w.I((int)s.Mode); w.I(s.Rounds); w.B(s.Events); w.B(s.Specialization); w.B(s.Deadlines); w.B(s.Broker); w.B(s.Fees); w.I(s.Seed); w.B(s.PassPorts); w.I(s.AiLevel);
             w.I((int)s.Scenario); w.B(s.Finance); w.B(s.Daily); w.B(s.FullVersion);
             w.B(s.Terminals); w.B(s.Tactics); w.B(s.Hazards); w.I(s.Mission);
+            w.B(s.Wear);
 
             w.U(Rng.State);
             w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll); w.I(SoloRound);
@@ -55,6 +57,7 @@ namespace Mircurius.Core
                     w.I(sh.Id); w.I(sh.NameIndex); w.I((int)sh.Class); w.I(sh.Node); w.I(sh.SkipTurns); w.I(sh.RollBonus);
                     w.B(sh.Sunk); w.I(sh.BoughtRound); w.I((int)sh.Upgrades); w.L(sh.UpgradeSpent);
                     w.B(sh.Pilot); w.B(sh.Shield);
+                    w.I(sh.Xp); w.I(sh.Wear);
                     foreach (var h in sh.Holds) { w.B(h != null); if (h != null) WriteContract(w, h); }
                 }
             }
@@ -95,6 +98,8 @@ namespace Mircurius.Core
                 // Партии 1.2 продолжаются по старым правилам: без терминалов, карт и опасностей.
                 if (version >= 5) { s.Terminals = r.B(); s.Tactics = r.B(); s.Hazards = r.B(); s.Mission = r.I(); }
                 else { s.Terminals = false; s.Tactics = false; s.Hazards = false; s.Mission = -1; }
+                // Партии до 1.3.5 продолжаются без износа.
+                s.Wear = version >= 7 && r.B();
 
                 var g = new Game(s, false);
                 g.Rng.State = r.U();
@@ -138,6 +143,7 @@ namespace Mircurius.Core
                             Sunk = r.B(), BoughtRound = r.I(), Upgrades = (Upgrade)r.I(), UpgradeSpent = r.L(), Owner = i
                         };
                         if (version >= 5) { sh.Pilot = r.B(); sh.Shield = r.B(); }
+                        if (version >= 7) { sh.Xp = r.I(); sh.Wear = r.I(); }
                         // Карта до 1.3.4: промежуточные узлы пронумерованы иначе — судно ставим в ближайшую точку новой карты.
                         if (version < 6) sh.Node = MapLegacy.RemapV5(g.Map, sh.Node);
                         for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;

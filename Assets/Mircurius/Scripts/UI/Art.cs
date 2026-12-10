@@ -21,7 +21,16 @@ namespace Mircurius.UI
             return t;
         }
 
-        public static Texture2D Event(string id) => Load("Art/Events/" + id);
+        public static Texture2D Event(string id) => Load("Art/Events/" + EventArt(id));
+
+        /// <summary>События 1.3.5 берут готовые картинки: поломка — двигатель, лёд — лёд, охрана — флот.</summary>
+        static string EventArt(string id) => id switch
+        {
+            "breakdown" => "engine",
+            "iceSafe" => "ice",
+            "guarded" => "navy",
+            _ => id
+        };
         public static Texture2D Port(int port) => Load("Art/Ports/" + WorldData.Ports[port].Id);
         public static Texture2D Ship(ShipClass c) => Load("Art/Ships/" + c);
         public static Texture2D MenuBackground() => Load("Art/Menu/background");

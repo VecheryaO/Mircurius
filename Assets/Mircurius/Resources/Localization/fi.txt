@@ -879,3 +879,47 @@ full.trialVideo	Katso video: yksi peli missä tahansa tilassa
 full.trialReady	Kokeilupeli avattu: seuraavassa pelissä voit käyttää mitä tahansa tilaa, skenaariota tai tekoälyä.
 ad.unavailable	Videota ei ole juuri nyt saatavilla. Yritä myöhemmin uudelleen.
 toast.adBonus	+{0} videon katsomisesta
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Luokkien kyvyt —
+perk.Universal	ottaa minkä tahansa lastin, mutta saa 85 % rahdista.
+perk.Container	linjaliikenne: noppa näyttää aina vähintään 2.
+perk.Tanker	+10 % vähintään 20 askeleen matkoista.
+perk.Bulker	polttoaine −25 %, satamamaksut puolet pienemmät.
+perk.RoRo	+2 seuraavaan heittoon toimituksen jälkeen.
+upg.StrongHull	Vahvistettu runko
+upg.StrongHull.hint	Myrsky, lastin siirtyminen ja menetetyt kontit maksavat puolet vähemmän; myrsky ei enää vie vuoroa.
+upg.Security	Aseistetut vartijat
+upg.Security.hint	Merirosvot eivät hyökkää – eivät vaaravyöhykkeellä eivätkä tapahtumapisteissä.
+upg.IceClass	Jääluokka
+upg.IceClass.hint	Jää Koillisväylällä ja kylmillä merillä ei ole uhka.
+upg.ReeferPlant	Kylmälaitteisto
+upg.ReeferPlant.hint	Kylmälastista maksetaan 25 % enemmän.
+err.upgradeNoReefer	Tämä alus ei kuljeta kylmälastia
+err.repairInPort	Korjaukset tehdään vain telakalla satamassa
+crew.rank0	Uusi miehistö
+crew.rank1	Kokenut miehistö
+crew.rank2	Veteraanimiehistö
+fleet.crew	{0} · ajallaan toimitettu: {1}
+fleet.crewNext	{0} · ajallaan toimitettu: {1}/{2}
+fleet.wear	Kuluminen {0} % · vikariski {1} % / matka
+fleet.repairTitle	Korjaus: ”{0}”
+fleet.repairHint	Kuluminen kasvaa joka meripeninkulmalla ja myrskyjen jälkeen. Kulunut alus voi hajota merellä ja menettää vuoron.
+fleet.repair	Korjaa hintaan {0}
+fleet.repaired	Hyvässä kunnossa
+card.wear	Kuluminen {0} %
+toast.repair	Alus korjattu
+opt.wear	Alusten kuluminen ja korjaus
+dice.line	linja
+rep.crewRank	”{0}” – {1}!
+log.crewRank	{0}: ”{1}” – {2}
+log.repair	{0} korjasi aluksen ”{1}” hintaan {2}
+rep.roroQuick	Nopea purku: +{0} seuraavaan heittoon
+rep.hazardImmune	Ei vaaraa: {0} – {1}
+ev.breakdown.title	Konevika merellä
+ev.breakdown.text	Kulunut kone petti kesken matkan. Hinaaja ja varaosat menevät yhtiön piikkiin.
+ev.iceSafe.title	Jäiden läpi
+ev.iceSafe.text	Jääluokka kannatti: alus pääsi jäiden läpi ilman jäänmurtajaa.
+ev.guarded.title	Aseistetut vartijat
+ev.guarded.text	Merirosvojen veneet tulivat lähelle, näkivät kannella aseistetut vartijat ja kääntyivät pois.
+tut.6.title	Telakka ja miehistö
+tut.6.text	Sataman telakalla voit parantaa alusta: kolmas ruuma, moottorit, vahvistettu runko, aseistetut vartijat, jääluokka, kylmälaitteisto. Ajallaan tehdyt toimitukset kartuttavat miehistön kokemusta: kokenut miehistö joutuu vaaroihin harvemmin, ja veteraanit saavat jokaisesta toimituksesta +5 %. Kun Kuluminen-moduuli on käytössä, alukset kuluvat merellä ja voivat hajota – korjaa ne satamassa. Kun erikoistuminen on käytössä, jokaisella alusluokalla on oma kykynsä.

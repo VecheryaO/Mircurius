@@ -879,3 +879,47 @@ full.trialVideo	Se en video: ét spil i en valgfri tilstand
 full.trialReady	Prøvespil låst op: dit næste spil kan bruge enhver tilstand, ethvert scenarie og enhver AI.
 ad.unavailable	Der er ingen video lige nu. Prøv igen senere.
 toast.adBonus	+{0} for at se videoen
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Klasseevner —
+perk.Universal	tager enhver last, men får 85 % af raten.
+perk.Container	linjefart: terningen viser aldrig under 2.
+perk.Tanker	+10 % på rejser på 20 felter eller mere.
+perk.Bulker	brændstof −25 %, halve havneafgifter.
+perk.RoRo	+2 på næste slag efter en levering.
+upg.StrongHull	Forstærket skrog
+upg.StrongHull.hint	Storm, forskubbet last og tabte containere koster det halve; en storm koster ikke længere en tur.
+upg.Security	Bevæbnede vagter
+upg.Security.hint	Pirater angriber aldrig — hverken i en farezone eller på hændelsesfelter.
+upg.IceClass	Isklasse
+upg.IceClass.hint	Is i Nordøstpassagen og i kolde have er ingen trussel.
+upg.ReeferPlant	Køleanlæg
+upg.ReeferPlant.hint	Kølelast betaler 25 % mere.
+err.upgradeNoReefer	Dette skib tager ikke kølelast
+err.repairInPort	Reparation foretages kun på et værft i havn
+crew.rank0	Ny besætning
+crew.rank1	Erfaren besætning
+crew.rank2	Veteranbesætning
+fleet.crew	{0} · leveringer til tiden: {1}
+fleet.crewNext	{0} · leveringer til tiden: {1} af {2}
+fleet.wear	Slid {0} % · risiko for nedbrud {1} % pr. passage
+fleet.repairTitle	Reparation af »{0}«
+fleet.repairHint	Sliddet øges med hver sømil og efter storme. Et slidt skib kan bryde sammen til søs og miste en tur.
+fleet.repair	Reparer for {0}
+fleet.repaired	I god stand
+card.wear	Slid {0} %
+toast.repair	Skibet er repareret
+opt.wear	Slid og reparation af skibe
+dice.line	linje
+rep.crewRank	»{0}« — {1}!
+log.crewRank	{0}: »{1}« — {2}
+log.repair	{0} reparerer »{1}« for {2}
+rep.roroQuick	Hurtig losning: +{0} på næste slag
+rep.hazardImmune	{0} er ingen trussel — {1}
+ev.breakdown.title	Nedbrud til søs
+ev.breakdown.text	Den slidte motor svigtede midt på passagen. Slæbebåd og reservedele betales af rederiet.
+ev.iceSafe.title	Gennem isen
+ev.iceSafe.text	Isklassen betalte sig: skibet brød gennem isen uden isbryder.
+ev.guarded.title	Bevæbnede vagter
+ev.guarded.text	Piratbåde kom tæt på, så de bevæbnede vagter på dækket og drejede af.
+tut.6.title	Værft og besætning
+tut.6.text	På et værft i havn kan du opgradere et skib: tredje lastrum, motorer, forstærket skrog, bevæbnede vagter, isklasse, køleanlæg. Leveringer til tiden giver besætningen erfaring: en erfaren besætning rammes sjældnere af farer, og veteraner tjener +5 % på hver levering. Med modulet Slid bliver skibene slidt til søs og kan bryde sammen — reparer dem i havn. Med specialisering har hver skibsklasse sin egen evne.

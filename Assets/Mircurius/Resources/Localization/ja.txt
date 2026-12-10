@@ -880,3 +880,47 @@ full.trialVideo	動画を見る：好きなモードで1ゲーム
 full.trialReady	お試しゲームが解放されました：次のゲームではどのモード・シナリオ・AIも選べます。
 ad.unavailable	現在視聴できる動画はありません。後でもう一度お試しください。
 toast.adBonus	動画視聴で+{0}
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	船種ごとの能力 —
+perk.Universal	どんな貨物も積めるが、運賃は85%。
+perk.Container	定期船：サイコロの出目は最低2。
+perk.Tanker	20マス以上の航海で+10%。
+perk.Bulker	燃料費−25%、入港料は半額。
+perk.RoRo	配達後、次のサイコロ+2。
+upg.StrongHull	強化船体
+upg.StrongHull.hint	嵐、荷崩れ、コンテナ流失の損害が半分になり、嵐でターンを失いません。
+upg.Security	武装警備員
+upg.Security.hint	海賊に襲われません——危険海域でもイベントマスでも。
+upg.IceClass	耐氷船級
+upg.IceClass.hint	北極海航路や寒冷海域の氷も怖くありません。
+upg.ReeferPlant	冷凍設備
+upg.ReeferPlant.hint	冷凍貨物の運賃が25%アップ。
+err.upgradeNoReefer	この船は冷凍貨物を積めません
+err.repairInPort	修理は港の造船所でのみ可能です
+crew.rank0	新人クルー
+crew.rank1	熟練クルー
+crew.rank2	ベテランクルー
+fleet.crew	{0} · 期限内の配達：{1}
+fleet.crewNext	{0} · 期限内の配達：{1}/{2}
+fleet.wear	損耗{0}% · 航行ごとの故障率{1}%
+fleet.repairTitle	「{0}」を修理
+fleet.repairHint	損耗は航行距離に応じて、また嵐のあとに増えます。損耗した船は海上で故障し、ターンを失うことがあります。
+fleet.repair	{0}で修理
+fleet.repaired	良好
+card.wear	損耗{0}%
+toast.repair	船を修理しました
+opt.wear	船の損耗と修理
+dice.line	定期船
+rep.crewRank	「{0}」— {1}！
+log.crewRank	{0}：「{1}」— {2}
+log.repair	{0}が「{1}」を{2}で修理
+rep.roroQuick	迅速な荷揚げ：次のサイコロ+{0}
+rep.hazardImmune	{0}も問題なし——{1}
+ev.breakdown.title	海上で故障
+ev.breakdown.text	損耗したエンジンが航行中に止まりました。タグボートと交換部品の費用は会社持ちです。
+ev.iceSafe.title	氷海を突破
+ev.iceSafe.text	耐氷船級が役に立ちました：砕氷船なしで氷を突き抜けました。
+ev.guarded.title	武装警備員
+ev.guarded.text	海賊のボートが近づいてきましたが、甲板の武装警備員を見て引き返しました。
+tut.6.title	造船所とクルー
+tut.6.text	港の造船所では船を改装できます：第3船倉、エンジン、強化船体、武装警備員、耐氷船級、冷凍設備。期限内に配達するとクルーが経験を積みます：熟練クルーは危険の被害を受けにくくなり、ベテランクルーは配達ごとに報酬+5%。「損耗」モジュールを有効にすると、船は航海で損耗し、故障することがあります——港で修理しましょう。専門化を有効にすると、船種ごとに固有の能力があります。

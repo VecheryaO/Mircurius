@@ -127,6 +127,10 @@ namespace Mircurius.CoreCheck
             new Scenario { Name = "Специализация: контейнеровоз / танкер / балкер / ро-ро / универсал", Players = 5,
                 // Классы сдвигаются по кругу от партии к партии, чтобы не смешивать класс с очерёдностью хода.
                 Tweak = s => { s.Specialization = true; for (int i = 0; i < s.Players.Count; i++) s.Players[i].StartClass = SpecClasses[(i + s.Seed) % SpecClasses.Length]; } },
+            new Scenario { Name = "Специализация без износа", Players = 5,
+                Tweak = s => { s.Specialization = true; s.Wear = false; for (int i = 0; i < s.Players.Count; i++) s.Players[i].StartClass = SpecClasses[(i + s.Seed) % SpecClasses.Length]; } },
+            new Scenario { Name = "Без износа (сильные)", Tweak = s => { s.AiLevel = 2; s.Wear = false; } },
+            new Scenario { Name = "С износом (сильные)", Tweak = s => s.AiLevel = 2 },
             new Scenario { Name = "«Рекорд», 30 раундов", Tweak = s => s.Mode = VictoryMode.Record },
             new Scenario { Name = "Короткая партия: 16 раундов", Tweak = s => s.Rounds = 16 },
             new Scenario { Name = "Длинная партия: 52 раунда", Tweak = s => s.Rounds = 52 },
@@ -202,7 +206,7 @@ namespace Mircurius.CoreCheck
                     r.Cost("Покупка судов", bought * (long)Rules.ShipPrice); delta += bought * (long)Rules.ShipPrice;
                 }
                 if (upgrades > 0) { r.Cost("Модернизация", upgrades); delta += upgrades; }
-                if (delta < 0) r.Cost("Брокер", -delta);
+                if (delta < 0) r.Cost("Брокер и ремонт", -delta);
             }
 
             public void Move(Game g, Ship ship, MapGraph.Move move, StepReport rep, long delta)

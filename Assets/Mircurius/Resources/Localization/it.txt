@@ -879,3 +879,47 @@ full.trialVideo	Guarda un video: una partita in qualsiasi modalità
 full.trialReady	Partita di prova sbloccata: nella prossima partita puoi usare qualsiasi modalità, scenario o IA.
 ad.unavailable	Nessun video disponibile al momento. Riprova più tardi.
 toast.adBonus	+{0} per aver guardato il video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Abilità delle classi —
+perk.Universal	trasporta qualsiasi carico, ma incassa l'85% del nolo.
+perk.Container	servizio di linea: il dado non dà mai meno di 2.
+perk.Tanker	+10% per viaggi da 20 caselle in su.
+perk.Bulker	carburante −25%, diritti portuali dimezzati.
+perk.RoRo	+2 al lancio successivo dopo una consegna.
+upg.StrongHull	Scafo rinforzato
+upg.StrongHull.hint	Tempeste, carico spostato e container persi costano la metà; la tempesta non fa più perdere il turno.
+upg.Security	Guardie armate
+upg.Security.hint	I pirati non attaccano mai — né nelle zone di pericolo né nelle caselle evento.
+upg.IceClass	Classe ghiaccio
+upg.IceClass.hint	Il ghiaccio sulla Rotta del Mare del Nord e nei mari freddi non è più un pericolo.
+upg.ReeferPlant	Impianto frigo
+upg.ReeferPlant.hint	I carichi refrigerati rendono il 25% in più.
+err.upgradeNoReefer	Questa nave non trasporta carichi refrigerati
+err.repairInPort	Riparazioni solo nel cantiere di un porto
+crew.rank0	Equipaggio novizio
+crew.rank1	Equipaggio esperto
+crew.rank2	Equipaggio veterano
+fleet.crew	{0} · consegne puntuali: {1}
+fleet.crewNext	{0} · consegne puntuali: {1} su {2}
+fleet.wear	Usura {0}% · rischio di guasto {1}% a traversata
+fleet.repairTitle	Ripara «{0}»
+fleet.repairHint	L'usura cresce a ogni miglio e dopo le tempeste. Una nave usurata può guastarsi in mare e perdere un turno.
+fleet.repair	Ripara per {0}
+fleet.repaired	In buono stato
+card.wear	Usura {0}%
+toast.repair	Nave riparata
+opt.wear	Usura e riparazione delle navi
+dice.line	linea
+rep.crewRank	«{0}» — {1}!
+log.crewRank	{0}: «{1}» — {2}
+log.repair	{0} ripara «{1}» per {2}
+rep.roroQuick	Scarico rapido: +{0} al prossimo lancio
+rep.hazardImmune	Pericolo ({0}) neutralizzato — {1}
+ev.breakdown.title	Guasto in mare
+ev.breakdown.text	Il motore usurato ha ceduto a metà traversata. Rimorchiatore e ricambi sono a carico della compagnia.
+ev.iceSafe.title	Oltre il ghiaccio
+ev.iceSafe.text	La classe ghiaccio si è rivelata preziosa: la nave ha attraversato il ghiaccio senza rompighiaccio.
+ev.guarded.title	Guardie armate
+ev.guarded.text	Dei barchini pirata si sono avvicinati, hanno visto le guardie armate sul ponte e hanno desistito.
+tut.6.title	Cantiere ed equipaggio
+tut.6.text	Nel cantiere di un porto puoi potenziare una nave: terza stiva, motori, scafo rinforzato, guardie armate, classe ghiaccio, impianto frigo. Le consegne puntuali danno esperienza all'equipaggio: un equipaggio esperto subisce meno spesso i pericoli e i veterani guadagnano il 5% in più su ogni consegna. Con il modulo «Usura» le navi si usurano in mare e possono guastarsi: riparale in porto. Con la specializzazione ogni classe di nave ha la sua abilità.

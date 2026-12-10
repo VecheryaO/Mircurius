@@ -8,7 +8,11 @@ namespace Mircurius.Core
     {
         // ───────────────────────── модернизация ─────────────────────────
 
-        public static readonly Upgrade[] AllUpgrades = { Upgrade.ExtraHold, Upgrade.FastEngine, Upgrade.EcoEngine };
+        public static readonly Upgrade[] AllUpgrades =
+        {
+            Upgrade.ExtraHold, Upgrade.FastEngine, Upgrade.EcoEngine,
+            Upgrade.StrongHull, Upgrade.Security, Upgrade.IceClass, Upgrade.ReeferPlant,
+        };
 
         public static int UpgradePrice(Upgrade u)
         {
@@ -17,6 +21,10 @@ namespace Mircurius.Core
                 case Upgrade.ExtraHold: return Rules.UpgradeHoldPrice;
                 case Upgrade.FastEngine: return Rules.UpgradeFastPrice;
                 case Upgrade.EcoEngine: return Rules.UpgradeEcoPrice;
+                case Upgrade.IceClass: return Rules.UpgradeIcePrice;
+                case Upgrade.Security: return Rules.UpgradeSecurityPrice;
+                case Upgrade.StrongHull: return Rules.UpgradeHullPrice;
+                case Upgrade.ReeferPlant: return Rules.UpgradeReeferPrice;
                 default: return 0;
             }
         }
@@ -27,6 +35,9 @@ namespace Mircurius.Core
             reason = null;
             var comp = Companies[ship.Owner];
             if (ship.Has(u)) { reason = Loc.T("err.upgradeOwned"); return false; }
+            // Рефустановка нужна только судну, которое берёт рефгрузы.
+            if (u == Upgrade.ReeferPlant && Settings.Specialization && !CargoInfo.CanCarry(ship.Class, CargoType.Reefer))
+            { reason = Loc.T("err.upgradeNoReefer"); return false; }
             if (comp != Active || ship != ActiveShip) { reason = Loc.T("err.notYourTurn"); return false; }
             int port = Map.Nodes[ship.Node].Port;
             if (port < 0) { reason = Loc.T("err.upgradeInPort"); return false; }

@@ -879,3 +879,47 @@ full.trialVideo	Ver un vídeo: una partida en cualquier modo
 full.trialReady	Partida de prueba desbloqueada: en la próxima partida puedes usar cualquier modo, escenario o IA.
 ad.unavailable	No hay ningún vídeo disponible ahora. Inténtalo más tarde.
 toast.adBonus	+{0} por ver el vídeo
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Habilidades de clase —
+perk.Universal	admite cualquier carga, pero cobra el 85 % del flete.
+perk.Container	línea regular: el dado nunca saca menos de 2.
+perk.Tanker	+10 % en viajes de 20 casillas o más.
+perk.Bulker	combustible −25 %, tasas portuarias a la mitad.
+perk.RoRo	+2 a la siguiente tirada tras una entrega.
+upg.StrongHull	Casco reforzado
+upg.StrongHull.hint	Temporales, corrimientos de carga y contenedores perdidos cuestan la mitad; un temporal ya no hace perder el turno.
+upg.Security	Escolta armada
+upg.Security.hint	Los piratas nunca atacan, ni en zonas de peligro ni en casillas de evento.
+upg.IceClass	Clase hielo
+upg.IceClass.hint	El hielo de la Ruta Marítima del Norte y de los mares fríos deja de ser un peligro.
+upg.ReeferPlant	Planta frigorífica
+upg.ReeferPlant.hint	La carga refrigerada paga un 25 % más.
+err.upgradeNoReefer	Este buque no admite carga refrigerada
+err.repairInPort	Las reparaciones solo se hacen en el astillero de un puerto
+crew.rank0	Tripulación novata
+crew.rank1	Tripulación experimentada
+crew.rank2	Tripulación veterana
+fleet.crew	{0} · entregas a tiempo: {1}
+fleet.crewNext	{0} · entregas a tiempo: {1} de {2}
+fleet.wear	Desgaste {0} % · riesgo de avería {1} % por travesía
+fleet.repairTitle	Reparar «{0}»
+fleet.repairHint	El desgaste crece con cada milla y tras los temporales. Un buque desgastado puede averiarse en el mar y perder un turno.
+fleet.repair	Reparar por {0}
+fleet.repaired	En buen estado
+card.wear	Desgaste {0} %
+toast.repair	Buque reparado
+opt.wear	Desgaste y reparación de buques
+dice.line	línea
+rep.crewRank	«{0}»: ¡{1}!
+log.crewRank	{0}: «{1}» — {2}
+log.repair	{0} repara «{1}» por {2}
+rep.roroQuick	Descarga rápida: +{0} a la siguiente tirada
+rep.hazardImmune	Peligro ({0}) neutralizado — {1}
+ev.breakdown.title	Avería en el mar
+ev.breakdown.text	El motor desgastado falló en plena travesía. El remolcador y los repuestos corren a cargo de la compañía.
+ev.iceSafe.title	A través del hielo
+ev.iceSafe.text	La clase hielo demostró su valor: el buque cruzó el hielo sin rompehielos.
+ev.guarded.title	Escolta armada
+ev.guarded.text	Unas lanchas piratas se acercaron, vieron la escolta armada en cubierta y se dieron la vuelta.
+tut.6.title	Astillero y tripulación
+tut.6.text	En el astillero de un puerto puedes mejorar un buque: tercera bodega, motores, casco reforzado, escolta armada, clase hielo, planta frigorífica. Las entregas a tiempo dan experiencia a la tripulación: una tripulación experimentada sufre menos los peligros y los veteranos cobran un +5 % en cada entrega. Con el módulo «Desgaste», los buques se desgastan en el mar y pueden averiarse: repáralos en puerto. Con la especialización, cada clase de buque tiene su propia habilidad.

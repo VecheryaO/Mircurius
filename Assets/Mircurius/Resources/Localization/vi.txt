@@ -879,3 +879,47 @@ full.trialVideo	Xem video: một ván ở chế độ bất kỳ
 full.trialReady	Đã mở ván thử: ván tiếp theo có thể dùng mọi chế độ, kịch bản hoặc AI.
 ad.unavailable	Hiện chưa có video. Hãy thử lại sau.
 toast.adBonus	+{0} nhờ xem video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Năng lực theo loại tàu —
+perk.Universal	nhận mọi loại hàng nhưng chỉ được 85% giá cước.
+perk.Container	lịch tàu chợ: xúc xắc không bao giờ ra dưới 2.
+perk.Tanker	+10% cho hải trình từ 20 ô trở lên.
+perk.Bulker	nhiên liệu −25%, phí cảng giảm một nửa.
+perk.RoRo	+2 cho lần tung tiếp theo sau mỗi lần giao hàng.
+upg.StrongHull	Thân tàu gia cố
+upg.StrongHull.hint	Bão, hàng xô lệch và mất container chỉ gây thiệt hại một nửa; bão không còn làm mất lượt.
+upg.Security	Bảo vệ vũ trang
+upg.Security.hint	Cướp biển không tấn công — cả ở vùng nguy hiểm lẫn ở ô sự kiện.
+upg.IceClass	Thân tàu cấp băng
+upg.IceClass.hint	Băng trên Tuyến biển phương Bắc và ở vùng biển lạnh không còn đáng sợ.
+upg.ReeferPlant	Hệ thống lạnh
+upg.ReeferPlant.hint	Hàng đông lạnh được trả thêm 25%.
+err.upgradeNoReefer	Tàu này không chở hàng đông lạnh
+err.repairInPort	Chỉ sửa chữa được ở xưởng đóng tàu trong cảng
+crew.rank0	Thủy thủ đoàn mới
+crew.rank1	Thủy thủ đoàn dày dạn
+crew.rank2	Thủy thủ đoàn kỳ cựu
+fleet.crew	{0} · giao đúng hạn: {1}
+fleet.crewNext	{0} · giao đúng hạn: {1}/{2}
+fleet.wear	Hao mòn {0}% · rủi ro hỏng máy {1}% mỗi chặng
+fleet.repairTitle	Sửa chữa “{0}”
+fleet.repairHint	Hao mòn tăng theo từng hải lý và sau mỗi cơn bão. Tàu hao mòn có thể hỏng giữa biển và mất lượt.
+fleet.repair	Sửa với giá {0}
+fleet.repaired	Tình trạng tốt
+card.wear	Hao mòn {0}%
+toast.repair	Đã sửa xong tàu
+opt.wear	Hao mòn và sửa chữa tàu
+dice.line	tàu chợ
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	{0} sửa “{1}” với giá {2}
+rep.roroQuick	Dỡ hàng nhanh: +{0} cho lần tung tiếp theo
+rep.hazardImmune	Không sợ {0} — {1}
+ev.breakdown.title	Hỏng máy giữa biển
+ev.breakdown.text	Động cơ hao mòn đã hỏng giữa chặng. Tiền tàu kéo và phụ tùng do công ty chi trả.
+ev.iceSafe.title	Vượt qua băng
+ev.iceSafe.text	Thân tàu cấp băng đã phát huy tác dụng: tàu xuyên qua băng mà không cần tàu phá băng.
+ev.guarded.title	Bảo vệ vũ trang
+ev.guarded.text	Xuồng cướp biển áp sát, thấy bảo vệ vũ trang trên boong liền quay đầu bỏ đi.
+tut.6.title	Xưởng đóng tàu và thủy thủ đoàn
+tut.6.text	Tại xưởng đóng tàu trong cảng, bạn có thể nâng cấp tàu: hầm hàng thứ ba, động cơ, thân tàu gia cố, bảo vệ vũ trang, thân tàu cấp băng, hệ thống lạnh. Giao hàng đúng hạn giúp thủy thủ đoàn tích lũy kinh nghiệm: thủy thủ đoàn dày dạn ít bị hiểm nguy ảnh hưởng hơn, còn thủy thủ đoàn kỳ cựu được thêm 5% mỗi lần giao hàng. Với mô-đun “Hao mòn”, tàu sẽ hao mòn trên biển và có thể hỏng — hãy sửa ở cảng. Khi bật chuyên môn hóa, mỗi loại tàu có năng lực riêng.

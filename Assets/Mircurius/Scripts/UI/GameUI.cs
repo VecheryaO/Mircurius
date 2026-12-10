@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mircurius.Core;
@@ -59,6 +59,7 @@ namespace Mircurius.UI
     {
         public Action<Upgrade> Upgrade;
         public Action<Ship> Sell;
+        public Action Repair;
         public Action<ShipClass> Buy;
         public Action Borrow, Repay;
         public Action<bool> Insure;
@@ -741,7 +742,9 @@ namespace Mircurius.UI
         /// <summary>«Как играть»: несколько карточек с правилами.</summary>
         public void ShowTutorial(Action onDone)
         {
-            const int pages = 5;
+            // Страница «Верфь и экипаж» (1.3.5) идёт перед «Концом партии».
+            int[] order = { 1, 2, 3, 4, 6, 5 };
+            int pages = order.Length;
             int page = 0;
             var box = Panel("modal", "tutorial");
             var counter = L("", "muted");
@@ -754,8 +757,8 @@ namespace Mircurius.UI
             void Show()
             {
                 counter.text = F("tut.page", page + 1, pages);
-                title.text = T($"tut.{page + 1}.title");
-                text.text = T($"tut.{page + 1}.text");
+                title.text = T($"tut.{order[page]}.title");
+                text.text = T($"tut.{order[page]}.text");
                 prev.SetEnabled(page > 0);
                 next.text = T(page == pages - 1 ? "tut.play" : "tut.next");
             }
@@ -780,6 +783,8 @@ namespace Mircurius.UI
             public int AiLevel = 1, Scenario;
             // v1.3: модули «Живого моря» — отдельный ключ, чтобы старые сохранённые настройки читались как прежде.
             public bool Terminals = true, Tactics = true, Hazards = true;
+            // v1.3.5: износ судов (четвёртый символ того же ключа; у старых настроек — включён).
+            public bool Wear = true;
 
             const string Key = "mircurius.setup3", LivingKey = "mircurius.setup.living";
             const int Header = 11;
@@ -808,6 +813,7 @@ namespace Mircurius.UI
                 if (d.Rows.Count < 2) { d.Rows.Clear(); d.Rows.Add((null, false, 1)); d.Rows.Add((null, true, 2)); d.Rows.Add((null, true, 3)); }
                 var living = PlayerPrefs.GetString(LivingKey, "111");
                 if (living.Length >= 3) { d.Terminals = living[0] == '1'; d.Tactics = living[1] == '1'; d.Hazards = living[2] == '1'; }
+                if (living.Length >= 4) d.Wear = living[3] == '1';
                 return d;
             }
 
@@ -817,7 +823,7 @@ namespace Mircurius.UI
                 var s = $"{Mode}|{Rounds}|{(Events ? 1 : 0)}|{(Deadlines ? 1 : 0)}|{(Broker ? 1 : 0)}|{(Fees ? 1 : 0)}|{(Spec ? 1 : 0)}|{(PassPorts ? 1 : 0)}|{AiLevel}|{Scenario}|{(Finance ? 1 : 0)}";
                 foreach (var r in Rows) s += $"|{Clean(r.name)};{(r.ai ? 1 : 0)};{r.cls}";
                 PlayerPrefs.SetString(Key, s);
-                PlayerPrefs.SetString(LivingKey, $"{(Terminals ? 1 : 0)}{(Tactics ? 1 : 0)}{(Hazards ? 1 : 0)}");
+                PlayerPrefs.SetString(LivingKey, $"{(Terminals ? 1 : 0)}{(Tactics ? 1 : 0)}{(Hazards ? 1 : 0)}{(Wear ? 1 : 0)}");
                 PlayerPrefs.Save();
             }
         }
@@ -826,13 +832,13 @@ namespace Mircurius.UI
 
         /// <summary>
         /// Готовые наборы правил. Модули по порядку: события, сроки, брокер, сборы, специализация,
-        /// проход портов, финансы, терминалы, карты, опасности. Проход портов везде выключен: остановка в порту — основное правило.
+        /// проход портов, финансы, терминалы, карты, опасности, износ. Проход портов везде выключен: остановка в порту — основное правило.
         /// </summary>
         static readonly (string Key, int Rounds, bool[] Modules)[] RulePresets =
         {
-            ("quick",   16, new[] { true, false, false, false, false, false, false, false, true, true }),
-            ("classic", 26, new[] { true, true,  true,  true,  false, false, true,  true,  true, true }),
-            ("full",    40, new[] { true, true,  true,  true,  true,  false, true,  true,  true, true }),
+            ("quick",   16, new[] { true, false, false, false, false, false, false, false, true, true, false }),
+            ("classic", 26, new[] { true, true,  true,  true,  false, false, true,  true,  true, true, true }),
+            ("full",    40, new[] { true, true,  true,  true,  true,  false, true,  true,  true, true, true }),
         };
 
         public void ShowSetup(Action<GameSettings> onStart, Action onContinue, Action onRules, Action onMenu,
@@ -948,6 +954,9 @@ namespace Mircurius.UI
                 rows.RemoveAt(rows.Count - 1);
             }, "btn-small", "gap-left"));
             scroll.Add(rowBtns);
+            var perksHint = L(PerksText(true), "hint");
+            perksHint.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
+            scroll.Add(perksHint);
 
             scroll.Add(L(T("setup.match"), "h2"));
             // Без полной версии сохранённый выбор платного режима сбрасываем на бесплатный.
@@ -1004,15 +1013,17 @@ namespace Mircurius.UI
             {
                 spec = e.newValue;
                 foreach (var r in rows) r.cls.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
+                perksHint.style.display = spec ? DisplayStyle.Flex : DisplayStyle.None;
             });
             var tTerm = new Toggle(T("opt.terminals")) { value = draft.Terminals };
             var tTact = new Toggle(T("opt.tactics")) { value = draft.Tactics };
             var tHaz = new Toggle(T("opt.hazards")) { value = draft.Hazards };
+            var tWear = new Toggle(T("opt.wear")) { value = draft.Wear };
             opts.Add(tEvents); opts.Add(tDead); opts.Add(tBroker); opts.Add(tFees); opts.Add(tSpec); opts.Add(tPass); opts.Add(tFinance);
-            opts.Add(tTerm); opts.Add(tTact); opts.Add(tHaz);
+            opts.Add(tTerm); opts.Add(tTact); opts.Add(tHaz); opts.Add(tWear);
 
             // Правила: три готовых набора, отдельные модули и длина партии — в свёрнутом блоке «Свои правила».
-            var mods = new[] { tEvents, tDead, tBroker, tFees, tSpec, tPass, tFinance, tTerm, tTact, tHaz };
+            var mods = new[] { tEvents, tDead, tBroker, tFees, tSpec, tPass, tFinance, tTerm, tTact, tHaz, tWear };
             scroll.Add(L(T("setup.preset"), "h2"));
             var presetRow = Row("preset-row");
             var presetButtons = new List<Button>();
@@ -1090,7 +1101,7 @@ namespace Mircurius.UI
                 draft.Events = tEvents.value; draft.Deadlines = tDead.value; draft.Broker = tBroker.value; draft.Fees = tFees.value; draft.Spec = tSpec.value;
                 draft.PassPorts = tPass.value; draft.AiLevel = Mathf.Max(0, aiLevel.index);
                 draft.Scenario = Mathf.Max(0, scenario.index); draft.Finance = tFinance.value;
-                draft.Terminals = tTerm.value; draft.Tactics = tTact.value; draft.Hazards = tHaz.value;
+                draft.Terminals = tTerm.value; draft.Tactics = tTact.value; draft.Hazards = tHaz.value; draft.Wear = tWear.value;
             }
 
             lang.RegisterValueChangedCallback(e =>
@@ -1116,7 +1127,7 @@ namespace Mircurius.UI
                     Events = tEvents.value, Deadlines = tDead.value, Broker = tBroker.value, Fees = tFees.value,
                     Specialization = tSpec.value, PassPorts = tPass.value, AiLevel = Mathf.Max(0, aiLevel.index),
                     Scenario = scenarioValues[Mathf.Max(0, scenario.index)], Finance = tFinance.value,
-                    Terminals = tTerm.value, Tactics = tTact.value, Hazards = tHaz.value,
+                    Terminals = tTerm.value, Tactics = tTact.value, Hazards = tHaz.value, Wear = tWear.value,
                     Seed = Environment.TickCount
                 };
                 foreach (var r in solo ? rows.Take(1) : rows)
@@ -1556,6 +1567,8 @@ namespace Mircurius.UI
             var top = Row("ship-card-top");
             top.Add(Swatch(me.Index));
             top.Add(L(ship.Name, "ship-card-name", "shrink"));
+            for (int r = 0; r < ship.CrewRank; r++) top.Add(IconBox(Icons.Star, Palette.Accent, "chip-icon"));
+            if (g.Settings.Wear && ship.Wear >= Rules.WearBreakFrom) top.Add(L(F("card.wear", ship.Wear), WearClass(ship), "small", "gap-left"));
             _shipCard.Add(top);
             var holds = Row("ship-card-holds");
             for (int i = 0; i < ship.HoldCount; i++)
@@ -1583,6 +1596,22 @@ namespace Mircurius.UI
             top.pickingMode = PickingMode.Ignore;
             holds.pickingMode = PickingMode.Ignore;
         }
+
+        /// <summary>Экипаж судна: звание и сколько доставок в срок до следующего.</summary>
+        string CrewLine(Game g, Ship s)
+        {
+            string rank = T(Game.CrewRankKey(s.CrewRank));
+            int next = s.CrewRank == 0 ? Rules.CrewSkilledXp : s.CrewRank == 1 ? Rules.CrewVeteranXp : 0;
+            return next > 0 ? F("fleet.crewNext", rank, s.Xp, next) : F("fleet.crew", rank, s.Xp);
+        }
+
+        static string WearClass(Ship s) => s.Wear >= 70 ? "danger" : s.Wear >= Rules.WearBreakFrom ? "warn" : "muted";
+
+        /// <summary>Умения классов списком: для подсказки при выборе класса (с универсалом или без).</summary>
+        string PerksText(bool withUniversal) =>
+            T("perk.title") + " " + string.Join(" ", ((ShipClass[])Enum.GetValues(typeof(ShipClass)))
+                .Where(c => withUniversal || c != ShipClass.Universal)
+                .Select(c => CargoInfo.ClassName(c) + ": " + T(Game.PerkKey(c))));
 
         void RenderHolds(Ship ship)
         {
@@ -1753,6 +1782,9 @@ namespace Mircurius.UI
                     info.Add(L(F("turn.shipLine", s.Name, CargoInfo.ClassName(s.Class)), "label"));
                     var at = g.Map.Nodes[s.Node];
                     info.Add(L(F("fleet.shipInfo", s.CargoCount, s.HoldCount, at.Name), "muted"));
+                    if (g.Settings.Specialization) info.Add(L(T(Game.PerkKey(s.Class)), "muted", "small"));
+                    info.Add(L(CrewLine(g, s), s.CrewRank > 0 ? "good" : "muted", "small"));
+                    if (g.Settings.Wear) info.Add(L(F("fleet.wear", s.Wear, g.BreakdownChance(s)), WearClass(s), "small"));
                     if (s.Upgrades != Upgrade.None)
                         info.Add(L(string.Join(" · ", Game.AllUpgrades.Where(s.Has).Select(u => T("upg." + u))), "muted", "small"));
                     if (s.BoughtRound > 0 || s.UpgradeSpent > 0) info.Add(L(F("fleet.bookValue", Money.Fmt(g.BookValue(s))), "muted", "small"));
@@ -1760,6 +1792,26 @@ namespace Mircurius.UI
                     if (g.CanSellShip(s, out _))
                         row.Add(B(F("fleet.sell", Money.Fmt(g.BookValue(s))), () => Act(() => a.Sell?.Invoke(s)), "btn-small"));
                     scroll.Add(row);
+                }
+
+                // Ремонт судна, которое сейчас ходит (модуль «Износ»).
+                if (g.Settings.Wear)
+                {
+                    scroll.Add(L(F("fleet.repairTitle", ship.Name), "h2"));
+                    var rr = Row("upg-row");
+                    var rinfo = new VisualElement(); rinfo.AddToClassList("upg-info");
+                    rinfo.Add(L(F("fleet.wear", ship.Wear, g.BreakdownChance(ship)), WearClass(ship)));
+                    rinfo.Add(L(T("fleet.repairHint"), "muted", "small"));
+                    rr.Add(rinfo);
+                    if (ship.Wear > 0)
+                    {
+                        var rb = B(F("fleet.repair", Money.Fmt(g.RepairCost(ship))), () => Act(() => a.Repair?.Invoke()), "btn-small", "take-btn");
+                        rb.SetEnabled(g.CanRepair(ship, out _));
+                        rr.Add(rb);
+                    }
+                    else rr.Add(L(T("fleet.repaired"), "tag-good"));
+                    scroll.Add(rr);
+                    if (ship.Wear > 0 && !inPort) scroll.Add(L(T("err.repairInPort"), "hint"));
                 }
 
                 // Модернизация судна, которое сейчас ходит.
@@ -1775,10 +1827,12 @@ namespace Mircurius.UI
                     if (ship.Has(u)) row.Add(L(T("fleet.owned"), "tag-good"));
                     else
                     {
-                        bool ok = g.CanUpgrade(ship, u, out _);
+                        bool ok = g.CanUpgrade(ship, u, out string whyNot);
                         var b = B(Money.Fmt(Game.UpgradePrice(u)), () => Act(() => a.Upgrade?.Invoke(u)), "btn-small", "take-btn");
                         b.SetEnabled(ok);
                         row.Add(b);
+                        // Рефустановка не ставится на танкер, балкер и ро-ро — объясняем почему.
+                        if (u == Upgrade.ReeferPlant && !ok && whyNot == T("err.upgradeNoReefer")) info.Add(L(whyNot, "reason"));
                     }
                     scroll.Add(row);
                 }
@@ -1792,6 +1846,7 @@ namespace Mircurius.UI
                         scroll.Add(L(T("market.buyHint"), "hint"));
                         if (g.Settings.Specialization)
                         {
+                            scroll.Add(L(PerksText(false), "hint"));
                             var buyRow = new VisualElement(); buyRow.AddToClassList("opts");
                             foreach (ShipClass sc in Enum.GetValues(typeof(ShipClass)))
                             {

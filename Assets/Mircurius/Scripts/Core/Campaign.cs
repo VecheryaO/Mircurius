@@ -29,6 +29,7 @@ namespace Mircurius.Core
             {
                 Mode = VictoryMode.Capital, Rounds = Rounds, Scenario = Scenario, AiLevel = AiLevel,
                 Specialization = Spec, Seed = seed, Mission = index,
+                Wear = false,   // звёзды заданий подобраны без износа
             };
             s.Players.Add(new PlayerSetup { Name = playerName, IsAI = false, StartClass = StartClass });
             var classes = new[] { ShipClass.Container, ShipClass.Tanker, ShipClass.Bulker, ShipClass.RoRo };

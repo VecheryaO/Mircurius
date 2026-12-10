@@ -307,10 +307,15 @@ namespace Mircurius.Core
         bool HazardStrike(Ship ship, HazardKind kind, StepReport rep)
         {
             var name = new LocText("hz." + kind);
-            if (Rng.Next(100) >= HazardChance(kind)) { rep.Add("rep.hazardPassed", name); return false; }
+            // Ледовый класс и охрана: эта опасность судну не страшна.
+            if (HazardImmune(ship, kind)) { rep.Add("rep.hazardImmune", name, new LocText("upg." + ImmunityTo(kind))); return false; }
+            if (Rng.Next(100) >= HazardChanceFor(ship, kind)) { rep.Add("rep.hazardPassed", name); return false; }
             long money = kind == HazardKind.Storm ? -(25_000 + ship.CargoValue * 4 / 100)
                        : kind == HazardKind.Pirates ? -(70_000 + ship.CargoValue * 10 / 100) : 0;
             int skip = kind == HazardKind.Pirates ? 0 : 1;
+            // Усиленный корпус: шторм вдвое слабее и без потери хода.
+            if (kind == HazardKind.Storm && ship.Has(Upgrade.StrongHull)) { money /= 2; skip = 0; }
+            if (kind != HazardKind.Pirates) AddWear(ship, Rules.WearOnStrike);
             var title = new LocText("hz." + kind + ".title");
             rep.EventTitle = title;
             rep.EventText = new LocText("hz." + kind + ".text");

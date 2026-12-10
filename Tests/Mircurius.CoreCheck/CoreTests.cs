@@ -180,7 +180,7 @@ namespace Mircurius.CoreCheck
             var spec = new Game(AiDriver.Settings(2, 1, s => s.Specialization = true));
             c.TurnsElapsed = 0;
             Check.Equal(100_000L * Rules.UniversalPayPct / 100, spec.PayOnDelivery(ship, c), "универсал при специализации получает меньше");
-            Check.Equal(80_000L, spec.PayOnDelivery(ship, c), "универсал: 80% ставки");
+            Check.Equal(85_000L, spec.PayOnDelivery(ship, c), "универсал: 85% ставки");
             Check.Equal(100_000L, spec.PayOnDelivery(new Ship { Class = ShipClass.Container }, c), "профильное судно — полная оплата");
         }
 
@@ -330,8 +330,8 @@ namespace Mircurius.CoreCheck
             var g = new Game(AiDriver.Settings(3, 1));
             string s = g.Serialize();
             Check.True(Game.Deserialize(s.Substring(0, s.Length / 2)) == null, "обрезанный файл");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n6\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n6\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n7\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n7\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
         }
 
         // ───────────────────────── целые партии ─────────────────────────
@@ -428,6 +428,12 @@ namespace Mircurius.CoreCheck
             for (int i = 0; i < Captain.RankCount; i++) keys.Add("rank." + i);
             foreach (var k in new[] { "rep.cardLost", "rep.ownBerth", "rep.terminalFee", "hot.watch", "hot.unwatch", "camp.play", "camp.replay",
                                       "guide.take", "guide.roll", "guide.sail", "guide.sail.touch", "guide.confirm", "guide.end", "guide.deliver" }) keys.Add(k);
+            // v1.3.5: суда — модернизации, умения классов, звания экипажа, события поломки и защиты.
+            foreach (var u in Game.AllUpgrades) { keys.Add("upg." + u); keys.Add("upg." + u + ".hint"); }
+            foreach (ShipClass c in Enum.GetValues(typeof(ShipClass))) keys.Add(Game.PerkKey(c));
+            for (int r = 0; r <= 2; r++) keys.Add(Game.CrewRankKey(r));
+            foreach (var k in new[] { "perk.title", "ev.breakdown.title", "ev.breakdown.text", "ev.iceSafe.title", "ev.iceSafe.text",
+                                      "ev.guarded.title", "ev.guarded.text", "rep.crewRank", "rep.roroQuick", "rep.hazardImmune", "tut.6.title", "tut.6.text" }) keys.Add(k);
             // Полный список недостающих ключей для одного языка: переменная окружения MIRCURIUS_MISSING=ru.
             string dumpLang = Environment.GetEnvironmentVariable("MIRCURIUS_MISSING");
             if (!string.IsNullOrEmpty(dumpLang))

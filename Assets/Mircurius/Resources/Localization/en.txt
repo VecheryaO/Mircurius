@@ -879,3 +879,47 @@ full.trialVideo	Watch a video: one game in any mode
 full.trialReady	Trial game unlocked: your next game can use any mode, scenario or AI.
 ad.unavailable	No video is available right now. Try again later.
 toast.adBonus	+{0} for watching the video
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Class abilities —
+perk.Universal	takes any cargo but earns 85% of the rate.
+perk.Container	liner schedule: the die never shows less than 2.
+perk.Tanker	+10% for voyages of 20 nodes or more.
+perk.Bulker	fuel −25%, port fees halved.
+perk.RoRo	+2 to the next roll after a delivery.
+upg.StrongHull	Reinforced hull
+upg.StrongHull.hint	Storms, shifted cargo and lost containers cost half as much; a storm no longer costs a turn.
+upg.Security	Armed guards
+upg.Security.hint	Pirates never attack — neither in a danger zone nor at event nodes.
+upg.IceClass	Ice class
+upg.IceClass.hint	Ice on the Northern Sea Route and in cold seas is no threat.
+upg.ReeferPlant	Reefer plant
+upg.ReeferPlant.hint	Refrigerated cargo pays 25% more.
+err.upgradeNoReefer	This ship doesn't carry reefer cargo
+err.repairInPort	Repairs are done only at a shipyard in port
+crew.rank0	New crew
+crew.rank1	Experienced crew
+crew.rank2	Veteran crew
+fleet.crew	{0} · on-time deliveries: {1}
+fleet.crewNext	{0} · on-time deliveries: {1} of {2}
+fleet.wear	Wear {0}% · breakdown risk {1}% per passage
+fleet.repairTitle	Repair "{0}"
+fleet.repairHint	Wear grows with every mile and after storms. A worn ship can break down at sea and lose a turn.
+fleet.repair	Repair for {0}
+fleet.repaired	In good order
+card.wear	Wear {0}%
+toast.repair	Ship repaired
+opt.wear	Ship wear and repairs
+dice.line	liner
+rep.crewRank	"{0}" — {1}!
+log.crewRank	{0}: "{1}" — {2}
+log.repair	{0} repairs "{1}" for {2}
+rep.roroQuick	Quick unloading: +{0} to the next roll
+rep.hazardImmune	{0} is no threat — {1}
+ev.breakdown.title	Breakdown at sea
+ev.breakdown.text	The worn engine failed mid-passage. The tug and spare parts are on the company.
+ev.iceSafe.title	Through the ice
+ev.iceSafe.text	The ice class paid off: the ship pushed through the ice without an icebreaker.
+ev.guarded.title	Armed guards
+ev.guarded.text	Pirate skiffs came close, saw the armed guards on deck and turned away.
+tut.6.title	Shipyard and crew
+tut.6.text	At a port shipyard you can upgrade a ship: a third hold, engines, a reinforced hull, armed guards, ice class, a reefer plant. On-time deliveries give the crew experience: an experienced crew is hit by hazards less often, and veterans earn +5% on every delivery. With the Wear module ships wear out at sea and can break down — repair them in port. With specialization each ship class has its own ability.

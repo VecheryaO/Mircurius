@@ -879,3 +879,47 @@ full.trialVideo	Se en video: ett spel i valfritt läge
 full.trialReady	Provspel upplåst: i ditt nästa spel kan du välja valfritt läge, scenario eller AI.
 ad.unavailable	Det finns ingen video just nu. Försök igen senare.
 toast.adBonus	+{0} för att du såg videon
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Klassförmågor –
+perk.Universal	tar all slags last men får bara 85 % av frakten.
+perk.Container	linjetrafik: tärningen visar aldrig under 2.
+perk.Tanker	+10 % för resor på 20 steg eller fler.
+perk.Bulker	bränsle −25 %, halverade hamnavgifter.
+perk.RoRo	+2 på nästa slag efter en leverans.
+upg.StrongHull	Förstärkt skrov
+upg.StrongHull.hint	Stormar, förskjuten last och förlorade containrar kostar hälften; en storm kostar inte längre ett drag.
+upg.Security	Beväpnade vakter
+upg.Security.hint	Pirater anfaller aldrig – varken i farozoner eller på händelsepunkter.
+upg.IceClass	Isklass
+upg.IceClass.hint	Is i Nordostpassagen och i kalla hav är inget hot.
+upg.ReeferPlant	Kylanläggning
+upg.ReeferPlant.hint	Kylgods betalar 25 % mer.
+err.upgradeNoReefer	Det här fartyget tar inte kylgods
+err.repairInPort	Reparationer görs bara på ett varv i hamn
+crew.rank0	Ny besättning
+crew.rank1	Erfaren besättning
+crew.rank2	Veteranbesättning
+fleet.crew	{0} · leveranser i tid: {1}
+fleet.crewNext	{0} · leveranser i tid: {1} av {2}
+fleet.wear	Slitage {0} % · haveririsk {1} % per resa
+fleet.repairTitle	Reparera ”{0}”
+fleet.repairHint	Slitaget ökar för varje sjömil och efter stormar. Ett slitet fartyg kan haverera till sjöss och förlora ett drag.
+fleet.repair	Reparera för {0}
+fleet.repaired	I gott skick
+card.wear	Slitage {0} %
+toast.repair	Fartyget reparerat
+opt.wear	Fartygsslitage och reparationer
+dice.line	linje
+rep.crewRank	”{0}” – {1}!
+log.crewRank	{0}: ”{1}” – {2}
+log.repair	{0} reparerar ”{1}” för {2}
+rep.roroQuick	Snabb lossning: +{0} på nästa slag
+rep.hazardImmune	Faran ({0}) avvärjd – {1}
+ev.breakdown.title	Haveri till sjöss
+ev.breakdown.text	Den slitna motorn la av mitt under resan. Bogserbåt och reservdelar betalas av rederiet.
+ev.iceSafe.title	Genom isen
+ev.iceSafe.text	Isklassen lönade sig: fartyget tog sig igenom isen utan isbrytare.
+ev.guarded.title	Beväpnade vakter
+ev.guarded.text	Piratskiffar kom nära, såg de beväpnade vakterna på däck och vände.
+tut.6.title	Varv och besättning
+tut.6.text	På ett varv i hamn kan du uppgradera ett fartyg: tredje lastrum, motorer, förstärkt skrov, beväpnade vakter, isklass, kylanläggning. Leveranser i tid ger besättningen erfarenhet: en erfaren besättning drabbas mer sällan av faror, och veteraner får +5 % på varje leverans. Med modulen ”Slitage” slits fartygen till sjöss och kan haverera – reparera dem i hamn. Med specialisering har varje fartygsklass en egen förmåga.

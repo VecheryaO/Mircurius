@@ -879,3 +879,47 @@ full.trialVideo	Regarder une vidéo : une partie dans n’importe quel mode
 full.trialReady	Partie d’essai débloquée : votre prochaine partie peut utiliser n’importe quel mode, scénario ou IA.
 ad.unavailable	Aucune vidéo disponible pour le moment. Réessayez plus tard.
 toast.adBonus	+{0} pour avoir regardé la vidéo
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Capacités des classes —
+perk.Universal	prend tout type de fret, mais ne touche que 85 % du taux.
+perk.Container	ligne régulière : le dé n'affiche jamais moins de 2.
+perk.Tanker	+10 % pour les trajets de 20 cases ou plus.
+perk.Bulker	carburant −25 %, droits de port divisés par deux.
+perk.RoRo	+2 au prochain lancer après une livraison.
+upg.StrongHull	Coque renforcée
+upg.StrongHull.hint	Tempêtes, ripages de cargaison et conteneurs perdus coûtent moitié moins ; une tempête ne fait plus perdre de tour.
+upg.Security	Gardes armés
+upg.Security.hint	Les pirates n'attaquent jamais — ni en zone dangereuse, ni sur les cases événement.
+upg.IceClass	Classe glace
+upg.IceClass.hint	Les glaces de la Route maritime du Nord et des mers froides ne sont plus un danger.
+upg.ReeferPlant	Groupe frigorifique
+upg.ReeferPlant.hint	Le fret réfrigéré rapporte 25 % de plus.
+err.upgradeNoReefer	Ce navire ne transporte pas de fret réfrigéré
+err.repairInPort	Réparation uniquement au chantier naval d'un port
+crew.rank0	Équipage novice
+crew.rank1	Équipage expérimenté
+crew.rank2	Équipage vétéran
+fleet.crew	{0} · livraisons à temps : {1}
+fleet.crewNext	{0} · livraisons à temps : {1} sur {2}
+fleet.wear	Usure {0} % · risque de panne {1} % par trajet
+fleet.repairTitle	Réparer « {0} »
+fleet.repairHint	L'usure augmente à chaque mille et après les tempêtes. Un navire usé peut tomber en panne en mer et perdre un tour.
+fleet.repair	Réparer pour {0}
+fleet.repaired	En bon état
+card.wear	Usure {0} %
+toast.repair	Navire réparé
+opt.wear	Usure et réparation des navires
+dice.line	ligne
+rep.crewRank	« {0} » — {1} !
+log.crewRank	{0} : « {1} » — {2}
+log.repair	{0} répare « {1} » pour {2}
+rep.roroQuick	Déchargement rapide : +{0} au prochain lancer
+rep.hazardImmune	Danger ({0}) écarté — {1}
+ev.breakdown.title	Panne en mer
+ev.breakdown.text	Le moteur usé a lâché en plein trajet. Le remorqueur et les pièces détachées sont à la charge de la compagnie.
+ev.iceSafe.title	À travers les glaces
+ev.iceSafe.text	La classe glace a fait ses preuves : le navire a traversé les glaces sans brise-glace.
+ev.guarded.title	Gardes armés
+ev.guarded.text	Des embarcations pirates se sont approchées, ont vu les gardes armés sur le pont et ont fait demi-tour.
+tut.6.title	Chantier naval et équipage
+tut.6.text	Au chantier naval d'un port, vous pouvez moderniser un navire : troisième cale, moteurs, coque renforcée, gardes armés, classe glace, groupe frigorifique. Les livraisons à temps donnent de l'expérience à l'équipage : un équipage expérimenté subit moins souvent les dangers, et les vétérans touchent +5 % sur chaque livraison. Avec le module « Usure », les navires s'usent en mer et peuvent tomber en panne — réparez-les au port. Avec la spécialisation, chaque classe de navire a sa propre capacité.

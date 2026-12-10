@@ -879,3 +879,47 @@ full.trialVideo	Assista a um vídeo: uma partida em qualquer modo
 full.trialReady	Partida de teste liberada: na próxima partida você pode usar qualquer modo, cenário ou IA.
 ad.unavailable	Nenhum vídeo disponível agora. Tente de novo mais tarde.
 toast.adBonus	+{0} por assistir ao vídeo
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Habilidades das classes —
+perk.Universal	leva qualquer carga, mas recebe 85% do frete.
+perk.Container	linha regular: o dado nunca mostra menos de 2.
+perk.Tanker	+10% em viagens de 20 casas ou mais.
+perk.Bulker	combustível −25%, taxas portuárias pela metade.
+perk.RoRo	+2 no próximo lançamento após uma entrega.
+upg.StrongHull	Casco reforçado
+upg.StrongHull.hint	Tempestades, carga deslocada e contêineres perdidos custam metade; a tempestade não faz mais perder a vez.
+upg.Security	Seguranças armados
+upg.Security.hint	Piratas nunca atacam — nem em zona de perigo, nem em casas de evento.
+upg.IceClass	Classe gelo
+upg.IceClass.hint	O gelo na Rota do Mar do Norte e nos mares frios deixa de ser um perigo.
+upg.ReeferPlant	Sistema de refrigeração
+upg.ReeferPlant.hint	Carga refrigerada paga 25% a mais.
+err.upgradeNoReefer	Este navio não leva carga refrigerada
+err.repairInPort	Reparos só no estaleiro, no porto
+crew.rank0	Tripulação novata
+crew.rank1	Tripulação experiente
+crew.rank2	Tripulação veterana
+fleet.crew	{0} · entregas no prazo: {1}
+fleet.crewNext	{0} · entregas no prazo: {1} de {2}
+fleet.wear	Desgaste {0}% · risco de pane {1}% por travessia
+fleet.repairTitle	Reparar “{0}”
+fleet.repairHint	O desgaste aumenta a cada milha e após tempestades. Um navio desgastado pode ter uma pane no mar e perder a vez.
+fleet.repair	Reparar por {0}
+fleet.repaired	Em bom estado
+card.wear	Desgaste {0}%
+toast.repair	Navio reparado
+opt.wear	Desgaste e reparo dos navios
+dice.line	linha
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	{0} repara “{1}” por {2}
+rep.roroQuick	Descarga rápida: +{0} no próximo lançamento
+rep.hazardImmune	Perigo ({0}) neutralizado — {1}
+ev.breakdown.title	Pane no mar
+ev.breakdown.text	O motor desgastado falhou no meio da travessia. O rebocador e as peças ficam por conta da empresa.
+ev.iceSafe.title	Através do gelo
+ev.iceSafe.text	A classe gelo valeu a pena: o navio atravessou o gelo sem quebra-gelo.
+ev.guarded.title	Seguranças armados
+ev.guarded.text	Lanchas piratas se aproximaram, viram os seguranças armados no convés e deram meia-volta.
+tut.6.title	Estaleiro e tripulação
+tut.6.text	No estaleiro de um porto você pode melhorar um navio: terceiro porão, motores, casco reforçado, seguranças armados, classe gelo, sistema de refrigeração. Entregas no prazo dão experiência à tripulação: uma tripulação experiente sofre menos com os perigos, e os veteranos ganham +5% em cada entrega. Com o módulo “Desgaste”, os navios se desgastam no mar e podem ter panes — repare-os no porto. Com a especialização, cada classe de navio tem sua própria habilidade.

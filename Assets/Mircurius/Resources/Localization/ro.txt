@@ -879,3 +879,47 @@ full.trialVideo	Urmărește un videoclip: o partidă în orice mod
 full.trialReady	Partidă de probă deblocată: în următoarea partidă poți folosi orice mod, scenariu sau IA.
 ad.unavailable	Nu e disponibil niciun videoclip acum. Încearcă mai târziu.
 toast.adBonus	+{0} pentru vizionarea videoclipului
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Abilitățile claselor —
+perk.Universal	ia orice marfă, dar primește 85% din tarif.
+perk.Container	linie regulată: zarul arată cel puțin 2.
+perk.Tanker	+10% pentru curse de 20 de noduri sau mai mult.
+perk.Bulker	combustibil −25%, taxe portuare la jumătate.
+perk.RoRo	+2 la următoarea aruncare după o livrare.
+upg.StrongHull	Corp ranforsat
+upg.StrongHull.hint	Furtuna, deplasarea mărfii și containerele pierdute costă la jumătate; furtuna nu mai costă o tură.
+upg.Security	Pază armată
+upg.Security.hint	Pirații nu atacă — nici în zona periculoasă, nici în nodurile de eveniment.
+upg.IceClass	Clasă de gheață
+upg.IceClass.hint	Gheața de pe Ruta Maritimă Nordică și din mările reci nu mai e o problemă.
+upg.ReeferPlant	Instalație frigorifică
+upg.ReeferPlant.hint	Marfa frigorifică se plătește cu 25% mai mult.
+err.upgradeNoReefer	Această navă nu transportă marfă frigorifică
+err.repairInPort	Reparațiile se fac doar la șantierul naval, în port
+crew.rank0	Echipaj nou
+crew.rank1	Echipaj experimentat
+crew.rank2	Echipaj veteran
+fleet.crew	{0} · livrări la timp: {1}
+fleet.crewNext	{0} · livrări la timp: {1} din {2}
+fleet.wear	Uzură {0}% · risc de avarie {1}% pe marș
+fleet.repairTitle	Reparație „{0}”
+fleet.repairHint	Uzura crește cu fiecare milă și după furtuni. O navă uzată se poate defecta pe mare și poate pierde o tură.
+fleet.repair	Repară cu {0}
+fleet.repaired	În stare bună
+card.wear	Uzură {0}%
+toast.repair	Nava a fost reparată
+opt.wear	Uzura și repararea navelor
+dice.line	linie
+rep.crewRank	„{0}” — {1}!
+log.crewRank	{0}: „{1}” — {2}
+log.repair	{0} a reparat „{1}” cu {2}
+rep.roroQuick	Descărcare rapidă: +{0} la următoarea aruncare
+rep.hazardImmune	{0}: niciun pericol — {1}
+ev.breakdown.title	Avarie pe mare
+ev.breakdown.text	Motorul uzat a cedat în mijlocul marșului. Remorcherul și piesele de schimb sunt pe banii companiei.
+ev.iceSafe.title	Prin gheață
+ev.iceSafe.text	Clasa de gheață și-a dovedit valoarea: nava a trecut prin gheață fără spărgător.
+ev.guarded.title	Pază armată
+ev.guarded.text	Bărcile piraților s-au apropiat, au văzut paza armată de pe punte și au făcut cale întoarsă.
+tut.6.title	Șantierul naval și echipajul
+tut.6.text	La șantierul naval din port poți moderniza nava: a treia cală, motoare, corp ranforsat, pază armată, clasă de gheață, instalație frigorifică. Livrările la timp aduc experiență echipajului: un echipaj experimentat e lovit mai rar de pericole, iar veteranii primesc +5% la fiecare livrare. Cu modulul „Uzură”, navele se uzează pe mare și se pot defecta — repară-le în port. Cu specializarea, fiecare clasă de nave are propria abilitate.

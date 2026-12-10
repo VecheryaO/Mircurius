@@ -880,3 +880,47 @@ full.trialVideo	觀看影片：任意模式暢玩一局
 full.trialReady	試玩對局已解鎖：下一局可以選擇任意模式、劇本或AI。
 ad.unavailable	暫時沒有可觀看的影片，請稍後再試。
 toast.adBonus	觀看影片獲得+{0}
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	各船型能力——
+perk.Universal	可載運任何貨物，但只拿85%運費。
+perk.Container	班輪航線：骰子點數至少為2。
+perk.Tanker	20格以上的航程+10%。
+perk.Bulker	燃油−25%，港務費減半。
+perk.RoRo	交貨後下次擲骰+2。
+upg.StrongHull	強化船體
+upg.StrongHull.hint	暴風、貨物移位和貨櫃落海的損失減半；暴風不再讓你損失回合。
+upg.Security	武裝警衛
+upg.Security.hint	海盜不會來襲——無論在危險區還是事件格。
+upg.IceClass	冰級船體
+upg.IceClass.hint	北方海航道和寒冷海域的冰況不再構成威脅。
+upg.ReeferPlant	冷藏設備
+upg.ReeferPlant.hint	冷藏貨物運費提高25%。
+err.upgradeNoReefer	這艘船不載運冷藏貨物
+err.repairInPort	只能在港口船廠維修
+crew.rank0	新手船員
+crew.rank1	熟練船員
+crew.rank2	資深船員
+fleet.crew	{0} · 準時交貨：{1}
+fleet.crewNext	{0} · 準時交貨：{1}/{2}
+fleet.wear	磨損{0}% · 每段航程故障風險{1}%
+fleet.repairTitle	維修「{0}」
+fleet.repairHint	磨損會隨航行里程增加，遇上暴風後也會加劇。磨損的船可能在海上故障，損失一個回合。
+fleet.repair	以{0}維修
+fleet.repaired	狀態良好
+card.wear	磨損{0}%
+toast.repair	船隻已修復
+opt.wear	船舶磨損與維修
+dice.line	班輪
+rep.crewRank	「{0}」——{1}！
+log.crewRank	{0}：「{1}」——{2}
+log.repair	{0}以{2}維修了「{1}」
+rep.roroQuick	快速卸貨：下次擲骰+{0}
+rep.hazardImmune	無懼{0}——{1}
+ev.breakdown.title	海上故障
+ev.breakdown.text	磨損的引擎在航行途中故障。拖船和備品費用由公司負擔。
+ev.iceSafe.title	破冰而過
+ev.iceSafe.text	冰級船體派上用場：船不靠破冰船就穿過了冰區。
+ev.guarded.title	武裝警衛
+ev.guarded.text	海盜快艇逼近，看到甲板上的武裝警衛就掉頭離開了。
+tut.6.title	船廠與船員
+tut.6.text	在港口船廠可以改裝船隻：第三貨艙、引擎、強化船體、武裝警衛、冰級船體、冷藏設備。準時交貨能讓船員累積經驗：熟練船員較少受危險影響，資深船員每次交貨多得5%運費。開啟「磨損」模組後，船隻航行時會磨損，還可能故障——記得在港口維修。開啟專用化後，每種船型都有專屬能力。

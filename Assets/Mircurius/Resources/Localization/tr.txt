@@ -879,3 +879,47 @@ full.trialVideo	Video izle: istediğin modda bir oyun
 full.trialReady	Deneme oyunu açıldı: sonraki oyununda istediğin modu, senaryoyu veya yapay zekâyı seçebilirsin.
 ad.unavailable	Şu anda video yok. Daha sonra tekrar dene.
 toast.adBonus	Video için +{0}
+# 1.3.5: ship abilities, crew experience, wear and repairs
+perk.title	Sınıf yetenekleri —
+perk.Universal	her yükü taşır ama ücretin %85'ini alır.
+perk.Container	düzenli hat: zar 2'den az gelmez.
+perk.Tanker	20 ve daha fazla düğümlük seferlerde +%10.
+perk.Bulker	yakıt −%25, liman ücretleri yarı yarıya.
+perk.RoRo	teslimattan sonra sonraki zara +2.
+upg.StrongHull	Güçlendirilmiş gövde
+upg.StrongHull.hint	Fırtına, yük kayması ve konteyner kaybı yarı maliyetine gelir; fırtına sıra kaybettirmez.
+upg.Security	Silahlı koruma
+upg.Security.hint	Korsanlar saldırmaz — ne tehlikeli bölgede ne de olay düğümlerinde.
+upg.IceClass	Buz sınıfı
+upg.IceClass.hint	Kuzey Deniz Yolu'ndaki ve soğuk denizlerdeki buz artık tehdit değil.
+upg.ReeferPlant	Soğutma ünitesi
+upg.ReeferPlant.hint	Soğuk zincir yükleri %25 daha fazla kazandırır.
+err.upgradeNoReefer	Bu gemi soğuk zincir yükü taşımaz
+err.repairInPort	Onarım yalnızca limandaki tersanede
+crew.rank0	Yeni mürettebat
+crew.rank1	Deneyimli mürettebat
+crew.rank2	Kıdemli mürettebat
+fleet.crew	{0} · zamanında teslimat: {1}
+fleet.crewNext	{0} · zamanında teslimat: {1}/{2}
+fleet.wear	Aşınma %{0} · geçiş başına arıza riski %{1}
+fleet.repairTitle	“{0}” onarımı
+fleet.repairHint	Aşınma her milde ve fırtınalardan sonra artar. Aşınmış gemi denizde arızalanıp bir sıra kaybedebilir.
+fleet.repair	{0} karşılığında onar
+fleet.repaired	Durumu iyi
+card.wear	Aşınma %{0}
+toast.repair	Gemi onarıldı
+opt.wear	Gemi aşınması ve onarım
+dice.line	düzenli hat
+rep.crewRank	“{0}” — {1}!
+log.crewRank	{0}: “{1}” — {2}
+log.repair	{0} gemiyi onardı: “{1}”, ücret {2}
+rep.roroQuick	Hızlı boşaltma: sonraki zara +{0}
+rep.hazardImmune	{0} tehdit değil — {1}
+ev.breakdown.title	Denizde arıza
+ev.breakdown.text	Aşınmış motor seyir ortasında durdu. Römorkör ve yedek parçalar şirketin hesabına.
+ev.iceSafe.title	Buz aşıldı
+ev.iceSafe.text	Buz sınıfı kendini kanıtladı: gemi buzkıran olmadan buzu yarıp geçti.
+ev.guarded.title	Silahlı koruma
+ev.guarded.text	Korsan tekneleri yaklaştı, güvertedeki silahlı korumaları görünce geri döndü.
+tut.6.title	Tersane ve mürettebat
+tut.6.text	Limandaki tersanede gemini modernize edebilirsin: üçüncü ambar, motorlar, güçlendirilmiş gövde, silahlı koruma, buz sınıfı, soğutma ünitesi. Zamanında teslimatlar mürettebata deneyim kazandırır: deneyimli mürettebat tehlikelerden daha az etkilenir, kıdemliler her teslimatta +%5 kazanır. “Aşınma” modülü açıkken gemiler seferlerde aşınır ve arızalanabilir — onları limanda onar. Uzmanlık açıkken her gemi sınıfının kendi yeteneği vardır.

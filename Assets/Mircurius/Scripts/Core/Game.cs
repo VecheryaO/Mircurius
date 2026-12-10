@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -22,7 +22,7 @@ namespace Mircurius.Core
         /// Оплата универсала при специализации, % от ставки. Подобрано симуляцией (Tests/balance-report.md):
         /// при 85% универсал выигрывал чаще профильных судов — он возит всё и не ходит порожняком.
         /// </summary>
-        public const int UniversalPayPct = 80;
+        public const int UniversalPayPct = 85;
         public const int MinContractDistance = 5;
         public static readonly DateTime StartDate = new DateTime(2026, 1, 5);
         public const int DaysPerRound = 14;
@@ -55,6 +55,21 @@ namespace Mircurius.Core
         // ── v1.3.4: бесплатная версия — деньги за видео в партии против ИИ ──
         public const long AdBonus = 150_000;           // 10% стартового капитала
         public const int AdBonusEvery = 5;             // не чаще раза в 5 раундов
+
+        // ── v1.3.5: умения классов, новые модернизации, опыт экипажа, износ ──
+        public const int ContainerMinRoll = 2;         // контейнеровоз: бросок не меньше 3
+        public const int TankerLongHaul = 20, TankerLongPct = 110;   // танкер: +15% за рейс от 15 узлов
+        public const int BulkerFuelPct = 75, BulkerFeePct = 50;      // балкер: топливо −25%, портовые сборы −50%
+        public const int RoRoQuickBonus = 2;           // ро-ро: +1 к броску после доставки
+        public const int UpgradeIcePrice = 400_000, UpgradeSecurityPrice = 350_000, UpgradeHullPrice = 450_000, UpgradeReeferPrice = 300_000;
+        public const int ReeferPlantPct = 125;         // рефустановка: рефгрузы +25%
+        public const int CrewSkilledXp = 3, CrewVeteranXp = 7;
+        public const int CrewHazardCut = 15;           // опытный экипаж: шанс удара опасности −15 п.п.
+        public const int CrewVeteranPct = 105;         // ветераны: +5% к оплате
+        public const int WearMax = 100, WearOnStrike = 10;
+        public const int WearBreakFrom = 40;           // с износа 40 судно может сломаться
+        public const int RepairPerWear = 3_000;        // ремонт: 3 тыс за единицу износа
+        public const long BreakdownCost = 30_000;      // поломка в море: ход потерян и буксир
     }
 
     public enum GlobalEffect { PanamaDrought, RedSeaRisk, SuezBlocked, FuelSpike, FuelDrop, CargoBoom, PortClosed }
@@ -283,8 +298,7 @@ namespace Mircurius.Core
             est.Distance = path.Path.Count - 1;
             float perTurn = (Settings.PassPorts ? 3.5f : AvgNodesPerTurn) + (ship != null && ship.Has(Upgrade.FastEngine) ? 1f : 0f);
             est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / perTurn));
-            long cost = est.Distance * (long)Rules.FuelPerStep;
-            if (ship != null && ship.Has(Upgrade.EcoEngine)) cost = cost * Rules.EcoFuelPct / 100;
+            long cost = est.Distance * (long)Rules.FuelPerStep * ShipFuelPct(ship) / 100;
             foreach (int ei in path.PathEdges)
             {
                 var tag = Map.Edges[ei].Tag;
@@ -295,11 +309,11 @@ namespace Mircurius.Core
             bool ownBerth = ship != null && owner == ship.Owner;
             if (Settings.Fees)
             {
-                if (!ownBerth) cost += WorldData.Ports[c.To].Fee;
+                if (!ownBerth) cost += PortFeeFor(ship, c.To);
                 if (WorldData.Ports[c.To].Eu && !(ship != null && ship.Has(Upgrade.EcoEngine))) cost += Rules.EuEtsFee;
             }
             if (owner >= 0 && !ownBerth && ship != null) cost += TerminalFee(c.To);
-            est.Net = c.Pay - cost;
+            est.Net = c.Pay * PayPct(ship, c) / 100 - cost;
             est.TooLate = est.Turns > RoundsLeft;
             int left = loaded ? c.TurnsLeft : c.DeadlineTurns;
             est.LikelyLate = Settings.Deadlines && est.Turns > left;
@@ -474,7 +488,9 @@ namespace Mircurius.Core
             LastDie = Rng.Next(1, 7);
             LastEventBonus = ship.RollBonus;
             LastEngineBonus = ship.Has(Upgrade.FastEngine) ? 1 : 0;
-            LastRoll = LastDie + LastEventBonus + LastEngineBonus;
+            // Контейнеровоз ходит по линейному графику: на кубике меньше 3 — всё равно 3.
+            LastClassBonus = HasPerk(ship, ShipClass.Container) ? Math.Max(0, Rules.ContainerMinRoll - LastDie) : 0;
+            LastRoll = LastDie + LastEventBonus + LastEngineBonus + LastClassBonus;
             ship.RollBonus = 0;
             return LastRoll;
         }
@@ -483,6 +499,7 @@ namespace Mircurius.Core
         public int LastDie { get; private set; }
         public int LastEventBonus { get; private set; }
         public int LastEngineBonus { get; private set; }
+        public int LastClassBonus { get; private set; }
 
         /// <summary>
         /// Варианты хода. Если все пути закрыты (например, судно на Северном морском пути, а он закрылся),
@@ -506,7 +523,7 @@ namespace Mircurius.Core
             long fuelPct = 100;
             if (Has(GlobalEffect.FuelSpike)) fuelPct = fuelPct * 160 / 100;
             if (Has(GlobalEffect.FuelDrop)) fuelPct = fuelPct * 70 / 100;
-            if (ship.Has(Upgrade.EcoEngine)) fuelPct = fuelPct * Rules.EcoFuelPct / 100;
+            fuelPct = fuelPct * ShipFuelPct(ship) / 100;
             long fuel = steps * (long)Rules.FuelPerStep * fuelPct / 100;
             if (fuel > 0) { Spend(comp, fuel); rep.Add("rep.fuel", new Cash(fuel)); }
 
@@ -538,6 +555,7 @@ namespace Mircurius.Core
             }
 
             ship.Node = move.End;
+            AddWear(ship, steps);
             var node = Map.Nodes[move.End];
             // Опасная зона на пути: шторм, лёд или пираты. Если ударила — событие на конечном узле не тянем.
             bool struck = false;
@@ -547,6 +565,8 @@ namespace Mircurius.Core
                 if (pilot) rep.Add("rep.pilotSafe", new LocText("hz." + hz.Value));
                 else struck = HazardStrike(ship, hz.Value, rep);
             }
+            // Изношенное судно может сломаться на переходе (если опасность уже ударила — не добиваем).
+            if (!struck) struck = CheckBreakdown(ship, rep);
             if (node.Port >= 0) ArriveAtPort(ship, node.Port, rep);
             else if (!struck && node.Kind == NodeKind.Event && Settings.Events) DrawEvent(ship, rep);
 
@@ -555,13 +575,13 @@ namespace Mircurius.Core
 
         /// <summary>
         /// Сколько заплатят, если доставить сейчас: опоздание −10% за ход (не ниже 30%),
-        /// универсал при специализации получает Rules.UniversalPayPct. В целых процентах — без float.
+        /// плюс поправки судна (<see cref="PayPct"/>). В целых процентах — без float.
         /// </summary>
         public long PayOnDelivery(Ship ship, Contract c)
         {
             long pct = 100;
             if (Settings.Deadlines && c.IsLate) pct = Math.Max(30, 100 - 10 * (c.TurnsElapsed - c.DeadlineTurns));
-            if (Settings.Specialization && ship.Class == ShipClass.Universal) pct = pct * Rules.UniversalPayPct / 100;
+            pct = pct * PayPct(ship, c) / 100;
             return c.Pay * pct / 100;
         }
 
@@ -578,7 +598,7 @@ namespace Mircurius.Core
             bool ownBerth = TerminalArrival(ship, port, rep);
             if (Settings.Fees)
             {
-                if (!ownBerth) { Spend(comp, pd.Fee); rep.Add("rep.portFee", PortL(port), new Cash(pd.Fee)); }
+                if (!ownBerth) { long fee = PortFeeFor(ship, port); Spend(comp, fee); rep.Add("rep.portFee", PortL(port), new Cash(fee)); }
                 if (pd.Eu && !ship.Has(Upgrade.EcoEngine)) { Spend(comp, Rules.EuEtsFee); rep.Add("rep.ets", new Cash(Rules.EuEtsFee)); }
             }
             int delivered = 0;
@@ -591,6 +611,7 @@ namespace Mircurius.Core
                 long pay = PayOnDelivery(ship, c);
                 Earn(comp, pay);
                 if (late) comp.DeliveredLate++; else comp.Delivered++;
+                if (!late) GainXp(ship, rep);
                 comp.DeliveredCargo[(int)c.Cargo]++;
                 delivered++;
                 comp.BestDelivery = Math.Max(comp.BestDelivery, pay);
@@ -599,6 +620,8 @@ namespace Mircurius.Core
                 rep.Add(msg);
                 AddLog(comp.Index, late ? LogKind.Money : LogKind.Good, new LocText("log.shipMsg", comp.Name, ship.NameL, msg));
             }
+            // Ро-ро выгружается своим ходом и быстрее уходит в рейс.
+            if (delivered > 0 && HasPerk(ship, ShipClass.RoRo)) { ship.RollBonus += Rules.RoRoQuickBonus; rep.Add("rep.roroQuick", Rules.RoRoQuickBonus); }
             // Довольный грузополучатель иногда даёт тактическую карту.
             if (delivered > 0 && Settings.Tactics && Rng.Next(100) < 40) DrawCard(comp, rep);
             EnsureCarriable(ship);
@@ -634,21 +657,26 @@ namespace Mircurius.Core
 
             if (pirateZone && roll < 4)
             {
-                if (ship.HasCargo) Choice("pirateThreat", true);
-                else Ev("piratesGone", false);
+                if (!ship.HasCargo) Ev("piratesGone", false);
+                else if (ship.Has(Upgrade.Security)) Ev("guarded", false);
+                else Choice("pirateThreat", true);
                 return;
             }
             if (roll == 1) { Choice("sosCall", false); return; }
             if (cold && roll < 5)
             {
-                Ev("ice", true, 1, Dmg(25_000, 5));
+                if (ship.Has(Upgrade.IceClass)) Ev("iceSafe", false);
+                else Ev("ice", true, 1, Dmg(25_000, 5));
                 return;
             }
+            // Усиленный корпус: шторм, смещение груза и потеря контейнеров обходятся вдвое дешевле, шторм — без потери хода.
+            bool hull = ship.Has(Upgrade.StrongHull);
+            long Hull(long dmg) => hull ? dmg / 2 : dmg;
             switch (roll)
             {
-                case 0: Ev("storm", true, 1, Dmg(30_000, 6)); break;
+                case 0: Ev("storm", true, hull ? 0 : 1, Hull(Dmg(30_000, 6))); break;
                 case 1: Ev("sos", false, 1, 20_000); break;
-                case 2: Ev("engine", true, 1, Dmg(40_000, 0)); break;
+                case 2: Ev("engine", true, 1, Dmg(40_000, 0)); AddWear(ship, Rules.WearOnStrike); break;
                 case 3: Ev("current", false, 0, 0, 2); break;
                 case 4: Ev("cyber", true, 1); break;
                 case 5:
@@ -658,12 +686,12 @@ namespace Mircurius.Core
                 case 6: Ev("fog", true, 1); break;
                 case 7: Ev("medevac", true, 1); break;
                 case 8:
-                    if (ship.HasCargo) Ev("cargoShift", true, 0, Dmg(35_000, 10));
+                    if (ship.HasCargo) Ev("cargoShift", true, 0, Hull(Dmg(35_000, 10)));
                     else Ev("drill", false);
                     break;
                 case 9: Ev("eco", false, 0, 30_000); break;
                 case 10: Ev("forecast", false, 0, 0, 1); break;
-                case 11: Ev("container", true, 1, Dmg(50_000, 15)); break;
+                case 11: Ev("container", true, 1, Hull(Dmg(50_000, 15))); break;
                 case 12: Ev("spot", false, 0, 45_000); break;
                 case 13: Ev("satcom", true, 1); break;
                 case 14: Ev("navy", true, 1); break;
