@@ -1,0 +1,2 @@
+Gratisversion: Sieh dir ein kurzes Video an, um eine Partie in einem beliebigen Bezahlmodus zu spielen oder in einer Partie gegen die KI +150.000 zu erhalten (einmal alle 5 Runden). Die Vollversion ist werbefrei.
+Karte: Überflüssige Schleifen bei Kapstadt, Mombasa, Fremantle, Jakarta, Mumbai, Kreta und Korea entfernt — ein Schiff fährt nicht mehr im Kreis zurück in den Hafen, den es gerade verlassen hat.

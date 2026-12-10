@@ -15,7 +15,7 @@ namespace Mircurius.EditorTools
     {
         public const string PackageName = "com.equilibriodev.mircurius";
         public const string Version = "1.3.4";
-        public const int VersionCode = 13;
+        public const int VersionCode = 14;   // 13 — Production (подписан 2026-12-09), 14 — закрытая Beta
         // The launcher has precedence over permissions contributed by advertising libraries.
         internal sealed class BetaManifest : UnityEditor.Android.IPostGenerateGradleAndroidProject
         {
