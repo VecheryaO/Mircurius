@@ -196,8 +196,8 @@ turn.distance	limana {0} düğüm · {1}
 turn.late	gecikme, hamle: {0}
 turn.left	kalan hamle: {0}
 turn.noDeadline	süresiz
-turn.roll	Zar at
-turn.rollHint	Gemi, zarda çıkan sayı kadar düğüm ilerler; limana girince durur.
+turn.roll	Zarları at
+turn.rollHint	Gemi iki zarın toplamı kadar ilerler (çift gelirse +2); limana girmek hamleyi bitirir.
 turn.choose	Haritada vurgulu bir düğüm seç
 turn.chooseHint.desktop	Üzerine gel — rotayı gör. Tab — seçenekler, Enter — yola çık, boşluk — gemiye dön.
 turn.chooseHint.touch	Rotayı görmek için halkaya dokun; yola çıkmak için tekrar dokun ya da yukarıdaki düğmeye bas.
@@ -469,11 +469,11 @@ tut.next	İleri
 tut.play	Oyna
 tut.skip	Geç
 tut.1.title	Oyunun amacı
-tut.1.text	2026 yılında bir denizcilik şirketi yönetiyorsun. Dünyanın 39 limanı arasında yük taşı ve para kazan. Oyun belirlenen sayıda tur sürer; bir tur iki haftadır. “Sermaye” modunda en değerli şirket, “Rekor” modunda en çok teslimat yapan şirket kazanır.
+tut.1.text	2026 yılında bir denizcilik şirketi yönetiyorsun. Dünyanın 55 limanı arasında yük taşı ve para kazan. Oyun belirlenen sayıda tur sürer; bir tur iki haftadır. “Sermaye” modunda en değerli şirket, “Rekor” modunda en çok teslimat yapan şirket kazanır.
 tut.2.title	Sözleşmeler
 tut.2.text	Limanda navlun borsasını aç ve bir sözleşme al: yük, varış limanı ve ücret. Geminin iki ambarı var. Aynı yöne giden yükleri seç — iki ambarın da aynı yöne gitmesi en kârlısıdır. Her sözleşmenin altında seferin kaç hamle süreceği ve yakıt ile ücretlerden sonra net ne kalacağı görünür.
 tut.3.title	Hamle
-tut.3.text	Zar at: Gemi tam olarak zarda çıkan sayı kadar düğüm ilerler. Herhangi bir limana giriş zorunlu bir duraktır. Haritadaki vurgulu halkalar gidebileceğin yerleri gösterir. Yükün ücretini varış limanına girdiğinde alırsın.
+tut.3.text	İki zar at: gemi tam o kadar düğüm ilerler, çift gelirse +2 eklenir. Bir düğüm denizde sabit bir mesafedir, bu yüzden uzun seferler daha çok hamle sürer. Her limana giriş zorunlu duraktır. Haritada parlayan halkalar nereye gidebileceğini gösterir. Ödemeyi varış limanına girince alırsın.
 tut.4.title	Deniz affetmez
 tut.4.text	Kırmızı daireler olay düğümleridir: fırtına, SOS, korsanlar, buz. Bazen karar vermen gerekir. Süveyş ve Panama ücretlidir, Kuzey Deniz Yolu ise yalnızca temmuzdan ekime kadar açıktır. Her üç turda bir piyasa haberleri gelir: grevler, navlun patlamaları, Panama'da kuraklık.
 tut.5.title	Oyunun sonu
@@ -482,8 +482,8 @@ setup.continue	Oyuna devam et
 setup.continueHint	Oyun her hamlenin başında otomatik olarak kaydedilir.
 setup.modeCapitalHint	En değerli şirket kazanır: para artı satın alınan gemiler (aşınma düşülerek).
 setup.modeRecordHint	Zamanında teslimat — 2 puan, gecikmeli — 1. Eşitlikte para belirler.
-coach.preroll.port	Önce aşağıdaki borsadan bir sözleşme al — kart rotayı haritada gösterir. Sonra zar at.
-coach.preroll.sea	Zar at: Gemi tam o kadar düğüm ilerleyecek.
+coach.preroll.port	Önce aşağıdaki borsadan bir sözleşme al — kart rotayı haritada gösterir. Sonra zarları at.
+coach.preroll.sea	Zarları at: gemi tam o kadar düğüm ilerler.
 coach.choose.touch	Rotayı görmek için vurgulu bir halkaya dokun, sonra ona tekrar dokun ya da “Yola çık” düğmesine bas.
 coach.choose.desktop	Rotayı görmek için imleci vurgulu bir halkanın üzerine getir, yola çıkmak için tıkla.
 coach.post.port	Burada yükü boşaltıp yeni yük alabilirsin. İşin bitince sırayı bitir.
@@ -494,7 +494,7 @@ turn.eta	Limana düğüm: {0} · hamle ≈ {1} · {2}
 turn.payNow	Şimdi ödenecek: {0} / {1}
 warn.tooLate	Oyun bitmeden yetiştirilemez
 warn.likelyLate	Büyük olasılıkla süre aşılacak
-market.eta	Düğüm: {0} · hamle ≈ {1}
+market.eta	{0} · hamle ≈ {1}
 market.net	Net ≈ {0}
 market.sameWay	aynı yönde
 market.hint.touch	Karta dokun — rota haritada görünür; almak için tekrar dokun.
@@ -512,7 +512,7 @@ opt.passPorts	Limanlardan geçiş (durmak isteğe bağlı)
 setup.aiLevel	YZ zorluğu
 setup.aiEasy	Kolay
 setup.aiNormal	Normal
-turn.rollHint.pass	Gemi, zarda çıkan sayı kadar düğüm ilerler; limanda durabilir ya da yola devam edebilirsin.
+turn.rollHint.pass	Gemi iki zarın toplamı kadar ilerler (çift gelirse +2); limanda durabilir ya da devam edebilirsin.
 menu.vibrate	Titreşim
 menu.stats	İstatistikler
 stats.line1	Oynanan oyun: {0} · galibiyet: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Fırtına, buz, arıza, yük kayması ve korsanlardan doğan p
 upg.ExtraHold	Üçüncü ambar
 upg.ExtraHold.hint	Gemi iki yerine üç sözleşme taşır.
 upg.FastEngine	Hızlı motor
-upg.FastEngine.hint	Her zar atışına +1.
+upg.FastEngine.hint	Her zar atışına +2.
 upg.EcoEngine	LNG motoru
 upg.EcoEngine.hint	Yakıt %40 daha ucuz, AB karbon ücreti alınmaz.
 turn.freeHolds	Boş ambar: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Önceki görevi tamamlayınca açılır
 camp.play	Oyna
 camp.replay	Tekrar oyna
 card.Boost	Tam yol ileri
-card.Boost.hint	Sonraki zara +2
+card.Boost.hint	Sonraki atışa +4
 card.Pilot	Kılavuz kaptan
 card.Pilot.hint	Sonraki geçiş: tehlikeler zarar vermez, kanallar ücretsiz
 card.Rush	Acil navlun
@@ -721,11 +721,11 @@ goal.Terminals	{1} tur içinde {0} limanda terminal satın al
 goal.Hot	{1} tur içinde {0} fırsat navlunu kap
 goal.Lead	{1} tur içinde her rakibinle arana {0} fark koy
 guide.offer.title	İlk sefer
-guide.offer.text	Kısa bir eğitim: oklar sana yük almayı, zar atmayı, rota seçmeyi ve teslimat yapmayı gösterecek. Yalnızca birkaç dakika sürer.
+guide.offer.text	Kısa bir eğitim: oklar yük almayı, zar atmayı, rota seçmeyi ve teslimatı gösterir. Birkaç dakika sürer.
 guide.offer.yes	Eğitime başla
 guide.offer.no	Sadece kurallar
 guide.take	Bu yükü al
-guide.roll	Zar at
+guide.roll	Zarları at
 guide.sail	Buraya git — halkaya tıkla
 guide.sail.touch	Buraya git — halkaya dokun
 guide.confirm	“Yola çık” düğmesine bas
@@ -867,7 +867,7 @@ camera.pan	Gemiyi kadrajda tut
 camera.zoom	Takip et ve yakınlaştır
 menu.fx	Harita üstü efektler
 fx.portBanner	"Limana giriş" bandı
-fx.bigDice	Haritada büyük zar
+fx.bigDice	Haritada büyük zarlar
 fx.fly	Teslimatta paralar ve yükler
 fx.reports	Olay ve hamle özeti kartları
 fx.roundSummary	"Tur sonuçları" penceresi
@@ -882,10 +882,10 @@ toast.adBonus	Video için +{0}
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Sınıf yetenekleri —
 perk.Universal	her yükü taşır ama ücretin %85'ini alır.
-perk.Container	düzenli hat: zar 2'den az gelmez.
-perk.Tanker	20 ve daha fazla düğümlük seferlerde +%10.
+perk.Container	düzenli hat: zar toplamı asla 6’dan az olmaz.
+perk.Tanker	6.400 mil ve üzeri seferlerde +%10.
 perk.Bulker	yakıt −%25, liman ücretleri yarı yarıya.
-perk.RoRo	teslimattan sonra sonraki zara +2.
+perk.RoRo	Teslimattan sonraki atışa +4.
 upg.StrongHull	Güçlendirilmiş gövde
 upg.StrongHull.hint	Fırtına, yük kayması ve konteyner kaybı yarı maliyetine gelir; fırtına sıra kaybettirmez.
 upg.Security	Silahlı koruma
@@ -932,3 +932,119 @@ consent.no	Yalnızca normal reklamlar
 port.LON	Londra
 port.DUB	Dublin
 wp.CELT	Kelt Denizi
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	LNG gemisi
+class.CarCarrier	Araç taşıyıcı
+class.Cruise	Yolcu gemisi
+perk.Gas	yalnızca LNG taşır; buharlaşan gaz motorları besler: yakıt −%40.
+perk.CarCarrier	ek güvertelerde elektrikli araç (ro-ro) taşır: +1 ambar.
+perk.Cruise	yalnızca yolcu taşır; limanlar yolcu gemilerini ücretsiz kabul eder.
+cargo.Gas	LNG
+cargo.Passengers	Yolcular
+cargo.short.Gas	LNG
+cargo.short.Passengers	YOLCU
+level.1	Seviye I
+level.2	Seviye II
+level.3	Seviye III
+level.4	Seviye IV
+log.levelUp	{0}, “{1}” gemisini {2} yaptı: {3}
+toast.levelUp	“{0}” artık {1}
+err.upgradeByLevel	Bu modelde ambarlar ve hız seviyeyle gelir
+fleet.levelTitle	“{0}” model seviyesi: {1}
+fleet.levelHint.2	Bir ambar daha.
+fleet.levelHint.3	Daha güçlü motorlar: her atışa +2.
+fleet.levelHint.4	Amiral gemisi: bir ambar daha (dörde kadar) ve her teslimatta +%10.
+fleet.levelMax	En yüksek seviyeye ulaşıldı
+fleet.models	I–IV seviyeli modeller ({0}):
+fleet.modelsHint	LNG gemisi, araç taşıyıcı ve yolcu gemisi seviyeyle büyür: daha fazla ambar, daha güçlü motorlar, yeni görünüm. Her oyunda kullanılabilir.
+dice.double	çift
+setup.mapScale	Sefer uzunluğu
+setup.mapScale.0	Kısa seferler
+setup.mapScale.1	Normal
+setup.mapScale.2	Uzun seferler
+setup.mapScale.hint	Bir düğüm yaklaşık {0} deniz milidir. Daha kısa adım, daha uzun seferler ve denizde daha çok olay demektir.
+unit.nm	{0} deniz mili
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valensiya
+port.VCE	Venedik
+port.GOA	Cenova
+port.LIS	Lizbon
+port.ALY	İskenderiye
+port.CCU	Kalküta
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Sarı Deniz
+wp.SHDG	Chengshan Burnu
+wp.BOHA	Bohai Boğazı
+wp.CAMU	Cà Mau Burnu
+wp.GTHA	Tayland Körfezi
+wp.PALO	Palos Burnu
+wp.NAO	La Nao Burnu
+wp.NILE	Nil Deltası
+wp.SFOA	San Francisco açıkları
+wp.IRS	İrlanda Denizi
+wp.ANGN	Anglesey
+wp.OTRA	Otranto Boğazı
+wp.ADRC	Adriyatik Denizi
+port.SHA.hist	2010’dan beri dünyanın en büyük konteyner limanı; Yangshan terminali açık denizdeki adalar üzerinde.
+port.SIN.hist	1819’da serbest liman olarak kuruldu; bugün dünyanın en büyük aktarma merkezi.
+port.PUS.hist	Kore’nin ana deniz kapısı: ülkenin konteynerlerinin çoğu buradan geçer.
+port.YOK.hist	1859’da dış ticarete açıldı ve Japonya’nın Batı’ya açılan penceresi oldu.
+port.HKG.hist	1841’den beri serbest liman; onlarca yıl dünyanın en işlek konteyner limanıydı.
+port.VVO.hist	1860’ta kuruldu; Trans-Sibirya Demiryolu’nun son durağı.
+port.BOM.hist	1870’lerin rıhtımları Bombay’ı “Hindistan’ın Kapısı” yaptı.
+port.CMB.hist	Arap, Portekizli ve Hollandalı tüccarlar buraya uğradı; bugün Hint Okyanusu’nun bir merkezi.
+port.DXB.hist	1979’da çölde kazılan Cebel Ali, insan yapımı en büyük liman.
+port.JED.hist	Yüzyıllar boyunca Mekke’ye giden hacıların deniz kapısı.
+port.PSD.hist	1859’da Süveyş Kanalı’nı inşa etmek için, kanalın kuzey girişinde kuruldu.
+port.PIR.hist	MÖ 5. yüzyıldan beri Atina’nın limanı.
+port.IST.hist	1.600 yıl boyunca imparatorlukların başkenti, Boğaz’ın bekçisi.
+port.NVS.hist	Rusya’nın Karadeniz’deki en büyük limanı: petrol ve tahıl.
+port.LED.hist	Büyük Petro şehri 1703’te “Avrupa’ya açılan pencere” olarak kurdu.
+port.MMK.hist	Kutup Dairesi’nin ötesindeki en büyük şehir; limanı hiç donmaz.
+port.RTM.hist	Ren’in ağzında; yarım yüzyıl boyunca Avrupa’nın en büyük limanı.
+port.HAM.hist	Orta Çağ’dan beri bir Hansa şehri, “Almanya’nın dünyaya açılan kapısı”.
+port.TNG.hist	2007’de açılan Tanger Med, Afrika’nın en büyük konteyner limanı.
+port.LOS.hist	Nijerya’nın ana limanı, Batı Afrika’nın en büyük ekonomisinin kapısı.
+port.DUR.hist	1824’te Port Natal adıyla kuruldu; bugün Afrika’nın en işlek konteyner limanı.
+port.SSZ.hist	Latin Amerika’nın en büyük limanı; 19. yüzyılda kahveyle zenginleşti.
+port.ONX.hist	1914’te açılan Panama Kanalı’nın Karayip girişini korur.
+port.NYC.hist	Göçmenler Ellis Adası’ndan gelirdi; konteyner taşımacılığı 1956’da burada başladı.
+port.LAX.hist	Long Beach ile birlikte Amerika kıtasının en büyük konteyner limanı.
+port.YVR.hist	Kanada’nın en büyük limanı; 1887’den beri demiryoluyla Atlantik’e bağlı.
+port.SYD.hist	Avustralya’nın ilk Avrupalı yerleşimcileri 1788’de buraya çıktı.
+port.HOU.hist	80 km’lik bir gemi kanalı Houston’ı petrol ve kimya devi yaptı.
+port.BUE.hist	Pampaların tahılı ve sığır eti Río de la Plata’dan yola çıkardı.
+port.VAP.hist	Panama Kanalı açılmadan önce “Pasifik’in Mücevheri”.
+port.CLL.hist	İspanyol kalyonları Peru gümüşünü buradan taşırdı.
+port.DKR.hist	Afrika’nın en batıdaki limanı, Güney Amerika yolunda bir durak.
+port.CPT.hist	1652’de Hindistan yolunda bir ikmal istasyonu olarak kuruldu.
+port.MBA.hist	Doğu Afrika’nın en eski limanı; İsa Kalesi onu 1593’ten beri korur.
+port.FRE.hist	Batı Avustralya’nın ana limanı, 1829’da kuruldu.
+port.JKT.hist	Batavia adıyla Hollanda Doğu Hindistan Şirketi’nin başkentiydi.
+port.MNL.hist	250 yıl boyunca Manila kalyonları buradan Acapulco’ya yelken açtı.
+port.LON.hist	Bir zamanlar dünyanın en işlek limanı, küresel bir imparatorluğun kalbi.
+port.DUB.hist	841’de Vikingler tarafından Liffey’nin ağzında kuruldu.
+port.TAO.hist	Eski bir Alman imtiyaz bölgesi; bugün Çin’in en büyük konteyner ve maden limanlarından biri.
+port.TSN.hist	Pekin’in denize açılan kapısı ve dünyanın en büyük limanlarından biri.
+port.KHH.hist	Tayvan’ın en büyük limanı; adanın konteynerlerinin çoğu buradan geçer.
+port.PKG.hist	Malezya’nın en işlek limanı, Malakka Boğazı’nda.
+port.LCH.hist	Tayland’ın ana derin su limanı ve otomobil ihracatının merkezi.
+port.SAV.hist	1733’te kuruldu; bugün ABD’nin en hızlı büyüyen konteyner limanlarından biri.
+port.VLC.hist	Akdeniz’in en işlek konteyner limanı.
+port.VCE.hist	Venedik Cumhuriyeti yüzyıllarca Doğu ile ticarete hükmetti.
+port.GOA.hist	Kolomb’un doğduğu şehir ve Orta Çağ ticaretinde Venedik’in büyük rakibi.
+port.LIS.hist	Vasco da Gama 1497’de Hindistan’a buradan yelken açtı.
+port.ALY.hist	Büyük İskender tarafından kuruldu; Faros Feneri dünyanın harikalarındandı.
+port.CCU.hist	Britanya Hindistanı’nın başkenti; rıhtımlarından jüt ve çay yollanırdı.
+port.HAV.hist	İspanyol hazine filoları Atlantik’i geçmeden önce burada toplanırdı.
+port.RIO.hist	Minas Gerais altını Guanabara Körfezi’nden gemilere yüklenirdi.
+port.SFO.hist	1849 altın hücumu onu neredeyse bir gecede büyük bir şehre dönüştürdü.
+port.LPL.hist	Dünyanın ilk ticari ıslak havuzu 1715’te burada açıldı.

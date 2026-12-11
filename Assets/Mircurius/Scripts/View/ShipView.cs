@@ -82,10 +82,13 @@ namespace Mircurius.View
 
         static readonly Color Eco = Palette.Hex(0x5BD19A);
 
+        /// <summary>Ключ облика: класс, уровень модели и модернизации — при смене любого фишка перестраивается.</summary>
+        int ModelKey() => ((int)Ship.Class * 8 + Ship.Level) * 1024 + (int)Ship.Upgrades;
+
         /// <summary>Перестроить силуэт: тип судна и модернизации видны на фишке (нос вправо, +X).</summary>
         void RebuildModel()
         {
-            _modelKey = (int)Ship.Class * 16 + (int)Ship.Upgrades;
+            _modelKey = ModelKey();
             var mb = new MeshBuilder();
             Color c = _color;
             Color deck = Color.Lerp(c, Palette.Panel, 0.44f);
@@ -158,6 +161,51 @@ namespace Mircurius.View
                     for (int i = 0; i < (extra ? 4 : 3); i++)
                         mb.Circle(new(-0.14f + i * 0.08f, 0.06f), 0.011f, light, 8);
                     Box(mb, -0.16f, -0.075f, -0.13f, -0.04f, funnel);
+                    break;
+                }
+                case ShipClass.Gas:
+                {
+                    // Газовоз: сферические танки (по уровню — от двух до четырёх), рубка на корме.
+                    float len = 0.02f * (Ship.Level - 1);
+                    HullShape(mb, -0.2f - len, 0.26f + len, 0.105f, 0.1f, 2.0f, Color.Lerp(c, Palette.OceanDeep, 0.15f));
+                    int tanks = 1 + Ship.HoldCount;
+                    float x0 = -0.11f - len, span = 0.34f + 2 * len, w = span / tanks;
+                    mb.Line(new(x0, 0f), new(x0 + span, 0f), 0.01f, white);
+                    for (int t = 0; t < tanks; t++)
+                    {
+                        Vector2 at = new(x0 + w * (t + 0.5f), 0f);
+                        mb.Circle(at, Mathf.Min(0.078f, w * 0.46f), light, 18);
+                        mb.Circle(at + new Vector2(-0.012f, 0.014f), Mathf.Min(0.03f, w * 0.18f), white, 10);
+                    }
+                    Bridge(mb, -0.19f - len, -0.13f - len, 0.085f, white, funnel);
+                    break;
+                }
+                case ShipClass.CarCarrier:
+                {
+                    // Автовоз: длинный «кирпич» с закруглённым носом; полосы палуб по уровню.
+                    float len = 0.02f * (Ship.Level - 1);
+                    HullShape(mb, -0.21f - len, 0.26f + len, 0.12f, 0.16f, 3.6f, dark);
+                    RoundedBox(mb, -0.2f - len, -0.11f, 0.215f + len, 0.11f, 0.045f, c);
+                    for (int i = 0; i < Ship.Level; i++)
+                        Box(mb, -0.18f - len, -0.085f + i * 0.045f, 0.19f + len, -0.077f + i * 0.045f, light);
+                    Box(mb, 0.17f + len, -0.095f, 0.2f + len, 0.095f, white);
+                    Box(mb, -0.175f - len, -0.03f, -0.14f - len, 0.03f, funnel);
+                    break;
+                }
+                case ShipClass.Cruise:
+                {
+                    // Круизный лайнер: белый корпус, ярусы палуб (по уровню), бассейн и труба в цвет компании.
+                    float len = 0.02f * (Ship.Level - 1);
+                    HullShape(mb, -0.2f - len, 0.26f + len, 0.11f, 0.1f, 2.2f, white);
+                    for (int i = 0; i < Ship.Level + 1; i++)
+                    {
+                        float inset = 0.022f * i;
+                        RoundedBox(mb, -0.18f - len + inset, -0.09f + inset * 0.6f, 0.17f + len - inset, 0.09f - inset * 0.6f, 0.03f,
+                            i % 2 == 0 ? Color.Lerp(white, c, 0.15f) : white);
+                    }
+                    Box(mb, -0.03f, -0.025f, 0.03f, 0.025f, Palette.Hex(0x63B3ED));
+                    mb.Circle(new(-0.12f - len, 0f), 0.03f, c, 14);
+                    mb.Circle(new(-0.12f - len, 0f), 0.016f, funnel, 10);
                     break;
                 }
                 default:
@@ -313,7 +361,7 @@ namespace Mircurius.View
         void LateUpdate()
         {
             if (_hull == null) return;
-            if ((int)Ship.Class * 16 + (int)Ship.Upgrades != _modelKey) RebuildModel();
+            if (ModelKey() != _modelKey) RebuildModel();
 
             // Покачивание на волне: рыскание по курсу, крен (сужение палубы) и лёгкий килевой «вдох».
             float t = Time.time + _phase;

@@ -196,8 +196,8 @@ turn.distance	a {0} casillas del puerto · {1}
 turn.late	retraso, turnos: {0}
 turn.left	turnos restantes: {0}
 turn.noDeadline	sin plazo
-turn.roll	Tirar el dado
-turn.rollHint	El buque avanza exactamente las casillas que salgan; entrar en puerto lo detiene.
+turn.roll	Tirar los dados
+turn.rollHint	El buque avanza exactamente la suma de dos dados (un doble suma +2); entrar en un puerto termina el movimiento.
 turn.choose	Elige una casilla resaltada en el mapa
 turn.chooseHint.desktop	Pasa el ratón para ver la ruta. Tab — opciones, Intro — zarpar, espacio — al buque.
 turn.chooseHint.touch	Toca un anillo para ver la ruta; vuelve a tocar o pulsa el botón de arriba para zarpar.
@@ -469,11 +469,11 @@ tut.next	Siguiente
 tut.play	Jugar
 tut.skip	Saltar
 tut.1.title	Objetivo
-tut.1.text	Diriges una naviera en 2026. Transporta carga entre 39 puertos del mundo y gana dinero. La partida dura un número fijo de rondas; cada ronda son dos semanas. En el modo «Capital» gana la compañía más valiosa; en el modo «Récord», la que haga más entregas.
+tut.1.text	Diriges una naviera en 2026. Transporta carga entre 55 puertos del mundo y gana dinero. La partida dura un número fijo de rondas; cada ronda son dos semanas. En el modo «Capital» gana la compañía más valiosa; en el modo «Récord», la que haga más entregas.
 tut.2.title	Contratos
 tut.2.text	En puerto, abre la bolsa de fletes y acepta un contrato: carga, destino y flete. Tu buque tiene dos bodegas. Elige cargas que vayan en la misma dirección: dos bodegas con el mismo rumbo son lo más rentable. Cada contrato muestra cuántos turnos dura el viaje y cuánto queda después del combustible y las tasas.
 tut.3.title	Tu turno
-tut.3.text	Tira el dado: el buque avanza exactamente esas casillas. Entrar en cualquier puerto obliga a detenerse. Los anillos resaltados en el mapa muestran adónde puedes ir. Cobras al entrar en el puerto de destino.
+tut.3.text	Tira dos dados: el buque avanza exactamente esas casillas y un doble suma +2. Una casilla es una distancia fija en el mar, así que los viajes largos llevan más turnos. Entrar en cualquier puerto es una parada obligatoria. Los anillos resaltados en el mapa muestran adónde puedes ir. Cobras al entrar en el puerto de destino.
 tut.4.title	El mar no perdona
 tut.4.text	Los círculos rojos son casillas de evento: temporales, llamadas SOS, piratas, hielo. A veces tendrás que decidir. Suez y Panamá cobran peaje, y la Ruta Marítima del Norte solo está abierta de julio a octubre. Cada tres rondas llegan noticias del mercado: huelgas, fletes disparados, sequía en Panamá.
 tut.5.title	Fin de la partida
@@ -482,8 +482,8 @@ setup.continue	Continuar partida
 setup.continueHint	La partida se guarda automáticamente al inicio de cada turno.
 setup.modeCapitalHint	Gana la compañía más valiosa: dinero más buques comprados, descontando el desgaste.
 setup.modeRecordHint	Entrega a tiempo: 2 puntos; con retraso: 1. En caso de empate, decide el dinero.
-coach.preroll.port	Primero acepta un contrato en la bolsa de abajo: su ruta aparecerá en el mapa. Luego tira el dado.
-coach.preroll.sea	Tira el dado: el buque avanzará exactamente esas casillas.
+coach.preroll.port	Primero toma un contrato en la bolsa de abajo: la tarjeta muestra la ruta en el mapa. Después tira los dados.
+coach.preroll.sea	Tira los dados: el buque avanzará exactamente esas casillas.
 coach.choose.touch	Toca un anillo resaltado para ver el trayecto; luego vuelve a tocarlo o pulsa Zarpar.
 coach.choose.desktop	Pasa el ratón por un anillo resaltado para ver el trayecto y haz clic para zarpar.
 coach.post.port	Aquí puedes entregar la carga y tomar otra. Cuando acabes, termina el turno.
@@ -494,7 +494,7 @@ turn.eta	Casillas hasta el puerto: {0} · turnos ≈ {1} · {2}
 turn.payNow	Cobro ahora: {0} de {1}
 warn.tooLate	No llega antes del fin de la partida
 warn.likelyLate	Probablemente no cumplirá el plazo
-market.eta	Casillas: {0} · turnos ≈ {1}
+market.eta	{0} · turnos ≈ {1}
 market.net	Neto ≈ {0}
 market.sameWay	misma dirección
 market.hint.touch	Toca un contrato para ver su ruta en el mapa; vuelve a tocarlo para aceptarlo.
@@ -512,7 +512,7 @@ opt.passPorts	Paso por puertos (parada opcional)
 setup.aiLevel	Dificultad de la IA
 setup.aiEasy	Fácil
 setup.aiNormal	Normal
-turn.rollHint.pass	El buque avanza exactamente las casillas que salgan; en un puerto puedes detenerte o seguir.
+turn.rollHint.pass	El buque avanza exactamente la suma de dos dados (un doble suma +2); en un puerto puedes parar o seguir.
 menu.vibrate	Vibración
 menu.stats	Estadísticas
 stats.line1	Partidas jugadas: {0} · victorias: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Cubre las pérdidas de dinero por temporales, hielo, averías,
 upg.ExtraHold	Tercera bodega
 upg.ExtraHold.hint	El buque lleva tres contratos en vez de dos.
 upg.FastEngine	Motor rápido
-upg.FastEngine.hint	+1 a cada tirada del dado.
+upg.FastEngine.hint	+2 a cada tirada de dados.
 upg.EcoEngine	Motor de GNL
 upg.EcoEngine.hint	Combustible un 40 % más barato y sin tasa de carbono UE.
 turn.freeHolds	Bodegas libres: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Se desbloquea al completar la misión anterior
 camp.play	Jugar
 camp.replay	Repetir
 card.Boost	Toda avante
-card.Boost.hint	+2 a la próxima tirada
+card.Boost.hint	+4 a la próxima tirada
 card.Pilot	Práctico
 card.Pilot.hint	Próxima travesía: sin peligros, canales gratis
 card.Rush	Flete urgente
@@ -721,11 +721,11 @@ goal.Terminals	Compra terminales en {0} puertos en {1} rondas
 goal.Hot	Consigue {0} fletes de oro en {1} rondas
 goal.Lead	Saca {0} de ventaja a todos tus rivales en {1} rondas
 guide.offer.title	Primera travesía
-guide.offer.text	Un tutorial breve: unas flechas te mostrarán cómo tomar carga, tirar el dado, elegir ruta y hacer una entrega. Lleva un par de minutos.
+guide.offer.text	Un tutorial breve: las flechas te mostrarán cómo tomar carga, tirar los dados, elegir una ruta y entregar. Lleva un par de minutos.
 guide.offer.yes	Empezar el tutorial
 guide.offer.no	Solo las reglas
 guide.take	Toma esta carga
-guide.roll	Tira el dado
+guide.roll	Tira los dados
 guide.sail	Navega hasta aquí — haz clic en el anillo
 guide.sail.touch	Navega hasta aquí — toca el anillo
 guide.confirm	Pulsa «Zarpar»
@@ -867,7 +867,7 @@ camera.pan	Mantener el barco a la vista
 camera.zoom	Seguir y acercar
 menu.fx	Efectos sobre el mapa
 fx.portBanner	Aviso «Entrada en puerto»
-fx.bigDice	Dado grande en el mapa
+fx.bigDice	Dados grandes en el mapa
 fx.fly	Monedas y carga al entregar
 fx.reports	Tarjetas de eventos y resumen del turno
 fx.roundSummary	Ventana «Resultados de la ronda»
@@ -882,10 +882,10 @@ toast.adBonus	+{0} por ver el vídeo
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Habilidades de clase —
 perk.Universal	admite cualquier carga, pero cobra el 85 % del flete.
-perk.Container	línea regular: el dado nunca saca menos de 2.
-perk.Tanker	+10 % en viajes de 20 casillas o más.
+perk.Container	horario de línea: la suma de los dados nunca es menor que 6.
+perk.Tanker	+10 % en viajes de 6400 millas o más.
 perk.Bulker	combustible −25 %, tasas portuarias a la mitad.
-perk.RoRo	+2 a la siguiente tirada tras una entrega.
+perk.RoRo	+4 a la próxima tirada tras una entrega.
 upg.StrongHull	Casco reforzado
 upg.StrongHull.hint	Temporales, corrimientos de carga y contenedores perdidos cuestan la mitad; un temporal ya no hace perder el turno.
 upg.Security	Escolta armada
@@ -932,3 +932,119 @@ consent.no	Solo anuncios normales
 port.LON	Londres
 port.DUB	Dublín
 wp.CELT	Mar Céltico
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Metanero
+class.CarCarrier	Portacoches
+class.Cruise	Crucero
+perk.Gas	solo lleva GNL; el gas evaporado alimenta los motores: combustible −40 %.
+perk.CarCarrier	lleva coches eléctricos (ro-ro) en cubiertas extra: +1 bodega.
+perk.Cruise	solo lleva pasajeros; los puertos reciben a los cruceros sin tasas.
+cargo.Gas	GNL
+cargo.Passengers	Pasajeros
+cargo.short.Gas	GNL
+cargo.short.Passengers	PAX
+level.1	Nivel I
+level.2	Nivel II
+level.3	Nivel III
+level.4	Nivel IV
+log.levelUp	{0} sube «{1}» a {2} por {3}
+toast.levelUp	«{0}» ya tiene el {1}
+err.upgradeByLevel	En este modelo las bodegas y la velocidad llegan con el nivel
+fleet.levelTitle	Nivel del modelo «{0}»: {1}
+fleet.levelHint.2	Una bodega más.
+fleet.levelHint.3	Motores más potentes: +2 a cada tirada.
+fleet.levelHint.4	Buque insignia: una bodega más (hasta cuatro) y +10 % por cada entrega.
+fleet.levelMax	Nivel máximo alcanzado
+fleet.models	Modelos con niveles I–IV ({0}):
+fleet.modelsHint	El metanero, el portacoches y el crucero crecen con su nivel: más bodegas, motores más potentes, nuevo aspecto. Disponibles en cualquier partida.
+dice.double	doble
+setup.mapScale	Duración de los viajes
+setup.mapScale.0	Viajes cortos
+setup.mapScale.1	Normal
+setup.mapScale.2	Viajes largos
+setup.mapScale.hint	Una casilla equivale a unas {0} millas náuticas. Pasos más cortos significan viajes más largos y más eventos en el mar.
+unit.nm	{0} millas
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venecia
+port.GOA	Génova
+port.LIS	Lisboa
+port.ALY	Alejandría
+port.CCU	Calcuta
+port.HAV	La Habana
+port.RIO	Río de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Mar Amarillo
+wp.SHDG	Cabo Chengshan
+wp.BOHA	Estrecho de Bohai
+wp.CAMU	Cabo Cà Mau
+wp.GTHA	Golfo de Tailandia
+wp.PALO	Cabo de Palos
+wp.NAO	Cabo de la Nao
+wp.NILE	Delta del Nilo
+wp.SFOA	Frente a San Francisco
+wp.IRS	Mar de Irlanda
+wp.ANGN	Anglesey
+wp.OTRA	Canal de Otranto
+wp.ADRC	Mar Adriático
+port.SHA.hist	El mayor puerto de contenedores del mundo desde 2010; su terminal de Yangshan está en islas mar adentro.
+port.SIN.hist	Fundado como puerto franco en 1819, hoy es el mayor centro de transbordo del mundo.
+port.PUS.hist	La principal puerta marítima de Corea: por aquí pasa la mayoría de sus contenedores.
+port.YOK.hist	Abierto al comercio exterior en 1859, se convirtió en la ventana de Japón a Occidente.
+port.HKG.hist	Puerto franco desde 1841 y durante décadas el mayor puerto de contenedores del planeta.
+port.VVO.hist	Fundado en 1860; final del Transiberiano.
+port.BOM.hist	Sus muelles de la década de 1870 hicieron de Bombay la «Puerta de la India».
+port.CMB.hist	Aquí recalaban mercaderes árabes, portugueses y neerlandeses; hoy es un nudo del Índico.
+port.DXB.hist	Jebel Ali, excavado en el desierto en 1979, es el mayor puerto artificial.
+port.JED.hist	Durante siglos, la puerta marítima de los peregrinos a La Meca.
+port.PSD.hist	Fundado en 1859 para construir el canal de Suez, en su entrada norte.
+port.PIR.hist	El puerto de Atenas desde el siglo V a. C.
+port.IST.hist	Capital de imperios durante 1600 años, guardiana del Bósforo.
+port.NVS.hist	El mayor puerto ruso del mar Negro: petróleo y grano.
+port.LED.hist	Pedro el Grande fundó la ciudad en 1703 como «ventana a Europa».
+port.MMK.hist	La mayor ciudad al norte del círculo polar; su puerto nunca se congela.
+port.RTM.hist	En la desembocadura del Rin; medio siglo como el mayor puerto de Europa.
+port.HAM.hist	Ciudad hanseática desde la Edad Media, «la puerta de Alemania al mundo».
+port.TNG.hist	Tanger Med, abierto en 2007, es el mayor puerto de contenedores de África.
+port.LOS.hist	El principal puerto de Nigeria, puerta de la mayor economía de África Occidental.
+port.DUR.hist	Fundado como Port Natal en 1824; hoy el puerto de contenedores más activo de África.
+port.SSZ.hist	El mayor puerto de América Latina; el café lo enriqueció en el siglo XIX.
+port.ONX.hist	Custodia la entrada caribeña del canal de Panamá, abierto en 1914.
+port.NYC.hist	Los inmigrantes llegaban por Ellis Island; aquí nació el transporte en contenedores en 1956.
+port.LAX.hist	Junto con Long Beach, el mayor puerto de contenedores de América.
+port.YVR.hist	El mayor puerto de Canadá, unido al Atlántico por ferrocarril desde 1887.
+port.SYD.hist	Los primeros colonos europeos de Australia desembarcaron aquí en 1788.
+port.HOU.hist	Un canal de 80 km convirtió a Houston en un gigante del petróleo y la química.
+port.BUE.hist	El grano y la carne de la pampa salían por el Río de la Plata.
+port.VAP.hist	La «Joya del Pacífico» antes de la apertura del canal de Panamá.
+port.CLL.hist	Desde aquí los galeones españoles llevaban la plata del Perú.
+port.DKR.hist	El puerto más occidental de África, escala en la ruta a Sudamérica.
+port.CPT.hist	Fundado en 1652 como estación de avituallamiento en la ruta a la India.
+port.MBA.hist	El puerto más antiguo de África Oriental; el Fuerte Jesús lo guarda desde 1593.
+port.FRE.hist	El principal puerto de Australia Occidental, fundado en 1829.
+port.JKT.hist	Como Batavia, fue la capital de la Compañía Neerlandesa de las Indias Orientales.
+port.MNL.hist	Durante 250 años, el Galeón de Manila zarpó de aquí hacia Acapulco.
+port.LON.hist	Antaño el puerto más activo del mundo, corazón de un imperio global.
+port.DUB.hist	Fundado por los vikingos en 841 en la desembocadura del Liffey.
+port.TAO.hist	Antigua concesión alemana, hoy uno de los grandes puertos chinos de contenedores y mineral.
+port.TSN.hist	La puerta marítima de Pekín y uno de los mayores puertos del mundo.
+port.KHH.hist	El mayor puerto de Taiwán, por el que pasa la mayoría de los contenedores de la isla.
+port.PKG.hist	El puerto más activo de Malasia, en el estrecho de Malaca.
+port.LCH.hist	El principal puerto de aguas profundas de Tailandia y centro de exportación de coches.
+port.SAV.hist	Fundado en 1733; hoy uno de los puertos de contenedores que más crecen en EE. UU.
+port.VLC.hist	El puerto de contenedores más activo del Mediterráneo.
+port.VCE.hist	La República de Venecia dominó durante siglos el comercio con Oriente.
+port.GOA.hist	Cuna de Colón y gran rival de Venecia en el comercio medieval.
+port.LIS.hist	Vasco da Gama zarpó de aquí hacia la India en 1497.
+port.ALY.hist	Fundada por Alejandro Magno; su faro fue una maravilla del mundo.
+port.CCU.hist	Capital de la India británica; de sus muelles salían yute y té.
+port.HAV.hist	Aquí se reunían las flotas de Indias antes de cruzar el Atlántico.
+port.RIO.hist	El oro de Minas Gerais salía por la bahía de Guanabara.
+port.SFO.hist	La fiebre del oro de 1849 la convirtió en gran ciudad casi de la noche a la mañana.
+port.LPL.hist	Aquí se abrió en 1715 el primer dique húmedo comercial del mundo.

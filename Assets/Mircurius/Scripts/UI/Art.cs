@@ -32,7 +32,10 @@ namespace Mircurius.UI
             _ => id
         };
         public static Texture2D Port(int port) => Load("Art/Ports/" + WorldData.Ports[port].Id);
-        public static Texture2D Ship(ShipClass c) => Load("Art/Ships/" + c);
+        /// <summary>Класс судна; у моделей с уровнями — картинка уровня (Gas1…Gas4), без неё — общая.</summary>
+        public static Texture2D Ship(ShipClass c, int level = 1) =>
+            CargoInfo.HasLevels(c) ? Load("Art/Ships/" + c + Mathf.Clamp(level, 1, CargoInfo.MaxLevel)) ?? Load("Art/Ships/" + c) : Load("Art/Ships/" + c);
+        public static Texture2D Ship(Ship s) => Ship(s.Class, s.Level);
         public static Texture2D MenuBackground() => Load("Art/Menu/background");
         public static Texture2D Cargo(CargoType t) => Load("Art/Cargo/" + t);
 

@@ -1,0 +1,5 @@
+Dos dados: el buque avanza la suma y un doble suma +2. Los pasos siguen millas náuticas reales y la paga crece con la distancia.
+Elige la duración de los viajes: cortos, normales o largos.
+Nuevos modelos con niveles I–IV: metanero, portacoches y crucero. Nuevas cargas: GNL y pasajeros.
+55 puertos, entre ellos Londres, Dublín, Qingdao, Valencia, Venecia, Lisboa y Río, cada uno con una breve nota histórica.
+Sin compras: todo el juego es gratis.

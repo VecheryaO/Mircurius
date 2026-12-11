@@ -240,6 +240,60 @@ namespace Mircurius.CoreCheck
             return list;
         }
 
+        /// <summary>Сравнение старой карты (1.3.7) и новой: мили на узел, узлы по уровням, отношение дальностей.</summary>
+        public static void Calibrate()
+        {
+            var old = MapLegacy.V9;
+            Console.WriteLine($"старая карта: узлов {old.Nodes.Count}, рёбер {old.Edges.Count}, средняя длина ребра {old.StepNm:0} миль");
+            for (int sc = 0; sc < MapGraph.StepNmByScale.Length; sc++)
+            {
+                var map = new MapGraph(sc);
+                double sumOld = 0, sumMiles = 0, sumNew = 0; int pairs = 0;
+                for (int a = 0; a < MapLegacy.PortsV9; a++)
+                {
+                    var dOld = old.Bfs(old.PortNode[a], e => e.Tag == "nsr");
+                    var dNew = map.Bfs(map.PortNode[a], e => e.Tag == "nsr");
+                    var mi = map.MilesFrom(map.PortNode[a], e => e.Tag == "nsr");
+                    for (int b = 0; b < MapLegacy.PortsV9; b++)
+                    {
+                        if (a == b) continue;
+                        sumOld += dOld[old.PortNode[b]]; sumNew += dNew[map.PortNode[b]]; sumMiles += mi[map.PortNode[b]]; pairs++;
+                    }
+                }
+                int ocean = 0, events = 0; foreach (var n in map.Nodes) { if (n.Ocean) ocean++; if (n.Kind == NodeKind.Event) events++; }
+                Console.WriteLine($"уровень {sc} (шаг {map.StepNm:0}): узлов {map.Nodes.Count} (узлов-ориентиров {map.FixedNodes}), океан {ocean}, событий {events}; " +
+                    $"среднее между портами: старых узлов {sumOld / pairs:0.0}, новых {sumNew / pairs:0.0}, миль {sumMiles / pairs:0}; миль на старый узел {sumMiles / sumOld:0}");
+            }
+        }
+
+        sealed class PaceObserver : AiDriver.IObserver
+        {
+            public long Steps, Moves, Skips, Events, Hazards, Deliveries, Empty; public double Miles, CargoMiles;
+            public void PortActions(Game g, Company c, long d, int b, long u) { }
+            public void Move(Game g, Ship s, MapGraph.Move m, StepReport r, long d)
+            {
+                Moves++; Steps += m.Path.Count - 1; if (s.Holds.All(h => h == null)) Empty++; Miles += g.Map.Miles(m);
+                if (r.EventTitle != null) { Events++; if (r.EventTitle.Key != null && r.EventTitle.Key.StartsWith("hz.")) Hazards++; }
+            }
+            public void Delivered(Game g, Ship s, Contract c, long p, bool l) { Deliveries++; CargoMiles += c.Miles; }
+            public void Choice(Game g, Ship s, string id, int o, StepReport r, long d) { }
+            public void Skipped(Game g, Ship s) => Skips++;
+        }
+
+        /// <summary>Темп партии по уровням карты: средний ход в узлах и милях, события, пропуски, доставки.</summary>
+        public static void Pace(int games)
+        {
+            for (int sc = 0; sc < MapGraph.StepNmByScale.Length; sc++)
+            {
+                var o = new PaceObserver();
+                for (int seed = 1; seed <= games; seed++)
+                    AiDriver.PlayToEnd(new Game(AiDriver.Settings(4, seed, s => s.MapScale = sc)), o);
+                double perGame = games * 4.0;
+                Console.WriteLine($"уровень {sc}: узлов за ход {(double)o.Steps / o.Moves:0.00}, миль за ход {o.Miles / o.Moves:0}, " +
+                    $"событий на компанию {o.Events / perGame:0.0} (опасностей {o.Hazards / perGame:0.0}), пропусков {o.Skips / perGame:0.0}, доставок {o.Deliveries / perGame:0.0}, миль груза {o.CargoMiles / Math.Max(1, o.Deliveries):0}, ходов {o.Moves / perGame:0.0}, порожних {100.0 * o.Empty / o.Moves:0}%");
+            }
+        }
+
         /// <summary>Узлы и линии в текстовый файл — чтобы нарисовать карту вне Unity.</summary>
         public static void Dump(string path)
         {

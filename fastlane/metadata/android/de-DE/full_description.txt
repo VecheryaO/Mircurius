@@ -1,6 +1,6 @@
 Übernimm eine Reederei und baue ein Seefahrtsimperium auf der Weltkarte von 2026 auf.
 
-Mircurius ist ein rundenbasiertes Wirtschaftsstrategiespiel im Stil klassischer Brettspiele. Nimm Aufträge an der Frachtbörse an, würfle und steuere dein Schiff über die Seewege zwischen 39 Häfen auf sechs Kontinenten: von Shanghai und Singapur bis Rotterdam, New York und Santos.
+Mircurius ist ein rundenbasiertes Wirtschaftsstrategiespiel im Stil klassischer Brettspiele. Nimm Aufträge an der Frachtbörse an, würfle und steuere dein Schiff über die Seewege zwischen 55 Häfen auf sechs Kontinenten: von Shanghai und Singapur bis Rotterdam, New York und Santos.
 
 SO WIRD GESPIELT
 • Wähle im Hafen einen Auftrag: Container, Öl und LNG, Getreide und Erz, E-Autos oder Kühlgut.

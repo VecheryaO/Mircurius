@@ -7,11 +7,18 @@ namespace Mircurius.EditorTools
 {
     /// <summary>
     /// Установка пакетов из Unity Registry в пакетном режиме:
-    /// unity run &lt;проект&gt; -- -executeMethod Mircurius.EditorTools.PackageInstaller.AddPurchasing
+    /// unity run &lt;проект&gt; -- -executeMethod Mircurius.EditorTools.PackageInstaller.AddLevelPlay
     /// </summary>
     public static class PackageInstaller
     {
-        public static void AddPurchasing() => Add("com.unity.purchasing");
+        /// <summary>С 1.4.0 покупок нет: пакет Unity IAP (и разрешение BILLING) убирается из проекта.</summary>
+        public static void RemovePurchasing()
+        {
+            var req = Client.Remove("com.unity.purchasing");
+            while (!req.IsCompleted) Thread.Sleep(200);
+            if (req.Status == StatusCode.Success) Debug.Log("[Mircurius] Package removed: com.unity.purchasing");
+            else { Debug.LogError("[Mircurius] Package remove failed: " + req.Error?.message); EditorApplication.Exit(1); }
+        }
 
         /// <summary>Ads Mediation (Unity LevelPlay): вся реклама бесплатной версии.</summary>
         public static void AddLevelPlay() => Add("com.unity.services.levelplay");

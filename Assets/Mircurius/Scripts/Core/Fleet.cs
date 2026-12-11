@@ -35,6 +35,8 @@ namespace Mircurius.Core
             reason = null;
             var comp = Companies[ship.Owner];
             if (ship.Has(u)) { reason = Loc.T("err.upgradeOwned"); return false; }
+            // У моделей с уровнями третий трюм и скоростной двигатель даёт уровень.
+            if (ship.Leveled && (u == Upgrade.ExtraHold || u == Upgrade.FastEngine)) { reason = Loc.T("err.upgradeByLevel"); return false; }
             // Рефустановка нужна только судну, которое берёт рефгрузы.
             if (u == Upgrade.ReeferPlant && Settings.Specialization && !CargoInfo.CanCarry(ship.Class, CargoType.Reefer))
             { reason = Loc.T("err.upgradeNoReefer"); return false; }

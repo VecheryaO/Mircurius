@@ -196,8 +196,8 @@ turn.distance	{0} steg till hamn · {1}
 turn.late	försenad, drag: {0}
 turn.left	drag kvar: {0}
 turn.noDeadline	ingen tidsgräns
-turn.roll	Slå tärningen
-turn.rollHint	Fartyget flyttar exakt så många steg som tärningen visar; anlöps en hamn tar draget slut.
+turn.roll	Slå tärningarna
+turn.rollHint	Fartyget går exakt summan av två tärningar (dubbel ger +2); att gå in i en hamn avslutar draget.
 turn.choose	Välj en markerad punkt på kartan
 turn.chooseHint.desktop	Hovra för att se rutten. Tab – bläddra, Enter – segla, mellanslag – till fartyget.
 turn.chooseHint.touch	Tryck på en ring för att se rutten; tryck igen eller på knappen ovanför för att segla.
@@ -469,11 +469,11 @@ tut.next	Nästa
 tut.play	Spela
 tut.skip	Hoppa över
 tut.1.title	Mål
-tut.1.text	Du driver ett rederi år 2026. Frakta last mellan 39 hamnar runt om i världen och tjäna pengar. Ett spel pågår ett bestämt antal rundor; en runda är två veckor. I läget ”Kapital” vinner det mest värda rederiet, i läget ”Rekord” det med flest leveranser.
+tut.1.text	Du driver ett rederi år 2026. Frakta last mellan 55 hamnar runt om i världen och tjäna pengar. Ett spel pågår ett bestämt antal rundor; en runda är två veckor. I läget ”Kapital” vinner det mest värda rederiet, i läget ”Rekord” det med flest leveranser.
 tut.2.title	Kontrakt
 tut.2.text	Öppna fraktbörsen i hamn och ta ett kontrakt: last, destination och frakt. Ditt fartyg har två lastrum. Välj last som ska åt samma håll – två lastrum åt samma riktning lönar sig bäst. Varje kontrakt visar hur många drag resan tar och vad som blir kvar efter bränsle och avgifter.
 tut.3.title	Ditt drag
-tut.3.text	Slå tärningen: fartyget flyttar exakt så många steg. Varje hamn du anlöper är ett obligatoriskt stopp. Markerade ringar på kartan visar vart du kan segla. Du får betalt när du anlöper destinationshamnen.
+tut.3.text	Slå två tärningar: fartyget går exakt så många steg, och dubbel ger +2. Ett steg är en fast sträcka till sjöss, så långa resor tar fler drag. Varje hamn är ett obligatoriskt stopp. De markerade ringarna på kartan visar vart du kan gå. Du får betalt när du går in i destinationshamnen.
 tut.4.title	Havet är obarmhärtigt
 tut.4.text	Röda cirklar är händelsepunkter: stormar, nödanrop, pirater, is. Ibland måste du fatta ett beslut. Suez och Panama kostar avgifter, och Nordostpassagen är bara öppen från juli till oktober. Var tredje runda kommer marknadsnyheter: strejker, fraktboom, torka i Panama.
 tut.5.title	Spelets slut
@@ -482,8 +482,8 @@ setup.continue	Fortsätt spelet
 setup.continueHint	Spelet sparas automatiskt i början av varje drag.
 setup.modeCapitalHint	Det mest värda rederiet vinner: kassa plus köpta fartyg minus slitage.
 setup.modeRecordHint	Leverans i tid – 2 poäng, sent – 1. Vid lika avgör pengarna.
-coach.preroll.port	Ta först ett kontrakt på börsen nedan – kortet visar rutten på kartan. Slå sedan tärningen.
-coach.preroll.sea	Slå tärningen: fartyget flyttar exakt så många steg.
+coach.preroll.port	Ta först ett kontrakt på börsen nedan — kortet visar rutten på kartan. Slå sedan tärningarna.
+coach.preroll.sea	Slå tärningarna: fartyget går exakt så många steg.
 coach.choose.touch	Tryck på en markerad ring för att se rutten, tryck sedan igen eller på Segla.
 coach.choose.desktop	Hovra över en markerad ring för att se rutten och klicka för att segla.
 coach.post.port	Här kan du lossa och ta ny last. När du är klar avslutar du draget.
@@ -494,7 +494,7 @@ turn.eta	Steg till hamn: {0} · drag ≈ {1} · {2}
 turn.payNow	Betalas nu: {0} av {1}
 warn.tooLate	Hinns inte före spelets slut
 warn.likelyLate	Missar troligen tidsgränsen
-market.eta	Steg: {0} · drag ≈ {1}
+market.eta	{0} · drag ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	samma håll
 market.hint.touch	Tryck på ett kort för att se rutten på kartan; tryck igen för att ta det.
@@ -512,7 +512,7 @@ opt.passPorts	Passera hamnar (stanna om du vill)
 setup.aiLevel	AI-nivå
 setup.aiEasy	Lätt
 setup.aiNormal	Normal
-turn.rollHint.pass	Fartyget flyttar exakt så många steg som tärningen visar; i hamn kan du stanna eller segla vidare.
+turn.rollHint.pass	Fartyget går exakt summan av två tärningar (dubbel ger +2); i hamn kan du stanna eller fortsätta.
 menu.vibrate	Vibration
 menu.stats	Statistik
 stats.line1	Spelade spel: {0} · segrar: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Täcker ekonomiska förluster från stormar, is, haverier, fö
 upg.ExtraHold	Tredje lastrum
 upg.ExtraHold.hint	Fartyget tar tre kontrakt i stället för två.
 upg.FastEngine	Snabb motor
-upg.FastEngine.hint	+1 på varje tärningsslag.
+upg.FastEngine.hint	+2 på varje tärningsslag.
 upg.EcoEngine	LNG-motor
 upg.EcoEngine.hint	Bränslet är 40 % billigare och EU:s koldioxidavgift gäller inte.
 turn.freeHolds	Lediga lastrum: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Låses upp när du klarat föregående uppdrag
 camp.play	Spela
 camp.replay	Spela igen
 card.Boost	Full fart
-card.Boost.hint	+2 på nästa kast
+card.Boost.hint	+4 på nästa slag
 card.Pilot	Lots
 card.Pilot.hint	Nästa resa: faror kan inte skada dig, kanaler är gratis
 card.Rush	Expressfrakt
@@ -721,11 +721,11 @@ goal.Terminals	Köp terminaler i {0} hamnar inom {1} rundor
 goal.Hot	Kamma hem {0} heta frakter inom {1} rundor
 goal.Lead	Led med {0} över alla motståndare inom {1} rundor
 guide.offer.title	Första resan
-guide.offer.text	En kort introduktion: pilar visar hur du tar last, slår tärningen, väljer rutt och levererar. Det tar ett par minuter.
+guide.offer.text	En kort guide: pilar visar hur du tar last, slår tärningarna, väljer rutt och levererar. Det tar ett par minuter.
 guide.offer.yes	Starta introduktionen
 guide.offer.no	Bara reglerna
 guide.take	Ta den här lasten
-guide.roll	Slå tärningen
+guide.roll	Slå tärningarna
 guide.sail	Segla hit – klicka på ringen
 guide.sail.touch	Segla hit – tryck på ringen
 guide.confirm	Tryck på Segla
@@ -867,7 +867,7 @@ camera.pan	Håll fartyget i bild
 camera.zoom	Följ och zooma
 menu.fx	Effekter över kartan
 fx.portBanner	Banderollen ”Anlöper hamn”
-fx.bigDice	Stor tärning på kartan
+fx.bigDice	Stora tärningar på kartan
 fx.fly	Mynt och last vid leverans
 fx.reports	Kort med händelser och dragsammanfattning
 fx.roundSummary	Fönstret ”Rundans resultat”
@@ -882,10 +882,10 @@ toast.adBonus	+{0} för att du såg videon
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Klassförmågor –
 perk.Universal	tar all slags last men får bara 85 % av frakten.
-perk.Container	linjetrafik: tärningen visar aldrig under 2.
-perk.Tanker	+10 % för resor på 20 steg eller fler.
+perk.Container	linjetrafik: tärningssumman blir aldrig lägre än 6.
+perk.Tanker	+10 % för resor på 6 400 sjömil eller mer.
 perk.Bulker	bränsle −25 %, halverade hamnavgifter.
-perk.RoRo	+2 på nästa slag efter en leverans.
+perk.RoRo	+4 på nästa slag efter en leverans.
 upg.StrongHull	Förstärkt skrov
 upg.StrongHull.hint	Stormar, förskjuten last och förlorade containrar kostar hälften; en storm kostar inte längre ett drag.
 upg.Security	Beväpnade vakter
@@ -932,3 +932,119 @@ consent.no	Bara vanlig reklam
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Keltiska havet
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gastanker
+class.CarCarrier	Biltransportfartyg
+class.Cruise	Kryssningsfartyg
+perk.Gas	tar bara LNG; avkokningsgasen driver motorerna: bränsle −40 %.
+perk.CarCarrier	tar elbilar (ro-ro) på extra däck: +1 lastrum.
+perk.Cruise	tar bara passagerare; hamnar tar emot kryssningsfartyg utan avgifter.
+cargo.Gas	LNG
+cargo.Passengers	Passagerare
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Nivå I
+level.2	Nivå II
+level.3	Nivå III
+level.4	Nivå IV
+log.levelUp	{0} uppgraderar ”{1}” till {2} för {3}
+toast.levelUp	”{0}” har nu {1}
+err.upgradeByLevel	På den här modellen kommer lastrum och fart med nivån
+fleet.levelTitle	Modellnivå för ”{0}”: {1}
+fleet.levelHint.2	Ett lastrum till.
+fleet.levelHint.3	Starkare motorer: +2 på varje slag.
+fleet.levelHint.4	Flaggskepp: ett lastrum till (upp till fyra) och +10 % för varje leverans.
+fleet.levelMax	Högsta nivån nådd
+fleet.models	Modeller med nivå I–IV ({0}):
+fleet.modelsHint	Gastankern, biltransportfartyget och kryssningsfartyget växer med sin nivå: fler lastrum, starkare motorer, nytt utseende. Finns i alla spel.
+dice.double	dubbel
+setup.mapScale	Reselängd
+setup.mapScale.0	Korta resor
+setup.mapScale.1	Normal
+setup.mapScale.2	Långa resor
+setup.mapScale.hint	Ett steg är cirka {0} sjömil. Kortare steg betyder längre resor och fler händelser till sjöss.
+unit.nm	{0} sjömil
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venedig
+port.GOA	Genua
+port.LIS	Lissabon
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	Havanna
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Gula havet
+wp.SHDG	Kap Chengshan
+wp.BOHA	Bohaisundet
+wp.CAMU	Kap Cà Mau
+wp.GTHA	Thailandviken
+wp.PALO	Kap Palos
+wp.NAO	Kap La Nao
+wp.NILE	Nildeltat
+wp.SFOA	Utanför San Francisco
+wp.IRS	Irländska sjön
+wp.ANGN	Anglesey
+wp.OTRA	Otrantosundet
+wp.ADRC	Adriatiska havet
+port.SHA.hist	Världens största containerhamn sedan 2010; Yangshan-terminalen ligger på öar ute till havs.
+port.SIN.hist	Grundad som frihamn 1819, i dag världens största omlastningsnav.
+port.PUS.hist	Koreas viktigaste port mot havet: här går större delen av landets containrar.
+port.YOK.hist	Öppnades för utrikeshandel 1859 och blev Japans fönster mot väst.
+port.HKG.hist	Frihamn sedan 1841 och i årtionden jordens största containerhamn.
+port.VVO.hist	Grundad 1860; slutstation för Transsibiriska järnvägen.
+port.BOM.hist	Dockorna från 1870-talet gjorde Bombay till ”Indiens port”.
+port.CMB.hist	Arabiska, portugisiska och holländska köpmän lade till här; nu ett nav i Indiska oceanen.
+port.DXB.hist	Jebel Ali, utgrävd i öknen 1979, är den största konstgjorda hamnen.
+port.JED.hist	I århundraden havsporten för pilgrimer till Mecka.
+port.PSD.hist	Grundad 1859 för bygget av Suezkanalen, vid dess norra inlopp.
+port.PIR.hist	Athens hamn sedan 400-talet f.Kr.
+port.IST.hist	I 1 600 år huvudstad för imperier, väktare av Bosporen.
+port.NVS.hist	Rysslands största hamn vid Svarta havet: olja och spannmål.
+port.LED.hist	Peter den store grundade staden 1703 som ett ”fönster mot Europa”.
+port.MMK.hist	Den största staden norr om polcirkeln; hamnen fryser aldrig.
+port.RTM.hist	Vid Rhens mynning; i ett halvt sekel Europas största hamn.
+port.HAM.hist	Hansestad sedan medeltiden, ”Tysklands port mot världen”.
+port.TNG.hist	Tanger Med, öppnad 2007, är Afrikas största containerhamn.
+port.LOS.hist	Nigerias huvudhamn, port till Västafrikas största ekonomi.
+port.DUR.hist	Grundad som Port Natal 1824; i dag Afrikas mest trafikerade containerhamn.
+port.SSZ.hist	Latinamerikas största hamn; kaffe gjorde den rik på 1800-talet.
+port.ONX.hist	Vaktar Panamakanalens karibiska inlopp, öppnat 1914.
+port.NYC.hist	Invandrare kom via Ellis Island; containersjöfarten började här 1956.
+port.LAX.hist	Tillsammans med Long Beach Amerikas största containerhamn.
+port.YVR.hist	Kanadas största hamn, sedan 1887 förbunden med Atlanten via järnväg.
+port.SYD.hist	Australiens första europeiska nybyggare landsteg här 1788.
+port.HOU.hist	En 80 km lång farled gjorde Houston till en jätte inom olja och kemi.
+port.BUE.hist	Pampas spannmål och nötkött skeppades ut via Río de la Plata.
+port.VAP.hist	”Stilla havets juvel” innan Panamakanalen öppnade.
+port.CLL.hist	Härifrån förde spanska galeoner Perus silver.
+port.DKR.hist	Afrikas västligaste hamn, ett stopp på vägen till Sydamerika.
+port.CPT.hist	Grundad 1652 som proviantstation på vägen till Indien.
+port.MBA.hist	Östafrikas äldsta hamn; Fort Jesus har vaktat den sedan 1593.
+port.FRE.hist	Västaustraliens huvudhamn, grundad 1829.
+port.JKT.hist	Som Batavia var den huvudstad för Holländska Ostindiska kompaniet.
+port.MNL.hist	I 250 år seglade Manilagaleonerna härifrån till Acapulco.
+port.LON.hist	En gång världens mest trafikerade hamn, hjärtat i ett världsimperium.
+port.DUB.hist	Grundad av vikingar 841 vid Liffeys mynning.
+port.TAO.hist	Tidigare tyskt arrendeområde, i dag en av Kinas största hamnar för containrar och malm.
+port.TSN.hist	Pekings port mot havet och en av världens största hamnar.
+port.KHH.hist	Taiwans största hamn, där större delen av öns containrar passerar.
+port.PKG.hist	Malaysias mest trafikerade hamn, vid Malackasundet.
+port.LCH.hist	Thailands viktigaste djuphavshamn och ett nav för bilexport.
+port.SAV.hist	Grundad 1733; i dag en av USA:s snabbast växande containerhamnar.
+port.VLC.hist	Medelhavets mest trafikerade containerhamn.
+port.VCE.hist	Republiken Venedig behärskade i århundraden handeln med Orienten.
+port.GOA.hist	Columbus födelsestad och Venedigs stora rival i medeltidens handel.
+port.LIS.hist	Härifrån seglade Vasco da Gama till Indien 1497.
+port.ALY.hist	Grundad av Alexander den store; dess fyr Faros var ett av världens underverk.
+port.CCU.hist	Brittiska Indiens huvudstad; jute och te skeppades från dess dockor.
+port.HAV.hist	Här samlades de spanska silverflottorna innan de korsade Atlanten.
+port.RIO.hist	Guldet från Minas Gerais skeppades ut via Guanabarabukten.
+port.SFO.hist	Guldrushen 1849 gjorde den till storstad nästan över en natt.
+port.LPL.hist	Här öppnade världens första kommersiella våtdocka 1715.

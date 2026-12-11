@@ -20,13 +20,56 @@ namespace Mircurius.Core
             if (s == null) return pct;
             if (s.Has(Upgrade.EcoEngine)) pct = pct * Rules.EcoFuelPct / 100;
             if (HasPerk(s, ShipClass.Bulker)) pct = pct * Rules.BulkerFuelPct / 100;
+            if (HasPerk(s, ShipClass.Gas)) pct = pct * Rules.GasFuelPct / 100;
             return pct;
+        }
+
+        /// <summary>Прибавка к броску от двигателя.</summary>
+        public static int SpeedBonus(Ship s) =>
+            s != null && (s.Has(Upgrade.FastEngine) || (s.Leveled && s.Level >= 3)) ? Rules.FastEngineBonus : 0;
+
+        // ───────────────────────── уровни моделей ─────────────────────────
+
+        /// <summary>Цена судна при покупке: модели с уровнями дороже.</summary>
+        public static long ShipPriceOf(ShipClass c) => CargoInfo.HasLevels(c) ? Rules.ModelPrice : Rules.ShipPrice;
+
+        /// <summary>Цена перехода на следующий уровень (0 — уровень максимальный или у класса нет уровней).</summary>
+        public static long LevelUpCost(Ship s) => s.Leveled && s.Level < CargoInfo.MaxLevel ? Rules.LevelUpPrice[s.Level + 1] : 0;
+
+        /// <summary>Новый уровень — на верфи порта, только судно, которое сейчас ходит.</summary>
+        public bool CanLevelUp(Ship ship, out string reason)
+        {
+            reason = null;
+            var comp = Companies[ship.Owner];
+            if (!ship.Leveled || ship.Level >= CargoInfo.MaxLevel) { reason = ""; return false; }
+            if (comp != Active || ship != ActiveShip || IsOver) { reason = Loc.T("err.notYourTurn"); return false; }
+            int port = Map.Nodes[ship.Node].Port;
+            if (port < 0) { reason = Loc.T("err.upgradeInPort"); return false; }
+            if (PortClosed(port)) { reason = Loc.T("err.portClosed"); return false; }
+            long cost = LevelUpCost(ship);
+            if (comp.Money < cost) { reason = Loc.F("err.needMoney", new Cash(cost)); return false; }
+            return true;
+        }
+
+        public bool LevelUp(Ship ship)
+        {
+            if (!CanLevelUp(ship, out _)) return false;
+            var comp = Companies[ship.Owner];
+            long cost = LevelUpCost(ship);
+            Spend(comp, cost);
+            ship.Level++;
+            ship.UpgradeSpent += cost;
+            UpdateFleetValues();
+            AddLog(comp.Index, LogKind.Money, new LocText("log.levelUp", comp.Name, ship.NameL, new LocText("level." + ship.Level), new Cash(cost)));
+            return true;
         }
 
         /// <summary>Портовый сбор для судна: балкер платит половину.</summary>
         public long PortFeeFor(Ship s, int port)
         {
             long fee = WorldData.Ports[port].Fee;
+            // Лайнер: туристы приносят городу деньги — портовый сбор не берётся.
+            if (HasPerk(s, ShipClass.Cruise)) return 0;
             return HasPerk(s, ShipClass.Bulker) ? fee * Rules.BulkerFeePct / 100 : fee;
         }
 
@@ -39,9 +82,10 @@ namespace Mircurius.Core
             long pct = 100;
             if (s == null) return pct;
             if (Settings.Specialization && s.Class == ShipClass.Universal) pct = pct * Rules.UniversalPayPct / 100;
-            if (HasPerk(s, ShipClass.Tanker) && c.Distance >= Rules.TankerLongHaul) pct = pct * Rules.TankerLongPct / 100;
+            if (HasPerk(s, ShipClass.Tanker) && c.Miles >= Rules.TankerLongHaulNm) pct = pct * Rules.TankerLongPct / 100;
             if (c.Cargo == CargoType.Reefer && s.Has(Upgrade.ReeferPlant)) pct = pct * Rules.ReeferPlantPct / 100;
             if (s.CrewRank >= 2) pct = pct * Rules.CrewVeteranPct / 100;
+            if (s.Leveled && s.Level >= 4) pct = pct * Rules.LevelFourPayPct / 100;
             return pct;
         }
 

@@ -14,8 +14,8 @@ namespace Mircurius.EditorTools
     public static class MircuriusBuild
     {
         public const string PackageName = "com.equilibriodev.mircurius";
-        public const string Version = "1.3.7";
-        public const int VersionCode = 18;   // 15 — бета 1.3.5, 16 — Production 1.3.5 (на проверке 2026-12-11), 17 — 1.3.6: всё бесплатно, реклама только Unity Ads, 18 — 1.3.7: Лондон и Дублин, порты на линиях
+        public const string Version = "1.4.0";
+        public const int VersionCode = 19;   // 15 — бета 1.3.5, 16 — Production 1.3.5 (на проверке 2026-12-11), 17 — 1.3.6: всё бесплатно, реклама только Unity Ads, 18 — 1.3.7 (не собиралась), 19 — 1.4.0: два кубика, мили, модели с уровнями, 55 портов, без покупок
         // The launcher has precedence over permissions contributed by advertising libraries.
         internal sealed class BetaManifest : UnityEditor.Android.IPostGenerateGradleAndroidProject
         {

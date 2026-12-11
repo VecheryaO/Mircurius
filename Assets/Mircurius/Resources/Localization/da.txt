@@ -196,8 +196,8 @@ turn.distance	{0} felter til havn · {1}
 turn.late	forsinket, ture: {0}
 turn.left	ture tilbage: {0}
 turn.noDeadline	ingen frist
-turn.roll	Slå med terningen
-turn.rollHint	Skibet sejler præcis det slåede antal felter; anløb af en havn afslutter trækket.
+turn.roll	Slå med terningerne
+turn.rollHint	Skibet sejler præcis summen af to terninger (to ens giver +2); at anløbe en havn afslutter trækket.
 turn.choose	Vælg et fremhævet felt på kortet
 turn.chooseHint.desktop	Hold musen over for at se ruten. Tab — skift mulighed, Enter — sejl, mellemrum — til skibet.
 turn.chooseHint.touch	Tryk på en ring for at se ruten; tryk igen eller på knappen ovenfor for at sejle.
@@ -469,11 +469,11 @@ tut.next	Næste
 tut.play	Spil
 tut.skip	Spring over
 tut.1.title	Mål
-tut.1.text	Du driver et rederi i 2026. Fragt last mellem 39 havne verden over, og tjen penge. Et spil varer et fast antal runder; en runde er to uger. I tilstanden Kapital vinder det mest værdifulde selskab, i tilstanden Rekord det med flest leveringer.
+tut.1.text	Du driver et rederi i 2026. Fragt last mellem 55 havne verden over, og tjen penge. Et spil varer et fast antal runder; en runde er to uger. I tilstanden Kapital vinder det mest værdifulde selskab, i tilstanden Rekord det med flest leveringer.
 tut.2.title	Kontrakter
 tut.2.text	I havn åbner du fragtbørsen og tager en kontrakt: last, destination og rate. Dit skib har to lastrum. Vælg last, der skal samme vej — to lastrum i samme retning betaler sig bedst. Ved hver kontrakt kan du se, hvor mange ture rejsen tager, og hvad der er tilbage efter brændstof og afgifter.
 tut.3.title	Din tur
-tut.3.text	Slå med terningen: skibet sejler præcis så mange felter. Anløb af en havn er altid et tvunget stop. Fremhævede ringe på kortet viser, hvor du kan sejle hen. Du får betaling, når du anløber destinationshavnen.
+tut.3.text	Slå med to terninger: skibet sejler præcis så mange felter, og to ens giver +2. Et felt er en fast distance til søs, så lange rejser tager flere ture. Hver havn er et obligatorisk stop. De fremhævede ringe på kortet viser, hvor du kan sejle hen. Du får betaling, når du anløber destinationshavnen.
 tut.4.title	Havet er nådesløst
 tut.4.text	Røde cirkler er hændelsesfelter: storme, nødkald, pirater, is. Nogle gange skal du træffe et valg. Suez og Panama koster afgift, og Nordøstpassagen er kun åben fra juli til oktober. Hver tredje runde kommer der markedsnyheder: strejker, høje rater, tørke i Panama.
 tut.5.title	Spillets afslutning
@@ -482,8 +482,8 @@ setup.continue	Fortsæt spil
 setup.continueHint	Spillet gemmes automatisk i starten af hver tur.
 setup.modeCapitalHint	Det mest værdifulde selskab vinder: kontanter plus købte skibe fratrukket slid.
 setup.modeRecordHint	Levering til tiden — 2 point, forsinket — 1. Ved lighed afgør pengene.
-coach.preroll.port	Tag først en kontrakt på børsen herunder — så vises ruten på kortet. Slå derefter med terningen.
-coach.preroll.sea	Slå med terningen: skibet sejler præcis så mange felter.
+coach.preroll.port	Tag først en kontrakt fra børsen nedenfor — kortet viser ruten. Slå derefter med terningerne.
+coach.preroll.sea	Slå med terningerne: skibet sejler præcis så mange felter.
 coach.choose.touch	Tryk på en fremhævet ring for at se ruten, og tryk igen eller på Sejl.
 coach.choose.desktop	Hold musen over en fremhævet ring for at se ruten, og klik for at sejle.
 coach.post.port	Her kan du losse og tage ny last. Når du er færdig, så afslut din tur.
@@ -494,7 +494,7 @@ turn.eta	Felter til havn: {0} · ture ≈ {1} · {2}
 turn.payNow	Betales nu: {0} af {1}
 warn.tooLate	Kan ikke nås før spillets afslutning
 warn.likelyLate	Når sandsynligvis ikke fristen
-market.eta	Felter: {0} · ture ≈ {1}
+market.eta	{0} · ture ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	samme vej
 market.hint.touch	Tryk på en kontrakt for at se ruten på kortet; tryk igen for at tage den.
@@ -512,7 +512,7 @@ opt.passPorts	Sejl gennem havne (stop, hvis du vil)
 setup.aiLevel	AI-niveau
 setup.aiEasy	Let
 setup.aiNormal	Normal
-turn.rollHint.pass	Skibet sejler præcis det slåede antal felter; i en havn kan du stoppe eller sejle videre.
+turn.rollHint.pass	Skibet sejler præcis summen af to terninger (to ens giver +2); i en havn kan du stoppe eller sejle videre.
 menu.vibrate	Vibration
 menu.stats	Statistik
 stats.line1	Spillede spil: {0} · sejre: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Dækker pengetab ved storme, is, maskinskader, forskubbet last
 upg.ExtraHold	Tredje lastrum
 upg.ExtraHold.hint	Skibet tager tre kontrakter i stedet for to.
 upg.FastEngine	Hurtig motor
-upg.FastEngine.hint	+1 på hvert terningslag.
+upg.FastEngine.hint	+2 på hvert terningslag.
 upg.EcoEngine	LNG-motor
 upg.EcoEngine.hint	Brændstof er 40 % billigere, og EU's CO2-afgift gælder ikke.
 turn.freeHolds	Ledige lastrum: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Låses op, når du gennemfører den forrige mission
 camp.play	Spil
 camp.replay	Spil igen
 card.Boost	Fuld kraft
-card.Boost.hint	+2 på næste slag
+card.Boost.hint	+4 på næste slag
 card.Pilot	Lods
 card.Pilot.hint	Næste passage: farer kan ikke skade dig, kanaler er gratis
 card.Rush	Hastefragt
@@ -721,11 +721,11 @@ goal.Terminals	Køb terminaler i {0} havne inden for {1} runder
 goal.Hot	Snup {0} topfragter inden for {1} runder
 goal.Lead	Kom {0} foran alle modstandere inden for {1} runder
 guide.offer.title	Første rejse
-guide.offer.text	En kort introduktion: pile viser dig, hvordan du tager last, slår med terningen, vælger rute og leverer. Det tager et par minutter.
+guide.offer.text	En kort guide: pile viser, hvordan du tager last, slår med terningerne, vælger rute og leverer. Det tager et par minutter.
 guide.offer.yes	Start introduktionen
 guide.offer.no	Kun reglerne
 guide.take	Tag denne last
-guide.roll	Slå med terningen
+guide.roll	Slå med terningerne
 guide.sail	Sejl hertil — klik på ringen
 guide.sail.touch	Sejl hertil — tryk på ringen
 guide.confirm	Tryk på Sejl
@@ -867,7 +867,7 @@ camera.pan	Hold skibet i billedet
 camera.zoom	Følg og zoom
 menu.fx	Effekter over kortet
 fx.portBanner	Banneret »Havneanløb«
-fx.bigDice	Stor terning på kortet
+fx.bigDice	Store terninger på kortet
 fx.fly	Mønter og last ved levering
 fx.reports	Kort med hændelser og turoversigt
 fx.roundSummary	Vinduet »Resultater for runden«
@@ -882,10 +882,10 @@ toast.adBonus	+{0} for at se videoen
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Klasseevner —
 perk.Universal	tager enhver last, men får 85 % af raten.
-perk.Container	linjefart: terningen viser aldrig under 2.
-perk.Tanker	+10 % på rejser på 20 felter eller mere.
+perk.Container	linjefart: terningsummen er aldrig under 6.
+perk.Tanker	+10 % for rejser på 6.400 sømil eller mere.
 perk.Bulker	brændstof −25 %, halve havneafgifter.
-perk.RoRo	+2 på næste slag efter en levering.
+perk.RoRo	+4 på næste slag efter en levering.
 upg.StrongHull	Forstærket skrog
 upg.StrongHull.hint	Storm, forskubbet last og tabte containere koster det halve; en storm koster ikke længere en tur.
 upg.Security	Bevæbnede vagter
@@ -932,3 +932,119 @@ consent.no	Kun almindelige reklamer
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Det Keltiske Hav
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gastankskib
+class.CarCarrier	Biltransportskib
+class.Cruise	Krydstogtskib
+perk.Gas	fragter kun LNG; afkogningsgassen driver motorerne: brændstof −40 %.
+perk.CarCarrier	fragter elbiler (ro-ro) på ekstra dæk: +1 lastrum.
+perk.Cruise	fragter kun passagerer; havne tager imod krydstogtskibe uden afgifter.
+cargo.Gas	LNG
+cargo.Passengers	Passagerer
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Niveau I
+level.2	Niveau II
+level.3	Niveau III
+level.4	Niveau IV
+log.levelUp	{0} opgraderer »{1}« til {2} for {3}
+toast.levelUp	»{0}« er nu på {1}
+err.upgradeByLevel	På denne model følger lastrum og fart med niveauet
+fleet.levelTitle	Modelniveau for »{0}«: {1}
+fleet.levelHint.2	Ét lastrum mere.
+fleet.levelHint.3	Stærkere motorer: +2 på hvert slag.
+fleet.levelHint.4	Flagskib: ét lastrum mere (op til fire) og +10 % for hver levering.
+fleet.levelMax	Højeste niveau nået
+fleet.models	Modeller med niveau I–IV ({0}):
+fleet.modelsHint	Gastankskibet, biltransportskibet og krydstogtskibet vokser med niveauet: flere lastrum, stærkere motorer, nyt udseende. Kan bruges i alle spil.
+dice.double	to ens
+setup.mapScale	Rejselængde
+setup.mapScale.0	Korte rejser
+setup.mapScale.1	Normal
+setup.mapScale.2	Lange rejser
+setup.mapScale.hint	Ét felt er ca. {0} sømil. Kortere skridt betyder længere rejser og flere hændelser til søs.
+unit.nm	{0} sømil
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venedig
+port.GOA	Genova
+port.LIS	Lissabon
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Det Gule Hav
+wp.SHDG	Kap Chengshan
+wp.BOHA	Bohaistrædet
+wp.CAMU	Kap Cà Mau
+wp.GTHA	Thailandbugten
+wp.PALO	Kap Palos
+wp.NAO	Kap La Nao
+wp.NILE	Nildeltaet
+wp.SFOA	Ud for San Francisco
+wp.IRS	Det Irske Hav
+wp.ANGN	Anglesey
+wp.OTRA	Otrantostrædet
+wp.ADRC	Adriaterhavet
+port.SHA.hist	Verdens største containerhavn siden 2010; Yangshan-terminalen ligger på øer ude i havet.
+port.SIN.hist	Grundlagt som frihavn i 1819, i dag verdens største omladningshavn.
+port.PUS.hist	Koreas vigtigste port til havet: her går hovedparten af landets containere.
+port.YOK.hist	Åbnet for udenrigshandel i 1859 og blev Japans vindue mod Vesten.
+port.HKG.hist	Frihavn siden 1841 og i årtier klodens travleste containerhavn.
+port.VVO.hist	Grundlagt i 1860; endestation for Den Transsibiriske Jernbane.
+port.BOM.hist	Dokkerne fra 1870’erne gjorde Bombay til “Indiens port”.
+port.CMB.hist	Arabiske, portugisiske og hollandske købmænd lagde til her; nu et knudepunkt i Det Indiske Ocean.
+port.DXB.hist	Jebel Ali, gravet ud af ørkenen i 1979, er den største menneskeskabte havn.
+port.JED.hist	I århundreder søvejen for pilgrimme til Mekka.
+port.PSD.hist	Grundlagt i 1859 for at bygge Suezkanalen, ved dens nordlige indløb.
+port.PIR.hist	Athens havn siden 400-tallet f.Kr.
+port.IST.hist	I 1.600 år hovedstad for imperier og vogter af Bosporus.
+port.NVS.hist	Ruslands største havn ved Sortehavet: olie og korn.
+port.LED.hist	Peter den Store grundlagde byen i 1703 som et “vindue mod Europa”.
+port.MMK.hist	Den største by nord for polarcirklen; havnen fryser aldrig til.
+port.RTM.hist	Ved Rhinens udløb; i et halvt århundrede Europas største havn.
+port.HAM.hist	Hansestad siden middelalderen, “Tysklands port til verden”.
+port.TNG.hist	Tanger Med, åbnet i 2007, er Afrikas største containerhavn.
+port.LOS.hist	Nigerias hovedhavn, port til Vestafrikas største økonomi.
+port.DUR.hist	Grundlagt som Port Natal i 1824; i dag Afrikas travleste containerhavn.
+port.SSZ.hist	Latinamerikas største havn; kaffe gjorde den rig i 1800-tallet.
+port.ONX.hist	Vogter Panamakanalens caribiske indløb, åbnet i 1914.
+port.NYC.hist	Indvandrere kom via Ellis Island; containerfarten begyndte her i 1956.
+port.LAX.hist	Sammen med Long Beach Amerikas største containerhavn.
+port.YVR.hist	Canadas største havn, forbundet med Atlanten via jernbane siden 1887.
+port.SYD.hist	Australiens første europæiske nybyggere gik i land her i 1788.
+port.HOU.hist	En 80 km lang sejlrende gjorde Houston til en gigant inden for olie og kemi.
+port.BUE.hist	Pampaens korn og oksekød blev udskibet via Río de la Plata.
+port.VAP.hist	“Stillehavets juvel”, før Panamakanalen åbnede.
+port.CLL.hist	Herfra førte spanske galeoner Perus sølv bort.
+port.DKR.hist	Afrikas vestligste havn, et stop på vej til Sydamerika.
+port.CPT.hist	Grundlagt i 1652 som forsyningsstation på vejen til Indien.
+port.MBA.hist	Østafrikas ældste havn; Fort Jesus har vogtet den siden 1593.
+port.FRE.hist	Vestaustraliens hovedhavn, grundlagt i 1829.
+port.JKT.hist	Som Batavia var den hovedstad for Det Hollandske Ostindiske Kompagni.
+port.MNL.hist	I 250 år sejlede Manila-galeonerne herfra til Acapulco.
+port.LON.hist	Engang verdens travleste havn, hjertet i et verdensimperium.
+port.DUB.hist	Grundlagt af vikinger i 841 ved Liffeys udløb.
+port.TAO.hist	Tidligere tysk forpagtningsområde, i dag en af Kinas største havne for containere og malm.
+port.TSN.hist	Beijings port til havet og en af verdens største havne.
+port.KHH.hist	Taiwans største havn, hvor de fleste af øens containere passerer.
+port.PKG.hist	Malaysias travleste havn, ved Malaccastrædet.
+port.LCH.hist	Thailands vigtigste dybvandshavn og et knudepunkt for bileksport.
+port.SAV.hist	Grundlagt i 1733; i dag en af USA’s hurtigst voksende containerhavne.
+port.VLC.hist	Middelhavets travleste containerhavn.
+port.VCE.hist	Republikken Venedig herskede i århundreder over handelen med Orienten.
+port.GOA.hist	Columbus’ fødeby og Venedigs store rival i middelalderens handel.
+port.LIS.hist	Herfra sejlede Vasco da Gama til Indien i 1497.
+port.ALY.hist	Grundlagt af Alexander den Store; fyrtårnet Faros var et af verdens vidundere.
+port.CCU.hist	Hovedstad i Britisk Indien; jute og te blev udskibet fra dens dokker.
+port.HAV.hist	Her samledes de spanske sølvflåder, før de krydsede Atlanten.
+port.RIO.hist	Guldet fra Minas Gerais blev udskibet via Guanabarabugten.
+port.SFO.hist	Guldfeberen i 1849 gjorde den til storby næsten fra den ene dag til den anden.
+port.LPL.hist	Her åbnede verdens første kommercielle våddok i 1715.

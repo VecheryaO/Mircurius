@@ -102,7 +102,7 @@ namespace Mircurius.CoreCheck
             return 0;
         }
 
-        static readonly ShipClass[] SpecClasses = { ShipClass.Container, ShipClass.Tanker, ShipClass.Bulker, ShipClass.RoRo, ShipClass.Universal };
+        static readonly ShipClass[] SpecClasses = { ShipClass.Container, ShipClass.Tanker, ShipClass.Bulker, ShipClass.RoRo, ShipClass.Universal, ShipClass.Gas, ShipClass.CarCarrier, ShipClass.Cruise };
 
         /// <summary>Уровни ИИ по местам; место «сильного/лёгкого» сдвигается от партии к партии.</summary>
         static Action<GameSettings> Mixed(int odd, int others) => s =>

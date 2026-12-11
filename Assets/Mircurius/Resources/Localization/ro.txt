@@ -196,8 +196,8 @@ turn.distance	Noduri până la port: {0} · {1}
 turn.late	întârziere, ture: {0}
 turn.left	ture rămase: {0}
 turn.noDeadline	fără termen
-turn.roll	Aruncă zarul
-turn.rollHint	Nava avansează exact câte noduri arată zarul; intrarea într-un port încheie mutarea.
+turn.roll	Aruncă zarurile
+turn.rollHint	Nava avansează exact cu suma a două zaruri (dubla adaugă +2); intrarea într-un port încheie mutarea.
 turn.choose	Alege un nod evidențiat pe hartă
 turn.chooseHint.desktop	Treci cu mouse-ul ca să vezi ruta. Tab — variante, Enter — pornește, Spațiu — la navă.
 turn.chooseHint.touch	Atinge un cerc ca să vezi ruta; atinge-l din nou sau butonul de mai sus ca să pornești.
@@ -469,11 +469,11 @@ tut.next	Înainte
 tut.play	Joacă
 tut.skip	Sari peste
 tut.1.title	Obiectivul
-tut.1.text	Conduci o companie de transport maritim în 2026. Transportă mărfuri între 39 de porturi ale lumii și câștigă bani. O partidă durează un număr stabilit de runde; o rundă înseamnă două săptămâni. În modul „Capital” câștigă cea mai valoroasă companie, în modul „Record” — cea cu cele mai multe livrări.
+tut.1.text	Conduci o companie de transport maritim în 2026. Transportă mărfuri între 55 de porturi ale lumii și câștigă bani. O partidă durează un număr stabilit de runde; o rundă înseamnă două săptămâni. În modul „Capital” câștigă cea mai valoroasă companie, în modul „Record” — cea cu cele mai multe livrări.
 tut.2.title	Contractele
 tut.2.text	În port, deschide bursa de navlu și ia un contract: marfa, destinația și tariful. Nava ta are două cale. Alege mărfuri care merg în aceeași direcție — două cale spre aceeași destinație aduc cel mai mult. Fiecare contract arată câte ture durează cursa și cât rămâne după combustibil și taxe.
 tut.3.title	Tura ta
-tut.3.text	Aruncă zarul: nava avansează exact atâtea noduri. Intrarea în orice port înseamnă oprire obligatorie. Cercurile evidențiate pe hartă arată unde poți merge. Primești banii când intri în portul de destinație.
+tut.3.text	Aruncă două zaruri: nava avansează exact atâtea noduri, iar o dublă adaugă +2. Un nod este o distanță fixă pe mare, așa că voiajele lungi durează mai multe ture. Intrarea în orice port este o oprire obligatorie. Inelele evidențiate pe hartă arată unde poți merge. Ești plătit când intri în portul de destinație.
 tut.4.title	Marea nu iartă
 tut.4.text	Cercurile roșii sunt noduri de eveniment: furtuni, semnale SOS, pirați, gheață. Uneori trebuie să iei o decizie. Suezul și Panama percep taxe, iar Ruta Maritimă Nordică e deschisă doar din iulie până în octombrie. La fiecare trei runde apar știri de piață: greve, boomuri ale navlurilor, secetă în Panama.
 tut.5.title	Sfârșitul partidei
@@ -482,8 +482,8 @@ setup.continue	Continuă partida
 setup.continueHint	Partida se salvează automat la începutul fiecărei ture.
 setup.modeCapitalHint	Câștigă cea mai valoroasă companie: bani plus navele cumpărate, minus uzura.
 setup.modeRecordHint	Livrare la timp — 2 puncte, cu întârziere — 1. La egalitate decid banii.
-coach.preroll.port	Mai întâi ia un contract de la bursa de mai jos — fișa lui arată ruta pe hartă. Apoi aruncă zarul.
-coach.preroll.sea	Aruncă zarul: nava va avansa exact atâtea noduri.
+coach.preroll.port	Mai întâi ia un contract de la bursa de mai jos — cardul arată ruta pe hartă. Apoi aruncă zarurile.
+coach.preroll.sea	Aruncă zarurile: nava va avansa exact atâtea noduri.
 coach.choose.touch	Atinge un cerc evidențiat ca să vezi drumul, apoi atinge-l din nou sau apasă „Pornește”.
 coach.choose.desktop	Treci cu mouse-ul peste un cerc evidențiat ca să vezi drumul și dă clic ca să pornești.
 coach.post.port	Aici poți descărca marfa și lua alta nouă. Când termini, încheie tura.
@@ -494,7 +494,7 @@ turn.eta	Noduri până la port: {0} · ture ≈ {1} · {2}
 turn.payNow	Plata acum: {0} din {1}
 warn.tooLate	Nu ajungi înainte de sfârșitul partidei
 warn.likelyLate	Probabil vei depăși termenul
-market.eta	Noduri: {0} · ture ≈ {1}
+market.eta	{0} · ture ≈ {1}
 market.net	Net ≈ {0}
 market.sameWay	pe drum
 market.hint.touch	Atinge un contract ca să-i vezi ruta pe hartă; atinge-l din nou ca să-l iei.
@@ -512,7 +512,7 @@ opt.passPorts	Trecere prin porturi (oprire opțională)
 setup.aiLevel	Dificultate IA
 setup.aiEasy	Ușor
 setup.aiNormal	Normal
-turn.rollHint.pass	Nava avansează exact câte noduri arată zarul; în port te poți opri sau poți merge mai departe.
+turn.rollHint.pass	Nava avansează exact cu suma a două zaruri (dubla adaugă +2); în port poți opri sau poți merge mai departe.
 menu.vibrate	Vibrații
 menu.stats	Statistici
 stats.line1	Partide jucate: {0} · victorii: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Acoperă pierderile de bani din furtuni, gheață, avarii, dep
 upg.ExtraHold	A treia cală
 upg.ExtraHold.hint	Nava transportă trei contracte în loc de două.
 upg.FastEngine	Motor rapid
-upg.FastEngine.hint	+1 la fiecare aruncare a zarului.
+upg.FastEngine.hint	+2 la fiecare aruncare.
 upg.EcoEngine	Motor pe GNL
 upg.EcoEngine.hint	Combustibilul e cu 40% mai ieftin, iar taxa de carbon a UE nu se aplică.
 turn.freeHolds	Cale libere: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Se deblochează după ce termini misiunea anterioară
 camp.play	Joacă
 camp.replay	Rejoacă
 card.Boost	Toată viteza
-card.Boost.hint	+2 la următoarea aruncare
+card.Boost.hint	+4 la următoarea aruncare
 card.Pilot	Pilot
 card.Pilot.hint	Următorul marș: pericolele nu te ating, canalele sunt gratuite
 card.Rush	Navlu urgent
@@ -721,11 +721,11 @@ goal.Terminals	Cumpără terminale în {0} porturi în {1} runde
 goal.Hot	Prinde {0} ocazii de navlu în {1} runde
 goal.Lead	Ia un avans de {0} față de toți rivalii în {1} runde
 guide.offer.title	Prima cursă
-guide.offer.text	Un tutorial scurt: săgețile îți arată cum să iei marfă, să arunci zarul, să alegi ruta și să faci o livrare. Durează câteva minute.
+guide.offer.text	Un tutorial scurt: săgețile îți arată cum să iei marfă, să arunci zarurile, să alegi o rută și să livrezi. Durează câteva minute.
 guide.offer.yes	Începe tutorialul
 guide.offer.no	Doar regulile
 guide.take	Ia această marfă
-guide.roll	Aruncă zarul
+guide.roll	Aruncă zarurile
 guide.sail	Navighează aici — dă clic pe cerc
 guide.sail.touch	Navighează aici — atinge cercul
 guide.confirm	Apasă „Pornește”
@@ -867,7 +867,7 @@ camera.pan	Ține nava în cadru
 camera.zoom	Urmărește și apropie
 menu.fx	Efecte peste hartă
 fx.portBanner	Banda „Intrare în port”
-fx.bigDice	Zar mare pe hartă
+fx.bigDice	Zaruri mari pe hartă
 fx.fly	Monede și mărfuri la livrare
 fx.reports	Fișe de eveniment și rezumatul turei
 fx.roundSummary	Fereastra „Rezultatele rundei”
@@ -882,10 +882,10 @@ toast.adBonus	+{0} pentru vizionarea videoclipului
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Abilitățile claselor —
 perk.Universal	ia orice marfă, dar primește 85% din tarif.
-perk.Container	linie regulată: zarul arată cel puțin 2.
-perk.Tanker	+10% pentru curse de 20 de noduri sau mai mult.
+perk.Container	orar de linie: suma zarurilor nu e niciodată sub 6.
+perk.Tanker	+10% pentru voiaje de 6.400 de mile sau mai mult.
 perk.Bulker	combustibil −25%, taxe portuare la jumătate.
-perk.RoRo	+2 la următoarea aruncare după o livrare.
+perk.RoRo	+4 la următoarea aruncare după o livrare.
 upg.StrongHull	Corp ranforsat
 upg.StrongHull.hint	Furtuna, deplasarea mărfii și containerele pierdute costă la jumătate; furtuna nu mai costă o tură.
 upg.Security	Pază armată
@@ -932,3 +932,119 @@ consent.no	Doar reclame obișnuite
 port.LON	Londra
 port.DUB	Dublin
 wp.CELT	Marea Celtică
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Navă de gaz
+class.CarCarrier	Navă de transport auto
+class.Cruise	Navă de croazieră
+perk.Gas	duce doar GNL; gazul evaporat alimentează motoarele: combustibil −40%.
+perk.CarCarrier	duce mașini electrice (ro-ro) pe punți suplimentare: +1 cală.
+perk.Cruise	duce doar pasageri; porturile primesc navele de croazieră fără taxe.
+cargo.Gas	GNL
+cargo.Passengers	Pasageri
+cargo.short.Gas	GNL
+cargo.short.Passengers	PAX
+level.1	Nivelul I
+level.2	Nivelul II
+level.3	Nivelul III
+level.4	Nivelul IV
+log.levelUp	{0} aduce „{1}” la {2} pentru {3}
+toast.levelUp	„{0}” are acum {1}
+err.upgradeByLevel	La acest model, calele și viteza cresc odată cu nivelul
+fleet.levelTitle	Nivelul modelului „{0}”: {1}
+fleet.levelHint.2	Încă o cală.
+fleet.levelHint.3	Motoare mai puternice: +2 la fiecare aruncare.
+fleet.levelHint.4	Navă amiral: încă o cală (până la patru) și +10% la fiecare livrare.
+fleet.levelMax	Nivel maxim atins
+fleet.models	Modele cu niveluri I–IV ({0}):
+fleet.modelsHint	Nava de gaz, nava de transport auto și nava de croazieră cresc odată cu nivelul: mai multe cale, motoare mai puternice, aspect nou. Disponibile în orice partidă.
+dice.double	dublă
+setup.mapScale	Lungimea voiajelor
+setup.mapScale.0	Voiaje scurte
+setup.mapScale.1	Normală
+setup.mapScale.2	Voiaje lungi
+setup.mapScale.hint	Un nod înseamnă aproximativ {0} mile marine. Pași mai scurți înseamnă voiaje mai lungi și mai multe evenimente pe mare.
+unit.nm	{0} mile
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Veneția
+port.GOA	Genova
+port.LIS	Lisabona
+port.ALY	Alexandria
+port.CCU	Calcutta
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Marea Galbenă
+wp.SHDG	Capul Chengshan
+wp.BOHA	Strâmtoarea Bohai
+wp.CAMU	Capul Cà Mau
+wp.GTHA	Golful Thailandei
+wp.PALO	Capul Palos
+wp.NAO	Capul La Nao
+wp.NILE	Delta Nilului
+wp.SFOA	În largul San Francisco
+wp.IRS	Marea Irlandei
+wp.ANGN	Anglesey
+wp.OTRA	Strâmtoarea Otranto
+wp.ADRC	Marea Adriatică
+port.SHA.hist	Cel mai mare port de containere din lume din 2010; terminalul Yangshan stă pe insule în larg.
+port.SIN.hist	Fondat ca port liber în 1819, azi cel mai mare nod de transbordare din lume.
+port.PUS.hist	Principala poartă maritimă a Coreei: pe aici trece majoritatea containerelor țării.
+port.YOK.hist	Deschis comerțului străin în 1859, a devenit fereastra Japoniei spre Occident.
+port.HKG.hist	Port liber din 1841 și timp de decenii cel mai aglomerat port de containere al planetei.
+port.VVO.hist	Fondat în 1860; capătul Transsiberianului.
+port.BOM.hist	Docurile din anii 1870 au făcut din Bombay „Poarta Indiei”.
+port.CMB.hist	Aici acostau negustori arabi, portughezi și olandezi; azi e un nod al Oceanului Indian.
+port.DXB.hist	Jebel Ali, săpat în deșert în 1979, este cel mai mare port artificial.
+port.JED.hist	Timp de secole poarta maritimă a pelerinilor spre Mecca.
+port.PSD.hist	Fondat în 1859 pentru construirea Canalului Suez, la intrarea sa nordică.
+port.PIR.hist	Portul Atenei din secolul al V-lea î.Hr.
+port.IST.hist	Timp de 1.600 de ani capitală de imperii, străjer al Bosforului.
+port.NVS.hist	Cel mai mare port rusesc la Marea Neagră: petrol și cereale.
+port.LED.hist	Petru cel Mare a fondat orașul în 1703 ca „fereastră spre Europa”.
+port.MMK.hist	Cel mai mare oraș de dincolo de Cercul Polar; portul său nu îngheață niciodată.
+port.RTM.hist	La gura Rinului; o jumătate de secol cel mai mare port al Europei.
+port.HAM.hist	Oraș hanseatic din Evul Mediu, „poarta Germaniei spre lume”.
+port.TNG.hist	Tanger Med, deschis în 2007, este cel mai mare port de containere din Africa.
+port.LOS.hist	Principalul port al Nigeriei, poarta celei mai mari economii din Africa de Vest.
+port.DUR.hist	Fondat ca Port Natal în 1824; azi cel mai aglomerat port de containere din Africa.
+port.SSZ.hist	Cel mai mare port al Americii Latine; cafeaua l-a îmbogățit în secolul al XIX-lea.
+port.ONX.hist	Străjuiește intrarea caraibiană a Canalului Panama, deschis în 1914.
+port.NYC.hist	Imigranții soseau prin Ellis Island; transportul în containere s-a născut aici în 1956.
+port.LAX.hist	Împreună cu Long Beach, cel mai mare port de containere din Americi.
+port.YVR.hist	Cel mai mare port al Canadei, legat de Atlantic prin cale ferată din 1887.
+port.SYD.hist	Primii coloniști europeni ai Australiei au debarcat aici în 1788.
+port.HOU.hist	Un canal navigabil de 80 km a făcut din Houston un gigant al petrolului și chimiei.
+port.BUE.hist	Cerealele și carnea de vită din pampas plecau pe Río de la Plata.
+port.VAP.hist	„Bijuteria Pacificului” înainte de deschiderea Canalului Panama.
+port.CLL.hist	De aici galioanele spaniole duceau argintul Perului.
+port.DKR.hist	Cel mai vestic port al Africii, escală spre America de Sud.
+port.CPT.hist	Fondat în 1652 ca stație de aprovizionare pe drumul spre India.
+port.MBA.hist	Cel mai vechi port din Africa de Est; Fortul Iisus îl păzește din 1593.
+port.FRE.hist	Principalul port al Australiei de Vest, fondat în 1829.
+port.JKT.hist	Sub numele de Batavia a fost capitala Companiei Olandeze a Indiilor de Est.
+port.MNL.hist	Timp de 250 de ani, galioanele de Manila plecau de aici spre Acapulco.
+port.LON.hist	Cândva cel mai aglomerat port din lume, inima unui imperiu global.
+port.DUB.hist	Fondat de vikingi în 841 la gura râului Liffey.
+port.TAO.hist	Fostă concesiune germană, azi unul dintre cele mai mari porturi chineze pentru containere și minereu.
+port.TSN.hist	Poarta Beijingului spre mare și unul dintre cele mai mari porturi din lume.
+port.KHH.hist	Cel mai mare port din Taiwan, prin care trec majoritatea containerelor insulei.
+port.PKG.hist	Cel mai aglomerat port al Malaeziei, la Strâmtoarea Malacca.
+port.LCH.hist	Principalul port de ape adânci al Thailandei și centru al exportului auto.
+port.SAV.hist	Fondat în 1733; azi unul dintre porturile de containere cu cea mai rapidă creștere din SUA.
+port.VLC.hist	Cel mai aglomerat port de containere al Mediteranei.
+port.VCE.hist	Republica Veneția a dominat secole la rând comerțul cu Orientul.
+port.GOA.hist	Orașul natal al lui Columb și marea rivală a Veneției în comerțul medieval.
+port.LIS.hist	De aici a pornit Vasco da Gama spre India în 1497.
+port.ALY.hist	Fondată de Alexandru cel Mare; farul din Pharos era o minune a lumii.
+port.CCU.hist	Capitala Indiei Britanice; din docurile sale plecau iuta și ceaiul.
+port.HAV.hist	Aici se adunau flotele spaniole cu comori înainte de a traversa Atlanticul.
+port.RIO.hist	Aurul din Minas Gerais era expediat prin golful Guanabara.
+port.SFO.hist	Goana după aur din 1849 l-a transformat aproape peste noapte într-un mare oraș.
+port.LPL.hist	Aici s-a deschis în 1715 primul doc umed comercial din lume.

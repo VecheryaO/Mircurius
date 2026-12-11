@@ -24,11 +24,11 @@ namespace Mircurius.CoreCheck
             plain.ActiveShip.Class = ShipClass.Container;
             min = int.MaxValue;
             for (int i = 0; i < 300; i++) min = Math.Min(min, plain.RollDice());
-            Check.Equal(1, min, "без специализации умений нет");
+            Check.Equal(3, min, "без специализации умений нет (два кубика: 1+1 — дубль, +2)");
 
             var tanker = new Ship { Class = ShipClass.Tanker };
-            var far = new Contract { Pay = 100_000, Distance = Rules.TankerLongHaul, DeadlineTurns = 99, Cargo = CargoType.Oil };
-            var near = new Contract { Pay = 100_000, Distance = Rules.TankerLongHaul - 1, DeadlineTurns = 99, Cargo = CargoType.Oil };
+            var far = new Contract { Pay = 100_000, Miles = Rules.TankerLongHaulNm, DeadlineTurns = 99, Cargo = CargoType.Oil };
+            var near = new Contract { Pay = 100_000, Miles = Rules.TankerLongHaulNm - 1, DeadlineTurns = 99, Cargo = CargoType.Oil };
             Check.Equal(100_000L * Rules.TankerLongPct / 100, g.PayOnDelivery(tanker, far), "танкер: надбавка за дальний рейс");
             Check.Equal(100_000L, g.PayOnDelivery(tanker, near), "танкер: короткий рейс без надбавки");
             Check.Equal(100_000L, plain.PayOnDelivery(tanker, far), "танкер без специализации — без надбавки");

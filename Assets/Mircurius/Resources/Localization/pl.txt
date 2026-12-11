@@ -196,8 +196,8 @@ turn.distance	do portu {0} węzł. · {1}
 turn.late	spóźnienie, tury: {0}
 turn.left	pozostało tur: {0}
 turn.noDeadline	bez terminu
-turn.roll	Rzuć kostką
-turn.rollHint	Statek płynie dokładnie o tyle węzłów, ile wypadło; wejście do portu — postój.
+turn.roll	Rzuć kośćmi
+turn.rollHint	Statek płynie dokładnie o sumę oczek dwóch kości (dublet daje +2); wejście do portu kończy ruch.
 turn.choose	Wybierz podświetlony węzeł na mapie
 turn.chooseHint.desktop	Najedź — zobaczysz trasę. Tab — kolejne warianty, Enter — płyń, spacja — do statku.
 turn.chooseHint.touch	Dotknij pierścienia, by zobaczyć trasę; dotknij ponownie lub przycisku wyżej — płyń.
@@ -469,11 +469,11 @@ tut.next	Dalej
 tut.play	Graj
 tut.skip	Pomiń
 tut.1.title	Cel gry
-tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 39 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
+tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 55 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
 tut.2.title	Kontrakty
 tut.2.text	W porcie otwórz giełdę frachtową i weź kontrakt: ładunek, port docelowy i stawka. Statek ma dwie ładownie. Wybieraj ładunki płynące w tę samą stronę — dwie ładownie w jednym kierunku opłacają się najbardziej. Przy każdym kontrakcie widać, ile tur zajmie rejs i ile zostanie na czysto po odliczeniu paliwa i opłat.
 tut.3.title	Twoja tura
-tut.3.text	Rzuć kostką: statek przepływa dokładnie tyle węzłów, ile wypadło. Wejście do dowolnego portu to obowiązkowy postój. Podświetlone pierścienie na mapie pokazują, dokąd możesz popłynąć. Zapłatę za ładunek otrzymasz po wejściu do portu docelowego.
+tut.3.text	Rzuć dwiema kośćmi: statek przepłynie dokładnie tyle węzłów, a dublet daje +2. Węzeł to stały dystans na morzu, więc dalekie rejsy trwają więcej tur. Wejście do każdego portu to obowiązkowy postój. Podświetlone pierścienie na mapie pokazują, dokąd możesz płynąć. Zapłatę dostajesz po wejściu do portu docelowego.
 tut.4.title	Morze nie wybacza
 tut.4.text	Czerwone kółka to węzły zdarzeń: sztormy, sygnały SOS, piraci, lód. Czasem trzeba podjąć decyzję. Kanały Sueski i Panamski są płatne, a Północna Droga Morska jest otwarta tylko od lipca do października. Co trzy rundy pojawiają się wiadomości rynkowe: strajki, boom stawek, susza w Panamie.
 tut.5.title	Koniec partii
@@ -482,8 +482,8 @@ setup.continue	Kontynuuj partię
 setup.continueHint	Gra zapisuje się automatycznie na początku każdej tury.
 setup.modeCapitalHint	Wygrywa najcenniejsza firma: pieniądze plus kupione statki z uwzględnieniem zużycia.
 setup.modeRecordHint	Dostawa na czas — 2 punkty, ze spóźnieniem — 1. Przy remisie decydują pieniądze.
-coach.preroll.port	Najpierw weź kontrakt z giełdy poniżej — karta pokaże trasę na mapie. Potem rzuć kostką.
-coach.preroll.sea	Rzuć kostką: statek przepłynie dokładnie tyle węzłów, ile wypadnie.
+coach.preroll.port	Najpierw weź kontrakt z giełdy poniżej — karta pokaże trasę na mapie. Potem rzuć kośćmi.
+coach.preroll.sea	Rzuć kośćmi: statek przepłynie dokładnie tyle węzłów.
 coach.choose.touch	Dotknij podświetlonego pierścienia, by zobaczyć trasę, a potem dotknij go ponownie lub naciśnij „Płyń”.
 coach.choose.desktop	Najedź kursorem na podświetlony pierścień, by zobaczyć trasę, i kliknij, by płynąć.
 coach.post.port	Tu możesz rozładować ładunek i wziąć nowy. Gdy skończysz, zakończ turę.
@@ -494,7 +494,7 @@ turn.eta	Węzły do portu: {0} · tury ≈ {1} · {2}
 turn.payNow	Zapłata teraz: {0} z {1}
 warn.tooLate	Nie zdążysz przed końcem partii
 warn.likelyLate	Prawdopodobnie przekroczysz termin
-market.eta	Węzły: {0} · tury ≈ {1}
+market.eta	{0} · tury ≈ {1}
 market.net	Na czysto ≈ {0}
 market.sameWay	po drodze
 market.hint.touch	Dotknij karty — trasa pojawi się na mapie; dotknij ponownie, by ją wziąć.
@@ -512,7 +512,7 @@ opt.passPorts	Przejście przez porty (postój opcjonalny)
 setup.aiLevel	Poziom SI
 setup.aiEasy	Łatwy
 setup.aiNormal	Normalny
-turn.rollHint.pass	Statek płynie dokładnie o tyle węzłów, ile wypadło; w porcie możesz stanąć albo płynąć dalej.
+turn.rollHint.pass	Statek płynie dokładnie o sumę oczek dwóch kości (dublet daje +2); w porcie możesz się zatrzymać albo płynąć dalej.
 menu.vibrate	Wibracje
 menu.stats	Statystyki
 stats.line1	Rozegrane partie: {0} · zwycięstwa: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Pokrywa straty pieniężne po sztormach, lodzie, awariach, prz
 upg.ExtraHold	Trzecia ładownia
 upg.ExtraHold.hint	Statek bierze trzy kontrakty zamiast dwóch.
 upg.FastEngine	Szybki silnik
-upg.FastEngine.hint	+1 do każdego rzutu kostką.
+upg.FastEngine.hint	+2 do każdego rzutu.
 upg.EcoEngine	Silnik na LNG
 upg.EcoEngine.hint	Paliwo tańsze o 40%, bez opłaty węglowej UE.
 turn.freeHolds	Wolne ładownie: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Odblokuje się po ukończeniu poprzedniej misji
 camp.play	Graj
 camp.replay	Jeszcze raz
 card.Boost	Cała naprzód
-card.Boost.hint	+2 do następnego rzutu
+card.Boost.hint	+4 do następnego rzutu
 card.Pilot	Pilot
 card.Pilot.hint	Następne przejście: zagrożenia niegroźne, kanały bez opłat
 card.Rush	Pilny fracht
@@ -721,11 +721,11 @@ goal.Terminals	Kup terminale w {0} portach w ciągu {1} rund
 goal.Hot	Przejmij gorący fracht {0} razy w ciągu {1} rund
 goal.Lead	Wyprzedź każdego rywala o {0} w ciągu {1} rund
 guide.offer.title	Pierwszy rejs
-guide.offer.text	Krótki samouczek: strzałki pokażą, jak wziąć ładunek, rzucić kostką, wybrać trasę i dostarczyć ładunek. To zajmie kilka minut.
+guide.offer.text	Krótki samouczek: strzałki pokażą, jak wziąć ładunek, rzucić kośćmi, wybrać trasę i dostarczyć towar. Zajmie to kilka minut.
 guide.offer.yes	Rozpocznij samouczek
 guide.offer.no	Tylko zasady
 guide.take	Weź ten ładunek
-guide.roll	Rzuć kostką
+guide.roll	Rzuć kośćmi
 guide.sail	Płyń tutaj — kliknij pierścień
 guide.sail.touch	Płyń tutaj — dotknij pierścienia
 guide.confirm	Naciśnij „Płyń”
@@ -867,7 +867,7 @@ camera.pan	Trzymaj statek w kadrze
 camera.zoom	Śledź i przybliżaj
 menu.fx	Efekty na mapie
 fx.portBanner	Baner „Wejście do portu”
-fx.bigDice	Duża kostka na mapie
+fx.bigDice	Duże kości na mapie
 fx.fly	Monety i ładunki przy dostawie
 fx.reports	Karty zdarzeń i podsumowania tury
 fx.roundSummary	Okno „Wyniki rundy”
@@ -882,10 +882,10 @@ toast.adBonus	+{0} za obejrzenie wideo
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Umiejętności klas —
 perk.Universal	bierze każdy ładunek, ale dostaje 85% stawki.
-perk.Container	żegluga liniowa: na kostce zawsze co najmniej 2.
-perk.Tanker	+10% za rejsy na 20 i więcej węzłów.
+perk.Container	rozkład liniowy: suma oczek nigdy nie jest mniejsza niż 6.
+perk.Tanker	+10% za rejsy od 6400 mil.
 perk.Bulker	paliwo −25%, opłaty portowe o połowę niższe.
-perk.RoRo	+2 do następnego rzutu po dostawie.
+perk.RoRo	+4 do następnego rzutu po dostawie.
 upg.StrongHull	Wzmocniony kadłub
 upg.StrongHull.hint	Sztorm, przesunięcie ładunku i utrata kontenerów kosztują o połowę mniej; sztorm nie zabiera tury.
 upg.Security	Uzbrojona ochrona
@@ -932,3 +932,119 @@ consent.no	Tylko zwykłe reklamy
 port.LON	Londyn
 port.DUB	Dublin
 wp.CELT	Morze Celtyckie
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gazowiec
+class.CarCarrier	Samochodowiec
+class.Cruise	Wycieczkowiec
+perk.Gas	wozi tylko LNG; odparowany gaz zasila silniki: paliwo −40%.
+perk.CarCarrier	wozi auta elektryczne (ro-ro) na dodatkowych pokładach: +1 ładownia.
+perk.Cruise	wozi tylko pasażerów; porty przyjmują wycieczkowce bez opłat.
+cargo.Gas	LNG
+cargo.Passengers	Pasażerowie
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Poziom I
+level.2	Poziom II
+level.3	Poziom III
+level.4	Poziom IV
+log.levelUp	{0}: „{1}” osiąga {2} za {3}
+toast.levelUp	„{0}” ma teraz {1}
+err.upgradeByLevel	W tym modelu ładownie i prędkość rosną z poziomem
+fleet.levelTitle	Poziom modelu „{0}”: {1}
+fleet.levelHint.2	Jeszcze jedna ładownia.
+fleet.levelHint.3	Mocniejsze silniki: +2 do każdego rzutu.
+fleet.levelHint.4	Okręt flagowy: jeszcze jedna ładownia (do czterech) i +10% za każdą dostawę.
+fleet.levelMax	Osiągnięto najwyższy poziom
+fleet.models	Modele z poziomami I–IV ({0}):
+fleet.modelsHint	Gazowiec, samochodowiec i wycieczkowiec rosną z poziomem: więcej ładowni, mocniejsze silniki, nowy wygląd. Dostępne w każdej rozgrywce.
+dice.double	dublet
+setup.mapScale	Długość rejsów
+setup.mapScale.0	Krótkie rejsy
+setup.mapScale.1	Zwykłe
+setup.mapScale.2	Dalekie rejsy
+setup.mapScale.hint	Jeden węzeł to około {0} mil morskich. Krótszy krok oznacza dłuższe rejsy i więcej zdarzeń na morzu.
+unit.nm	{0} Mm
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Walencja
+port.VCE	Wenecja
+port.GOA	Genua
+port.LIS	Lizbona
+port.ALY	Aleksandria
+port.CCU	Kalkuta
+port.HAV	Hawana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Morze Żółte
+wp.SHDG	Przylądek Chengshan
+wp.BOHA	Cieśnina Bohai
+wp.CAMU	Przylądek Cà Mau
+wp.GTHA	Zatoka Tajlandzka
+wp.PALO	Przylądek Palos
+wp.NAO	Przylądek La Nao
+wp.NILE	Delta Nilu
+wp.SFOA	Podejście do San Francisco
+wp.IRS	Morze Irlandzkie
+wp.ANGN	Anglesey
+wp.OTRA	Cieśnina Otranto
+wp.ADRC	Morze Adriatyckie
+port.SHA.hist	Od 2010 roku największy port kontenerowy świata; terminal Yangshan stoi na wyspach na morzu.
+port.SIN.hist	Założony jako wolny port w 1819 roku, dziś największy węzeł przeładunkowy świata.
+port.PUS.hist	Główna brama morska Korei: przechodzi tędy większość kontenerów kraju.
+port.YOK.hist	Otwarty dla handlu zagranicznego w 1859 roku, stał się oknem Japonii na Zachód.
+port.HKG.hist	Wolny port od 1841 roku i przez dekady najbardziej ruchliwy port kontenerowy świata.
+port.VVO.hist	Założony w 1860 roku; koniec Kolei Transsyberyjskiej.
+port.BOM.hist	Doki z lat 70. XIX wieku uczyniły Bombaj „Bramą Indii”.
+port.CMB.hist	Zawijali tu kupcy arabscy, portugalscy i holenderscy; dziś to węzeł Oceanu Indyjskiego.
+port.DXB.hist	Dżabal Ali, wykopany na pustyni w 1979 roku, to największy sztuczny port.
+port.JED.hist	Przez stulecia morska brama pielgrzymów do Mekki.
+port.PSD.hist	Założony w 1859 roku do budowy Kanału Sueskiego, przy jego północnym wejściu.
+port.PIR.hist	Port Aten od V wieku p.n.e.
+port.IST.hist	Przez 1600 lat stolica imperiów, strażniczka Bosforu.
+port.NVS.hist	Największy rosyjski port nad Morzem Czarnym: ropa i zboże.
+port.LED.hist	Piotr Wielki założył miasto w 1703 roku jako „okno na Europę”.
+port.MMK.hist	Największe miasto za kołem podbiegunowym; jego port nigdy nie zamarza.
+port.RTM.hist	U ujścia Renu; przez pół wieku największy port Europy.
+port.HAM.hist	Miasto hanzeatyckie od średniowiecza, „brama Niemiec na świat”.
+port.TNG.hist	Tanger Med, otwarty w 2007 roku, to największy port kontenerowy Afryki.
+port.LOS.hist	Główny port Nigerii, brama największej gospodarki Afryki Zachodniej.
+port.DUR.hist	Założony jako Port Natal w 1824 roku; dziś najbardziej ruchliwy port kontenerowy Afryki.
+port.SSZ.hist	Największy port Ameryki Łacińskiej; w XIX wieku wzbogacił się na kawie.
+port.ONX.hist	Strzeże karaibskiego wejścia do Kanału Panamskiego, otwartego w 1914 roku.
+port.NYC.hist	Imigranci przybywali przez Ellis Island; tu w 1956 roku narodził się transport kontenerowy.
+port.LAX.hist	Razem z Long Beach największy port kontenerowy obu Ameryk.
+port.YVR.hist	Największy port Kanady, od 1887 roku połączony koleją z Atlantykiem.
+port.SYD.hist	Pierwsi europejscy osadnicy w Australii wylądowali tu w 1788 roku.
+port.HOU.hist	Kanał żeglugowy długości 80 km uczynił Houston gigantem ropy i chemii.
+port.BUE.hist	Zboże i wołowina z pampy płynęły w świat przez La Platę.
+port.VAP.hist	„Perła Pacyfiku” przed otwarciem Kanału Panamskiego.
+port.CLL.hist	Stąd hiszpańskie galeony wywoziły peruwiańskie srebro.
+port.DKR.hist	Najdalej na zachód wysunięty port Afryki, przystanek w drodze do Ameryki Południowej.
+port.CPT.hist	Założony w 1652 roku jako stacja zaopatrzeniowa na szlaku do Indii.
+port.MBA.hist	Najstarszy port Afryki Wschodniej; Fort Jezus strzeże go od 1593 roku.
+port.FRE.hist	Główny port Australii Zachodniej, założony w 1829 roku.
+port.JKT.hist	Jako Batawia był stolicą Holenderskiej Kompanii Wschodnioindyjskiej.
+port.MNL.hist	Przez 250 lat galeony manilskie wypływały stąd do Acapulco.
+port.LON.hist	Niegdyś najbardziej ruchliwy port świata, serce globalnego imperium.
+port.DUB.hist	Założony przez wikingów w 841 roku u ujścia Liffey.
+port.TAO.hist	Dawna niemiecka dzierżawa, dziś jeden z największych chińskich portów kontenerów i rudy.
+port.TSN.hist	Morska brama Pekinu i jeden z największych portów świata.
+port.KHH.hist	Największy port Tajwanu, przez który przechodzi większość kontenerów wyspy.
+port.PKG.hist	Najbardziej ruchliwy port Malezji, nad Cieśniną Malakka.
+port.LCH.hist	Główny głębokowodny port Tajlandii i centrum eksportu samochodów.
+port.SAV.hist	Założona w 1733 roku; dziś jeden z najszybciej rosnących portów kontenerowych USA.
+port.VLC.hist	Najbardziej ruchliwy port kontenerowy Morza Śródziemnego.
+port.VCE.hist	Republika Wenecka przez stulecia panowała nad handlem ze Wschodem.
+port.GOA.hist	Ojczyzna Kolumba i wielka rywalka Wenecji w średniowiecznym handlu.
+port.LIS.hist	Stąd w 1497 roku Vasco da Gama wypłynął do Indii.
+port.ALY.hist	Założona przez Aleksandra Wielkiego; jej latarnia Faros była cudem świata.
+port.CCU.hist	Stolica Indii Brytyjskich; z jej doków wywożono jutę i herbatę.
+port.HAV.hist	Tu zbierały się hiszpańskie floty ze skarbami przed przeprawą przez Atlantyk.
+port.RIO.hist	Złoto z Minas Gerais wywożono przez zatokę Guanabara.
+port.SFO.hist	Gorączka złota z 1849 roku niemal z dnia na dzień zrobiła z niego wielkie miasto.
+port.LPL.hist	Tu w 1715 roku otwarto pierwszy na świecie handlowy dok mokry.

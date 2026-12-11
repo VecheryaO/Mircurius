@@ -196,8 +196,8 @@ turn.distance	{0} nodes to port · {1}
 turn.late	late, turns: {0}
 turn.left	turns left: {0}
 turn.noDeadline	no deadline
-turn.roll	Roll the die
-turn.rollHint	The ship moves exactly the number of nodes rolled; entering a port ends the move.
+turn.roll	Roll the dice
+turn.rollHint	The ship moves exactly the total of two dice (a double adds +2); entering a port ends the move.
 turn.choose	Pick a highlighted node on the map
 turn.chooseHint.desktop	Hover to see the route. Tab — cycle options, Enter — sail, Space — go to ship.
 turn.chooseHint.touch	Tap a ring to see the route; tap it again or the button above to sail.
@@ -469,11 +469,11 @@ tut.next	Next
 tut.play	Play
 tut.skip	Skip
 tut.1.title	Goal
-tut.1.text	You run a shipping company in 2026. Carry cargo between 39 world ports and make money. A game lasts a set number of rounds; a round is two weeks. In Capital mode the most valuable company wins, in Record mode the one with the most deliveries.
+tut.1.text	You run a shipping company in 2026. Carry cargo between 55 world ports and make money. A game lasts a set number of rounds; a round is two weeks. In Capital mode the most valuable company wins, in Record mode the one with the most deliveries.
 tut.2.title	Contracts
 tut.2.text	In port, open the freight exchange and take a contract: cargo, destination and rate. Your ship has two holds. Pick cargo going the same way — two holds headed in one direction pay off best. Each contract shows how many turns the trip takes and what is left after fuel and fees.
 tut.3.title	Your turn
-tut.3.text	Roll the die: the ship moves exactly that many nodes. Entering any port is a mandatory stop. Highlighted rings on the map show where you can go. You are paid when you enter the destination port.
+tut.3.text	Roll two dice: the ship moves exactly that many nodes, and a double adds +2. A node is a fixed distance at sea, so long voyages take more turns. Entering any port is a mandatory stop. Highlighted rings on the map show where you can go. You are paid when you enter the destination port.
 tut.4.title	The sea is merciless
 tut.4.text	Red circles are event nodes: storms, SOS calls, pirates, ice. Sometimes you must decide. Suez and Panama charge fees, the Northern Sea Route is open only from July to October. Every three rounds there is market news: strikes, rate booms, drought in Panama.
 tut.5.title	End of the game
@@ -482,8 +482,8 @@ setup.continue	Continue game
 setup.continueHint	The game is saved automatically at the start of every turn.
 setup.modeCapitalHint	The most valuable company wins: cash plus bought ships minus wear.
 setup.modeRecordHint	On-time delivery — 2 points, late — 1. Ties are decided by money.
-coach.preroll.port	First take a contract from the exchange below — the card shows the route on the map. Then roll the die.
-coach.preroll.sea	Roll the die: the ship will move exactly that many nodes.
+coach.preroll.port	First take a contract from the exchange below — the card shows the route on the map. Then roll the dice.
+coach.preroll.sea	Roll the dice: the ship will move exactly that many nodes.
 coach.choose.touch	Tap a highlighted ring to see the path, then tap it again or press Sail.
 coach.choose.desktop	Hover a highlighted ring to see the path and click to sail.
 coach.post.port	Here you can unload and take new cargo. When done, end your turn.
@@ -494,7 +494,7 @@ turn.eta	Nodes to port: {0} · turns ≈ {1} · {2}
 turn.payNow	Pays now: {0} of {1}
 warn.tooLate	Can't make it before the game ends
 warn.likelyLate	Likely to miss the deadline
-market.eta	Nodes: {0} · turns ≈ {1}
+market.eta	{0} · turns ≈ {1}
 market.net	Net ≈ {0}
 market.sameWay	same way
 market.hint.touch	Tap a card to show its route on the map; tap again to take it.
@@ -512,7 +512,7 @@ opt.passPorts	Pass through ports (stop if you like)
 setup.aiLevel	AI difficulty
 setup.aiEasy	Easy
 setup.aiNormal	Normal
-turn.rollHint.pass	The ship moves exactly the rolled number of nodes; in a port you may stop or sail on.
+turn.rollHint.pass	The ship moves exactly the total of two dice (a double adds +2); in a port you may stop or sail on.
 menu.vibrate	Vibration
 menu.stats	Statistics
 stats.line1	Games played: {0} · wins: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Covers money losses from storms, ice, breakdowns, shifted carg
 upg.ExtraHold	Third hold
 upg.ExtraHold.hint	The ship carries three contracts instead of two.
 upg.FastEngine	Fast engine
-upg.FastEngine.hint	+1 to every dice roll.
+upg.FastEngine.hint	+2 to every dice roll.
 upg.EcoEngine	LNG engine
 upg.EcoEngine.hint	Fuel is 40% cheaper and the EU carbon levy does not apply.
 turn.freeHolds	Free holds: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Unlocks when you complete the previous mission
 camp.play	Play
 camp.replay	Replay
 card.Boost	Full Ahead
-card.Boost.hint	+2 to the next roll
+card.Boost.hint	+4 to the next roll
 card.Pilot	Pilot
 card.Pilot.hint	Next passage: hazards can't hurt you, canals are free
 card.Rush	Rush Charter
@@ -721,11 +721,11 @@ goal.Terminals	Buy terminals in {0} ports within {1} rounds
 goal.Hot	Grab {0} hot charters within {1} rounds
 goal.Lead	Get {0} ahead of every rival within {1} rounds
 guide.offer.title	First voyage
-guide.offer.text	A short tutorial: arrows will show you how to take cargo, roll the die, pick a route and make a delivery. It takes a couple of minutes.
+guide.offer.text	A short tutorial: arrows will show you how to take cargo, roll the dice, pick a route and make a delivery. It takes a couple of minutes.
 guide.offer.yes	Start the tutorial
 guide.offer.no	Just the rules
 guide.take	Take this cargo
-guide.roll	Roll the die
+guide.roll	Roll the dice
 guide.sail	Sail here — click the ring
 guide.sail.touch	Sail here — tap the ring
 guide.confirm	Press Sail
@@ -867,7 +867,7 @@ camera.pan	Keep ship in view
 camera.zoom	Follow and zoom
 menu.fx	Effects over the map
 fx.portBanner	"Entering port" banner
-fx.bigDice	Big die on the map
+fx.bigDice	Big dice on the map
 fx.fly	Coins and cargo on delivery
 fx.reports	Event and turn summary cards
 fx.roundSummary	"Round results" window
@@ -882,10 +882,10 @@ toast.adBonus	+{0} for watching the video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Class abilities —
 perk.Universal	takes any cargo but earns 85% of the rate.
-perk.Container	liner schedule: the die never shows less than 2.
-perk.Tanker	+10% for voyages of 20 nodes or more.
+perk.Container	liner schedule: the dice total is never less than 6.
+perk.Tanker	+10% for voyages of 6,400 miles or more.
 perk.Bulker	fuel −25%, port fees halved.
-perk.RoRo	+2 to the next roll after a delivery.
+perk.RoRo	+4 to the next roll after a delivery.
 upg.StrongHull	Reinforced hull
 upg.StrongHull.hint	Storms, shifted cargo and lost containers cost half as much; a storm no longer costs a turn.
 upg.Security	Armed guards
@@ -932,3 +932,119 @@ consent.no	Regular ads only
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Celtic Sea
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gas carrier
+class.CarCarrier	Car carrier
+class.Cruise	Cruise ship
+perk.Gas	carries only LNG; boil-off gas fuels the engines: fuel −40%.
+perk.CarCarrier	carries EVs (ro-ro) on extra decks: +1 hold.
+perk.Cruise	carries only passengers; ports welcome liners without fees.
+cargo.Gas	LNG
+cargo.Passengers	Passengers
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Level I
+level.2	Level II
+level.3	Level III
+level.4	Level IV
+log.levelUp	{0} upgraded “{1}” to {2} for {3}
+toast.levelUp	“{0}” is now {1}
+err.upgradeByLevel	On this model, holds and speed come with its level
+fleet.levelTitle	Model level of “{0}”: {1}
+fleet.levelHint.2	One more hold.
+fleet.levelHint.3	Faster engines: +2 to every roll.
+fleet.levelHint.4	Flagship: one more hold (up to four) and +10% for every delivery.
+fleet.levelMax	Top level reached
+fleet.models	Models with levels I–IV ({0}):
+fleet.modelsHint	A gas carrier, car carrier or cruise ship grows with its level: more holds, faster engines, a new look. Available in any game.
+dice.double	double
+setup.mapScale	Voyage length
+setup.mapScale.0	Short voyages
+setup.mapScale.1	Normal
+setup.mapScale.2	Long voyages
+setup.mapScale.hint	One node is about {0} nautical miles. Shorter steps mean longer voyages and more events at sea.
+unit.nm	{0} nm
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venice
+port.GOA	Genoa
+port.LIS	Lisbon
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Yellow Sea
+wp.SHDG	Cape Chengshan
+wp.BOHA	Bohai Strait
+wp.CAMU	Cape Ca Mau
+wp.GTHA	Gulf of Thailand
+wp.PALO	Cape Palos
+wp.NAO	Cape La Nao
+wp.NILE	Nile Delta
+wp.SFOA	Off San Francisco
+wp.IRS	Irish Sea
+wp.ANGN	Anglesey
+wp.OTRA	Strait of Otranto
+wp.ADRC	Adriatic Sea
+port.SHA.hist	The world's busiest container port since 2010; its Yangshan terminal stands on offshore islands.
+port.SIN.hist	Founded as a free port in 1819, today the world's largest transshipment hub.
+port.PUS.hist	Korea's main gateway, handling most of the country's container trade.
+port.YOK.hist	Opened to foreign trade in 1859, it became Japan's window to the West.
+port.HKG.hist	A free port since 1841 and for decades the busiest container port on Earth.
+port.VVO.hist	Founded in 1860; the end of the Trans-Siberian Railway.
+port.BOM.hist	Its docks of the 1870s made Bombay the “Gateway of India”.
+port.CMB.hist	Arab, Portuguese and Dutch traders called here; now a key Indian Ocean hub.
+port.DXB.hist	Jebel Ali, dug out of the desert in 1979, is the largest man-made harbour.
+port.JED.hist	For centuries the sea gate for pilgrims to Mecca.
+port.PSD.hist	Founded in 1859 to build the Suez Canal, at its northern entrance.
+port.PIR.hist	The port of Athens since the 5th century BC.
+port.IST.hist	For 1,600 years the capital of empires, guarding the Bosphorus.
+port.NVS.hist	Russia's largest Black Sea port, shipping oil and grain.
+port.LED.hist	Peter the Great founded the city in 1703 as a “window to Europe”.
+port.MMK.hist	The largest city above the Arctic Circle; its harbour never freezes.
+port.RTM.hist	At the mouth of the Rhine; Europe's largest port for half a century.
+port.HAM.hist	A Hanseatic city since the Middle Ages, “Germany's gateway to the world”.
+port.TNG.hist	Tanger Med, opened in 2007, is Africa's largest container port.
+port.LOS.hist	Nigeria's main port, gateway to West Africa's largest economy.
+port.DUR.hist	Founded as Port Natal in 1824; today Africa's busiest container port.
+port.SSZ.hist	Latin America's largest port; coffee made it rich in the 19th century.
+port.ONX.hist	Guards the Caribbean entrance to the Panama Canal, opened in 1914.
+port.NYC.hist	Immigrants arrived via Ellis Island; container shipping began here in 1956.
+port.LAX.hist	Together with Long Beach, the busiest container port in the Americas.
+port.YVR.hist	Canada's largest port, linked to the Atlantic by railway since 1887.
+port.SYD.hist	The first European settlers in Australia landed here in 1788.
+port.HOU.hist	A 50-mile ship channel made Houston a giant of oil and chemicals.
+port.BUE.hist	Grain and beef from the pampas sailed from the Río de la Plata.
+port.VAP.hist	The “Jewel of the Pacific” before the Panama Canal opened.
+port.CLL.hist	Spanish galleons carried Peruvian silver from here.
+port.DKR.hist	Africa's westernmost port, a stop on the way to South America.
+port.CPT.hist	Founded in 1652 as a supply station on the route to India.
+port.MBA.hist	East Africa's oldest port; Fort Jesus has guarded it since 1593.
+port.FRE.hist	Western Australia's main port, founded in 1829.
+port.JKT.hist	As Batavia, it was the capital of the Dutch East India Company.
+port.MNL.hist	For 250 years the Manila galleons sailed from here to Acapulco.
+port.LON.hist	Once the busiest port in the world, the heart of a global empire.
+port.DUB.hist	Founded by the Vikings in 841 at the mouth of the Liffey.
+port.TAO.hist	A former German concession, now one of China's biggest ports for containers and ore.
+port.TSN.hist	Beijing's gateway to the sea and one of the world's largest ports.
+port.KHH.hist	Taiwan's largest port, handling most of the island's container trade.
+port.PKG.hist	Malaysia's busiest port, on the Strait of Malacca.
+port.LCH.hist	Thailand's main deep-sea port and a hub for car exports.
+port.SAV.hist	Founded in 1733; now one of the fastest-growing container ports in the USA.
+port.VLC.hist	The busiest container port on the Mediterranean.
+port.VCE.hist	The Republic of Venice ruled trade with the East for centuries.
+port.GOA.hist	Birthplace of Columbus and Venice's great rival in medieval trade.
+port.LIS.hist	Vasco da Gama sailed from here to India in 1497.
+port.ALY.hist	Founded by Alexander the Great; its Pharos lighthouse was a wonder of the world.
+port.CCU.hist	Capital of British India; jute and tea were shipped from its docks.
+port.HAV.hist	The Spanish treasure fleets gathered here before crossing the Atlantic.
+port.RIO.hist	Gold from Minas Gerais was shipped through Guanabara Bay.
+port.SFO.hist	The 1849 Gold Rush turned it into a boomtown almost overnight.
+port.LPL.hist	The world's first commercial wet dock opened here in 1715.

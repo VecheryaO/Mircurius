@@ -165,20 +165,15 @@ namespace Mircurius
             _ui.GuideWorld = () => _guideTarget;
             _ui.InTutorial = () => _guide;
 
-            // v1.2: полная версия (Google Play Billing) и достижения (на устройстве + Play Games).
-            _ui.FullOwned = () => FullVersion.Unlocked;
-            _ui.TrialPending = () => FullVersion.TrialPending;
-            _ui.OnUpsell += ShowUpsell;
+            // С 1.4.0 покупок нет: все режимы открыты, реклама у всех. Достижения — на устройстве + Play Games.
+            _ui.FullOwned = () => true;
+            _ui.TrialPending = () => false;
             _ui.OnAdBonus += WatchAdBonus;
-            FullVersion.Changed += OnFullVersionChanged;
-            FullVersion.Failed += code => _ui.Toast(Loc.T(code == "deferred" ? "full.deferred" : code == "unavailable" ? "full.unavailable" : "full.failed"), 3f);
             Games.Unlocked += id =>
             {
                 Sfx.Play(SfxKind.Coins, 0.7f);
                 _ui.Toast(Loc.F("toast.achievement", Loc.T("ach." + id + ".title")), 3f);
             };
-            _wasOwned = FullVersion.Owned;
-            FullVersion.Init();
             Games.Init();
             _ui.OnPreviewContract += c => UpdateRoutes(c, framePreview: true);
             _ui.OnMenu += OpenMenu;
@@ -224,45 +219,7 @@ namespace Mircurius
             _ui.ShowSetup(StartGame, File.Exists(SavePath) ? ContinueGame : (Action)null, ShowRules, OpenMenu, StartDaily, DailyInfo());
         }
 
-        // ───────────────────────── полная версия и достижения ─────────────────────────
-
-        bool _wasOwned;   // задаётся в Awake (PlayerPrefs нельзя читать в инициализаторе поля MonoBehaviour)
-
-        void OnFullVersionChanged()
-        {
-            if (_ui.UpsellOpen) ShowUpsell();
-            bool owned = FullVersion.Owned;
-            if (owned && _game != null) _game.Settings.FullVersion = true;   // купили посреди партии — третье судно сразу
-            if (owned != _wasOwned)
-            {
-                _wasOwned = owned;
-                if (owned) _ui.Toast(Loc.T("full.thanks"), 3f);
-                if (_game == null && !_ui.UpsellOpen) ShowSetupScreen();      // снять замки на экране настройки
-            }
-        }
-
-        void ShowUpsell() => _ui.ShowUpsell(new UpsellModel
-        {
-            Owned = FullVersion.Owned, Busy = FullVersion.Busy, Ready = FullVersion.Ready, Price = FullVersion.Price,
-            OnBuy = FullVersion.Buy, OnRestore = FullVersion.Restore,
-            Trial = FullVersion.TrialPending, Video = _ui.RewardedOffered, OnVideo = WatchTrialVideo,
-        });
-
-        /// <summary>Бесплатная версия: видео за одну партию в платном режиме («Соло», сценарий, сильный ИИ, партия дня).</summary>
-        void WatchTrialVideo()
-        {
-            if (FullVersion.Owned || FullVersion.TrialPending) return;
-            bool shown = _ui.ShowRewarded(() =>
-            {
-                FullVersion.GrantTrial();
-                Sfx.Play(SfxKind.Coins);
-                _ui.Toast(Loc.T("full.trialReady"), 4f);
-                // Снять замки на экране настройки; в партии — обновить открытое окно.
-                if (_game == null) ShowSetupScreen();
-                else if (_ui.UpsellOpen) ShowUpsell();
-            });
-            if (!shown) _ui.Toast(Loc.T("ad.unavailable"), 3f);
-        }
+        // ───────────────────────── реклама за награду ─────────────────────────
 
         /// <summary>Бесплатная версия, партия против ИИ: деньги за видео раз в несколько раундов.</summary>
         void WatchAdBonus()
@@ -279,13 +236,6 @@ namespace Mircurius
                 RefreshAll();
             });
             if (!shown) _ui.Toast(Loc.T("ad.unavailable"), 3f);
-        }
-
-        /// <summary>Партия использует то, что есть только в полной версии (или в пробной партии за видео).</summary>
-        static bool NeedsFull(GameSettings s)
-        {
-            if (s.Mission >= 0) return s.Mission < Campaign.Missions.Length && !Campaign.Missions[s.Mission].Free;
-            return s.Mode == VictoryMode.Solo || s.Daily || s.Scenario != Scenario.None || s.AiLevel >= 2;
         }
 
         void ShowAchievements() => _ui.ShowAchievements(new AchievementsModel
@@ -324,6 +274,15 @@ namespace Mircurius
                 Upgrade = u =>
                 {
                     if (_game.BuyUpgrade(_game.ActiveShip, u)) { Sfx.Play(SfxKind.Take); RefreshAll(); Games.Check(_game); _ui.Toast(Loc.F("toast.upgrade", Loc.T("upg." + u))); }
+                },
+                LevelUp = () =>
+                {
+                    var ship = _game.ActiveShip;
+                    if (_game.LevelUp(ship))
+                    {
+                        Sfx.Play(SfxKind.Horn, 0.6f); RefreshAll(); Games.Check(_game);
+                        _ui.Toast(Loc.F("toast.levelUp", ship.Name, Loc.T("level." + ship.Level)));
+                    }
                 },
                 Repair = () =>
                 {
@@ -420,7 +379,6 @@ namespace Mircurius
         {
             if (index < 0 || index >= Campaign.Missions.Length) return;
             var m = Campaign.Missions[index];
-            if (!m.Free && !FullVersion.Unlocked) { ShowUpsell(); return; }
             StartGame(m.Build(string.IsNullOrEmpty(playerName) ? Loc.T("setup.defaultName") : playerName, Environment.TickCount, index));
         }
 
@@ -537,11 +495,9 @@ namespace Mircurius
                 // «Партия дня» переигрывается той же самой раскладкой — можно улучшить свой результат.
                 Seed = s.Daily ? s.Seed : Environment.TickCount, Daily = s.Daily,
                 PassPorts = s.PassPorts, AiLevel = s.AiLevel, Scenario = s.Scenario, Finance = s.Finance,
-                Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards, Wear = s.Wear,
+                Terminals = s.Terminals, Tactics = s.Tactics, Hazards = s.Hazards, Wear = s.Wear, MapScale = s.MapScale,
                 Players = s.Players.Select(p => new PlayerSetup { Name = p.Name, IsAI = p.IsAI, StartClass = p.StartClass, AiLevel = p.AiLevel }).ToList()
             };
-            // Пробная партия кончилась — платный режим снова за покупку или новое видео.
-            if (NeedsFull(copy) && !FullVersion.Unlocked) { ShowUpsell(); return; }
             StopGame();
             StartGame(copy);
         }
@@ -999,22 +955,23 @@ namespace Mircurius
         bool HumanWatching() => !_game.Active.IsAI;
 
         /// <summary>
-        /// Бросок уже сделан (_game.LastDie и бонусы известны). Большой кубик посреди карты катится,
-        /// подпрыгивает, грани мелькают и замедляются; ложится на выпавшую грань; затем фишки-бонусы
-        /// («+1 двигатель», «+1 событие») и итог. ИИ — короче.
+        /// Бросок уже сделан (_game.LastDie1/2 и бонусы известны). Два больших кубика посреди карты катятся,
+        /// подпрыгивают, грани мелькают и замедляются; ложатся на выпавшие грани; затем фишки-бонусы
+        /// («+2 дубль», «+2 двигатель», «+2 событие») и итог. ИИ — короче.
         /// </summary>
         IEnumerator AnimateDice(Color tint, bool fast)
         {
-            int die = _game.LastDie, engine = _game.LastEngineBonus, bonus = _game.LastEventBonus, line = _game.LastClassBonus;
+            int die1 = _game.LastDie1, die2 = _game.LastDie2, dbl = _game.LastDoubleBonus;
+            int engine = _game.LastEngineBonus, bonus = _game.LastEventBonus, line = _game.LastClassBonus;
             Sfx.Play(SfxKind.Dice);
             if (!ViewPrefs.BigDice)
             {
                 // Без кубика посреди карты: грани мелькают только на кубике в панели хода.
                 float shortDur = fast ? 0.3f : 0.5f, step = 0.05f;
-                int f0 = UnityEngine.Random.Range(1, 7);
+                int f0 = UnityEngine.Random.Range(2, 13);
                 for (float s = 0; s < shortDur; s += step)
                 {
-                    int f; do { f = UnityEngine.Random.Range(1, 7); } while (f == f0);
+                    int f; do { f = UnityEngine.Random.Range(2, 13); } while (f == f0);
                     f0 = f;
                     _ui.SetDiceFace(f0, true);
                     yield return new WaitForSeconds(step);
@@ -1029,7 +986,7 @@ namespace Mircurius
             _ui.DiceShow(tint);
             float dur = fast ? 0.5f : 0.85f;
             float t = 0, nextFace = 0, faceStep = 0.04f;
-            int face = UnityEngine.Random.Range(1, 7);
+            int face = UnityEngine.Random.Range(1, 7), face2 = UnityEngine.Random.Range(1, 7);
             while (t < dur)
             {
                 float p = t / dur;
@@ -1037,12 +994,14 @@ namespace Mircurius
                 {
                     int f; do { f = UnityEngine.Random.Range(1, 7); } while (f == face);
                     face = f;
+                    do { f = UnityEngine.Random.Range(1, 7); } while (f == face2);
+                    face2 = f;
                     nextFace = t + faceStep;
-                    faceStep *= 1.18f;   // грани сменяются всё реже — кубик «замедляется»
+                    faceStep *= 1.18f;   // грани сменяются всё реже — кубики «замедляются»
                 }
                 float bounce = Mathf.Abs(Mathf.Sin(p * Mathf.PI * 3f)) * (1f - p);
-                _ui.DiceFrame(face, (1f - p) * (1f - p) * 540f, 1f + 0.18f * bounce, 70f * bounce);
-                _ui.SetDiceFace(face, true);
+                _ui.DiceFrame(face, face2, (1f - p) * (1f - p) * 540f, 1f + 0.18f * bounce, 70f * bounce);
+                _ui.SetDiceFace(face + face2, true);
                 t += Time.deltaTime;
                 yield return null;
             }
@@ -1050,14 +1009,15 @@ namespace Mircurius
             if (!fast && HumanWatching()) Haptic(30, 150);   // кубик «стукнул» о стол
             for (float k = 0; k < 0.18f; k += Time.deltaTime)
             {
-                _ui.DiceFrame(die, 0, Mathf.Lerp(1.25f, 1f, k / 0.18f), 0);
+                _ui.DiceFrame(die1, die2, 0, Mathf.Lerp(1.25f, 1f, k / 0.18f), 0);
                 yield return null;
             }
-            _ui.DiceFrame(die, 0, 1f, 0);
+            _ui.DiceFrame(die1, die2, 0, 1f, 0);
             _ui.SetDiceFace(_roll, false);
-            if (engine != 0 || bonus != 0 || line != 0)
+            if (dbl != 0 || engine != 0 || bonus != 0 || line != 0)
             {
                 yield return new WaitForSeconds(fast ? 0.1f : 0.2f);
+                if (dbl != 0) { _ui.DiceChip(dbl, Loc.T("dice.double")); Sfx.Play(SfxKind.Take, 0.6f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
                 if (engine != 0) { _ui.DiceChip(engine, Loc.T("dice.engine")); Sfx.Play(SfxKind.Take, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
                 if (line != 0) { _ui.DiceChip(line, Loc.T("dice.line")); Sfx.Play(SfxKind.Take, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }
                 if (bonus != 0) { _ui.DiceChip(bonus, Loc.T("dice.event")); Sfx.Play(bonus > 0 ? SfxKind.Take : SfxKind.Bad, 0.5f); yield return new WaitForSeconds(fast ? 0.15f : 0.3f); }

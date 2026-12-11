@@ -36,7 +36,7 @@ namespace Mircurius.Core
         {
             new PortDef("SHA", "Шанхай",          121.80f,  31.20f, 30000, false, 3),
             new PortDef("SIN", "Сингапур",        103.80f,   1.26f, 30000, false, 3),
-            new PortDef("PUS", "Пусан",           129.04f,  35.10f, 25000, false, 2),
+            new PortDef("PUS", "Пусан",           129.04f,  35.10f, 25000, false, 3),
             new PortDef("YOK", "Иокогама",        139.65f,  35.30f, 30000, false, 2),
             new PortDef("HKG", "Гонконг",         114.17f,  22.30f, 25000, false, 2),
             new PortDef("VVO", "Владивосток",     131.90f,  43.10f, 15000, false, 1),
@@ -75,6 +75,23 @@ namespace Mircurius.Core
             // 1.3.7: Британия и Ирландия (новые порты — только в конец списка: номера портов в сохранениях)
             new PortDef("LON", "Лондон",            1.55f,  51.50f, 25000, false, 3),
             new PortDef("DUB", "Дублин",           -6.05f,  53.35f, 12000, true,  1),
+            // 1.4.0: крупнейшие порты сегодня и великие порты истории (дописываются в конец — сохранения).
+            new PortDef("TAO", "Циндао",          120.32f,  36.03f, 25000, false, 3),
+            new PortDef("TSN", "Тяньцзинь",       117.85f,  38.95f, 25000, false, 2),
+            new PortDef("KHH", "Гаосюн",          120.27f,  22.60f, 20000, false, 2),
+            new PortDef("PKG", "Порт-Кланг",      101.35f,   3.00f, 20000, false, 2),
+            new PortDef("LCH", "Лэмчабанг",       100.88f,  13.08f, 15000, false, 2),
+            new PortDef("SAV", "Саванна",         -80.90f,  32.03f, 20000, false, 2),
+            new PortDef("VLC", "Валенсия",         -0.30f,  39.45f, 18000, true,  2),
+            new PortDef("VCE", "Венеция",          12.35f,  45.40f, 15000, true,  1),
+            new PortDef("GOA", "Генуя",             8.92f,  44.40f, 18000, true,  2),
+            new PortDef("LIS", "Лиссабон",         -9.20f,  38.69f, 15000, true,  1),
+            new PortDef("ALY", "Александрия",      29.88f,  31.20f, 12000, false, 2),
+            new PortDef("CCU", "Калькутта",        88.05f,  21.65f, 12000, false, 1),
+            new PortDef("HAV", "Гавана",          -82.35f,  23.15f, 12000, false, 1),
+            new PortDef("RIO", "Рио-де-Жанейро",  -43.17f, -22.90f, 15000, false, 2),
+            new PortDef("SFO", "Сан-Франциско",  -122.45f,  37.80f, 25000, false, 2),
+            new PortDef("LPL", "Ливерпуль",        -3.00f,  53.45f, 18000, false, 2),
         };
 
         public static readonly WaypointDef[] Waypoints =
@@ -246,6 +263,20 @@ namespace Mircurius.Core
             new WaypointDef("BERG", "Берингов пролив",   -168.90f,  65.80f),
             new WaypointDef("BERS", "Берингово море",    -172.00f,  58.00f),
             new WaypointDef("CELT", "Кельтское море",     -6.30f,  50.20f),   // 1.3.7: путь в Дублин (ориентиры дописываются в конец)
+            // 1.4.0: подходы к новым портам.
+            new WaypointDef("YLW",  "Жёлтое море",        122.80f,  34.00f),
+            new WaypointDef("SHDG", "Мыс Чэншань",        123.00f,  37.40f),
+            new WaypointDef("BOHA", "Бохайский пролив",   121.00f,  38.40f),
+            new WaypointDef("CAMU", "Мыс Камау",          104.50f,   7.50f),
+            new WaypointDef("GTHA", "Сиамский залив",     100.60f,  10.80f),
+            new WaypointDef("PALO", "Мыс Палос",            0.50f,  37.30f),
+            new WaypointDef("NAO",  "Мыс Ла-Нао",           0.70f,  38.70f),
+            new WaypointDef("NILE", "Дельта Нила",         31.00f,  32.00f),
+            new WaypointDef("SFOA", "Подход к Сан-Франциско", -123.60f, 36.80f),
+            new WaypointDef("IRS",  "Ирландское море",     -5.60f,  52.90f),
+            new WaypointDef("ANGN", "Англси",              -4.30f,  53.55f),
+            new WaypointDef("OTRA", "Пролив Отранто",      18.95f,  40.30f),
+            new WaypointDef("ADRC", "Адриатическое море",  15.50f,  43.00f),
         };
 
         public static readonly RouteDef[] Routes =
@@ -257,10 +288,10 @@ namespace Mircurius.Core
             new RouteDef(null, "PUS", "SOJ", "SOJ2", "VVO"),
             new RouteDef(null, "GDNG", "LUZ", "WPAC", "WPC2", "HAW"),   // 1.3.6: из Гонконга не две линии почти вплотную
             new RouteDef(null, "YOKA", "JPE", "NPC1", "NPC2", "NPC3", "NPC4", "YVRA", "YVR"),
-            new RouteDef(null, "NPC4", "CALN", "LAXA", "LAX"),
+            new RouteDef(null, "NPC4", "CALN", "SFOA", "LAXA", "LAX"),
             new RouteDef(null, "JPE", "WPAC"),
             // Малакка, Индийский океан
-            new RouteDef(null, "SIN", "MAL", "MALN", "BENG", "LKA", "CMB"),
+            new RouteDef(null, "SIN", "MAL", "PKG", "MALN", "BENG", "LKA", "CMB"),   // 1.4.0: Порт-Кланг на Малаккском пути
             new RouteDef(null, "LKA", "COM", "ARB2", "BOM"),
             new RouteDef(null, "ARB2", "ARB", "HORN", "ADEN", "BAB", "RED1", "RED2", "RED3", "GSUZ", "SUEZ"),
             new RouteDef(null, "RED2", "JED"),
@@ -276,13 +307,13 @@ namespace Mircurius.Core
             new RouteDef(null, "GUIN", "WAFR", "CVRD", "CANR", "MORC", "GIBW", "TNG"),
             new RouteDef(null, "NAMB", "SROQ"),   // 1.3.6: не от мыса рядом с линией на Намибию
             // Средиземное и Чёрное моря
-            new RouteDef(null, "TNG", "ALBO", "MEDW", "SARD", "SICL", "MEDC", "CRET", "SARO", "PIR"),
-            new RouteDef(null, "CRET", "MEDE", "PSD"),
+            new RouteDef(null, "TNG", "ALBO", "PALO", "MEDW", "SARD", "SICL", "MEDC", "CRET", "SARO", "PIR"),
+            new RouteDef(null, "CRET", "MEDE", "NILE", "PSD"),
             new RouteDef(null, "CRET", "AEGS", "AEGN", "DARD", "MARM", "IST"),
             new RouteDef(null, "IST", "BOSP", "BLK1", "BLK2", "NVS"),
             // Европа
             new RouteDef(null, "GIBW", "CSV", "PORT", "FIN", "BISC", "USHT", "CHAN", "DOVR", "LON", "RTM"),   // 1.3.7: Лондон на линии
-            new RouteDef(null, "USHT", "CELT", "DUB"),   // 1.3.7: Дублин через Кельтское море, в обход Корнуолла
+            new RouteDef(null, "USHT", "CELT", "IRS", "DUB"),   // 1.3.7: Дублин через Кельтское море, в обход Корнуолла
             new RouteDef(null, "RTM", "NSEA", "GBGT", "HAM"),
             new RouteDef(null, "NSEA", "NSEN", "SKAG", "SKGN", "KATT", "ORES", "BAL1", "BAL2", "GOF", "GOF2", "LED"),
             new RouteDef(null, "NSEN", "NORW", "NORW2", "LOFO", "NCAP", "KOLA", "MMK"),
@@ -290,7 +321,7 @@ namespace Mircurius.Core
             new RouteDef(null, "USHT", "ATL1", "ATL2", "ATL3", "NYA", "NYC"),
             new RouteDef(null, "CSV", "AZOR", "BERM", "NYA"),   // 1.3.6: не от Гибралтара рядом с линией на Сан-Висенти
             new RouteDef(null, "BERM", "SARG", "MONA", "CARB", "ONX"),
-            new RouteDef(null, "MONA", "ANTL", "GUYA", "SROQ", "BAHI", "ABRO", "CFRI", "SSZ"),
+            new RouteDef(null, "MONA", "ANTL", "GUYA", "SROQ", "BAHI", "ABRO", "CFRI", "RIO", "SSZ"),   // 1.4.0: Рио на пути в Сантус
             new RouteDef(null, "SROQ", "MATL", "CVRD"),
             new RouteDef(null, "SSZ", "PLAT", "PATG", "HORC", "CHL1", "CHL2", "PERU", "ECUA", "BALA", "BALB"),
             new RouteDef("panama", "ONX", "BALB"),
@@ -299,7 +330,7 @@ namespace Mircurius.Core
             new RouteDef(null, "LAXA", "CPAC", "HAW"),
             new RouteDef(null, "HAW", "EQP", "SPAC", "SPAC2", "SYDN"),
             // v1.1: новые порты
-            new RouteDef(null, "HOU", "GOMX", "FLST", "BAHM", "BERM"),
+            new RouteDef(null, "HOU", "GOMX", "HAV", "FLST", "BAHM", "BERM"),   // 1.4.0: Гавана на пути через Флоридский пролив
             new RouteDef(null, "GOMX", "YUC", "CARB"),
             new RouteDef(null, "PLAT", "BUE"),
             new RouteDef(null, "CHL2", "VAP"),
@@ -308,6 +339,20 @@ namespace Mircurius.Core
             new RouteDef(null, "SOMA", "MBA"),
             new RouteDef(null, "SIO3", "FRE"),
             new RouteDef(null, "SCS2", "MNL"),
+            // 1.4.0: новые порты.
+            new RouteDef(null, "SHA", "YLW", "SHDG", "BOHA", "TSN"),
+            new RouteDef(null, "YLW", "TAO"),
+            new RouteDef(null, "TWS", "KHH"),
+            new RouteDef(null, "SCS", "CAMU", "GTHA", "LCH"),
+            new RouteDef(null, "BAHM", "SAV"),
+            new RouteDef(null, "PALO", "NAO", "VLC"),
+            new RouteDef(null, "MEDC", "OTRA", "ADRC", "VCE"),
+            new RouteDef(null, "MEDW", "GOA"),
+            new RouteDef(null, "PORT", "LIS"),
+            new RouteDef(null, "NILE", "ALY"),
+            new RouteDef(null, "BENG", "CCU"),
+            new RouteDef(null, "SFOA", "SFO"),
+            new RouteDef(null, "IRS", "ANGN", "LPL"),
             // Северный морской путь (только летом)
             new RouteDef("nsr", "KOLA", "BRNT", "KGAT", "KARA", "VILK", "LAPT", "SANN", "ESIB", "CHUK", "CHK2", "BERG", "BERS", "NPC2"),
         };

@@ -196,8 +196,8 @@ turn.distance	Askelia satamaan: {0} · {1}
 turn.late	myöhässä, vuoroja: {0}
 turn.left	vuoroja jäljellä: {0}
 turn.noDeadline	ei aikarajaa
-turn.roll	Heitä noppaa
-turn.rollHint	Alus liikkuu täsmälleen nopan silmäluvun verran; satamaan saapuminen päättää siirron.
+turn.roll	Heitä noppia
+turn.rollHint	Alus etenee täsmälleen kahden nopan summan (tuplat antavat +2); satamaan saapuminen päättää siirron.
 turn.choose	Valitse korostettu piste kartalta
 turn.chooseHint.desktop	Vie osoitin päälle nähdäksesi reitin. Tab – selaa vaihtoehtoja, Enter – lähde, välilyönti – alukseen.
 turn.chooseHint.touch	Napauta rengasta nähdäksesi reitin; napauta uudelleen tai yllä olevaa painiketta lähteäksesi.
@@ -469,11 +469,11 @@ tut.next	Seuraava
 tut.play	Pelaa
 tut.skip	Ohita
 tut.1.title	Tavoite
-tut.1.text	Johdat varustamoa vuonna 2026. Kuljeta lastia 39 maailman sataman välillä ja tee rahaa. Peli kestää sovitun määrän kierroksia; kierros on kaksi viikkoa. Pääoma-tilassa voittaa arvokkain yhtiö, Ennätys-tilassa se, jolla on eniten toimituksia.
+tut.1.text	Johdat varustamoa vuonna 2026. Kuljeta lastia 55 maailman sataman välillä ja tee rahaa. Peli kestää sovitun määrän kierroksia; kierros on kaksi viikkoa. Pääoma-tilassa voittaa arvokkain yhtiö, Ennätys-tilassa se, jolla on eniten toimituksia.
 tut.2.title	Sopimukset
 tut.2.text	Avaa satamassa rahtipörssi ja ota sopimus: lasti, määränpää ja rahti. Aluksessasi on kaksi ruumaa. Valitse samaan suuntaan meneviä lasteja – kaksi samaan suuntaan lastattua ruumaa kannattaa parhaiten. Jokaisessa sopimuksessa näkyy, montako vuoroa matka kestää ja paljonko jää käteen polttoaineen ja maksujen jälkeen.
 tut.3.title	Sinun vuorosi
-tut.3.text	Heitä noppaa: alus liikkuu täsmälleen niin monta askelta. Jokainen satama on pakollinen pysähdys. Kartan korostetut renkaat näyttävät, minne voit mennä. Saat maksun, kun saavut määränpään satamaan.
+tut.3.text	Heitä kahta noppaa: alus etenee täsmälleen niin monta askelta, ja tuplat antavat +2. Askel on kiinteä matka merellä, joten pitkät matkat vievät enemmän vuoroja. Jokainen satama on pakollinen pysähdys. Kartan korostetut renkaat näyttävät, minne voit mennä. Saat maksun saapuessasi määräsatamaan.
 tut.4.title	Meri ei armahda
 tut.4.text	Punaiset ympyrät ovat tapahtumapisteitä: myrskyjä, hätäkutsuja, merirosvoja, jäätä. Joskus sinun on tehtävä päätös. Suez ja Panama perivät maksuja, ja Koillisväylä on auki vain heinäkuusta lokakuuhun. Joka kolmas kierros tulee markkinauutisia: lakkoja, rahtibuumeja, kuivuutta Panamassa.
 tut.5.title	Pelin loppu
@@ -482,8 +482,8 @@ setup.continue	Jatka peliä
 setup.continueHint	Peli tallentuu automaattisesti jokaisen vuoron alussa.
 setup.modeCapitalHint	Arvokkain yhtiö voittaa: kassa plus ostetut alukset kulumalla vähennettynä.
 setup.modeRecordHint	Toimitus ajallaan – 2 pistettä, myöhässä – 1. Tasatilanteessa raha ratkaisee.
-coach.preroll.port	Ota ensin sopimus alla olevasta pörssistä – kortti näyttää reitin kartalla. Heitä sitten noppaa.
-coach.preroll.sea	Heitä noppaa: alus liikkuu täsmälleen niin monta askelta.
+coach.preroll.port	Ota ensin sopimus alla olevasta pörssistä — kortti näyttää reitin kartalla. Heitä sitten noppia.
+coach.preroll.sea	Heitä noppia: alus etenee täsmälleen niin monta askelta.
 coach.choose.touch	Napauta korostettua rengasta nähdäksesi reitin, napauta sitten uudelleen tai paina Purjehdi.
 coach.choose.desktop	Vie osoitin korostetun renkaan päälle nähdäksesi reitin ja lähde napsauttamalla.
 coach.post.port	Täällä voit purkaa lastin ja ottaa uutta. Kun olet valmis, lopeta vuoro.
@@ -494,7 +494,7 @@ turn.eta	Askelia satamaan: {0} · vuoroja ≈ {1} · {2}
 turn.payNow	Maksetaan nyt: {0}, koko summa {1}
 warn.tooLate	Ei ehdi ennen pelin loppua
 warn.likelyLate	Aikaraja ylittyy todennäköisesti
-market.eta	Askelia: {0} · vuoroja ≈ {1}
+market.eta	{0} · vuoroja ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	samaan suuntaan
 market.hint.touch	Napauta korttia nähdäksesi reitin kartalla; napauta uudelleen ottaaksesi sen.
@@ -512,7 +512,7 @@ opt.passPorts	Satamien ohitus (pysähdy halutessasi)
 setup.aiLevel	Tekoälyn taso
 setup.aiEasy	Helppo
 setup.aiNormal	Normaali
-turn.rollHint.pass	Alus liikkuu täsmälleen nopan silmäluvun verran; satamassa voit pysähtyä tai jatkaa matkaa.
+turn.rollHint.pass	Alus etenee täsmälleen kahden nopan summan (tuplat antavat +2); satamassa voit pysähtyä tai jatkaa.
 menu.vibrate	Värinä
 menu.stats	Tilastot
 stats.line1	Pelattuja pelejä: {0} · voittoja: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Korvaa rahalliset menetykset myrskyistä, jäistä, konevioist
 upg.ExtraHold	Kolmas ruuma
 upg.ExtraHold.hint	Alus ottaa kolme sopimusta kahden sijaan.
 upg.FastEngine	Nopea moottori
-upg.FastEngine.hint	+1 jokaiseen nopanheittoon.
+upg.FastEngine.hint	+2 jokaiseen heittoon.
 upg.EcoEngine	LNG-moottori
 upg.EcoEngine.hint	Polttoaine on 40 % halvempaa, eikä EU:n päästömaksua peritä.
 turn.freeHolds	Vapaita ruumia: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Avautuu, kun suoritat edellisen tehtävän
 camp.play	Pelaa
 camp.replay	Pelaa uudelleen
 card.Boost	Täysi vauhti
-card.Boost.hint	+2 seuraavaan heittoon
+card.Boost.hint	+4 seuraavaan heittoon
 card.Pilot	Luotsi
 card.Pilot.hint	Seuraava matka: vaarat eivät haittaa, kanavat ovat ilmaisia
 card.Rush	Kiirerahti
@@ -721,11 +721,11 @@ goal.Terminals	Osta terminaalit {0} satamaan – aikaa {1} kierrosta
 goal.Hot	Nappaa {0} kuumaa rahtia – aikaa {1} kierrosta
 goal.Lead	Ohita kaikki kilpailijat, etumatka {0} – aikaa {1} kierrosta
 guide.offer.title	Ensimmäinen matka
-guide.offer.text	Lyhyt opastus: nuolet näyttävät, miten otat lastin, heität noppaa, valitset reitin ja teet toimituksen. Se vie pari minuuttia.
+guide.offer.text	Lyhyt opastus: nuolet näyttävät, miten otat lastin, heität noppia, valitset reitin ja toimitat. Se vie pari minuuttia.
 guide.offer.yes	Aloita opastus
 guide.offer.no	Pelkät säännöt
 guide.take	Ota tämä lasti
-guide.roll	Heitä noppaa
+guide.roll	Heitä noppia
 guide.sail	Purjehdi tänne – napsauta rengasta
 guide.sail.touch	Purjehdi tänne – napauta rengasta
 guide.confirm	Paina Purjehdi
@@ -867,7 +867,7 @@ camera.pan	Pidä alus näkyvissä
 camera.zoom	Seuraa ja zoomaa
 menu.fx	Tehosteet kartan päällä
 fx.portBanner	Satamaan saapumisen banneri
-fx.bigDice	Iso noppa kartalla
+fx.bigDice	Isot nopat kartalla
 fx.fly	Kolikot ja lasti toimituksessa
 fx.reports	Tapahtuma- ja vuoroyhteenvetokortit
 fx.roundSummary	”Kierroksen tulokset” -ikkuna
@@ -882,10 +882,10 @@ toast.adBonus	+{0} videon katsomisesta
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Luokkien kyvyt —
 perk.Universal	ottaa minkä tahansa lastin, mutta saa 85 % rahdista.
-perk.Container	linjaliikenne: noppa näyttää aina vähintään 2.
-perk.Tanker	+10 % vähintään 20 askeleen matkoista.
+perk.Container	linjaliikenne: noppien summa on aina vähintään 6.
+perk.Tanker	+10 % vähintään 6 400 meripeninkulman matkoista.
 perk.Bulker	polttoaine −25 %, satamamaksut puolet pienemmät.
-perk.RoRo	+2 seuraavaan heittoon toimituksen jälkeen.
+perk.RoRo	+4 seuraavaan heittoon toimituksen jälkeen.
 upg.StrongHull	Vahvistettu runko
 upg.StrongHull.hint	Myrsky, lastin siirtyminen ja menetetyt kontit maksavat puolet vähemmän; myrsky ei enää vie vuoroa.
 upg.Security	Aseistetut vartijat
@@ -932,3 +932,119 @@ consent.no	Vain tavalliset mainokset
 port.LON	Lontoo
 port.DUB	Dublin
 wp.CELT	Kelttiläinen meri
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Kaasutankkeri
+class.CarCarrier	Autonkuljetusalus
+class.Cruise	Risteilyalus
+perk.Gas	kuljettaa vain LNG:tä; höyrystyvä kaasu käy polttoaineeksi: polttoaine −40 %.
+perk.CarCarrier	kuljettaa sähköautoja (ro-ro) lisäkansilla: +1 ruuma.
+perk.Cruise	kuljettaa vain matkustajia; satamat ottavat risteilyalukset vastaan maksutta.
+cargo.Gas	LNG
+cargo.Passengers	Matkustajat
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Taso I
+level.2	Taso II
+level.3	Taso III
+level.4	Taso IV
+log.levelUp	{0} nosti aluksen ”{1}” tasolle: {2}, hinta {3}
+toast.levelUp	”{0}”: nyt {1}
+err.upgradeByLevel	Tässä mallissa ruumat ja nopeus kasvavat tason mukana
+fleet.levelTitle	Aluksen ”{0}” mallitaso: {1}
+fleet.levelHint.2	Yksi ruuma lisää.
+fleet.levelHint.3	Tehokkaammat koneet: +2 jokaiseen heittoon.
+fleet.levelHint.4	Lippulaiva: yksi ruuma lisää (enintään neljä) ja +10 % jokaisesta toimituksesta.
+fleet.levelMax	Korkein taso saavutettu
+fleet.models	Mallit tasoilla I–IV ({0}):
+fleet.modelsHint	Kaasutankkeri, autonkuljetusalus ja risteilyalus kasvavat tasonsa mukana: lisää ruumia, tehokkaammat koneet, uusi ulkoasu. Saatavilla jokaisessa pelissä.
+dice.double	tuplat
+setup.mapScale	Matkojen pituus
+setup.mapScale.0	Lyhyet matkat
+setup.mapScale.1	Tavallinen
+setup.mapScale.2	Pitkät matkat
+setup.mapScale.hint	Yksi askel on noin {0} meripeninkulmaa. Lyhyemmät askeleet tarkoittavat pidempiä matkoja ja enemmän tapahtumia merellä.
+unit.nm	{0} mpk
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venetsia
+port.GOA	Genova
+port.LIS	Lissabon
+port.ALY	Aleksandria
+port.CCU	Kalkutta
+port.HAV	Havanna
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Keltainenmeri
+wp.SHDG	Chengshanin niemi
+wp.BOHA	Bohainsalmi
+wp.CAMU	Cà Maun niemi
+wp.GTHA	Thaimaanlahti
+wp.PALO	Palosin niemi
+wp.NAO	La Naon niemi
+wp.NILE	Niilin suisto
+wp.SFOA	San Franciscon edusta
+wp.IRS	Irlanninmeri
+wp.ANGN	Anglesey
+wp.OTRA	Otrantonsalmi
+wp.ADRC	Adrianmeri
+port.SHA.hist	Maailman suurin konttisatama vuodesta 2010; Yangshanin terminaali on merellä saarilla.
+port.SIN.hist	Perustettiin vapaasatamaksi 1819, nykyään maailman suurin uudelleenlastaussatama.
+port.PUS.hist	Korean tärkein meriportti: suurin osa maan konteista kulkee täältä.
+port.YOK.hist	Avattiin ulkomaankaupalle 1859, ja siitä tuli Japanin ikkuna länteen.
+port.HKG.hist	Vapaasatama vuodesta 1841 ja vuosikymmeniä maailman vilkkain konttisatama.
+port.VVO.hist	Perustettu 1860; Siperian radan päätepiste.
+port.BOM.hist	1870-luvun telakat tekivät Bombaysta ”Intian portin”.
+port.CMB.hist	Arabialaiset, portugalilaiset ja hollantilaiset kauppiaat poikkesivat täällä; nyt Intian valtameren solmukohta.
+port.DXB.hist	Jebel Ali, kaivettu aavikkoon 1979, on suurin ihmisen tekemä satama.
+port.JED.hist	Vuosisatojen ajan pyhiinvaeltajien meriportti Mekkaan.
+port.PSD.hist	Perustettiin 1859 Suezin kanavan rakentamista varten sen pohjoispäähän.
+port.PIR.hist	Ateenan satama 400-luvulta eaa.
+port.IST.hist	1 600 vuotta valtakuntien pääkaupunki ja Bosporin vartija.
+port.NVS.hist	Venäjän suurin Mustanmeren satama: öljyä ja viljaa.
+port.LED.hist	Pietari Suuri perusti kaupungin 1703 ”ikkunaksi Eurooppaan”.
+port.MMK.hist	Napapiirin pohjoispuolen suurin kaupunki; sen satama ei koskaan jäädy.
+port.RTM.hist	Reinin suulla; puoli vuosisataa Euroopan suurin satama.
+port.HAM.hist	Hansakaupunki keskiajalta asti, ”Saksan portti maailmaan”.
+port.TNG.hist	Vuonna 2007 avattu Tanger Med on Afrikan suurin konttisatama.
+port.LOS.hist	Nigerian pääsatama, portti Länsi-Afrikan suurimpaan talouteen.
+port.DUR.hist	Perustettiin Port Natalina 1824; nykyään Afrikan vilkkain konttisatama.
+port.SSZ.hist	Latinalaisen Amerikan suurin satama; kahvi teki siitä rikkaan 1800-luvulla.
+port.ONX.hist	Vartioi vuonna 1914 avatun Panaman kanavan Karibian puoleista suuta.
+port.NYC.hist	Siirtolaiset saapuivat Ellis Islandin kautta; konttikuljetukset alkoivat täältä 1956.
+port.LAX.hist	Yhdessä Long Beachin kanssa Amerikan suurin konttisatama.
+port.YVR.hist	Kanadan suurin satama, rautatieyhteys Atlantille vuodesta 1887.
+port.SYD.hist	Australian ensimmäiset eurooppalaiset siirtolaiset nousivat maihin täällä 1788.
+port.HOU.hist	80 kilometrin laivaväylä teki Houstonista öljyn ja kemian jättiläisen.
+port.BUE.hist	Pampan vilja ja naudanliha laivattiin Río de la Platan kautta.
+port.VAP.hist	”Tyynenmeren helmi” ennen Panaman kanavan avaamista.
+port.CLL.hist	Täältä espanjalaiset kaljuunat veivät Perun hopeaa.
+port.DKR.hist	Afrikan läntisin satama, pysähdyspaikka matkalla Etelä-Amerikkaan.
+port.CPT.hist	Perustettiin 1652 huoltoasemaksi Intian-reitin varrelle.
+port.MBA.hist	Itä-Afrikan vanhin satama; Fort Jesus on vartioinut sitä vuodesta 1593.
+port.FRE.hist	Länsi-Australian pääsatama, perustettu 1829.
+port.JKT.hist	Batavian nimellä se oli Hollannin Itä-Intian kauppakomppanian pääkaupunki.
+port.MNL.hist	250 vuoden ajan Manilan kaljuunat purjehtivat täältä Acapulcoon.
+port.LON.hist	Aikoinaan maailman vilkkain satama, maailmanvallan sydän.
+port.DUB.hist	Viikingit perustivat sen 841 Liffey-joen suulle.
+port.TAO.hist	Entinen saksalainen vuokra-alue, nykyään yksi Kiinan suurimmista kontti- ja malmisatamista.
+port.TSN.hist	Pekingin portti merelle ja yksi maailman suurimmista satamista.
+port.KHH.hist	Taiwanin suurin satama, jonka kautta kulkee suurin osa saaren konteista.
+port.PKG.hist	Malesian vilkkain satama Malakansalmen rannalla.
+port.LCH.hist	Thaimaan tärkein syvänmeren satama ja autoviennin keskus.
+port.SAV.hist	Perustettu 1733; nykyään yksi Yhdysvaltain nopeimmin kasvavista konttisatamista.
+port.VLC.hist	Välimeren vilkkain konttisatama.
+port.VCE.hist	Venetsian tasavalta hallitsi idänkauppaa vuosisatojen ajan.
+port.GOA.hist	Kolumbuksen synnyinkaupunki ja Venetsian suuri kilpailija keskiajan kaupassa.
+port.LIS.hist	Täältä Vasco da Gama purjehti Intiaan 1497.
+port.ALY.hist	Aleksanteri Suuren perustama; sen Faroksen majakka oli maailman ihme.
+port.CCU.hist	Brittiläisen Intian pääkaupunki; sen telakoilta laivattiin juuttia ja teetä.
+port.HAV.hist	Täällä Espanjan aarrelaivastot kokoontuivat ennen Atlantin ylitystä.
+port.RIO.hist	Minas Geraisin kulta laivattiin Guanabaranlahden kautta.
+port.SFO.hist	Vuoden 1849 kultakuume teki siitä suurkaupungin lähes yhdessä yössä.
+port.LPL.hist	Täällä avattiin 1715 maailman ensimmäinen kaupallinen märkätelakka.

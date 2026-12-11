@@ -37,6 +37,12 @@ namespace Mircurius.CoreCheck
                     MapAudit.Print(args.Length > 1 ? float.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 60f,
                                    args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 35f);
                     return 0;
+                case "calib":
+                    MapAudit.Calibrate();
+                    return 0;
+                case "pace":
+                    MapAudit.Pace(args.Length > 1 ? int.Parse(args[1]) : 100);
+                    return 0;
                 case "value":
                     return Simulator.ValueExperiment(args.Length > 1 ? int.Parse(args[1]) : 4000);
                 default:

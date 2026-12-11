@@ -196,8 +196,8 @@ turn.distance	{0} node papuntang port · {1}
 turn.late	late, mga turn: {0}
 turn.left	natitirang turn: {0}
 turn.noDeadline	walang deadline
-turn.roll	I-roll ang dice
-turn.rollHint	Gagalaw ang barko nang eksaktong bilang ng node na lumabas; humihinto ito pagpasok sa port.
+turn.roll	I-roll ang dalawang dice
+turn.rollHint	Uusad ang barko nang eksaktong kabuuan ng dalawang dice (may +2 kapag doble); tapos ang galaw pagpasok sa daungan.
 turn.choose	Pumili ng naka-highlight na node sa mapa
 turn.chooseHint.desktop	I-hover para makita ang ruta. Tab — palitan ang opsiyon, Enter — maglayag, Space — puntahan ang barko.
 turn.chooseHint.touch	I-tap ang bilog para makita ang ruta; i-tap ulit o pindutin ang button sa itaas para maglayag.
@@ -469,11 +469,11 @@ tut.next	Susunod
 tut.play	Maglaro
 tut.skip	Laktawan
 tut.1.title	Layunin
-tut.1.text	Ikaw ang nagpapatakbo ng isang shipping company sa 2026. Magdala ng kargamento sa pagitan ng 39 port sa mundo at kumita. Tumatagal ang laro nang takdang bilang ng round; dalawang linggo ang isang round. Sa mode na “Kapital”, panalo ang pinakamahalagang kompanya; sa “Rekord”, ang may pinakamaraming delivery.
+tut.1.text	Ikaw ang nagpapatakbo ng isang shipping company sa 2026. Magdala ng kargamento sa pagitan ng 55 port sa mundo at kumita. Tumatagal ang laro nang takdang bilang ng round; dalawang linggo ang isang round. Sa mode na “Kapital”, panalo ang pinakamahalagang kompanya; sa “Rekord”, ang may pinakamaraming delivery.
 tut.2.title	Mga kontrata
 tut.2.text	Sa port, buksan ang merkado ng kargamento at kumuha ng kontrata: karga, destinasyon at bayad. May dalawang bodega ang barko mo. Pumili ng kargang pareho ang direksiyon — pinakamalaki ang kita kapag iisa ang direksiyon ng dalawang bodega. Makikita sa bawat kontrata kung ilang turn ang biyahe at magkano ang matitira pagkatapos ng fuel at mga fee.
 tut.3.title	Ang turn mo
-tut.3.text	I-roll ang dice: gagalaw ang barko nang eksaktong ganoong bilang ng node. Sapilitang hinto ang pagpasok sa kahit anong port. Ipinapakita ng mga naka-highlight na bilog sa mapa kung saan ka puwedeng pumunta. Babayaran ka pagpasok mo sa port na destinasyon.
+tut.3.text	I-roll ang dalawang dice: uusad ang barko nang eksaktong ganoong bilang ng node, at may +2 kapag doble. Ang isang node ay takdang layo sa dagat, kaya mas maraming turn ang malalayong biyahe. Sapilitang hintuan ang pagpasok sa anumang daungan. Ipinapakita ng mga nakailaw na singsing sa mapa kung saan ka puwedeng pumunta. Babayaran ka pagpasok mo sa daungang destinasyon.
 tut.4.title	Walang awa ang dagat
 tut.4.text	Event node ang mga pulang bilog: bagyo, SOS, pirata, yelo. Minsan kailangan mong magpasya. May bayad ang Suez at Panama, at bukas lang ang Ruta ng Hilagang Dagat mula Hulyo hanggang Oktubre. Tuwing tatlong round may balita sa merkado: welga, boom sa rate, tagtuyot sa Panama.
 tut.5.title	Pagtatapos ng laro
@@ -482,8 +482,8 @@ setup.continue	Ituloy ang laro
 setup.continueHint	Awtomatikong nase-save ang laro sa simula ng bawat turn.
 setup.modeCapitalHint	Panalo ang pinakamahalagang kompanya: cash at mga biniling barko, bawas ang pagkaluma.
 setup.modeRecordHint	Delivery sa oras — 2 puntos, late — 1. Kapag tabla, pera ang magpapasya.
-coach.preroll.port	Kumuha muna ng kontrata sa merkado sa ibaba — ipapakita ng card ang ruta sa mapa. Pagkatapos, i-roll ang dice.
-coach.preroll.sea	I-roll ang dice: gagalaw ang barko nang eksaktong ganoong bilang ng node.
+coach.preroll.port	Kumuha muna ng kontrata sa palitan sa ibaba — ipinapakita ng card ang ruta sa mapa. Saka i-roll ang dice.
+coach.preroll.sea	I-roll ang dice: uusad ang barko nang eksaktong ganoong bilang ng node.
 coach.choose.touch	I-tap ang naka-highlight na bilog para makita ang daan, tapos i-tap ulit o pindutin ang Maglayag.
 coach.choose.desktop	I-hover ang naka-highlight na bilog para makita ang daan at i-click para maglayag.
 coach.post.port	Dito ka puwedeng magdiskarga at kumuha ng bagong karga. Kapag tapos na, tapusin ang turn.
@@ -494,7 +494,7 @@ turn.eta	Node papuntang port: {0} · turn ≈ {1} · {2}
 turn.payNow	Babayaran ngayon: {0} sa {1}
 warn.tooLate	Hindi aabot bago matapos ang laro
 warn.likelyLate	Malamang na lalampas sa deadline
-market.eta	Node: {0} · turn ≈ {1}
+market.eta	{0} · turn ≈ {1}
 market.net	Neto ≈ {0}
 market.sameWay	parehong daan
 market.hint.touch	I-tap ang card para makita ang ruta sa mapa; i-tap ulit para kunin.
@@ -512,7 +512,7 @@ opt.passPorts	Dumaan sa mga port (huminto kung gusto)
 setup.aiLevel	Hirap ng AI
 setup.aiEasy	Madali
 setup.aiNormal	Normal
-turn.rollHint.pass	Gagalaw ang barko nang eksaktong bilang ng node na lumabas; sa port, puwede kang huminto o tumuloy.
+turn.rollHint.pass	Uusad ang barko nang eksaktong kabuuan ng dalawang dice (may +2 kapag doble); sa daungan, puwede kang huminto o tumuloy.
 menu.vibrate	Pag-vibrate
 menu.stats	Istatistika
 stats.line1	Nalarong laro: {0} · panalo: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Sagot nito ang perang nawala dahil sa bagyo, yelo, sira, gumal
 upg.ExtraHold	Ikatlong bodega
 upg.ExtraHold.hint	Tatlong kontrata ang kayang dalhin ng barko sa halip na dalawa.
 upg.FastEngine	Mabilis na makina
-upg.FastEngine.hint	+1 sa bawat roll ng dice.
+upg.FastEngine.hint	+2 sa bawat roll.
 upg.EcoEngine	LNG na makina
 upg.EcoEngine.hint	40% mas mura ang fuel at hindi sakop ng carbon levy ng EU.
 turn.freeHolds	Bakanteng bodega: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Mabubuksan kapag natapos mo ang naunang misyon
 camp.play	Maglaro
 camp.replay	Ulitin
 card.Boost	Todo Bilis
-card.Boost.hint	+2 sa susunod na roll
+card.Boost.hint	+4 sa susunod na roll
 card.Pilot	Piloto
 card.Pilot.hint	Susunod na daan: hindi ka tatablan ng panganib, libre ang kanal
 card.Rush	Apurahang Charter
@@ -721,7 +721,7 @@ goal.Terminals	Bumili ng terminal sa {0} port sa loob ng {1} round
 goal.Hot	Makakuha ng {0} hot charter sa loob ng {1} round
 goal.Lead	Lamangan nang {0} ang bawat karibal sa loob ng {1} round
 guide.offer.title	Unang biyahe
-guide.offer.text	Maikling tutorial: ipapakita ng mga arrow kung paano kumuha ng karga, mag-roll ng dice, pumili ng ruta at maghatid. Ilang minuto lang ito.
+guide.offer.text	Maikling tutorial: ipapakita ng mga arrow kung paano kumuha ng kargamento, mag-roll ng dice, pumili ng ruta at maghatid. Ilang minuto lang ito.
 guide.offer.yes	Simulan ang tutorial
 guide.offer.no	Patakaran lang
 guide.take	Kunin ang kargang ito
@@ -867,7 +867,7 @@ camera.pan	Laging kita ang barko
 camera.zoom	Sundan at i-zoom
 menu.fx	Mga effect sa mapa
 fx.portBanner	Banner na “Dumating sa port”
-fx.bigDice	Malaking dice sa mapa
+fx.bigDice	Malalaking dice sa mapa
 fx.fly	Mga barya at karga sa delivery
 fx.reports	Mga card ng pangyayari at buod ng turn
 fx.roundSummary	Window na “Resulta ng round”
@@ -882,10 +882,10 @@ toast.adBonus	+{0} sa panonood ng video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Kakayahan ng bawat klase —
 perk.Universal	kumukuha ng kahit anong karga pero 85% lang ng rate ang kita.
-perk.Container	liner schedule: hindi bababa sa 2 ang dice.
-perk.Tanker	+10% sa biyaheng 20 node pataas.
+perk.Container	regular na iskedyul: hindi bababa sa 6 ang kabuuan ng dice.
+perk.Tanker	+10% sa mga biyaheng 6,400 milya o higit pa.
 perk.Bulker	fuel −25%, kalahati lang ang port fee.
-perk.RoRo	+2 sa susunod na roll pagkatapos maghatid.
+perk.RoRo	+4 sa susunod na roll pagkatapos maghatid.
 upg.StrongHull	Pinatibay na katawan
 upg.StrongHull.hint	Kalahati na lang ang lugi sa bagyo, gumalaw na karga at nawalang container; hindi na nakakaubos ng turn ang bagyo.
 upg.Security	Armadong guwardiya
@@ -932,3 +932,119 @@ consent.no	Karaniwang ads lang
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Dagat Seltiko
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gas carrier
+class.CarCarrier	Car carrier
+class.Cruise	Cruise ship
+perk.Gas	LNG lang ang dala; ang sumisingaw na gas ang nagpapatakbo sa makina: gasolina −40%.
+perk.CarCarrier	nagdadala ng mga EV (ro-ro) sa dagdag na deck: +1 hold.
+perk.Cruise	pasahero lang ang dala; tinatanggap ng mga daungan ang cruise ship nang walang bayad.
+cargo.Gas	LNG
+cargo.Passengers	Mga pasahero
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Level I
+level.2	Level II
+level.3	Level III
+level.4	Level IV
+log.levelUp	In-upgrade ng {0} ang “{1}” sa {2} sa halagang {3}
+toast.levelUp	Nasa {1} na ang “{0}”
+err.upgradeByLevel	Sa modelong ito, kasama ng level ang hold at bilis
+fleet.levelTitle	Level ng modelo ng “{0}”: {1}
+fleet.levelHint.2	Isa pang hold.
+fleet.levelHint.3	Mas malakas na makina: +2 sa bawat roll.
+fleet.levelHint.4	Flagship: isa pang hold (hanggang apat) at +10% sa bawat paghahatid.
+fleet.levelMax	Naabot na ang pinakamataas na level
+fleet.models	Mga modelong may level I–IV ({0}):
+fleet.modelsHint	Lumalaki kasabay ng level ang gas carrier, car carrier at cruise ship: mas maraming hold, mas malakas na makina, bagong itsura. Magagamit sa bawat laro.
+dice.double	doble
+setup.mapScale	Haba ng biyahe
+setup.mapScale.0	Maiikling biyahe
+setup.mapScale.1	Karaniwan
+setup.mapScale.2	Malalayong biyahe
+setup.mapScale.hint	Ang isang node ay mga {0} nautical mile. Mas maikling hakbang, mas mahabang biyahe at mas maraming pangyayari sa dagat.
+unit.nm	{0} nautical mile
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venice
+port.GOA	Genoa
+port.LIS	Lisbon
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Dagat Dilaw
+wp.SHDG	Tangos Chengshan
+wp.BOHA	Kipot ng Bohai
+wp.CAMU	Tangos Cà Mau
+wp.GTHA	Golpo ng Thailand
+wp.PALO	Tangos Palos
+wp.NAO	Tangos La Nao
+wp.NILE	Delta ng Nile
+wp.SFOA	Laot ng San Francisco
+wp.IRS	Dagat Irlandes
+wp.ANGN	Anglesey
+wp.OTRA	Kipot ng Otranto
+wp.ADRC	Dagat Adriatiko
+port.SHA.hist	Pinakamalaking container port sa mundo mula 2010; nakatayo ang terminal ng Yangshan sa mga isla sa laot.
+port.SIN.hist	Itinatag bilang malayang daungan noong 1819, ngayo’y pinakamalaking transshipment hub sa mundo.
+port.PUS.hist	Pangunahing pintuang-dagat ng Korea: dito dumaraan ang karamihan ng container ng bansa.
+port.YOK.hist	Binuksan sa dayuhang kalakalan noong 1859 at naging bintana ng Japan sa Kanluran.
+port.HKG.hist	Malayang daungan mula 1841 at ilang dekadang pinakaabalang container port sa mundo.
+port.VVO.hist	Itinatag noong 1860; dulo ng Trans-Siberian Railway.
+port.BOM.hist	Ginawang “Pintuan ng India” ng mga pantalan noong dekada 1870 ang Bombay.
+port.CMB.hist	Dumaong dito ang mga mangangalakal na Arabe, Portuges at Olandes; ngayo’y sentro sa Indian Ocean.
+port.DXB.hist	Ang Jebel Ali, hinukay sa disyerto noong 1979, ang pinakamalaking daungang gawa ng tao.
+port.JED.hist	Sa loob ng maraming siglo, pintuang-dagat ng mga peregrino papuntang Mecca.
+port.PSD.hist	Itinatag noong 1859 para itayo ang Suez Canal, sa hilagang bukana nito.
+port.PIR.hist	Daungan ng Athens mula pa noong ika-5 siglo BC.
+port.IST.hist	Sa loob ng 1,600 taon kabisera ng mga imperyo at bantay ng Bosporus.
+port.NVS.hist	Pinakamalaking daungan ng Russia sa Black Sea: langis at butil.
+port.LED.hist	Itinatag ni Peter the Great ang lungsod noong 1703 bilang “bintana sa Europa”.
+port.MMK.hist	Pinakamalaking lungsod lampas sa Arctic Circle; hindi kailanman nagyeyelo ang daungan nito.
+port.RTM.hist	Sa bunganga ng Rhine; kalahating siglong pinakamalaking daungan sa Europa.
+port.HAM.hist	Lungsod ng Hansa mula pa noong Middle Ages, “pintuan ng Germany sa mundo”.
+port.TNG.hist	Ang Tanger Med, binuksan noong 2007, ang pinakamalaking container port sa Africa.
+port.LOS.hist	Pangunahing daungan ng Nigeria, pintuan ng pinakamalaking ekonomiya sa West Africa.
+port.DUR.hist	Itinatag bilang Port Natal noong 1824; ngayo’y pinakaabalang container port sa Africa.
+port.SSZ.hist	Pinakamalaking daungan sa Latin America; yumaman ito sa kape noong ika-19 na siglo.
+port.ONX.hist	Binabantayan ang bukana sa Caribbean ng Panama Canal, binuksan noong 1914.
+port.NYC.hist	Dumating ang mga imigrante sa Ellis Island; dito isinilang ang container shipping noong 1956.
+port.LAX.hist	Kasama ng Long Beach, pinakamalaking container port sa Americas.
+port.YVR.hist	Pinakamalaking daungan ng Canada, konektado sa Atlantic sa riles mula 1887.
+port.SYD.hist	Dito dumaong ang mga unang Europeong nanirahan sa Australia noong 1788.
+port.HOU.hist	Ginawang higante ng langis at kemikal ang Houston ng 80 km na ship channel.
+port.BUE.hist	Dumaan sa Río de la Plata ang butil at karne ng baka mula sa pampas.
+port.VAP.hist	Ang “Hiyas ng Pasipiko” bago binuksan ang Panama Canal.
+port.CLL.hist	Mula rito dinala ng mga galyong Espanyol ang pilak ng Peru.
+port.DKR.hist	Pinakakanlurang daungan ng Africa, hintuan papuntang South America.
+port.CPT.hist	Itinatag noong 1652 bilang istasyon ng suplay sa ruta papuntang India.
+port.MBA.hist	Pinakamatandang daungan sa East Africa; binabantayan ito ng Fort Jesus mula 1593.
+port.FRE.hist	Pangunahing daungan ng Western Australia, itinatag noong 1829.
+port.JKT.hist	Bilang Batavia, ito ang kabisera ng Dutch East India Company.
+port.MNL.hist	Sa loob ng 250 taon, dito naglayag ang mga Galyon ng Maynila papuntang Acapulco.
+port.LON.hist	Dating pinakaabalang daungan sa mundo, puso ng isang pandaigdigang imperyo.
+port.DUB.hist	Itinatag ng mga Viking noong 841 sa bunganga ng Liffey.
+port.TAO.hist	Dating konsesyon ng Germany, ngayo’y isa sa pinakamalaking daungan ng China para sa container at mineral.
+port.TSN.hist	Pintuang-dagat ng Beijing at isa sa pinakamalaking daungan sa mundo.
+port.KHH.hist	Pinakamalaking daungan ng Taiwan, dinaraanan ng karamihan ng container ng isla.
+port.PKG.hist	Pinakaabalang daungan ng Malaysia, sa Kipot ng Malacca.
+port.LCH.hist	Pangunahing deep-sea port ng Thailand at sentro ng pag-export ng kotse.
+port.SAV.hist	Itinatag noong 1733; ngayo’y isa sa pinakamabilis lumagong container port sa US.
+port.VLC.hist	Pinakaabalang container port sa Mediterranean.
+port.VCE.hist	Sa loob ng maraming siglo, hawak ng Republika ng Venice ang kalakalan sa Silangan.
+port.GOA.hist	Sinilangan ni Columbus at malaking karibal ng Venice sa kalakalang medyebal.
+port.LIS.hist	Mula rito naglayag si Vasco da Gama papuntang India noong 1497.
+port.ALY.hist	Itinatag ni Alexander the Great; ang parola nitong Pharos ay isa sa mga kababalaghan ng mundo.
+port.CCU.hist	Kabisera ng British India; mula sa mga pantalan nito ipinadala ang jute at tsaa.
+port.HAV.hist	Dito nagtitipon ang mga plota ng kayamanan ng Espanya bago tumawid sa Atlantic.
+port.RIO.hist	Ipinadala sa Guanabara Bay ang ginto ng Minas Gerais.
+port.SFO.hist	Ginawa itong malaking lungsod ng Gold Rush ng 1849 halos magdamag.
+port.LPL.hist	Dito nagbukas noong 1715 ang kauna-unahang commercial wet dock sa mundo.

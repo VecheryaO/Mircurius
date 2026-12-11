@@ -205,7 +205,7 @@ namespace Mircurius.Core
             if (comp != Active || ship != ActiveShip || IsOver) { reason = Loc.T("err.notYourTurn"); return false; }
             switch (t)
             {
-                case Tactic.Boost: if (ship.RollBonus >= 2) { reason = Loc.T("err.cardActive"); return false; } break;
+                case Tactic.Boost: if (ship.RollBonus >= Rules.BoostBonus) { reason = Loc.T("err.cardActive"); return false; } break;
                 case Tactic.Pilot: if (ship.Pilot) { reason = Loc.T("err.cardActive"); return false; } break;
                 case Tactic.Shield: if (ship.Shield) { reason = Loc.T("err.cardActive"); return false; } break;
                 case Tactic.Rush:
@@ -225,7 +225,7 @@ namespace Mircurius.Core
             var comp = Companies[ship.Owner];
             switch (t)
             {
-                case Tactic.Boost: ship.RollBonus += 2; break;
+                case Tactic.Boost: ship.RollBonus += Rules.BoostBonus; break;
                 case Tactic.Pilot: ship.Pilot = true; break;
                 case Tactic.Shield: ship.Shield = true; break;
                 case Tactic.Rush:
@@ -235,7 +235,7 @@ namespace Mircurius.Core
                         if (c == null) return false;
                         int pct = Settings.Deadlines ? Rules.RushPayPct : Rules.RushPayPctNoDeadlines;
                         c.Pay = (int)((long)c.Pay * pct / 100 / 1000) * 1000;
-                        c.DeadlineTurns = (int)Math.Ceiling(c.Distance / 3.2) + 1;
+                        c.DeadlineTurns = RushDeadlineFor(c.Distance);
                         c.Rush = true;
                         var list = Market[port];
                         int idx = list.FindLastIndex(x => !x.Hot);
@@ -295,9 +295,11 @@ namespace Mircurius.Core
         void RebuildHazard(Hazard h)
         {
             h.Nodes.Clear();
-            var d = Map.Bfs(h.Center, null);
+            // 1.4.0: зона — в милях, а не в узлах: на любом уровне карты она одного размера.
+            var d = Map.MilesFrom(h.Center, null);
+            float r = h.Radius * Rules.HazardRadiusNm + 1f;
             for (int i = 0; i < d.Length; i++)
-                if (d[i] <= h.Radius && Map.Nodes[i].Port < 0) h.Nodes.Add(i);
+                if (d[i] <= r && Map.Nodes[i].Port < 0) h.Nodes.Add(i);
         }
 
         /// <summary>Шанс, что опасность ударит по судну, в процентах.</summary>
@@ -331,10 +333,16 @@ namespace Mircurius.Core
             foreach (var h in Hazards)
             {
                 if (h.Kind != HazardKind.Storm) continue;
-                var options = Map.Nodes[h.Center].Edges.Select(e => Map.Edges[e].Other(h.Center))
-                    .Where(x => Map.Nodes[x].Port < 0).ToList();
-                if (options.Count == 0) continue;
-                h.Center = options[Rng.Next(options.Count)];
+                // Шторм дрейфует примерно на радиус зоны за раунд — на любом уровне карты одинаково.
+                int hops = Math.Max(1, (int)Math.Round(Rules.HazardRadiusNm / Map.StepNm)), prev = -1;
+                for (int k = 0; k < hops; k++)
+                {
+                    var options = Map.Nodes[h.Center].Edges.Select(e => Map.Edges[e].Other(h.Center))
+                        .Where(x => Map.Nodes[x].Port < 0 && x != prev).ToList();
+                    if (options.Count == 0) break;
+                    prev = h.Center;
+                    h.Center = options[Rng.Next(options.Count)];
+                }
                 RebuildHazard(h);
             }
             if (Hazards.Count(h => h.Kind == HazardKind.Storm) < 2 && Rng.Next(100) < 35) SpawnStorm();

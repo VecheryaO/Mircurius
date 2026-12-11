@@ -34,6 +34,8 @@ namespace Mircurius.View
             Core.CargoType.Bulk => Hex(0xE3C25A),
             Core.CargoType.RoRo => Hex(0xB48CF0),
             Core.CargoType.Reefer => Hex(0x7FE3EE),
+            Core.CargoType.Gas => Hex(0x8FD694),
+            Core.CargoType.Passengers => Hex(0xF2A6C8),
             _ => Text
         };
 

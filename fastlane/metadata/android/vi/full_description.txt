@@ -1,6 +1,6 @@
 Điều hành một công ty vận tải biển và xây dựng đế chế hàng hải trên bản đồ thế giới năm 2026.
 
-Mircurius là game chiến thuật kinh tế theo lượt mang phong cách board game cổ điển. Nhận hợp đồng trên sàn cước, tung xúc xắc và lái tàu dọc các tuyến hàng hải giữa 39 cảng trên sáu châu lục: từ Thượng Hải và Singapore đến Rotterdam, New York và Santos.
+Mircurius là game chiến thuật kinh tế theo lượt mang phong cách board game cổ điển. Nhận hợp đồng trên sàn cước, tung xúc xắc và lái tàu dọc các tuyến hàng hải giữa 55 cảng trên sáu châu lục: từ Thượng Hải và Singapore đến Rotterdam, New York và Santos.
 
 CÁCH CHƠI
 • Ở cảng, chọn hợp đồng: container, dầu và LNG, ngũ cốc và quặng, xe điện hoặc hàng đông lạnh.

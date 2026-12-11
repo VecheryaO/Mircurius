@@ -196,8 +196,8 @@ turn.distance	polí do přístavu: {0} · {1}
 turn.late	zpoždění, tahy: {0}
 turn.left	zbývá tahů: {0}
 turn.noDeadline	bez termínu
-turn.roll	Hodit kostkou
-turn.rollHint	Loď popluje přesně o hozený počet polí; vplutím do přístavu tah končí.
+turn.roll	Hodit kostkami
+turn.rollHint	Loď pluje přesně o součet dvou kostek (dvojice přidá +2); vplutí do přístavu tah ukončí.
 turn.choose	Vyberte zvýrazněné pole na mapě
 turn.chooseHint.desktop	Najetím myší uvidíte trasu. Tab – přepínání možností, Enter – vyplout, mezerník – k lodi.
 turn.chooseHint.touch	Klepnutím na kroužek uvidíte trasu; dalším klepnutím nebo tlačítkem nahoře vyplujete.
@@ -469,11 +469,11 @@ tut.next	Další
 tut.play	Hrát
 tut.skip	Přeskočit
 tut.1.title	Cíl hry
-tut.1.text	Vedete lodní společnost v roce 2026. Převážejte náklad mezi 39 přístavy světa a vydělávejte. Hra trvá stanovený počet kol, jedno kolo jsou dva týdny. V režimu „Kapitál“ vyhrává nejcennější společnost, v režimu „Rekord“ ta, která má nejvíc doručení.
+tut.1.text	Vedete lodní společnost v roce 2026. Převážejte náklad mezi 55 přístavy světa a vydělávejte. Hra trvá stanovený počet kol, jedno kolo jsou dva týdny. V režimu „Kapitál“ vyhrává nejcennější společnost, v režimu „Rekord“ ta, která má nejvíc doručení.
 tut.2.title	Zakázky
 tut.2.text	V přístavu otevřete fraktovou burzu a vezměte zakázku: náklad, cílový přístav a sazba. Vaše loď má dvě podpalubí. Vybírejte náklady stejným směrem – dvě podpalubí naložená jedním směrem se vyplatí nejvíc. U každé zakázky vidíte, kolik tahů plavba zabere a kolik vám zůstane po odečtení paliva a poplatků.
 tut.3.title	Váš tah
-tut.3.text	Hoďte kostkou: loď popluje přesně o tolik polí. Vplutí do kteréhokoli přístavu je povinná zastávka. Zvýrazněné kroužky na mapě ukazují, kam můžete plout. Peníze dostanete, jakmile vplujete do cílového přístavu.
+tut.3.text	Hoď dvěma kostkami: loď popluje přesně o tolik polí a dvojice přidá +2. Pole je pevná vzdálenost na moři, takže dlouhé plavby trvají víc tahů. Každý přístav je povinná zastávka. Zvýrazněné kruhy na mapě ukazují, kam můžeš plout. Platbu dostaneš při vplutí do cílového přístavu.
 tut.4.title	Moře nezná slitování
 tut.4.text	Červené kroužky jsou pole událostí: bouře, signály SOS, piráti, led. Někdy se musíte rozhodnout. Suez a Panama vybírají poplatky, Severní mořská cesta je otevřená jen od července do října. Každá tři kola přicházejí zprávy z trhu: stávky, boom sazeb, sucho v Panamě.
 tut.5.title	Konec hry
@@ -482,8 +482,8 @@ setup.continue	Pokračovat ve hře
 setup.continueHint	Hra se ukládá automaticky na začátku každého tahu.
 setup.modeCapitalHint	Vyhrává nejcennější společnost: hotovost plus koupené lodě po odečtení opotřebení.
 setup.modeRecordHint	Doručení včas – 2 body, se zpožděním – 1. Při rovnosti rozhodují peníze.
-coach.preroll.port	Nejdřív si vezměte zakázku z burzy dole – karta ukáže trasu na mapě. Potom hoďte kostkou.
-coach.preroll.sea	Hoďte kostkou: loď popluje přesně o tolik polí.
+coach.preroll.port	Nejprve si vezmi zakázku z burzy níže — karta ukáže trasu na mapě. Pak hoď kostkami.
+coach.preroll.sea	Hoď kostkami: loď popluje přesně o tolik polí.
 coach.choose.touch	Klepnutím na zvýrazněný kroužek uvidíte trasu, pak klepněte znovu nebo stiskněte „Vyplout“.
 coach.choose.desktop	Najetím myší na zvýrazněný kroužek uvidíte trasu, kliknutím vyplujete.
 coach.post.port	Tady můžete vyložit náklad a naložit nový. Až budete hotovi, ukončete tah.
@@ -494,7 +494,7 @@ turn.eta	Polí do přístavu: {0} · tahů ≈ {1} · {2}
 turn.payNow	Výplata teď: {0} z {1}
 warn.tooLate	Nestihne se do konce hry
 warn.likelyLate	Termín se asi nestihne
-market.eta	Polí: {0} · tahů ≈ {1}
+market.eta	{0} · tahů ≈ {1}
 market.net	Čistý zisk ≈ {0}
 market.sameWay	po cestě
 market.hint.touch	Klepnutím na kartu zobrazíte trasu na mapě; dalším klepnutím zakázku vezmete.
@@ -512,7 +512,7 @@ opt.passPorts	Průjezd přístavy (zastavení dle libosti)
 setup.aiLevel	Obtížnost AI
 setup.aiEasy	Lehká
 setup.aiNormal	Normální
-turn.rollHint.pass	Loď popluje přesně o hozený počet polí; v přístavu můžete zastavit, nebo plout dál.
+turn.rollHint.pass	Loď pluje přesně o součet dvou kostek (dvojice přidá +2); v přístavu můžeš zastavit, nebo plout dál.
 menu.vibrate	Vibrace
 menu.stats	Statistiky
 stats.line1	Odehráno her: {0} · výher: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Kryje finanční ztráty z bouří, ledu, poruch, posunu nákl
 upg.ExtraHold	Třetí podpalubí
 upg.ExtraHold.hint	Loď uveze tři zakázky místo dvou.
 upg.FastEngine	Rychlý motor
-upg.FastEngine.hint	+1 ke každému hodu kostkou.
+upg.FastEngine.hint	+2 ke každému hodu.
 upg.EcoEngine	Motor na LNG
 upg.EcoEngine.hint	Palivo je o 40 % levnější a uhlíkový poplatek EU se neplatí.
 turn.freeHolds	Volná podpalubí: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Odemkne se po splnění předchozí mise
 camp.play	Hrát
 camp.replay	Znovu
 card.Boost	Plný plyn
-card.Boost.hint	+2 k příštímu hodu
+card.Boost.hint	+4 k dalšímu hodu
 card.Pilot	Lodivod
 card.Pilot.hint	Příští plavba: nebezpečí vám neublíží, průplavy zdarma
 card.Rush	Spěšný frakt
@@ -721,11 +721,11 @@ goal.Terminals	Kupte terminály v {0} přístavech během {1} kol
 goal.Hot	Získejte výhodné zakázky {0}× během {1} kol
 goal.Lead	Předežeňte všechny soupeře o {0} během {1} kol
 guide.offer.title	První plavba
-guide.offer.text	Krátký výukový kurz: šipky ukážou, jak vzít náklad, hodit kostkou, vybrat trasu a doručit náklad. Zabere to pár minut.
+guide.offer.text	Krátký výukový průvodce: šipky ukážou, jak vzít náklad, hodit kostkami, vybrat trasu a doručit. Zabere to pár minut.
 guide.offer.yes	Spustit výuku
 guide.offer.no	Jen pravidla
 guide.take	Vezměte tento náklad
-guide.roll	Hoďte kostkou
+guide.roll	Hoď kostkami
 guide.sail	Plujte sem – klikněte na kroužek
 guide.sail.touch	Plujte sem – klepněte na kroužek
 guide.confirm	Stiskněte „Vyplout“
@@ -867,7 +867,7 @@ camera.pan	Držet loď v záběru
 camera.zoom	Sledovat a přiblížit
 menu.fx	Efekty nad mapou
 fx.portBanner	Banner „Vplutí do přístavu“
-fx.bigDice	Velká kostka na mapě
+fx.bigDice	Velké kostky na mapě
 fx.fly	Mince a náklad při doručení
 fx.reports	Karty událostí a shrnutí tahu
 fx.roundSummary	Okno „Výsledky kola“
@@ -882,10 +882,10 @@ toast.adBonus	+{0} za zhlédnutí videa
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Schopnosti tříd —
 perk.Universal	vezme jakýkoli náklad, ale dostane 85 % sazby.
-perk.Container	linková doprava: na kostce padne vždy aspoň 2.
-perk.Tanker	+10 % za plavby o 20 a více polích.
+perk.Container	linkový jízdní řád: součet kostek nikdy není menší než 6.
+perk.Tanker	+10 % za plavby od 6 400 mil.
 perk.Bulker	palivo −25 %, poloviční přístavní poplatky.
-perk.RoRo	+2 k příštímu hodu po doručení.
+perk.RoRo	+4 k dalšímu hodu po doručení.
 upg.StrongHull	Zesílený trup
 upg.StrongHull.hint	Bouře, posun nákladu a ztráta kontejnerů stojí jen polovinu; bouře už nebere tah.
 upg.Security	Ozbrojená ochrana
@@ -932,3 +932,119 @@ consent.no	Jen běžné reklamy
 port.LON	Londýn
 port.DUB	Dublin
 wp.CELT	Keltské moře
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Plynový tanker
+class.CarCarrier	Loď na přepravu aut
+class.Cruise	Výletní loď
+perk.Gas	vozí jen LNG; odpařený plyn pohání motory: palivo −40 %.
+perk.CarCarrier	vozí elektromobily (ro-ro) na dalších palubách: +1 nákladní prostor.
+perk.Cruise	vozí jen cestující; přístavy přijímají výletní lodě bez poplatků.
+cargo.Gas	LNG
+cargo.Passengers	Cestující
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Úroveň I
+level.2	Úroveň II
+level.3	Úroveň III
+level.4	Úroveň IV
+log.levelUp	{0}: „{1}“ získává {2} za {3}
+toast.levelUp	„{0}“ má nyní {1}
+err.upgradeByLevel	U tohoto modelu rostou nákladní prostory a rychlost s úrovní
+fleet.levelTitle	Úroveň modelu „{0}“: {1}
+fleet.levelHint.2	O jeden nákladní prostor víc.
+fleet.levelHint.3	Silnější motory: +2 ke každému hodu.
+fleet.levelHint.4	Vlajková loď: o jeden prostor víc (až čtyři) a +10 % za každé doručení.
+fleet.levelMax	Dosažena nejvyšší úroveň
+fleet.models	Modely s úrovněmi I–IV ({0}):
+fleet.modelsHint	Plynový tanker, loď na přepravu aut a výletní loď rostou s úrovní: víc nákladních prostor, silnější motory, nový vzhled. K dispozici v každé hře.
+dice.double	dvojice
+setup.mapScale	Délka plaveb
+setup.mapScale.0	Krátké plavby
+setup.mapScale.1	Běžná
+setup.mapScale.2	Dlouhé plavby
+setup.mapScale.hint	Jedno pole je asi {0} námořních mil. Kratší krok znamená delší plavby a víc událostí na moři.
+unit.nm	{0} nm
+port.TAO	Čching-tao
+port.TSN	Tchien-ťin
+port.KHH	Kao-siung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencie
+port.VCE	Benátky
+port.GOA	Janov
+port.LIS	Lisabon
+port.ALY	Alexandrie
+port.CCU	Kalkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Žluté moře
+wp.SHDG	Mys Čcheng-šan
+wp.BOHA	Pochajský průliv
+wp.CAMU	Mys Cà Mau
+wp.GTHA	Thajský záliv
+wp.PALO	Mys Palos
+wp.NAO	Mys La Nao
+wp.NILE	Delta Nilu
+wp.SFOA	Před San Franciskem
+wp.IRS	Irské moře
+wp.ANGN	Anglesey
+wp.OTRA	Otrantský průliv
+wp.ADRC	Jaderské moře
+port.SHA.hist	Od roku 2010 největší kontejnerový přístav světa; terminál Jang-šan stojí na ostrovech na moři.
+port.SIN.hist	Založen jako svobodný přístav roku 1819, dnes největší překladiště světa.
+port.PUS.hist	Hlavní námořní brána Koreje: prochází jí většina kontejnerů země.
+port.YOK.hist	Roku 1859 otevřen zahraničnímu obchodu, stal se oknem Japonska na Západ.
+port.HKG.hist	Svobodný přístav od roku 1841 a po desetiletí nejrušnější kontejnerový přístav světa.
+port.VVO.hist	Založen roku 1860; konečná Transsibiřské magistrály.
+port.BOM.hist	Doky ze 70. let 19. století udělaly z Bombaje „Bránu Indie“.
+port.CMB.hist	Kotvili tu arabští, portugalští a nizozemští kupci; dnes uzel Indického oceánu.
+port.DXB.hist	Džabal Alí, vykopaný v poušti roku 1979, je největší umělý přístav.
+port.JED.hist	Po staletí námořní brána poutníků do Mekky.
+port.PSD.hist	Založen roku 1859 kvůli stavbě Suezského průplavu, u jeho severního vjezdu.
+port.PIR.hist	Přístav Athén od 5. století př. n. l.
+port.IST.hist	1 600 let hlavní město říší, strážce Bosporu.
+port.NVS.hist	Největší ruský přístav v Černém moři: ropa a obilí.
+port.LED.hist	Petr Veliký založil město roku 1703 jako „okno do Evropy“.
+port.MMK.hist	Největší město za polárním kruhem; jeho přístav nikdy nezamrzá.
+port.RTM.hist	V ústí Rýna; půl století největší přístav Evropy.
+port.HAM.hist	Hanzovní město od středověku, „brána Německa do světa“.
+port.TNG.hist	Tanger Med, otevřený roku 2007, je největší kontejnerový přístav Afriky.
+port.LOS.hist	Hlavní přístav Nigérie, brána největší ekonomiky západní Afriky.
+port.DUR.hist	Založen jako Port Natal roku 1824; dnes nejrušnější kontejnerový přístav Afriky.
+port.SSZ.hist	Největší přístav Latinské Ameriky; v 19. století zbohatl na kávě.
+port.ONX.hist	Střeží karibský vjezd do Panamského průplavu, otevřeného roku 1914.
+port.NYC.hist	Přistěhovalci přicházeli přes Ellis Island; roku 1956 tu začala kontejnerová doprava.
+port.LAX.hist	Spolu s Long Beach největší kontejnerový přístav Ameriky.
+port.YVR.hist	Největší přístav Kanady, od roku 1887 spojený železnicí s Atlantikem.
+port.SYD.hist	První evropští osadníci Austrálie se tu vylodili roku 1788.
+port.HOU.hist	Plavební kanál dlouhý 80 km udělal z Houstonu obra ropy a chemie.
+port.BUE.hist	Obilí a hovězí z pampy odplouvaly přes Río de la Plata.
+port.VAP.hist	„Klenot Pacifiku“ před otevřením Panamského průplavu.
+port.CLL.hist	Odtud vozily španělské galeony peruánské stříbro.
+port.DKR.hist	Nejzápadnější přístav Afriky, zastávka na cestě do Jižní Ameriky.
+port.CPT.hist	Založen roku 1652 jako zásobovací stanice na cestě do Indie.
+port.MBA.hist	Nejstarší přístav východní Afriky; pevnost Fort Jesus ho střeží od roku 1593.
+port.FRE.hist	Hlavní přístav Západní Austrálie, založen roku 1829.
+port.JKT.hist	Jako Batávie byla sídlem Nizozemské Východoindické společnosti.
+port.MNL.hist	Celých 250 let odtud vyplouvaly manilské galeony do Acapulca.
+port.LON.hist	Kdysi nejrušnější přístav světa, srdce světové říše.
+port.DUB.hist	Založen Vikingy roku 841 v ústí řeky Liffey.
+port.TAO.hist	Bývalá německá koncese, dnes jeden z největších čínských přístavů pro kontejnery a rudu.
+port.TSN.hist	Námořní brána Pekingu a jeden z největších přístavů světa.
+port.KHH.hist	Největší přístav Tchaj-wanu, kudy prochází většina kontejnerů ostrova.
+port.PKG.hist	Nejrušnější přístav Malajsie, na Malackém průlivu.
+port.LCH.hist	Hlavní hlubokovodní přístav Thajska a centrum vývozu aut.
+port.SAV.hist	Založena roku 1733; dnes jeden z nejrychleji rostoucích kontejnerových přístavů USA.
+port.VLC.hist	Nejrušnější kontejnerový přístav Středomoří.
+port.VCE.hist	Benátská republika po staletí ovládala obchod s Orientem.
+port.GOA.hist	Rodiště Kolumba a velký rival Benátek ve středověkém obchodu.
+port.LIS.hist	Odtud roku 1497 vyplul Vasco da Gama do Indie.
+port.ALY.hist	Založena Alexandrem Velikým; její maják Faros byl divem světa.
+port.CCU.hist	Hlavní město Britské Indie; z jejích doků se vyvážela juta a čaj.
+port.HAV.hist	Zde se shromažďovaly španělské stříbrné flotily před plavbou přes Atlantik.
+port.RIO.hist	Zlato z Minas Gerais se vyváželo přes záliv Guanabara.
+port.SFO.hist	Zlatá horečka roku 1849 z něj téměř přes noc udělala velkoměsto.
+port.LPL.hist	Roku 1715 tu otevřeli první obchodní mokrý dok na světě.

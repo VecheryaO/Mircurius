@@ -1,6 +1,6 @@
 Comande uma empresa de navegação e construa um império marítimo no mapa-múndi de 2026.
 
-Mircurius é um jogo de estratégia econômica por turnos no espírito dos clássicos jogos de tabuleiro. Feche contratos na bolsa de fretes, role o dado e conduza seu navio pelas rotas marítimas entre 39 portos de seis continentes: de Xangai e Singapura a Roterdã, Nova York e Santos.
+Mircurius é um jogo de estratégia econômica por turnos no espírito dos clássicos jogos de tabuleiro. Feche contratos na bolsa de fretes, role os dados e conduza seu navio pelas rotas marítimas entre 55 portos de seis continentes: de Xangai e Singapura a Roterdã, Nova York e Santos.
 
 COMO JOGAR
 • No porto, escolha um contrato: contêineres, petróleo e GNL, grãos e minério, carros elétricos ou carga refrigerada.

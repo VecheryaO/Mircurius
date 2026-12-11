@@ -10,8 +10,9 @@ namespace Mircurius.Core
         public const long ShipPrice = 2_500_000;
         public const int MaxShips = 3;
         public const int MaxShipsFree = 2;      // без полной версии
-        public const int FuelPerStep = 6_000;
-        public const int RatePerNode = 22_000;
+        // 1.4.0: топливо и ставка — за пройденные мили (раньше — за узел, в среднем 321 миля).
+        public const int FuelPer100Nm = 1_870;
+        public const int RatePer100Nm = 6_850;
         public const int SuezFee = 150_000;
         public const int PanamaFee = 120_000;
         public const int EuEtsFee = 40_000;
@@ -23,7 +24,7 @@ namespace Mircurius.Core
         /// при 85% универсал выигрывал чаще профильных судов — он возит всё и не ходит порожняком.
         /// </summary>
         public const int UniversalPayPct = 85;
-        public const int MinContractDistance = 5;
+        public const int MinContractNm = 1_600;
         public static readonly DateTime StartDate = new DateTime(2026, 1, 5);
         public const int DaysPerRound = 14;
 
@@ -57,10 +58,10 @@ namespace Mircurius.Core
         public const int AdBonusEvery = 5;             // не чаще раза в 5 раундов
 
         // ── v1.3.5: умения классов, новые модернизации, опыт экипажа, износ ──
-        public const int ContainerMinRoll = 2;         // контейнеровоз: бросок не меньше 3
-        public const int TankerLongHaul = 20, TankerLongPct = 110;   // танкер: +15% за рейс от 15 узлов
+        public const int ContainerMinRoll = 6;         // контейнеровоз: на двух кубиках не меньше 5
+        public const int TankerLongHaulNm = 6_400, TankerLongPct = 110;   // танкер: +10% за рейс от 6 400 миль
         public const int BulkerFuelPct = 75, BulkerFeePct = 50;      // балкер: топливо −25%, портовые сборы −50%
-        public const int RoRoQuickBonus = 2;           // ро-ро: +1 к броску после доставки
+        public const int RoRoQuickBonus = 4;           // ро-ро: +4 к броску после доставки
         public const int UpgradeIcePrice = 400_000, UpgradeSecurityPrice = 350_000, UpgradeHullPrice = 450_000, UpgradeReeferPrice = 300_000;
         public const int ReeferPlantPct = 125;         // рефустановка: рефгрузы +25%
         public const int CrewSkilledXp = 3, CrewVeteranXp = 7;
@@ -70,6 +71,21 @@ namespace Mircurius.Core
         public const int WearBreakFrom = 40;           // с износа 40 судно может сломаться
         public const int RepairPerWear = 3_000;        // ремонт: 3 тыс за единицу износа
         public const long BreakdownCost = 30_000;      // поломка в море: ход потерян и буксир
+
+        // ── 1.4.0: два кубика, шаг карты в милях ──
+        public const int DoubleBonus = 2;              // дубль на кубиках: +2 шага
+        public const int FastEngineBonus = 2;          // скоростной двигатель: +2 к броску
+        public const int BoostBonus = 4;               // карта «Форсаж»
+        public const int HazardRadiusNm = 350;         // радиус опасной зоны (за единицу радиуса)
+        public const int OceanDamagePct = 150;         // в открытом океане ущерб от событий в полтора раза больше
+        public const int OceanStormPct = 10;           // и чаще шторм
+
+        // ── 1.4.0: модели с уровнями (газовоз, автовоз, лайнер) ──
+        public const long ModelPrice = 3_000_000;      // новая модель I уровня
+        /// <summary>Цена перехода на уровень (индекс — новый уровень): II, III, IV.</summary>
+        public static readonly int[] LevelUpPrice = { 0, 0, 700_000, 1_000_000, 1_400_000 };
+        public const int LevelFourPayPct = 110;        // IV уровень: +10% к оплате
+        public const int GasFuelPct = 60;              // газовоз идёт на отпарном газе: топливо −40%
     }
 
     public enum GlobalEffect { PanamaDrought, RedSeaRisk, SuezBlocked, FuelSpike, FuelDrop, CargoBoom, PortClosed }
@@ -118,6 +134,7 @@ namespace Mircurius.Core
         int[][] _portDist;          // [порт][узел] — с учётом текущих блокировок
         int _portDistRound = -1;
         int[][] _baseDist;          // [порт][узел] — круглогодичные линии, для расчёта ставок
+        float[][] _baseMiles;       // [порт][узел] — то же в милях
 
         /// <summary>Число имён судов в таблицах локализации (ship.0 … ship.N-1).</summary>
         public const int ShipNameCount = 20;
@@ -127,7 +144,7 @@ namespace Mircurius.Core
         {
             Settings = settings;
             Rng = new GameRandom(settings.Seed);
-            Map = new MapGraph();
+            Map = new MapGraph(settings.MapScale);
             Market = new List<Contract>[WorldData.Ports.Length];
             for (int i = 0; i < Market.Length; i++) Market[i] = new List<Contract>();
         }
@@ -147,7 +164,7 @@ namespace Mircurius.Core
                 var ship = new Ship
                 {
                     Id = _nextShipId++, NameIndex = names[i % names.Count], Owner = i,
-                    Class = settings.Specialization ? ps.StartClass : ShipClass.Universal,
+                    Class = settings.Specialization || CargoInfo.HasLevels(ps.StartClass) ? ps.StartClass : ShipClass.Universal,
                     Node = Map.PortNode[startPorts[i % startPorts.Count]]
                 };
                 c.Ships.Add(ship);
@@ -225,6 +242,11 @@ namespace Mircurius.Core
             { "HOU", CargoType.Oil }, { "FRE", CargoType.Bulk }, { "BUE", CargoType.Bulk }, { "VAP", CargoType.Reefer },
             { "MBA", CargoType.Container }, { "JKT", CargoType.Container },
             { "LON", CargoType.Container }, { "DUB", CargoType.RoRo },
+            // 1.4.0: газ — Катар/Австралия/США, пассажиры — круизные столицы.
+            { "TAO", CargoType.Container }, { "TSN", CargoType.Bulk }, { "KHH", CargoType.Container }, { "PKG", CargoType.Container },
+            { "LCH", CargoType.RoRo }, { "SAV", CargoType.Container }, { "VLC", CargoType.Container }, { "VCE", CargoType.Passengers },
+            { "GOA", CargoType.Passengers }, { "LIS", CargoType.Passengers }, { "ALY", CargoType.Bulk }, { "CCU", CargoType.Bulk },
+            { "HAV", CargoType.Passengers }, { "RIO", CargoType.Oil }, { "SFO", CargoType.Container }, { "LPL", CargoType.RoRo },
         };
 
         public void RefillMarket(int port)
@@ -253,6 +275,9 @@ namespace Mircurius.Core
                 ShipClass.Tanker => CargoType.Oil,
                 ShipClass.Bulker => CargoType.Bulk,
                 ShipClass.RoRo => CargoType.RoRo,
+                ShipClass.CarCarrier => CargoType.RoRo,
+                ShipClass.Gas => CargoType.Gas,
+                ShipClass.Cruise => CargoType.Passengers,
                 _ => Rng.NextDouble() < 0.25 ? CargoType.Reefer : CargoType.Container
             };
             var c2 = MakeContract(port, cargo);
@@ -270,12 +295,23 @@ namespace Mircurius.Core
         /// <summary>Сколько раундов осталось, включая текущий.</summary>
         public int RoundsLeft => Settings.Rounds - Round + 1;
 
-        /// <summary>Средний ход судна в узлах (кубик 3,5 минус вынужденные остановки в портах).</summary>
-        public const float AvgNodesPerTurn = 3.2f;
+        /// <summary>Средний ход судна в узлах (два кубика 7 и дубли минус вынужденные остановки в портах).</summary>
+        public const float AvgNodesPerTurn = 6.5f;
+        /// <summary>Средний ход, когда порты можно проходить насквозь.</summary>
+        public const float AvgRollPass = 7.33f;
+
+        /// <summary>Срок доставки в ходах по длине пути в узлах.</summary>
+        public static int DeadlineFor(int nodes) => (int)Math.Ceiling(nodes / (AvgNodesPerTurn * 0.78)) + 2;
+        /// <summary>Короткий срок срочного фрахта.</summary>
+        public static int RushDeadlineFor(int nodes) => (int)Math.Ceiling(nodes / AvgNodesPerTurn) + 1;
+
+        /// <summary>Стоимость топлива за мили при расходе pct%.</summary>
+        public static long FuelCost(float miles, long pct) => (long)Math.Round(miles) * Rules.FuelPer100Nm * pct / 10_000;
 
         public sealed class Estimate
         {
             public int Distance = int.MaxValue;   // узлов по кратчайшему открытому пути
+            public int Miles;                     // миль по этому пути
             public int Turns;                     // ≈ ходов
             public long Net;                      // ставка − топливо − каналы − сбор порта назначения
             public bool TooLate;                  // не успеть до конца партии
@@ -297,9 +333,10 @@ namespace Mircurius.Core
             if (path == null) { est.TooLate = true; return est; }
             est.Path = path;
             est.Distance = path.Path.Count - 1;
-            float perTurn = (Settings.PassPorts ? 3.5f : AvgNodesPerTurn) + (ship != null && ship.Has(Upgrade.FastEngine) ? 1f : 0f);
+            est.Miles = (int)Math.Round(Map.Miles(path));
+            float perTurn = (Settings.PassPorts ? AvgRollPass : AvgNodesPerTurn) + SpeedBonus(ship);
             est.Turns = Math.Max(1, (int)Math.Ceiling(est.Distance / perTurn));
-            long cost = est.Distance * (long)Rules.FuelPerStep * ShipFuelPct(ship) / 100;
+            long cost = FuelCost(est.Miles, ShipFuelPct(ship));
             foreach (int ei in path.PathEdges)
             {
                 var tag = Map.Edges[ei].Tag;
@@ -321,19 +358,37 @@ namespace Mircurius.Core
             return est;
         }
 
-        Contract MakeContract(int from, CargoType? forced = null)
+        void EnsureBaseDist()
         {
             if (_baseDist == null)
             {
                 _baseDist = new int[WorldData.Ports.Length][];
-                for (int p = 0; p < _baseDist.Length; p++) _baseDist[p] = Map.Bfs(Map.PortNode[p], e => e.Tag == "nsr");
+                _baseMiles = new float[WorldData.Ports.Length][];
+                for (int p = 0; p < _baseDist.Length; p++)
+                {
+                    _baseDist[p] = Map.Bfs(Map.PortNode[p], e => e.Tag == "nsr");
+                    _baseMiles[p] = Map.MilesFrom(Map.PortNode[p], e => e.Tag == "nsr");
+                }
             }
+        }
+
+        /// <summary>Миль между портами по круглогодичным линиям.</summary>
+        public int PortMiles(int from, int to)
+        {
+            EnsureBaseDist();
+            float m = _baseMiles[from][Map.PortNode[to]];
+            return m < float.MaxValue ? (int)Math.Round(m) : 0;
+        }
+
+        Contract MakeContract(int from, CargoType? forced = null)
+        {
+            EnsureBaseDist();
             var candidates = new List<(int port, int dist, float w)>();
             for (int p = 0; p < WorldData.Ports.Length; p++)
             {
                 if (p == from) continue;
                 int d = _baseDist[from][Map.PortNode[p]];
-                if (d == int.MaxValue || d < Rules.MinContractDistance) continue;
+                if (d == int.MaxValue || _baseMiles[from][Map.PortNode[p]] < Rules.MinContractNm) continue;
                 candidates.Add((p, d, WorldData.Ports[p].Size));
             }
             if (candidates.Count == 0) return null;
@@ -347,14 +402,24 @@ namespace Mircurius.Core
             mult *= 1f + 0.05f * WorldData.Ports[from].Size;
             if (Effects.Any(e => e.Type == GlobalEffect.CargoBoom && (e.Cargo == cargo ||
                 (e.Cargo == CargoType.Container && cargo == CargoType.Reefer)))) mult *= 1.4f;
-            int pay = (int)(pick.dist * Rules.RatePerNode * mult / 1000f) * 1000;
+            int miles = (int)Math.Round(_baseMiles[from][Map.PortNode[pick.port]]);
+            int pay = (int)(miles * (Rules.RatePer100Nm / 100f) * mult / 1000f) * 1000;
 
             return new Contract
             {
                 Id = _nextContractId++, Cargo = cargo, From = from, To = pick.port, Pay = pay,
-                Distance = pick.dist,
-                DeadlineTurns = (int)Math.Ceiling(pick.dist / 2.5) + 2,
+                Distance = pick.dist, Miles = miles,
+                DeadlineTurns = DeadlineFor(pick.dist),
             };
+        }
+
+        /// <summary>Дальность контракта по текущей карте (для сохранений прежних версий).</summary>
+        void FixLegacyContract(Contract c)
+        {
+            EnsureBaseDist();
+            int to = Map.PortNode[c.To];
+            if (_baseDist[c.From][to] != int.MaxValue) c.Distance = _baseDist[c.From][to];
+            if (_baseMiles[c.From][to] < float.MaxValue) c.Miles = (int)Math.Round(_baseMiles[c.From][to]);
         }
 
         CargoType RollCargo(int port)
@@ -364,11 +429,13 @@ namespace Mircurius.Core
             if (mission != null && mission.Goal == GoalKind.Cargo && Rng.NextDouble() < 0.2) return mission.Cargo;
             if (PortSpecialty.TryGetValue(WorldData.Ports[port].Id, out var spec) && Rng.NextDouble() < 0.45) return spec;
             double r = Rng.NextDouble();
-            if (r < 0.40) return CargoType.Container;
-            if (r < 0.58) return CargoType.Oil;
-            if (r < 0.76) return CargoType.Bulk;
-            if (r < 0.88) return CargoType.RoRo;
-            return CargoType.Reefer;
+            if (r < 0.34) return CargoType.Container;
+            if (r < 0.49) return CargoType.Oil;
+            if (r < 0.65) return CargoType.Bulk;
+            if (r < 0.76) return CargoType.RoRo;
+            if (r < 0.86) return CargoType.Reefer;
+            if (r < 0.93) return CargoType.Gas;
+            return CargoType.Passengers;
         }
 
         /// <summary>Сколько стоит взять контракт (брокер). -1 — нельзя.</summary>
@@ -403,11 +470,13 @@ namespace Mircurius.Core
             return true;
         }
 
-        public bool CanBuyShip(Company c, out string reason)
+        /// <summary>Можно ли купить судно класса cls (цена модели с уровнями выше).</summary>
+        public bool CanBuyShip(Company c, out string reason, ShipClass cls = ShipClass.Universal)
         {
             reason = null;
+            long price = ShipPriceOf(cls);
             if (c.Ships.Count(s => !s.Sunk) >= MaxShips) { reason = Loc.T(Settings.FullVersion ? "err.fleetMax" : "err.fleetMaxFree"); return false; }
-            if (c.Money < Rules.ShipPrice) { reason = Loc.F("err.needMoney", new Cash(Rules.ShipPrice)); return false; }
+            if (c.Money < price) { reason = Loc.F("err.needMoney", new Cash(price)); return false; }
             var at = Map.Nodes[ActiveShip.Node];
             if (at.Port < 0 || CurrentCompanyIs(c) == false) { reason = Loc.T("err.buyOnlyInPort"); return false; }
             return true;
@@ -417,19 +486,22 @@ namespace Mircurius.Core
 
         public Ship BuyShip(Company c, ShipClass cls)
         {
-            if (!CanBuyShip(c, out _)) return null;
-            Spend(c, Rules.ShipPrice);
+            // Без специализации все суда — универсалы, кроме моделей с уровнями: их можно взять всегда.
+            if (!Settings.Specialization && !CargoInfo.HasLevels(cls)) cls = ShipClass.Universal;
+            if (!CanBuyShip(c, out _, cls)) return null;
+            long price = ShipPriceOf(cls);
+            Spend(c, price);
             var used = new HashSet<int>(Companies.SelectMany(x => x.Ships).Select(s => s.NameIndex));
             int name = Enumerable.Range(0, ShipNameCount).Where(n => !used.Contains(n)).DefaultIfEmpty(-1).First();
             var ship = new Ship
             {
                 Id = _nextShipId++, NameIndex = name, Owner = c.Index, Node = ActiveShip.Node,
-                Class = Settings.Specialization ? cls : ShipClass.Universal,
+                Class = cls,
                 BoughtRound = Round
             };
             c.Ships.Add(ship);
             UpdateFleetValues();
-            AddLog(c.Index, LogKind.Money, new LocText("log.buy", c.Name, ship.NameL, new LocText("class." + ship.Class), new Cash(Rules.ShipPrice)));
+            AddLog(c.Index, LogKind.Money, new LocText("log.buy", c.Name, ship.NameL, new LocText("class." + ship.Class), new Cash(price)));
             return ship;
         }
 
@@ -486,18 +558,25 @@ namespace Mircurius.Core
         public int RollDice()
         {
             var ship = ActiveShip;
-            LastDie = Rng.Next(1, 7);
+            // 1.4.0: два кубика; дубль даёт ещё два шага.
+            LastDie1 = Rng.Next(1, 7);
+            LastDie2 = Rng.Next(1, 7);
+            LastDie = LastDie1 + LastDie2;
+            LastDoubleBonus = LastDie1 == LastDie2 ? Rules.DoubleBonus : 0;
             LastEventBonus = ship.RollBonus;
-            LastEngineBonus = ship.Has(Upgrade.FastEngine) ? 1 : 0;
-            // Контейнеровоз ходит по линейному графику: на кубике меньше 3 — всё равно 3.
+            LastEngineBonus = SpeedBonus(ship);
+            // Контейнеровоз ходит по линейному графику: на кубиках меньше 5 — всё равно 5.
             LastClassBonus = HasPerk(ship, ShipClass.Container) ? Math.Max(0, Rules.ContainerMinRoll - LastDie) : 0;
-            LastRoll = LastDie + LastEventBonus + LastEngineBonus + LastClassBonus;
+            LastRoll = LastDie + LastDoubleBonus + LastEventBonus + LastEngineBonus + LastClassBonus;
             ship.RollBonus = 0;
             return LastRoll;
         }
 
         /// <summary>Слагаемые последнего броска — для показа кубика (не сохраняются).</summary>
         public int LastDie { get; private set; }
+        public int LastDie1 { get; private set; }
+        public int LastDie2 { get; private set; }
+        public int LastDoubleBonus { get; private set; }
         public int LastEventBonus { get; private set; }
         public int LastEngineBonus { get; private set; }
         public int LastClassBonus { get; private set; }
@@ -525,7 +604,7 @@ namespace Mircurius.Core
             if (Has(GlobalEffect.FuelSpike)) fuelPct = fuelPct * 160 / 100;
             if (Has(GlobalEffect.FuelDrop)) fuelPct = fuelPct * 70 / 100;
             fuelPct = fuelPct * ShipFuelPct(ship) / 100;
-            long fuel = steps * (long)Rules.FuelPerStep * fuelPct / 100;
+            long fuel = FuelCost(Map.Miles(move), fuelPct);
             if (fuel > 0) { Spend(comp, fuel); rep.Add("rep.fuel", new Cash(fuel)); }
 
             // Карта «Лоцман»: проводка без канальных сборов, страховки Красного моря и опасностей.
@@ -637,8 +716,11 @@ namespace Mircurius.Core
             bool cold = n.Lat > 55 || n.Lat < -45;
             bool pirateZone = (n.Lat > -5 && n.Lat < 15) && ((n.Lon > -12 && n.Lon < 12) || (n.Lon > 40 && n.Lon < 62));
             int roll = Rng.Next(16);
+            // Открытый океан: чаще шторм, ущерб в полтора раза больше.
+            if (n.Ocean && Rng.Next(100) < Rules.OceanStormPct) roll = 0;
+            long dmgPct = n.Ocean ? Rules.OceanDamagePct : 100;
             // Ущерб растёт с ценностью груза в трюмах: шторм с полными трюмами обходится дороже.
-            long Dmg(long fixedLoss, int cargoPct) => -(fixedLoss + ship.CargoValue * cargoPct / 100);
+            long Dmg(long fixedLoss, int cargoPct) => -(fixedLoss + ship.CargoValue * cargoPct / 100) * dmgPct / 100;
 
             void Ev(string id, bool bad, int skip = 0, long money = 0, int bonus = 0)
             {
@@ -678,7 +760,7 @@ namespace Mircurius.Core
                 case 0: Ev("storm", true, hull ? 0 : 1, Hull(Dmg(30_000, 6))); break;
                 case 1: Ev("sos", false, 1, 20_000); break;
                 case 2: Ev("engine", true, 1, Dmg(40_000, 0)); AddWear(ship, Rules.WearOnStrike); break;
-                case 3: Ev("current", false, 0, 0, 2); break;
+                case 3: Ev("current", false, 0, 0, 4); break;
                 case 4: Ev("cyber", true, 1); break;
                 case 5:
                     if (ship.HasCargo) Ev("inspection", true, 1);
@@ -691,12 +773,12 @@ namespace Mircurius.Core
                     else Ev("drill", false);
                     break;
                 case 9: Ev("eco", false, 0, 30_000); break;
-                case 10: Ev("forecast", false, 0, 0, 1); break;
+                case 10: Ev("forecast", false, 0, 0, 2); break;
                 case 11: Ev("container", true, 1, Hull(Dmg(50_000, 15))); break;
                 case 12: Ev("spot", false, 0, 45_000); break;
                 case 13: Ev("satcom", true, 1); break;
                 case 14: Ev("navy", true, 1); break;
-                default: Ev("wind", false, 0, 0, 1); break;
+                default: Ev("wind", false, 0, 0, 2); break;
             }
         }
 
@@ -815,7 +897,7 @@ namespace Mircurius.Core
         public long BookValue(Ship s)
         {
             long v = s.UpgradeSpent / 2;
-            if (s.BoughtRound > 0) v += Rules.ShipPrice * Math.Max(50, 100 - 2 * (Round - s.BoughtRound)) / 100;
+            if (s.BoughtRound > 0) v += ShipPriceOf(s.Class) * Math.Max(50, 100 - 2 * (Round - s.BoughtRound)) / 100;
             return v;
         }
 

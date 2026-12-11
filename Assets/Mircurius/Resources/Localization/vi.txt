@@ -196,8 +196,8 @@ turn.distance	{0} ô đến cảng · {1}
 turn.late	trễ, số lượt: {0}
 turn.left	còn {0} lượt
 turn.noDeadline	không thời hạn
-turn.roll	Tung xúc xắc
-turn.rollHint	Tàu đi đúng số ô đã tung; vào cảng là dừng lại.
+turn.roll	Tung hai xúc xắc
+turn.rollHint	Tàu đi đúng bằng tổng hai xúc xắc (ra đôi được +2); vào cảng sẽ kết thúc lượt đi.
 turn.choose	Chọn một ô sáng trên bản đồ
 turn.chooseHint.desktop	Rê chuột để xem đường đi. Tab — đổi lựa chọn, Enter — ra khơi, Space — về tàu.
 turn.chooseHint.touch	Chạm vào vòng để xem đường đi; chạm lần nữa hoặc nhấn nút phía trên để ra khơi.
@@ -469,11 +469,11 @@ tut.next	Tiếp
 tut.play	Chơi
 tut.skip	Bỏ qua
 tut.1.title	Mục tiêu
-tut.1.text	Bạn điều hành một công ty vận tải biển năm 2026. Chở hàng giữa 39 cảng trên thế giới và kiếm tiền. Mỗi ván kéo dài một số vòng định trước; mỗi vòng là hai tuần. Ở chế độ “Vốn”, công ty giá trị nhất sẽ thắng; ở chế độ “Kỷ lục”, công ty giao nhiều hàng nhất sẽ thắng.
+tut.1.text	Bạn điều hành một công ty vận tải biển năm 2026. Chở hàng giữa 55 cảng trên thế giới và kiếm tiền. Mỗi ván kéo dài một số vòng định trước; mỗi vòng là hai tuần. Ở chế độ “Vốn”, công ty giá trị nhất sẽ thắng; ở chế độ “Kỷ lục”, công ty giao nhiều hàng nhất sẽ thắng.
 tut.2.title	Hợp đồng
 tut.2.text	Ở cảng, hãy mở sàn cước và nhận hợp đồng: hàng, cảng đích và giá cước. Tàu của bạn có hai hầm hàng. Hãy chọn hàng đi cùng hướng — hai hầm cùng một hướng là lời nhất. Mỗi hợp đồng cho biết hải trình mất bao nhiêu lượt và còn lại bao nhiêu sau khi trừ nhiên liệu và phí.
 tut.3.title	Lượt của bạn
-tut.3.text	Tung xúc xắc: tàu đi đúng số ô đó. Vào bất kỳ cảng nào cũng bắt buộc dừng lại. Các vòng sáng trên bản đồ cho biết bạn có thể đi đâu. Bạn được trả tiền khi vào cảng đích.
+tut.3.text	Tung hai xúc xắc: tàu đi đúng bấy nhiêu ô, ra đôi được cộng +2. Mỗi ô là một quãng cố định trên biển, nên chuyến xa sẽ mất nhiều lượt hơn. Vào bất kỳ cảng nào cũng là điểm dừng bắt buộc. Các vòng sáng trên bản đồ cho biết bạn có thể đi đâu. Bạn được trả tiền khi vào cảng đích.
 tut.4.title	Biển cả khắc nghiệt
 tut.4.text	Vòng tròn đỏ là ô sự kiện: bão, SOS, cướp biển, băng. Đôi khi bạn phải đưa ra quyết định. Kênh Suez và Panama thu phí, Tuyến biển phương Bắc chỉ mở từ tháng 7 đến tháng 10. Cứ ba vòng lại có tin thị trường: đình công, cước tăng vọt, hạn hán ở Panama.
 tut.5.title	Kết thúc ván chơi
@@ -482,8 +482,8 @@ setup.continue	Chơi tiếp
 setup.continueHint	Ván chơi được tự động lưu vào đầu mỗi lượt.
 setup.modeCapitalHint	Công ty giá trị nhất sẽ thắng: tiền mặt cộng tàu đã mua, trừ hao mòn.
 setup.modeRecordHint	Giao đúng hạn — 2 điểm, trễ hạn — 1. Nếu bằng điểm, tiền sẽ quyết định.
-coach.preroll.port	Trước tiên hãy nhận hợp đồng trên sàn bên dưới — thẻ sẽ hiển thị lộ trình trên bản đồ. Sau đó tung xúc xắc.
-coach.preroll.sea	Tung xúc xắc: tàu sẽ đi đúng số ô đó.
+coach.preroll.port	Trước hết hãy nhận một hợp đồng ở sàn bên dưới — thẻ sẽ hiện tuyến đường trên bản đồ. Sau đó tung xúc xắc.
+coach.preroll.sea	Tung xúc xắc: tàu sẽ đi đúng bấy nhiêu ô.
 coach.choose.touch	Chạm vào vòng sáng để xem đường đi, rồi chạm lần nữa hoặc nhấn Ra khơi.
 coach.choose.desktop	Rê chuột lên vòng sáng để xem đường đi và nhấp để ra khơi.
 coach.post.port	Tại đây bạn có thể dỡ hàng và nhận hàng mới. Xong thì kết thúc lượt.
@@ -494,7 +494,7 @@ turn.eta	Số ô đến cảng: {0} · lượt ≈ {1} · {2}
 turn.payNow	Nhận ngay: {0} trên {1}
 warn.tooLate	Không kịp trước khi ván kết thúc
 warn.likelyLate	Có thể sẽ trễ hạn
-market.eta	Số ô: {0} · lượt ≈ {1}
+market.eta	{0} · lượt ≈ {1}
 market.net	Lãi ròng ≈ {0}
 market.sameWay	cùng hướng
 market.hint.touch	Chạm vào thẻ để xem lộ trình trên bản đồ; chạm lần nữa để nhận.
@@ -512,7 +512,7 @@ opt.passPorts	Đi qua cảng (dừng tùy ý)
 setup.aiLevel	Độ khó AI
 setup.aiEasy	Dễ
 setup.aiNormal	Thường
-turn.rollHint.pass	Tàu đi đúng số ô đã tung; ở cảng có thể dừng lại hoặc đi tiếp.
+turn.rollHint.pass	Tàu đi đúng bằng tổng hai xúc xắc (ra đôi được +2); ở cảng bạn có thể dừng hoặc đi tiếp.
 menu.vibrate	Rung
 menu.stats	Thống kê
 stats.line1	Số ván đã chơi: {0} · thắng: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Chi trả thiệt hại tiền bạc do bão, băng, hỏng h�
 upg.ExtraHold	Hầm hàng thứ ba
 upg.ExtraHold.hint	Tàu chở được ba hợp đồng thay vì hai.
 upg.FastEngine	Động cơ tốc độ cao
-upg.FastEngine.hint	+1 cho mỗi lần tung xúc xắc.
+upg.FastEngine.hint	+2 cho mỗi lần tung.
 upg.EcoEngine	Động cơ LNG
 upg.EcoEngine.hint	Nhiên liệu rẻ hơn 40% và không bị tính phí carbon EU.
 turn.freeHolds	Hầm trống: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Mở khóa khi bạn hoàn thành nhiệm vụ trước
 camp.play	Chơi
 camp.replay	Chơi lại
 card.Boost	Hết Tốc Lực
-card.Boost.hint	+2 cho lần tung tiếp theo
+card.Boost.hint	+4 cho lần tung tiếp theo
 card.Pilot	Hoa Tiêu
 card.Pilot.hint	Chặng tiếp theo: không sợ hiểm nguy, qua kênh miễn phí
 card.Rush	Đơn Hỏa Tốc
@@ -721,7 +721,7 @@ goal.Terminals	Mua bến ở {0} cảng trong {1} vòng
 goal.Hot	Giành {0} đơn hời trong {1} vòng
 goal.Lead	Vượt mọi đối thủ {0} trong {1} vòng
 guide.offer.title	Chuyến đầu tiên
-guide.offer.text	Hướng dẫn ngắn: các mũi tên sẽ chỉ cách nhận hàng, tung xúc xắc, chọn đường và giao hàng. Chỉ mất vài phút.
+guide.offer.text	Hướng dẫn ngắn: các mũi tên sẽ chỉ cách nhận hàng, tung xúc xắc, chọn tuyến và giao hàng. Chỉ mất vài phút.
 guide.offer.yes	Bắt đầu hướng dẫn
 guide.offer.no	Chỉ xem luật
 guide.take	Nhận lô hàng này
@@ -882,10 +882,10 @@ toast.adBonus	+{0} nhờ xem video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Năng lực theo loại tàu —
 perk.Universal	nhận mọi loại hàng nhưng chỉ được 85% giá cước.
-perk.Container	lịch tàu chợ: xúc xắc không bao giờ ra dưới 2.
-perk.Tanker	+10% cho hải trình từ 20 ô trở lên.
+perk.Container	lịch tàu định tuyến: tổng xúc xắc không bao giờ dưới 6.
+perk.Tanker	+10% cho chuyến từ 6.400 hải lý trở lên.
 perk.Bulker	nhiên liệu −25%, phí cảng giảm một nửa.
-perk.RoRo	+2 cho lần tung tiếp theo sau mỗi lần giao hàng.
+perk.RoRo	+4 cho lần tung tiếp theo sau khi giao hàng.
 upg.StrongHull	Thân tàu gia cố
 upg.StrongHull.hint	Bão, hàng xô lệch và mất container chỉ gây thiệt hại một nửa; bão không còn làm mất lượt.
 upg.Security	Bảo vệ vũ trang
@@ -932,3 +932,119 @@ consent.no	Chỉ quảng cáo thường
 port.LON	Luân Đôn
 port.DUB	Dublin
 wp.CELT	Biển Celtic
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Tàu chở khí
+class.CarCarrier	Tàu chở ô tô
+class.Cruise	Tàu du lịch
+perk.Gas	chỉ chở LNG; khí bay hơi được dùng làm nhiên liệu: nhiên liệu −40%.
+perk.CarCarrier	chở xe điện (ro-ro) trên các boong phụ: +1 hầm hàng.
+perk.Cruise	chỉ chở hành khách; các cảng đón tàu du lịch miễn phí.
+cargo.Gas	LNG
+cargo.Passengers	Hành khách
+cargo.short.Gas	LNG
+cargo.short.Passengers	KHÁCH
+level.1	Cấp I
+level.2	Cấp II
+level.3	Cấp III
+level.4	Cấp IV
+log.levelUp	{0} nâng “{1}” lên {2} với giá {3}
+toast.levelUp	“{0}” nay đã đạt {1}
+err.upgradeByLevel	Với mẫu này, hầm hàng và tốc độ tăng theo cấp
+fleet.levelTitle	Cấp mẫu tàu của “{0}”: {1}
+fleet.levelHint.2	Thêm một hầm hàng.
+fleet.levelHint.3	Động cơ mạnh hơn: +2 cho mỗi lần tung.
+fleet.levelHint.4	Soái hạm: thêm một hầm hàng (tối đa bốn) và +10% cho mỗi lần giao.
+fleet.levelMax	Đã đạt cấp cao nhất
+fleet.models	Mẫu tàu có cấp I–IV ({0}):
+fleet.modelsHint	Tàu chở khí, tàu chở ô tô và tàu du lịch lớn dần theo cấp: thêm hầm hàng, động cơ mạnh hơn, diện mạo mới. Có trong mọi ván chơi.
+dice.double	đôi
+setup.mapScale	Độ dài chuyến đi
+setup.mapScale.0	Chuyến ngắn
+setup.mapScale.1	Bình thường
+setup.mapScale.2	Chuyến xa
+setup.mapScale.hint	Mỗi ô khoảng {0} hải lý. Bước ngắn hơn nghĩa là chuyến đi dài hơn và nhiều sự kiện trên biển hơn.
+unit.nm	{0} hải lý
+port.TAO	Thanh Đảo
+port.TSN	Thiên Tân
+port.KHH	Cao Hùng
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venezia
+port.GOA	Genova
+port.LIS	Lisboa
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	La Habana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Hoàng Hải
+wp.SHDG	Mũi Thành Sơn
+wp.BOHA	Eo biển Bột Hải
+wp.CAMU	Mũi Cà Mau
+wp.GTHA	Vịnh Thái Lan
+wp.PALO	Mũi Palos
+wp.NAO	Mũi La Nao
+wp.NILE	Châu thổ sông Nile
+wp.SFOA	Ngoài khơi San Francisco
+wp.IRS	Biển Ireland
+wp.ANGN	Anglesey
+wp.OTRA	Eo biển Otranto
+wp.ADRC	Biển Adriatic
+port.SHA.hist	Cảng container lớn nhất thế giới từ năm 2010; bến Dương Sơn nằm trên các đảo ngoài khơi.
+port.SIN.hist	Thành lập như một cảng tự do năm 1819, nay là trung tâm trung chuyển lớn nhất thế giới.
+port.PUS.hist	Cửa ngõ biển chính của Hàn Quốc: phần lớn container của nước này đi qua đây.
+port.YOK.hist	Mở cửa cho ngoại thương năm 1859 và trở thành cửa sổ của Nhật Bản nhìn ra phương Tây.
+port.HKG.hist	Cảng tự do từ năm 1841 và nhiều thập kỷ là cảng container bận rộn nhất thế giới.
+port.VVO.hist	Thành lập năm 1860; điểm cuối của tuyến đường sắt xuyên Siberia.
+port.BOM.hist	Các ụ tàu thập niên 1870 biến Bombay thành “Cửa ngõ Ấn Độ”.
+port.CMB.hist	Thương nhân Ả Rập, Bồ Đào Nha và Hà Lan từng ghé đây; nay là đầu mối Ấn Độ Dương.
+port.DXB.hist	Jebel Ali, được đào giữa sa mạc năm 1979, là cảng nhân tạo lớn nhất.
+port.JED.hist	Suốt nhiều thế kỷ là cửa ngõ biển của người hành hương tới Mecca.
+port.PSD.hist	Thành lập năm 1859 để xây kênh đào Suez, ở lối vào phía bắc.
+port.PIR.hist	Cảng của Athens từ thế kỷ 5 TCN.
+port.IST.hist	Suốt 1.600 năm là kinh đô của các đế chế, canh giữ eo Bosporus.
+port.NVS.hist	Cảng lớn nhất của Nga trên Biển Đen: dầu mỏ và ngũ cốc.
+port.LED.hist	Pyotr Đại đế lập thành phố năm 1703 như “cửa sổ nhìn ra châu Âu”.
+port.MMK.hist	Thành phố lớn nhất phía bắc Vòng Bắc Cực; cảng không bao giờ đóng băng.
+port.RTM.hist	Ở cửa sông Rhine; nửa thế kỷ là cảng lớn nhất châu Âu.
+port.HAM.hist	Thành phố Hanse từ thời Trung cổ, “cửa ngõ của Đức ra thế giới”.
+port.TNG.hist	Tanger Med, khai trương năm 2007, là cảng container lớn nhất châu Phi.
+port.LOS.hist	Cảng chính của Nigeria, cửa ngõ của nền kinh tế lớn nhất Tây Phi.
+port.DUR.hist	Thành lập với tên Port Natal năm 1824; nay là cảng container bận rộn nhất châu Phi.
+port.SSZ.hist	Cảng lớn nhất Mỹ Latinh; giàu lên nhờ cà phê vào thế kỷ 19.
+port.ONX.hist	Canh giữ lối vào phía Caribe của kênh đào Panama, mở năm 1914.
+port.NYC.hist	Người nhập cư đến qua đảo Ellis; vận tải container ra đời tại đây năm 1956.
+port.LAX.hist	Cùng Long Beach, cảng container lớn nhất châu Mỹ.
+port.YVR.hist	Cảng lớn nhất Canada, nối với Đại Tây Dương bằng đường sắt từ năm 1887.
+port.SYD.hist	Những người định cư châu Âu đầu tiên của Úc đổ bộ tại đây năm 1788.
+port.HOU.hist	Một kênh tàu dài 80 km biến Houston thành gã khổng lồ dầu khí và hóa chất.
+port.BUE.hist	Ngũ cốc và thịt bò vùng pampa được chở đi qua Río de la Plata.
+port.VAP.hist	“Viên ngọc Thái Bình Dương” trước khi kênh Panama mở.
+port.CLL.hist	Từ đây các thuyền buồm Tây Ban Nha chở bạc của Peru.
+port.DKR.hist	Cảng cực tây của châu Phi, điểm dừng trên đường tới Nam Mỹ.
+port.CPT.hist	Thành lập năm 1652 làm trạm tiếp tế trên đường tới Ấn Độ.
+port.MBA.hist	Cảng lâu đời nhất Đông Phi; pháo đài Jesus canh giữ nó từ năm 1593.
+port.FRE.hist	Cảng chính của Tây Úc, thành lập năm 1829.
+port.JKT.hist	Với tên Batavia, nơi đây là thủ phủ của Công ty Đông Ấn Hà Lan.
+port.MNL.hist	Suốt 250 năm, thuyền buồm Manila khởi hành từ đây đến Acapulco.
+port.LON.hist	Từng là cảng bận rộn nhất thế giới, trái tim của một đế chế toàn cầu.
+port.DUB.hist	Do người Viking lập năm 841 ở cửa sông Liffey.
+port.TAO.hist	Từng là tô giới Đức, nay là một trong những cảng container và quặng lớn nhất Trung Quốc.
+port.TSN.hist	Cửa ngõ ra biển của Bắc Kinh và là một trong những cảng lớn nhất thế giới.
+port.KHH.hist	Cảng lớn nhất Đài Loan, nơi phần lớn container của đảo đi qua.
+port.PKG.hist	Cảng bận rộn nhất Malaysia, bên eo biển Malacca.
+port.LCH.hist	Cảng nước sâu chính của Thái Lan và trung tâm xuất khẩu ô tô.
+port.SAV.hist	Thành lập năm 1733; nay là một trong những cảng container tăng trưởng nhanh nhất nước Mỹ.
+port.VLC.hist	Cảng container bận rộn nhất Địa Trung Hải.
+port.VCE.hist	Cộng hòa Venezia thống trị thương mại với phương Đông suốt nhiều thế kỷ.
+port.GOA.hist	Quê hương của Columbus và đối thủ lớn của Venezia trong thương mại thời Trung cổ.
+port.LIS.hist	Từ đây Vasco da Gama giong buồm tới Ấn Độ năm 1497.
+port.ALY.hist	Do Alexandros Đại đế thành lập; ngọn hải đăng Pharos là một kỳ quan thế giới.
+port.CCU.hist	Thủ đô của Ấn Độ thuộc Anh; đay và trà được chở đi từ các bến tàu.
+port.HAV.hist	Các hạm đội chở báu vật Tây Ban Nha tập hợp ở đây trước khi vượt Đại Tây Dương.
+port.RIO.hist	Vàng của Minas Gerais được chở đi qua vịnh Guanabara.
+port.SFO.hist	Cơn sốt vàng năm 1849 biến nơi đây thành đô thị lớn gần như chỉ sau một đêm.
+port.LPL.hist	Bể cảng kín thương mại đầu tiên trên thế giới mở tại đây năm 1715.

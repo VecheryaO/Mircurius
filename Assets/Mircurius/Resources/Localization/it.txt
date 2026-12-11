@@ -196,8 +196,8 @@ turn.distance	al porto: {0} caselle · {1}
 turn.late	ritardo, turni: {0}
 turn.left	turni rimasti: {0}
 turn.noDeadline	senza scadenza
-turn.roll	Lancia il dado
-turn.rollHint	La nave avanza esattamente del numero uscito; entrare in porto significa fermarsi.
+turn.roll	Lancia i dadi
+turn.rollHint	La nave avanza esattamente della somma di due dadi (un doppio aggiunge +2); entrare in un porto termina la mossa.
 turn.choose	Scegli una casella evidenziata sulla mappa
 turn.chooseHint.desktop	Passa sopra per vedere la rotta. Tab — cambia opzione, Invio — salpa, spazio — vai alla nave.
 turn.chooseHint.touch	Tocca l'anello per vedere la rotta; tocca di nuovo o il pulsante sopra per salpare.
@@ -469,11 +469,11 @@ tut.next	Avanti
 tut.play	Gioca
 tut.skip	Salta
 tut.1.title	Obiettivo
-tut.1.text	Guidi una compagnia di navigazione nel 2026. Trasporta merci tra 39 porti del mondo e guadagna. Una partita dura un numero prefissato di round; ogni round equivale a due settimane. In modalità «Capitale» vince la compagnia di maggior valore, in modalità «Record» quella con più consegne.
+tut.1.text	Guidi una compagnia di navigazione nel 2026. Trasporta merci tra 55 porti del mondo e guadagna. Una partita dura un numero prefissato di round; ogni round equivale a due settimane. In modalità «Capitale» vince la compagnia di maggior valore, in modalità «Record» quella con più consegne.
 tut.2.title	Contratti
 tut.2.text	In porto apri la borsa noli e prendi un contratto: merce, destinazione e nolo. La tua nave ha due stive. Scegli carichi nella stessa direzione: due stive verso la stessa meta rendono di più. Ogni contratto mostra quanti turni dura il viaggio e quanto resta dopo carburante e diritti.
 tut.3.title	Il tuo turno
-tut.3.text	Lancia il dado: la nave avanza esattamente di altrettante caselle. Entrare in un porto significa sempre fermarsi. Gli anelli evidenziati sulla mappa mostrano dove puoi andare. Vieni pagato quando entri nel porto di destinazione.
+tut.3.text	Lancia due dadi: la nave avanza esattamente di tante caselle e un doppio aggiunge +2. Una casella è una distanza fissa in mare, quindi i viaggi lunghi richiedono più turni. Entrare in un porto è una sosta obbligatoria. Gli anelli evidenziati sulla mappa mostrano dove puoi andare. Vieni pagato quando entri nel porto di destinazione.
 tut.4.title	Il mare non perdona
 tut.4.text	I cerchi rossi sono caselle evento: tempeste, richieste di soccorso, pirati, ghiaccio. A volte dovrai prendere una decisione. Suez e Panama sono a pagamento, la Rotta del Mare del Nord è aperta solo da luglio a ottobre. Ogni tre round arrivano notizie di mercato: scioperi, boom dei noli, siccità a Panama.
 tut.5.title	Fine della partita
@@ -482,8 +482,8 @@ setup.continue	Continua partita
 setup.continueHint	La partita viene salvata automaticamente all'inizio di ogni turno.
 setup.modeCapitalHint	Vince la compagnia di maggior valore: soldi più navi acquistate, al netto dell'usura.
 setup.modeRecordHint	Consegna puntuale — 2 punti, in ritardo — 1. A parità decidono i soldi.
-coach.preroll.port	Prima prendi un contratto dalla borsa qui sotto: il suo percorso compare sulla mappa. Poi lancia il dado.
-coach.preroll.sea	Lancia il dado: la nave avanzerà esattamente di altrettante caselle.
+coach.preroll.port	Prima prendi un contratto dalla borsa qui sotto: la carta mostra la rotta sulla mappa. Poi lancia i dadi.
+coach.preroll.sea	Lancia i dadi: la nave avanzerà esattamente di tante caselle.
 coach.choose.touch	Tocca un anello evidenziato per vedere il percorso, poi toccalo di nuovo o premi Salpa.
 coach.choose.desktop	Passa il mouse su un anello evidenziato per vedere il percorso e fai clic per salpare.
 coach.post.port	Qui puoi scaricare e prendere un nuovo carico. Quando hai finito, termina il turno.
@@ -494,7 +494,7 @@ turn.eta	Caselle al porto: {0} · turni ≈ {1} · {2}
 turn.payNow	Pagamento ora: {0} su {1}
 warn.tooLate	Impossibile arrivare prima della fine della partita
 warn.likelyLate	Probabile ritardo sulla scadenza
-market.eta	Caselle: {0} · turni ≈ {1}
+market.eta	{0} · turni ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	stessa direzione
 market.hint.touch	Tocca un contratto per vedere la rotta sulla mappa; toccalo di nuovo per prenderlo.
@@ -512,7 +512,7 @@ opt.passPorts	Transito nei porti (sosta facoltativa)
 setup.aiLevel	Difficoltà dell'IA
 setup.aiEasy	Facile
 setup.aiNormal	Normale
-turn.rollHint.pass	La nave avanza esattamente del numero uscito; in porto puoi fermarti o proseguire.
+turn.rollHint.pass	La nave avanza esattamente della somma di due dadi (un doppio aggiunge +2); in porto puoi fermarti o proseguire.
 menu.vibrate	Vibrazione
 menu.stats	Statistiche
 stats.line1	Partite giocate: {0} · vittorie: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Copre le perdite in denaro per tempeste, ghiaccio, guasti, car
 upg.ExtraHold	Terza stiva
 upg.ExtraHold.hint	La nave porta tre contratti invece di due.
 upg.FastEngine	Motore veloce
-upg.FastEngine.hint	+1 a ogni lancio del dado.
+upg.FastEngine.hint	+2 a ogni lancio dei dadi.
 upg.EcoEngine	Motore a GNL
 upg.EcoEngine.hint	Carburante più economico del 40% e niente tassa UE sul carbonio.
 turn.freeHolds	Stive libere: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Si sblocca quando completi la missione precedente
 camp.play	Gioca
 camp.replay	Rigioca
 card.Boost	Tutta forza
-card.Boost.hint	+2 al prossimo lancio
+card.Boost.hint	+4 al prossimo lancio
 card.Pilot	Pilota
 card.Pilot.hint	Prossima traversata: nessun pericolo, canali gratis
 card.Rush	Nolo urgente
@@ -721,11 +721,11 @@ goal.Terminals	Acquista terminal in {0} porti in {1} round
 goal.Hot	Accaparrati {0} noli d'oro in {1} round
 goal.Lead	Stacca tutti i rivali di {0} in {1} round
 guide.offer.title	Prima traversata
-guide.offer.text	Un breve tutorial: le frecce ti mostreranno come prendere un carico, lanciare il dado, scegliere la rotta e fare una consegna. Ci vogliono un paio di minuti.
+guide.offer.text	Un breve tutorial: le frecce ti mostreranno come prendere un carico, lanciare i dadi, scegliere una rotta e consegnare. Richiede un paio di minuti.
 guide.offer.yes	Inizia il tutorial
 guide.offer.no	Solo le regole
 guide.take	Prendi questo carico
-guide.roll	Lancia il dado
+guide.roll	Lancia i dadi
 guide.sail	Naviga qui — clicca sull'anello
 guide.sail.touch	Naviga qui — tocca l'anello
 guide.confirm	Premi «Salpa»
@@ -867,7 +867,7 @@ camera.pan	Tieni la nave in vista
 camera.zoom	Segui e ingrandisci
 menu.fx	Effetti sulla mappa
 fx.portBanner	Banner «Arrivo in porto»
-fx.bigDice	Dado grande sulla mappa
+fx.bigDice	Dadi grandi sulla mappa
 fx.fly	Monete e carichi alla consegna
 fx.reports	Schede di eventi e riepilogo del turno
 fx.roundSummary	Finestra «Risultati del round»
@@ -882,10 +882,10 @@ toast.adBonus	+{0} per aver guardato il video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Abilità delle classi —
 perk.Universal	trasporta qualsiasi carico, ma incassa l'85% del nolo.
-perk.Container	servizio di linea: il dado non dà mai meno di 2.
-perk.Tanker	+10% per viaggi da 20 caselle in su.
+perk.Container	orario di linea: la somma dei dadi non è mai inferiore a 6.
+perk.Tanker	+10% per viaggi di 6.400 miglia o più.
 perk.Bulker	carburante −25%, diritti portuali dimezzati.
-perk.RoRo	+2 al lancio successivo dopo una consegna.
+perk.RoRo	+4 al prossimo lancio dopo una consegna.
 upg.StrongHull	Scafo rinforzato
 upg.StrongHull.hint	Tempeste, carico spostato e container persi costano la metà; la tempesta non fa più perdere il turno.
 upg.Security	Guardie armate
@@ -932,3 +932,119 @@ consent.no	Solo annunci normali
 port.LON	Londra
 port.DUB	Dublino
 wp.CELT	Mar Celtico
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gasiera
+class.CarCarrier	Bisarca navale
+class.Cruise	Nave da crociera
+perk.Gas	trasporta solo GNL; il gas di evaporazione alimenta i motori: carburante −40%.
+perk.CarCarrier	trasporta auto elettriche (ro-ro) su ponti extra: +1 stiva.
+perk.Cruise	trasporta solo passeggeri; i porti accolgono le navi da crociera senza diritti.
+cargo.Gas	GNL
+cargo.Passengers	Passeggeri
+cargo.short.Gas	GNL
+cargo.short.Passengers	PAX
+level.1	Livello I
+level.2	Livello II
+level.3	Livello III
+level.4	Livello IV
+log.levelUp	{0} porta «{1}» al {2} per {3}
+toast.levelUp	«{0}» è ora al {1}
+err.upgradeByLevel	Su questo modello stive e velocità arrivano con il livello
+fleet.levelTitle	Livello del modello «{0}»: {1}
+fleet.levelHint.2	Una stiva in più.
+fleet.levelHint.3	Motori più potenti: +2 a ogni lancio.
+fleet.levelHint.4	Ammiraglia: una stiva in più (fino a quattro) e +10% per ogni consegna.
+fleet.levelMax	Livello massimo raggiunto
+fleet.models	Modelli con livelli I–IV ({0}):
+fleet.modelsHint	Gasiera, bisarca navale e nave da crociera crescono con il livello: più stive, motori più potenti, nuovo aspetto. Disponibili in ogni partita.
+dice.double	doppio
+setup.mapScale	Durata dei viaggi
+setup.mapScale.0	Viaggi brevi
+setup.mapScale.1	Normale
+setup.mapScale.2	Viaggi lunghi
+setup.mapScale.hint	Una casella vale circa {0} miglia nautiche. Passi più brevi significano viaggi più lunghi e più eventi in mare.
+unit.nm	{0} miglia
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venezia
+port.GOA	Genova
+port.LIS	Lisbona
+port.ALY	Alessandria d’Egitto
+port.CCU	Calcutta
+port.HAV	L’Avana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Mar Giallo
+wp.SHDG	Capo Chengshan
+wp.BOHA	Stretto di Bohai
+wp.CAMU	Capo Cà Mau
+wp.GTHA	Golfo del Siam
+wp.PALO	Capo de Palos
+wp.NAO	Capo de la Nao
+wp.NILE	Delta del Nilo
+wp.SFOA	Al largo di San Francisco
+wp.IRS	Mare d’Irlanda
+wp.ANGN	Anglesey
+wp.OTRA	Canale d’Otranto
+wp.ADRC	Mare Adriatico
+port.SHA.hist	Il primo porto container del mondo dal 2010; il terminal di Yangshan sorge su isole al largo.
+port.SIN.hist	Fondato come porto franco nel 1819, oggi è il più grande hub di trasbordo del mondo.
+port.PUS.hist	La principale porta marittima della Corea: qui passa gran parte dei suoi container.
+port.YOK.hist	Aperto al commercio estero nel 1859, divenne la finestra del Giappone sull’Occidente.
+port.HKG.hist	Porto franco dal 1841 e per decenni il porto container più trafficato del pianeta.
+port.VVO.hist	Fondato nel 1860; capolinea della Transiberiana.
+port.BOM.hist	I suoi bacini degli anni 1870 fecero di Bombay la «Porta dell’India».
+port.CMB.hist	Qui approdavano mercanti arabi, portoghesi e olandesi; oggi è un nodo dell’Oceano Indiano.
+port.DXB.hist	Jebel Ali, scavato nel deserto nel 1979, è il più grande porto artificiale.
+port.JED.hist	Per secoli la porta marittima dei pellegrini diretti alla Mecca.
+port.PSD.hist	Fondato nel 1859 per costruire il canale di Suez, al suo ingresso nord.
+port.PIR.hist	Il porto di Atene dal V secolo a.C.
+port.IST.hist	Per 1600 anni capitale di imperi, a guardia del Bosforo.
+port.NVS.hist	Il più grande porto russo sul Mar Nero: petrolio e grano.
+port.LED.hist	Pietro il Grande fondò la città nel 1703 come «finestra sull’Europa».
+port.MMK.hist	La più grande città oltre il circolo polare; il suo porto non gela mai.
+port.RTM.hist	Alla foce del Reno; per mezzo secolo il più grande porto d’Europa.
+port.HAM.hist	Città anseatica dal Medioevo, «la porta della Germania sul mondo».
+port.TNG.hist	Tanger Med, aperto nel 2007, è il più grande porto container dell’Africa.
+port.LOS.hist	Il porto principale della Nigeria, porta della maggiore economia dell’Africa occidentale.
+port.DUR.hist	Fondato come Port Natal nel 1824; oggi il porto container più trafficato dell’Africa.
+port.SSZ.hist	Il più grande porto dell’America Latina; il caffè lo arricchì nell’Ottocento.
+port.ONX.hist	Custodisce l’ingresso caraibico del canale di Panama, aperto nel 1914.
+port.NYC.hist	Gli immigrati arrivavano da Ellis Island; qui nel 1956 nacque il trasporto in container.
+port.LAX.hist	Insieme a Long Beach, il più grande porto container delle Americhe.
+port.YVR.hist	Il più grande porto del Canada, collegato all’Atlantico dalla ferrovia dal 1887.
+port.SYD.hist	Qui sbarcarono nel 1788 i primi coloni europei d’Australia.
+port.HOU.hist	Un canale navigabile di 80 km fece di Houston un gigante del petrolio e della chimica.
+port.BUE.hist	Grano e carne della pampa partivano dal Río de la Plata.
+port.VAP.hist	Il «Gioiello del Pacifico» prima dell’apertura del canale di Panama.
+port.CLL.hist	Da qui i galeoni spagnoli portavano via l’argento del Perù.
+port.DKR.hist	Il porto più occidentale dell’Africa, scalo sulla rotta per il Sudamerica.
+port.CPT.hist	Fondata nel 1652 come stazione di rifornimento sulla rotta per l’India.
+port.MBA.hist	Il porto più antico dell’Africa orientale; Fort Jesus lo sorveglia dal 1593.
+port.FRE.hist	Il porto principale dell’Australia Occidentale, fondato nel 1829.
+port.JKT.hist	Come Batavia fu la capitale della Compagnia olandese delle Indie orientali.
+port.MNL.hist	Per 250 anni il galeone di Manila salpò da qui verso Acapulco.
+port.LON.hist	Un tempo il porto più trafficato del mondo, cuore di un impero globale.
+port.DUB.hist	Fondata dai vichinghi nell’841 alla foce del Liffey.
+port.TAO.hist	Ex concessione tedesca, oggi uno dei maggiori porti cinesi per container e minerali.
+port.TSN.hist	La porta sul mare di Pechino e uno dei più grandi porti del mondo.
+port.KHH.hist	Il più grande porto di Taiwan: qui passa gran parte dei container dell’isola.
+port.PKG.hist	Il porto più trafficato della Malesia, sullo stretto di Malacca.
+port.LCH.hist	Il principale porto d’altura della Thailandia e un hub dell’export di auto.
+port.SAV.hist	Fondata nel 1733; oggi uno dei porti container in più rapida crescita negli USA.
+port.VLC.hist	Il porto container più trafficato del Mediterraneo.
+port.VCE.hist	Per secoli la Repubblica di Venezia dominò il commercio con l’Oriente.
+port.GOA.hist	Patria di Colombo e grande rivale di Venezia nel commercio medievale.
+port.LIS.hist	Da qui nel 1497 Vasco da Gama salpò per l’India.
+port.ALY.hist	Fondata da Alessandro Magno; il suo Faro era una meraviglia del mondo.
+port.CCU.hist	Capitale dell’India britannica; dai suoi moli partivano juta e tè.
+port.HAV.hist	Qui si radunavano le flotte spagnole del tesoro prima di attraversare l’Atlantico.
+port.RIO.hist	L’oro del Minas Gerais partiva dalla baia di Guanabara.
+port.SFO.hist	La corsa all’oro del 1849 la trasformò in una metropoli quasi dall’oggi al domani.
+port.LPL.hist	Qui nel 1715 aprì il primo bacino commerciale a livello costante del mondo.

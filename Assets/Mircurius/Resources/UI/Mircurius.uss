@@ -1,4 +1,4 @@
-﻿/* «Mircurius» — стиль интерфейса. Цвета — из арт-библии (Palette.cs). */
+/* «Mircurius» — стиль интерфейса. Цвета — из арт-библии (Palette.cs). */
 :root {
     --ocean-deep: #081A26;
     --panel: #13202B;
@@ -384,12 +384,13 @@ TextField > .unity-text-field__input, .unity-base-field__input {
     border-width: 2px; border-color: #FFF4DE;
 }
 .dice-stage { position: absolute; translate: -50% -50%; align-items: center; }
+.dice-pair { flex-direction: row; justify-content: center; }
 .big-die {
-    width: 112px; height: 112px; border-radius: 22px; background-color: #F4F7F9; border-width: 4px; padding: 10px;
+    width: 100px; height: 100px; border-radius: 20px; background-color: #F4F7F9; border-width: 4px; padding: 9px; margin: 0 8px;
 }
 .pip-row { flex-direction: row; flex-grow: 1; }
 .pip-cell { flex-grow: 1; align-items: center; justify-content: center; }
-.pip { width: 20px; height: 20px; border-radius: 10px; background-color: #0B1A24; }
+.pip { width: 18px; height: 18px; border-radius: 9px; background-color: #0B1A24; }
 .dice-chips { margin-top: 12px; flex-direction: row; justify-content: center; }
 .dice-chip {
     font-size: 16px; -unity-font-style: bold; padding: 3px 10px; border-radius: 12px; border-width: 1px;
@@ -411,8 +412,8 @@ TextField > .unity-text-field__input, .unity-base-field__input {
 .mobile .hold-slot { min-height: 104px; }
 .mobile .slot-port, .mobile .slot-pay { font-size: 14px; }
 .mobile .slot-left { font-size: 12px; }
-.mobile .big-die { width: 96px; height: 96px; border-radius: 18px; padding: 8px; }
-.mobile .pip { width: 17px; height: 17px; border-radius: 9px; }
+.mobile .big-die { width: 84px; height: 84px; border-radius: 16px; padding: 7px; margin: 0 6px; }
+.mobile .pip { width: 15px; height: 15px; border-radius: 8px; }
 .mobile .port-banner { width: 300px; height: 80px; }
 .mobile .port-banner-name { font-size: 21px; }
 

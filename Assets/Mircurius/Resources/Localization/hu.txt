@@ -196,8 +196,8 @@ turn.distance	mezők a kikötőig: {0} · {1}
 turn.late	késés, körök: {0}
 turn.left	hátralévő körök: {0}
 turn.noDeadline	nincs határidő
-turn.roll	Dobás
-turn.rollHint	A hajó pontosan annyi mezőt lép, amennyit dobtál; kikötőbe érve a lépés véget ér.
+turn.roll	Dobás két kockával
+turn.rollHint	A hajó pontosan a két kocka összegével halad (dupla esetén +2); kikötőbe érve a lépés véget ér.
 turn.choose	Válassz egy kiemelt mezőt a térképen
 turn.chooseHint.desktop	Vidd fölé az egeret az útvonalhoz. Tab – lehetőségek váltása, Enter – indulás, Szóköz – a hajóhoz.
 turn.chooseHint.touch	Koppints egy gyűrűre az útvonalhoz; koppints rá újra vagy a fenti gombra az induláshoz.
@@ -469,11 +469,11 @@ tut.next	Tovább
 tut.play	Játék
 tut.skip	Kihagyás
 tut.1.title	A cél
-tut.1.text	Hajózási céget vezetsz 2026-ban. Szállíts rakományt a világ 39 kikötője között, és keress pénzt. A játszma meghatározott számú fordulóig tart; egy forduló két hét. „Tőke” módban a legértékesebb cég nyer, „Rekord” módban az, amelyik a legtöbbet szállította le.
+tut.1.text	Hajózási céget vezetsz 2026-ban. Szállíts rakományt a világ 55 kikötője között, és keress pénzt. A játszma meghatározott számú fordulóig tart; egy forduló két hét. „Tőke” módban a legértékesebb cég nyer, „Rekord” módban az, amelyik a legtöbbet szállította le.
 tut.2.title	Megbízások
 tut.2.text	Kikötőben nyisd meg a fuvartőzsdét, és vállalj el egy megbízást: rakomány, célkikötő és díj. A hajódnak két rakterje van. Válassz egy irányba tartó rakományokat – a két, egy irányba tartó raktér hozza a legtöbbet. Minden megbízásnál látod, hány körig tart az út, és mennyi marad az üzemanyag és a díjak után.
 tut.3.title	A te köröd
-tut.3.text	Dobj a kockával: a hajó pontosan annyi mezőt lép. Bármely kikötőbe érve kötelező megállni. A térképen kiemelt gyűrűk mutatják, hová mehetsz. A díjat akkor kapod meg, amikor befutsz a célkikötőbe.
+tut.3.text	Dobj két kockával: a hajó pontosan ennyi mezőt halad, a dupla +2-t ad. Egy mező rögzített távolság a tengeren, így a hosszú utak több körig tartanak. Minden kikötő kötelező megálló. A térképen kiemelt gyűrűk mutatják, merre mehetsz. A fizetést a célkikötőbe érve kapod.
 tut.4.title	A tenger kegyetlen
 tut.4.text	A piros körök eseménymezők: vihar, SOS-hívás, kalózok, jég. Néha döntened kell. A Szuezi- és a Panama-csatorna díjköteles, az Északi-tengeri útvonal csak júliustól októberig van nyitva. Háromfordulónként piaci hírek érkeznek: sztrájkok, díjrobbanás, aszály Panamában.
 tut.5.title	A játszma vége
@@ -482,8 +482,8 @@ setup.continue	Játszma folytatása
 setup.continueHint	A játék minden kör elején automatikusan ment.
 setup.modeCapitalHint	A legértékesebb cég nyer: készpénz plusz a vásárolt hajók értékcsökkenéssel.
 setup.modeRecordHint	Időben szállítás – 2 pont, késve – 1. Egyenlőségnél a pénz dönt.
-coach.preroll.port	Előbb vállalj el egy megbízást a lenti tőzsdén – a kártya megmutatja az útvonalat a térképen. Aztán dobj.
-coach.preroll.sea	Dobj a kockával: a hajó pontosan annyi mezőt lép.
+coach.preroll.port	Előbb vegyél fel egy szerződést a lenti tőzsdéről — a kártya megmutatja az útvonalat. Utána dobj.
+coach.preroll.sea	Dobj: a hajó pontosan ennyi mezőt halad.
 coach.choose.touch	Koppints egy kiemelt gyűrűre az útvonalhoz, majd koppints rá újra, vagy nyomd meg az Indulás gombot.
 coach.choose.desktop	Vidd az egeret egy kiemelt gyűrű fölé az útvonalhoz, majd kattints az induláshoz.
 coach.post.port	Itt kirakodhatsz és új rakományt vehetsz fel. Ha végeztél, fejezd be a kört.
@@ -494,7 +494,7 @@ turn.eta	Mezők a kikötőig: {0} · körök ≈ {1} · {2}
 turn.payNow	Most járó díj: {0} / {1}
 warn.tooLate	Nem ér oda a játszma végéig
 warn.likelyLate	Valószínűleg késni fog
-market.eta	Mezők: {0} · körök ≈ {1}
+market.eta	{0} · körök ≈ {1}
 market.net	Nettó ≈ {0}
 market.sameWay	egy irányba
 market.hint.touch	Koppints egy kártyára az útvonal megjelenítéséhez; koppints rá újra az elvállaláshoz.
@@ -512,7 +512,7 @@ opt.passPorts	Áthaladás kikötőkön (megállás tetszés szerint)
 setup.aiLevel	MI nehézsége
 setup.aiEasy	Könnyű
 setup.aiNormal	Normál
-turn.rollHint.pass	A hajó pontosan annyi mezőt lép, amennyit dobtál; kikötőben megállhatsz vagy továbbhajózhatsz.
+turn.rollHint.pass	A hajó pontosan a két kocka összegével halad (dupla esetén +2); kikötőben megállhatsz vagy továbbhajózhatsz.
 menu.vibrate	Rezgés
 menu.stats	Statisztika
 stats.line1	Lejátszott játszmák: {0} · győzelmek: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Fedezi a viharok, a jég, a meghibásodások, az elmozdult rak
 upg.ExtraHold	Harmadik raktér
 upg.ExtraHold.hint	A hajó két helyett három megbízást vihet.
 upg.FastEngine	Gyors motor
-upg.FastEngine.hint	+1 minden kockadobáshoz.
+upg.FastEngine.hint	+2 minden dobáshoz.
 upg.EcoEngine	LNG-motor
 upg.EcoEngine.hint	Az üzemanyag 40%-kal olcsóbb, és az EU-s szén-dioxid-díjat nem kell fizetni.
 turn.freeHolds	Szabad rakterek: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Az előző küldetés teljesítése után nyílik meg
 camp.play	Játék
 camp.replay	Újra
 card.Boost	Teljes erő
-card.Boost.hint	+2 a következő dobáshoz
+card.Boost.hint	+4 a következő dobáshoz
 card.Pilot	Révkalauz
 card.Pilot.hint	Következő út: a veszélyek nem ártanak, a csatornák ingyenesek
 card.Rush	Sürgős fuvar
@@ -721,11 +721,11 @@ goal.Terminals	Vegyél terminált {0} kikötőben {1} fordulón belül
 goal.Hot	Csapj le {0} kiemelt fuvarra {1} fordulón belül
 goal.Lead	Előzz meg minden ellenfelet {0} különbséggel {1} fordulón belül
 guide.offer.title	Első út
-guide.offer.text	Rövid oktatás: nyilak mutatják meg, hogyan vegyél fel rakományt, dobj a kockával, válassz útvonalat és szállíts le. Pár percig tart.
+guide.offer.text	Rövid oktató: nyilak mutatják, hogyan vegyél fel rakományt, dobj, válassz útvonalat és szállíts. Pár percet vesz igénybe.
 guide.offer.yes	Oktatás indítása
 guide.offer.no	Csak a szabályok
 guide.take	Vállald el ezt a rakományt
-guide.roll	Dobj a kockával
+guide.roll	Dobj a kockákkal
 guide.sail	Hajózz ide – kattints a gyűrűre
 guide.sail.touch	Hajózz ide – koppints a gyűrűre
 guide.confirm	Nyomd meg: „Indulás”
@@ -867,7 +867,7 @@ camera.pan	Hajó a képben
 camera.zoom	Követés és nagyítás
 menu.fx	Effektek a térképen
 fx.portBanner	„Kikötőbe érkezés” felirat
-fx.bigDice	Nagy kocka a térképen
+fx.bigDice	Nagy kockák a térképen
 fx.fly	Érmék és rakomány szállításkor
 fx.reports	Esemény- és körösszesítő kártyák
 fx.roundSummary	„Forduló eredményei” ablak
@@ -882,10 +882,10 @@ toast.adBonus	+{0} a videó megnézéséért
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Osztályképességek —
 perk.Universal	bármilyen rakományt elvisz, de csak a díj 85%-át kapja.
-perk.Container	menetrend szerinti járat: a kocka legalább 2-t mutat.
-perk.Tanker	+10% a legalább 20 mezős utakért.
+perk.Container	menetrend szerinti járat: a kockák összege soha nem kevesebb 6-nál.
+perk.Tanker	+10% a legalább 6400 mérföldes utakért.
 perk.Bulker	üzemanyag −25%, fele annyi kikötői díj.
-perk.RoRo	+2 a következő dobáshoz szállítás után.
+perk.RoRo	+4 a következő dobáshoz szállítás után.
 upg.StrongHull	Megerősített hajótest
 upg.StrongHull.hint	A vihar, az elmozdult rakomány és az elveszett konténerek fele annyiba kerülnek; a vihar már nem visz el kört.
 upg.Security	Fegyveres őrség
@@ -932,3 +932,119 @@ consent.no	Csak általános reklámok
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Kelta-tenger
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gázszállító hajó
+class.CarCarrier	Autószállító hajó
+class.Cruise	Óceánjáró
+perk.Gas	csak LNG-t szállít; az elpárolgó gáz hajtja a motorokat: üzemanyag −40%.
+perk.CarCarrier	villanyautókat (ro-ro) szállít extra fedélzeteken: +1 raktér.
+perk.Cruise	csak utasokat szállít; a kikötők díj nélkül fogadják az óceánjárókat.
+cargo.Gas	LNG
+cargo.Passengers	Utasok
+cargo.short.Gas	LNG
+cargo.short.Passengers	UTAS
+level.1	I. szint
+level.2	II. szint
+level.3	III. szint
+level.4	IV. szint
+log.levelUp	{0}: „{1}” elérte ezt: {2}, ár: {3}
+toast.levelUp	„{0}”: most már {1}
+err.upgradeByLevel	Ennél a modellnél a raktér és a sebesség a szinttel nő
+fleet.levelTitle	„{0}” modellszintje: {1}
+fleet.levelHint.2	Még egy raktér.
+fleet.levelHint.3	Erősebb motorok: +2 minden dobáshoz.
+fleet.levelHint.4	Zászlóshajó: még egy raktér (legfeljebb négy) és +10% minden szállításért.
+fleet.levelMax	Elérted a legmagasabb szintet
+fleet.models	I–IV. szintes modellek ({0}):
+fleet.modelsHint	A gázszállító, az autószállító és az óceánjáró a szinttel együtt fejlődik: több raktér, erősebb motorok, új külső. Minden játékban elérhető.
+dice.double	dupla
+setup.mapScale	Utak hossza
+setup.mapScale.0	Rövid utak
+setup.mapScale.1	Normál
+setup.mapScale.2	Hosszú utak
+setup.mapScale.hint	Egy mező kb. {0} tengeri mérföld. A rövidebb lépés hosszabb utakat és több tengeri eseményt jelent.
+unit.nm	{0} tmf
+port.TAO	Csingtao
+port.TSN	Tiencsin
+port.KHH	Kaohsziung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Velence
+port.GOA	Genova
+port.LIS	Lisszabon
+port.ALY	Alexandria
+port.CCU	Kalkutta
+port.HAV	Havanna
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Sárga-tenger
+wp.SHDG	Csengsan-fok
+wp.BOHA	Pohaj-szoros
+wp.CAMU	Cà Mau-fok
+wp.GTHA	Thai-öböl
+wp.PALO	Palos-fok
+wp.NAO	La Nao-fok
+wp.NILE	Nílus-delta
+wp.SFOA	San Francisco előtt
+wp.IRS	Ír-tenger
+wp.ANGN	Anglesey
+wp.OTRA	Otrantói-szoros
+wp.ADRC	Adriai-tenger
+port.SHA.hist	2010 óta a világ legnagyobb konténerkikötője; a Jangsan-terminál tengeri szigeteken áll.
+port.SIN.hist	1819-ben szabadkikötőként alapították, ma a világ legnagyobb átrakodó csomópontja.
+port.PUS.hist	Korea fő tengeri kapuja: itt halad át az ország konténereinek többsége.
+port.YOK.hist	1859-ben nyílt meg a külkereskedelem előtt, és Japán ablaka lett a Nyugatra.
+port.HKG.hist	1841 óta szabadkikötő, évtizedekig a Föld legforgalmasabb konténerkikötője.
+port.VVO.hist	1860-ban alapították; a Transzszibériai vasút végállomása.
+port.BOM.hist	Az 1870-es évek dokkjai tették Bombayt „India kapujává”.
+port.CMB.hist	Arab, portugál és holland kereskedők kötöttek ki itt; ma az Indiai-óceán csomópontja.
+port.DXB.hist	Az 1979-ben a sivatagba vájt Dzsebel Ali a legnagyobb mesterséges kikötő.
+port.JED.hist	Évszázadokon át a Mekkába tartó zarándokok tengeri kapuja.
+port.PSD.hist	1859-ben alapították a Szuezi-csatorna építéséhez, annak északi bejáratánál.
+port.PIR.hist	Az i. e. 5. század óta Athén kikötője.
+port.IST.hist	1600 évig birodalmak fővárosa, a Boszporusz őre.
+port.NVS.hist	Oroszország legnagyobb fekete-tengeri kikötője: olaj és gabona.
+port.LED.hist	Nagy Péter 1703-ban alapította „ablakként Európára”.
+port.MMK.hist	A sarkkörön túli legnagyobb város; kikötője sosem fagy be.
+port.RTM.hist	A Rajna torkolatánál; fél évszázadig Európa legnagyobb kikötője.
+port.HAM.hist	A középkor óta Hanza-város, „Németország kapuja a világra”.
+port.TNG.hist	A 2007-ben megnyílt Tanger Med Afrika legnagyobb konténerkikötője.
+port.LOS.hist	Nigéria fő kikötője, Nyugat-Afrika legnagyobb gazdaságának kapuja.
+port.DUR.hist	1824-ben Port Natal néven alapították; ma Afrika legforgalmasabb konténerkikötője.
+port.SSZ.hist	Latin-Amerika legnagyobb kikötője; a 19. században a kávé tette gazdaggá.
+port.ONX.hist	Az 1914-ben megnyílt Panama-csatorna karibi bejáratát őrzi.
+port.NYC.hist	A bevándorlók az Ellis Islanden át érkeztek; a konténeres szállítás itt indult 1956-ban.
+port.LAX.hist	Long Beach-csel együtt Amerika legnagyobb konténerkikötője.
+port.YVR.hist	Kanada legnagyobb kikötője, 1887 óta vasút köti az Atlanti-óceánhoz.
+port.SYD.hist	Ausztrália első európai telepesei 1788-ban itt szálltak partra.
+port.HOU.hist	Egy 80 km-es hajózócsatorna tette Houstont az olaj és a vegyipar óriásává.
+port.BUE.hist	A pampa gabonája és marhahúsa a Río de la Platán át indult útnak.
+port.VAP.hist	A „Csendes-óceán ékköve” a Panama-csatorna megnyitása előtt.
+port.CLL.hist	Innen vitték a spanyol gályák a perui ezüstöt.
+port.DKR.hist	Afrika legnyugatibb kikötője, megálló Dél-Amerika felé.
+port.CPT.hist	1652-ben alapították ellátóállomásként az Indiába vezető úton.
+port.MBA.hist	Kelet-Afrika legrégebbi kikötője; 1593 óta a Jézus-erőd őrzi.
+port.FRE.hist	Nyugat-Ausztrália fő kikötője, 1829-ben alapították.
+port.JKT.hist	Batavia néven a Holland Kelet-indiai Társaság székhelye volt.
+port.MNL.hist	250 éven át innen hajóztak a manilai gályák Acapulcóba.
+port.LON.hist	Egykor a világ legforgalmasabb kikötője, egy világbirodalom szíve.
+port.DUB.hist	A vikingek alapították 841-ben a Liffey torkolatánál.
+port.TAO.hist	Egykori német bérterület, ma Kína egyik legnagyobb konténer- és érckikötője.
+port.TSN.hist	Peking kapuja a tengerre és a világ egyik legnagyobb kikötője.
+port.KHH.hist	Tajvan legnagyobb kikötője, itt halad át a sziget konténereinek többsége.
+port.PKG.hist	Malajzia legforgalmasabb kikötője a Malaka-szorosnál.
+port.LCH.hist	Thaiföld fő mélyvízi kikötője és az autóexport központja.
+port.SAV.hist	1733-ban alapították; ma az USA egyik leggyorsabban növekvő konténerkikötője.
+port.VLC.hist	A Földközi-tenger legforgalmasabb konténerkikötője.
+port.VCE.hist	A Velencei Köztársaság évszázadokig uralta a keleti kereskedelmet.
+port.GOA.hist	Kolumbusz szülővárosa és Velence nagy riválisa a középkori kereskedelemben.
+port.LIS.hist	Innen indult Vasco da Gama 1497-ben Indiába.
+port.ALY.hist	Nagy Sándor alapította; Pharosz világítótornya a világ egyik csodája volt.
+port.CCU.hist	Brit India fővárosa; dokkjaiból jutát és teát szállítottak.
+port.HAV.hist	Itt gyülekeztek a spanyol kincsesflották az Atlanti-óceán átszelése előtt.
+port.RIO.hist	Minas Gerais aranyát a Guanabara-öblön át szállították el.
+port.SFO.hist	Az 1849-es aranyláz szinte egyik napról a másikra nagyvárossá tette.
+port.LPL.hist	Itt nyílt meg 1715-ben a világ első kereskedelmi úszódokkja.

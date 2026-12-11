@@ -33,17 +33,6 @@ namespace Mircurius.UI
 #endif
     }
 
-    /// <summary>Окно «Полная версия»: цена из магазина, покупка, восстановление.</summary>
-    public sealed class UpsellModel
-    {
-        public bool Owned, Busy, Ready;
-        public string Price;
-        public Action OnBuy, OnRestore;
-        /// <summary>Пробная партия уже открыта видео; Video — можно предложить видео за пробную партию.</summary>
-        public bool Trial, Video;
-        public Action OnVideo;
-    }
-
     /// <summary>Окно «Достижения»: локальный список и кнопки Play Games.</summary>
     public sealed class AchievementsModel
     {
@@ -60,6 +49,7 @@ namespace Mircurius.UI
         public Action<Upgrade> Upgrade;
         public Action<Ship> Sell;
         public Action Repair;
+        public Action LevelUp;
         public Action<ShipClass> Buy;
         public Action Borrow, Repay;
         public Action<bool> Insure;
@@ -569,6 +559,9 @@ namespace Mircurius.UI
             if (route != null) content.Add(L(route, "event-text"));
             if (fee != null) content.Add(L(fee, "label"));
             if (closed) content.Add(L(T("tip.closed"), "danger"));
+            // 1.4.0: короткая историческая справка о порту.
+            string hist = "port." + WorldData.Ports[port].Id + ".hist";
+            if (Loc.Has(hist)) content.Add(L(T(hist), "hint", "port-hist"));
             VisualElement back = null;
             void Close() { _portCardBack = null; back.RemoveFromHierarchy(); onClose(); }
             box.Add(B(T("btn.close"), Close, "btn-primary"));
@@ -785,8 +778,10 @@ namespace Mircurius.UI
             public bool Terminals = true, Tactics = true, Hazards = true;
             // v1.3.5: износ судов (четвёртый символ того же ключа; у старых настроек — включён).
             public bool Wear = true;
+            // v1.4.0: дальность рейсов (уровень карты: 0 — короткие, 1 — обычные, 2 — дальние).
+            public int MapScale = MapGraph.NormalScale;
 
-            const string Key = "mircurius.setup3", LivingKey = "mircurius.setup.living";
+            const string Key = "mircurius.setup3", LivingKey = "mircurius.setup.living", ScaleKey = "mircurius.setup.mapScale";
             const int Header = 11;
 
             public static SetupDraft Load()
@@ -814,6 +809,7 @@ namespace Mircurius.UI
                 var living = PlayerPrefs.GetString(LivingKey, "111");
                 if (living.Length >= 3) { d.Terminals = living[0] == '1'; d.Tactics = living[1] == '1'; d.Hazards = living[2] == '1'; }
                 if (living.Length >= 4) d.Wear = living[3] == '1';
+                d.MapScale = Mathf.Clamp(PlayerPrefs.GetInt(ScaleKey, MapGraph.NormalScale), 0, MapGraph.StepNmByScale.Length - 1);
                 return d;
             }
 
@@ -824,6 +820,7 @@ namespace Mircurius.UI
                 foreach (var r in Rows) s += $"|{Clean(r.name)};{(r.ai ? 1 : 0)};{r.cls}";
                 PlayerPrefs.SetString(Key, s);
                 PlayerPrefs.SetString(LivingKey, $"{(Terminals ? 1 : 0)}{(Tactics ? 1 : 0)}{(Hazards ? 1 : 0)}{(Wear ? 1 : 0)}");
+                PlayerPrefs.SetInt(ScaleKey, MapScale);
                 PlayerPrefs.Save();
             }
         }
@@ -1000,6 +997,16 @@ namespace Mircurius.UI
             scroll.Add(scenarioHint);
             ApplySolo();
 
+            // Дальность рейсов: шаг фишки в милях. Короче шаг — дольше рейсы и больше событий в пути.
+            var scale = new DropdownField(T("setup.mapScale"),
+                Enumerable.Range(0, MapGraph.StepNmByScale.Length).Select(i => T("setup.mapScale." + i)).ToList(),
+                Mathf.Clamp(draft.MapScale, 0, MapGraph.StepNmByScale.Length - 1));
+            string ScaleHint(int i) => F("setup.mapScale.hint", Mathf.RoundToInt(MapGraph.StepNmByScale[Mathf.Clamp(i, 0, MapGraph.StepNmByScale.Length - 1)]));
+            var scaleHint = L(ScaleHint(scale.index), "hint");
+            scale.RegisterValueChangedCallback(e => scaleHint.text = ScaleHint(scale.index));
+            scroll.Add(scale);
+            scroll.Add(scaleHint);
+
             var opts = new VisualElement();
             opts.AddToClassList("opts");
             var tEvents = new Toggle(T("opt.events")) { value = draft.Events };
@@ -1102,6 +1109,7 @@ namespace Mircurius.UI
                 draft.PassPorts = tPass.value; draft.AiLevel = Mathf.Max(0, aiLevel.index);
                 draft.Scenario = Mathf.Max(0, scenario.index); draft.Finance = tFinance.value;
                 draft.Terminals = tTerm.value; draft.Tactics = tTact.value; draft.Hazards = tHaz.value; draft.Wear = tWear.value;
+                draft.MapScale = Mathf.Clamp(scale.index, 0, MapGraph.StepNmByScale.Length - 1);
             }
 
             lang.RegisterValueChangedCallback(e =>
@@ -1128,6 +1136,7 @@ namespace Mircurius.UI
                     Specialization = tSpec.value, PassPorts = tPass.value, AiLevel = Mathf.Max(0, aiLevel.index),
                     Scenario = scenarioValues[Mathf.Max(0, scenario.index)], Finance = tFinance.value,
                     Terminals = tTerm.value, Tactics = tTact.value, Hazards = tHaz.value, Wear = tWear.value,
+                    MapScale = Mathf.Clamp(scale.index, 0, MapGraph.StepNmByScale.Length - 1),
                     Seed = Environment.TickCount
                 };
                 foreach (var r in solo ? rows.Take(1) : rows)
@@ -1544,7 +1553,7 @@ namespace Mircurius.UI
             {
                 var comp = g.Active;
                 _sheetHead.Add(Swatch(comp.Index));
-                var thumb = Art.Image(Art.Ship(g.ActiveShip.Class), "ship-thumb");
+                var thumb = Art.Image(Art.Ship(g.ActiveShip), "ship-thumb");
                 if (thumb != null) _sheetHead.Add(thumb);
                 _sheetHead.Add(L(comp.Name, "title", "grow", "shrink", "sheet-title"));
             }
@@ -1604,6 +1613,10 @@ namespace Mircurius.UI
             int next = s.CrewRank == 0 ? Rules.CrewSkilledXp : s.CrewRank == 1 ? Rules.CrewVeteranXp : 0;
             return next > 0 ? F("fleet.crewNext", rank, s.Xp, next) : F("fleet.crew", rank, s.Xp);
         }
+
+        /// <summary>Класс судна; у моделей — с уровнем: «Газовоз · уровень II».</summary>
+        static string ClassWithLevel(Ship s) =>
+            s.Leveled ? CargoInfo.ClassName(s.Class) + " · " + Loc.T("level." + s.Level) : CargoInfo.ClassName(s.Class);
 
         static string WearClass(Ship s) => s.Wear >= 70 ? "danger" : s.Wear >= Rules.WearBreakFrom ? "warn" : "muted";
 
@@ -1700,7 +1713,7 @@ namespace Mircurius.UI
 
                 var details = new VisualElement();
                 details.AddToClassList("contract-details");
-                string line = F("market.eta", c.Distance, est.Turns);
+                string line = F("market.eta", Money.Miles(c.Miles), est.Turns);
                 if (g.Settings.Deadlines) line += F("market.deadline", c.DeadlineTurns);
                 details.Add(L(line, "muted", "small"));
                 if (g.Settings.Deadlines) details.Add(TimeBar(c.DeadlineTurns, 0, est.Turns));
@@ -1776,10 +1789,10 @@ namespace Mircurius.UI
                     var row = new VisualElement();
                     row.AddToClassList("fleet-ship");
                     if (s == ship) row.AddToClassList("current");
-                    var th = Art.Image(Art.Ship(s.Class), "ship-thumb");
+                    var th = Art.Image(Art.Ship(s), "ship-thumb");
                     if (th != null) row.Add(th);
                     var info = new VisualElement(); info.AddToClassList("upg-info");
-                    info.Add(L(F("turn.shipLine", s.Name, CargoInfo.ClassName(s.Class)), "label"));
+                    info.Add(L(F("turn.shipLine", s.Name, ClassWithLevel(s)), "label"));
                     var at = g.Map.Nodes[s.Node];
                     info.Add(L(F("fleet.shipInfo", s.CargoCount, s.HoldCount, at.Name), "muted"));
                     if (g.Settings.Specialization) info.Add(L(T(Game.PerkKey(s.Class)), "muted", "small"));
@@ -1831,16 +1844,59 @@ namespace Mircurius.UI
                         var b = B(Money.Fmt(Game.UpgradePrice(u)), () => Act(() => a.Upgrade?.Invoke(u)), "btn-small", "take-btn");
                         b.SetEnabled(ok);
                         row.Add(b);
-                        // Рефустановка не ставится на танкер, балкер и ро-ро — объясняем почему.
-                        if (u == Upgrade.ReeferPlant && !ok && whyNot == T("err.upgradeNoReefer")) info.Add(L(whyNot, "reason"));
+                        // Рефустановка не ставится на танкер, балкер и ро-ро, а у моделей трюм и скорость — от уровня.
+                        if (!ok && (whyNot == T("err.upgradeNoReefer") || whyNot == T("err.upgradeByLevel"))) info.Add(L(whyNot, "reason"));
                     }
                     scroll.Add(row);
+                }
+
+                // Уровень модели (газовоз, автовоз, круизный лайнер): I → IV, новый облик, трюмы и скорость.
+                if (ship.Leveled)
+                {
+                    scroll.Add(L(F("fleet.levelTitle", ship.Name, T("level." + ship.Level)), "h2"));
+                    var lr = Row("upg-row");
+                    var lth = Art.Image(Art.Ship(ship.Class, Math.Min(ship.Level + 1, CargoInfo.MaxLevel)), "ship-thumb");
+                    if (lth != null) lr.Add(lth);
+                    var linfo = new VisualElement(); linfo.AddToClassList("upg-info");
+                    if (ship.Level < CargoInfo.MaxLevel)
+                    {
+                        linfo.Add(L(T("level." + (ship.Level + 1)), "label"));
+                        linfo.Add(L(T("fleet.levelHint." + (ship.Level + 1)), "muted", "small"));
+                        lr.Add(linfo);
+                        bool ok = g.CanLevelUp(ship, out string whyNot);
+                        var lb = B(Money.Fmt(Game.LevelUpCost(ship)), () => Act(() => a.LevelUp?.Invoke()), "btn-small", "take-btn");
+                        lb.SetEnabled(ok);
+                        lr.Add(lb);
+                        if (!ok && !string.IsNullOrEmpty(whyNot)) linfo.Add(L(whyNot, "reason"));
+                    }
+                    else
+                    {
+                        linfo.Add(L(T("fleet.levelMax"), "label"));
+                        lr.Add(linfo);
+                        lr.Add(L(T("fleet.owned"), "tag-good"));
+                    }
+                    scroll.Add(lr);
                 }
 
                 // Покупка судна.
                 if (comp.Ships.Count(s => !s.Sunk) < g.MaxShips || !g.Settings.FullVersion)
                 {
                     scroll.Add(L(F("market.buy", Money.Fmt(Rules.ShipPrice)), "h2"));
+                    // Модели с уровнями — дороже, их можно взять в любой партии (и без специализации).
+                    if (comp.Ships.Count(s => !s.Sunk) < g.MaxShips)
+                    {
+                        scroll.Add(L(F("fleet.models", Money.Fmt(Rules.ModelPrice)), "label"));
+                        var modelRow = new VisualElement(); modelRow.AddToClassList("opts");
+                        foreach (var sc in CargoInfo.LevelModels)
+                        {
+                            var mb = B(CargoInfo.ClassName(sc), () => Act(() => a.Buy?.Invoke(sc)), "btn-small", "half");
+                            mb.SetEnabled(g.CanBuyShip(comp, out _, sc));
+                            mb.tooltip = T(Game.PerkKey(sc));
+                            modelRow.Add(mb);
+                        }
+                        scroll.Add(modelRow);
+                        scroll.Add(L(T("fleet.modelsHint"), "hint"));
+                    }
                     if (g.CanBuyShip(comp, out string why))
                     {
                         scroll.Add(L(T("market.buyHint"), "hint"));
@@ -1851,6 +1907,7 @@ namespace Mircurius.UI
                             foreach (ShipClass sc in Enum.GetValues(typeof(ShipClass)))
                             {
                                 if (sc == ShipClass.Universal) continue;   // универсал получает 80% оплаты — в покупке он ловушка
+                                if (CargoInfo.HasLevels(sc)) continue;     // модели — отдельной строкой выше
                                 buyRow.Add(B(CargoInfo.ClassName(sc), () => Act(() => a.Buy?.Invoke(sc)), "btn-small", "half"));
                             }
                             scroll.Add(buyRow);
@@ -1860,8 +1917,6 @@ namespace Mircurius.UI
                     else
                     {
                         scroll.Add(L(F("fleet.buyNo", why), "hint"));
-                        if (!g.Settings.FullVersion && comp.Ships.Count(s => !s.Sunk) >= g.MaxShips)
-                            scroll.Add(B(T("menu.fullVersion"), () => { Close(); OnUpsell?.Invoke(); }, "btn-small"));
                     }
                 }
 
@@ -1889,42 +1944,7 @@ namespace Mircurius.UI
             back = AddModal(box, Close);
         }
 
-        // ───────────────────────── полная версия и достижения ─────────────────────────
-
-        VisualElement _upsellBack;
-
-        /// <summary>Окно «Полная версия». Повторный вызов обновляет открытое окно (цена пришла, покупка прошла).</summary>
-        public void ShowUpsell(UpsellModel m)
-        {
-            _upsellBack?.RemoveFromHierarchy();
-            var box = Panel("modal");
-            var img = Art.Image(Art.MenuBackground());
-            if (img != null) box.Add(img);
-            box.Add(L(T(m.Owned ? "full.ownedTitle" : "full.title"), "event-title", "accent"));
-            box.Add(L(T(m.Owned ? "full.ownedText" : "full.text"), "event-text"));
-            if (!m.Owned)
-            {
-                foreach (var k in new[] { "full.f1", "full.f2", "full.f3", "full.f4", "full.f5" }) box.Add(L("•  " + T(k), "label"));
-                string price = m.Ready ? F("full.buy", m.Price) : T(m.Busy ? "full.busy" : "full.loading");
-                var buy = B(price, () => m.OnBuy?.Invoke(), "btn-primary", "gap-top");
-                buy.SetEnabled(m.Ready && !m.Busy);
-                box.Add(buy);
-                var restore = B(T("full.restore"), () => m.OnRestore?.Invoke(), "btn-link");
-                restore.SetEnabled(!m.Busy);
-                box.Add(restore);
-                // Бесплатная версия: одна партия в платном режиме за видео.
-                if (m.Trial) box.Add(L(T("full.trialReady"), "accent"));
-                else if (m.Video) box.Add(B(T("full.trialVideo"), () => m.OnVideo?.Invoke(), "gap-top"));
-                box.Add(L(T("full.note"), "hint"));
-            }
-            VisualElement back = null;
-            void Close() { back.RemoveFromHierarchy(); _upsellBack = null; }
-            box.Add(B(T("btn.close"), Close, m.Owned ? "btn-primary" : "btn", "gap-top"));
-            back = AddModal(box, Close);
-            _upsellBack = back;
-        }
-
-        public bool UpsellOpen => _upsellBack != null && _upsellBack.parent != null;
+        // ───────────────────────── достижения ─────────────────────────
 
         public void ShowAchievements(AchievementsModel m)
         {

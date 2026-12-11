@@ -1,6 +1,6 @@
 Guida una compagnia di navigazione e costruisci un impero marittimo sulla mappa del mondo del 2026.
 
-Mircurius è un gioco di strategia economica a turni nello spirito dei classici giochi da tavolo. Prendi contratti alla borsa noli, lancia il dado e guida la tua nave lungo le rotte marittime tra 39 porti di sei continenti: da Shanghai e Singapore a Rotterdam, New York e Santos.
+Mircurius è un gioco di strategia economica a turni nello spirito dei classici giochi da tavolo. Prendi contratti alla borsa noli, lancia i dadi e guida la tua nave lungo le rotte marittime tra 55 porti di sei continenti: da Shanghai e Singapore a Rotterdam, New York e Santos.
 
 COME SI GIOCA
 • In porto scegli un contratto: container, petrolio e GNL, grano e minerali, auto elettriche o carico refrigerato.

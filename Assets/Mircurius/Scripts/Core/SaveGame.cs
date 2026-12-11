@@ -20,7 +20,10 @@ namespace Mircurius.Core
         // v8 (1.3.6): карта без узких «шпилек» у портов (узлы v6–v7 переносятся через MapLegacy.RemapV7).
         // v9 (1.3.7): Кейптаун и Джакарта на линиях, порты Лондон и Дублин (39 портов; узлы v8 — через MapLegacy.RemapV8,
         //             у старых сохранений терминалы и биржа только для первых 37 портов).
-        const int SaveVersion = 9;
+        // v10 (1.4.0): шаг карты в милях и уровень карты, два кубика, мили контракта, модели с уровнями (4 трюма),
+        //             грузы «газ» и «пассажиры», новые порты (узлы v9 — через MapLegacy.RemapV9; у старых сохранений
+        //             терминалы и биржа — только для портов той карты, мили контрактов считаются заново).
+        const int SaveVersion = 10;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -36,6 +39,7 @@ namespace Mircurius.Core
             w.I((int)s.Scenario); w.B(s.Finance); w.B(s.Daily); w.B(s.FullVersion);
             w.B(s.Terminals); w.B(s.Tactics); w.B(s.Hazards); w.I(s.Mission);
             w.B(s.Wear);
+            w.I(s.MapScale);
 
             w.U(Rng.State);
             w.I(Round); w.I(CurrentCompany); w.I(CurrentShip); w.B(IsOver); w.I(LastRoll); w.I(SoloRound);
@@ -61,6 +65,7 @@ namespace Mircurius.Core
                     w.B(sh.Sunk); w.I(sh.BoughtRound); w.I((int)sh.Upgrades); w.L(sh.UpgradeSpent);
                     w.B(sh.Pilot); w.B(sh.Shield);
                     w.I(sh.Xp); w.I(sh.Wear);
+                    w.I(sh.Level);
                     foreach (var h in sh.Holds) { w.B(h != null); if (h != null) WriteContract(w, h); }
                 }
             }
@@ -103,12 +108,15 @@ namespace Mircurius.Core
                 else { s.Terminals = false; s.Tactics = false; s.Hazards = false; s.Mission = -1; }
                 // Партии до 1.3.5 продолжаются без износа.
                 s.Wear = version >= 7 && r.B();
+                s.MapScale = version >= 10 ? r.I() : MapGraph.NormalScale;
+                if (s.MapScale < 0 || s.MapScale >= MapGraph.StepNmByScale.Length) return null;
 
                 var g = new Game(s, false);
                 g.Rng.State = r.U();
                 g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I(); g.SoloRound = r.I();
                 g._nextContractId = r.I(); g._nextShipId = r.I();
-                int savedPorts = version >= 9 ? WorldData.Ports.Length : MapLegacy.OldPorts;
+                int savedPorts = version >= 10 ? WorldData.Ports.Length : version >= 9 ? MapLegacy.PortsV9 : MapLegacy.OldPorts;
+                int savedCargo = version >= 10 ? 7 : 5, savedHolds = version >= 10 ? 4 : 3;
                 if (version >= 5)
                 {
                     g.MissionRound = r.I();
@@ -121,6 +129,7 @@ namespace Mircurius.Core
                         if (version < 6) h.Center = MapLegacy.RemapV5(g.Map, h.Center);        // карта до 1.3.4
                         else if (version < 8) h.Center = MapLegacy.RemapV7(g.Map, h.Center);   // карта 1.3.4–1.3.5
                         else if (version < 9) h.Center = MapLegacy.RemapV8(g.Map, h.Center);   // карта 1.3.6
+                        else if (version < 10) h.Center = MapLegacy.RemapV9(g.Map, h.Center);  // карта 1.3.7
                         if (h.Center < 0 || h.Center >= g.Map.Nodes.Count) return null;
                         g.RebuildHazard(h);
                         g.Hazards.Add(h);
@@ -138,7 +147,7 @@ namespace Mircurius.Core
                         int hand = r.I();
                         for (int k = 0; k < hand; k++) c.Hand.Add((Tactic)r.I());
                         c.WatchId = r.I(); c.TerminalIncome = r.L(); c.HotTaken = r.I();
-                        for (int k = 0; k < c.DeliveredCargo.Length; k++) c.DeliveredCargo[k] = r.I();
+                        for (int k = 0; k < savedCargo; k++) c.DeliveredCargo[k] = r.I();
                     }
                     if (version >= 6) { c.AdBonus = r.L(); c.AdBonusRound = r.I(); }
                     int ships = r.I();
@@ -151,11 +160,14 @@ namespace Mircurius.Core
                         };
                         if (version >= 5) { sh.Pilot = r.B(); sh.Shield = r.B(); }
                         if (version >= 7) { sh.Xp = r.I(); sh.Wear = r.I(); }
+                        if (version >= 10) sh.Level = r.I();
+                        if (sh.Level < 1 || sh.Level > CargoInfo.MaxLevel) return null;
                         // Карта до 1.3.4: промежуточные узлы пронумерованы иначе — судно ставим в ближайшую точку новой карты.
                         if (version < 6) sh.Node = MapLegacy.RemapV5(g.Map, sh.Node);
                         else if (version < 8) sh.Node = MapLegacy.RemapV7(g.Map, sh.Node);   // карта 1.3.4–1.3.5
                         else if (version < 9) sh.Node = MapLegacy.RemapV8(g.Map, sh.Node);   // карта 1.3.6
-                        for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
+                        else if (version < 10) sh.Node = MapLegacy.RemapV9(g.Map, sh.Node);  // карта 1.3.7
+                        for (int h = 0; h < savedHolds; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
                         c.Ships.Add(sh);
                     }
                     g.Companies.Add(c);
@@ -163,6 +175,12 @@ namespace Mircurius.Core
 
                 for (int p = 0; p < savedPorts; p++) { int n = r.I(); for (int k = 0; k < n; k++) g.Market[p].Add(ReadContract(r, version)); }
                 foreach (var list in g.Market) foreach (var ct in list) if (ct.From < 0 || ct.To < 0 || ct.To >= WorldData.Ports.Length) return null;
+                // Контракты старых карт: дальность в узлах и милях — по новой карте (оплата и срок остаются).
+                if (version < 10)
+                {
+                    foreach (var list in g.Market) foreach (var ct in list) g.FixLegacyContract(ct);
+                    foreach (var c in g.Companies) foreach (var sh in c.Ships) foreach (var ct in sh.Holds) if (ct != null) g.FixLegacyContract(ct);
+                }
 
                 int fx = r.I();
                 for (int k = 0; k < fx; k++)
@@ -189,6 +207,7 @@ namespace Mircurius.Core
         {
             w.I(c.Id); w.I((int)c.Cargo); w.I(c.From); w.I(c.To); w.I(c.Pay); w.I(c.Distance); w.I(c.DeadlineTurns); w.I(c.TurnsElapsed);
             w.B(c.Hot); w.I(c.ExpiresRound); w.B(c.Rush);
+            w.I(c.Miles);
         }
 
         static Contract ReadContract(SaveReader r, int version)
@@ -198,6 +217,7 @@ namespace Mircurius.Core
                 Id = r.I(), Cargo = (CargoType)r.I(), From = r.I(), To = r.I(), Pay = r.I(), Distance = r.I(), DeadlineTurns = r.I(), TurnsElapsed = r.I()
             };
             if (version >= 5) { c.Hot = r.B(); c.ExpiresRound = r.I(); c.Rush = r.B(); }
+            if (version >= 10) c.Miles = r.I();
             return c;
         }
 

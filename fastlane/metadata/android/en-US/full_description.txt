@@ -1,6 +1,6 @@
 Run a shipping company and build a maritime empire on the world map of 2026.
 
-Mircurius is a turn-based economic strategy game in the spirit of classic board games. Take contracts on the freight exchange, roll the die and steer your ship along the sea lanes between 39 ports on six continents: from Shanghai and Singapore to Rotterdam, New York and Santos.
+Mircurius is a turn-based economic strategy game in the spirit of classic board games. Take contracts on the freight exchange, roll two dice and steer your ship along the sea lanes between 55 ports on six continents: from Shanghai and Singapore to Rotterdam, New York and Santos.
 
 HOW TO PLAY
 • In port, pick a contract: containers, oil and LNG, grain and ore, electric cars or reefer cargo.

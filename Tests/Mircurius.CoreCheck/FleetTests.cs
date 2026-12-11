@@ -30,8 +30,8 @@ namespace Mircurius.CoreCheck
             g.BuyUpgrade(ship, Upgrade.FastEngine);
             int min = int.MaxValue, max = 0;
             for (int i = 0; i < 300; i++) { int r = g.RollDice(); min = Math.Min(min, r); max = Math.Max(max, r); }
-            Check.Equal(2, min, "скоростной двигатель: минимум 2");
-            Check.Equal(7, max, "скоростной двигатель: максимум 7");
+            Check.Equal(3 + Rules.FastEngineBonus, min, "скоростной двигатель: минимум 3 + " + Rules.FastEngineBonus);
+            Check.Equal(12 + Rules.DoubleBonus + Rules.FastEngineBonus, max, "скоростной двигатель: максимум 6+6, дубль и двигатель");
 
             var plain = NewGame(s => s.Fees = false);
             var eco = NewGame(s => s.Fees = false);
@@ -42,7 +42,7 @@ namespace Mircurius.CoreCheck
             var c2 = eco.Market[eco.Map.Nodes[eco.ActiveShip.Node].Port][0];
             var e2 = eco.EstimateDelivery(eco.ActiveShip, c2);
             Check.Equal(e1.Distance, e2.Distance, "тот же рейс");
-            Check.Equal(e1.Net + e1.Distance * (long)Rules.FuelPerStep * (100 - Rules.EcoFuelPct) / 100, e2.Net, "СПГ экономит 40% топлива");
+            Check.Equal(e1.Net + Game.FuelCost(e1.Miles, 100) - Game.FuelCost(e1.Miles, Rules.EcoFuelPct), e2.Net, "СПГ экономит 40% топлива");
         }
 
         [Test]
@@ -160,7 +160,7 @@ namespace Mircurius.CoreCheck
                 var move = g.Map.ShortestPath(prev, ev.Id, null);
                 long before = comp.Money;
                 var rep = g.ApplyMove(ship, move);
-                long fuel = (long)Rules.FuelPerStep;
+                long fuel = Game.FuelCost(g.Map.Miles(move), 100);
                 if (comp.InsurancePaidOut > 0)
                 {
                     covered++;

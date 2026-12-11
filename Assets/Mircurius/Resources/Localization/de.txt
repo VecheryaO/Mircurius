@@ -197,7 +197,7 @@ turn.late	verspätet, Züge: {0}
 turn.left	Züge übrig: {0}
 turn.noDeadline	ohne Frist
 turn.roll	Würfeln
-turn.rollHint	Das Schiff fährt genau die gewürfelte Zahl an Knoten; ein Hafen beendet den Zug.
+turn.rollHint	Das Schiff fährt genau die Augensumme zweier Würfel (ein Pasch gibt +2); das Einlaufen in einen Hafen beendet den Zug.
 turn.choose	Wähle einen markierten Knoten auf der Karte
 turn.chooseHint.desktop	Zeigen – Route sehen. Tab – Optionen durchgehen, Enter – losfahren, Leertaste – zum Schiff.
 turn.chooseHint.touch	Tippe auf einen Ring, um die Route zu sehen; noch mal tippen oder Knopf oben – losfahren.
@@ -469,11 +469,11 @@ tut.next	Weiter
 tut.play	Spielen
 tut.skip	Überspringen
 tut.1.title	Spielziel
-tut.1.text	Du leitest im Jahr 2026 eine Reederei. Transportiere Fracht zwischen 39 Häfen der Welt und verdiene Geld. Eine Partie dauert eine festgelegte Zahl von Runden; eine Runde entspricht zwei Wochen. Im Modus „Kapital“ gewinnt die wertvollste Firma, im Modus „Rekord“ die mit den meisten Lieferungen.
+tut.1.text	Du leitest im Jahr 2026 eine Reederei. Transportiere Fracht zwischen 55 Häfen der Welt und verdiene Geld. Eine Partie dauert eine festgelegte Zahl von Runden; eine Runde entspricht zwei Wochen. Im Modus „Kapital“ gewinnt die wertvollste Firma, im Modus „Rekord“ die mit den meisten Lieferungen.
 tut.2.title	Aufträge
 tut.2.text	Öffne im Hafen die Frachtbörse und nimm einen Auftrag an: Fracht, Zielhafen und Rate. Dein Schiff hat zwei Laderäume. Wähle Fracht in dieselbe Richtung – zwei Laderäume mit demselben Kurs lohnen sich am meisten. Bei jedem Auftrag siehst du, wie viele Züge die Fahrt dauert und was nach Treibstoff und Gebühren übrig bleibt.
 tut.3.title	Dein Zug
-tut.3.text	Würfle: Das Schiff fährt genau so viele Knoten. Jeder Hafen ist ein Pflichthalt. Markierte Ringe auf der Karte zeigen, wohin du fahren kannst. Bezahlt wirst du, sobald du den Zielhafen erreichst.
+tut.3.text	Wirf zwei Würfel: Das Schiff fährt genau so viele Knoten, ein Pasch gibt +2. Ein Knoten ist eine feste Strecke auf See, lange Reisen dauern also mehr Züge. Jeder Hafen ist ein Pflichthalt. Die leuchtenden Ringe auf der Karte zeigen, wohin du fahren kannst. Bezahlt wird beim Einlaufen in den Zielhafen.
 tut.4.title	Die See ist gnadenlos
 tut.4.text	Rote Kreise sind Ereignisknoten: Stürme, SOS-Rufe, Piraten, Eis. Manchmal musst du eine Entscheidung treffen. Suez und Panama kosten Gebühren, der Nördliche Seeweg ist nur von Juli bis Oktober offen. Alle drei Runden gibt es Marktnachrichten: Streiks, Frachtraten-Booms, Dürre in Panama.
 tut.5.title	Ende der Partie
@@ -482,7 +482,7 @@ setup.continue	Partie fortsetzen
 setup.continueHint	Die Partie wird zu Beginn jedes Zuges automatisch gespeichert.
 setup.modeCapitalHint	Die wertvollste Firma gewinnt: Geld plus gekaufte Schiffe abzüglich Verschleiß.
 setup.modeRecordHint	Pünktliche Lieferung – 2 Punkte, verspätet – 1. Bei Gleichstand entscheidet das Geld.
-coach.preroll.port	Nimm zuerst unten an der Börse einen Auftrag an – seine Route erscheint auf der Karte. Dann würfle.
+coach.preroll.port	Nimm zuerst einen Auftrag an der Börse unten — die Karte zeigt die Route auf der Karte. Dann würfle.
 coach.preroll.sea	Würfle: Das Schiff fährt genau so viele Knoten.
 coach.choose.touch	Tippe auf einen markierten Ring, um den Weg zu sehen, dann noch einmal darauf oder auf „Fahren“.
 coach.choose.desktop	Zeige auf einen markierten Ring, um den Weg zu sehen, und klicke, um loszufahren.
@@ -494,7 +494,7 @@ turn.eta	Knoten bis Hafen: {0} · Züge ≈ {1} · {2}
 turn.payNow	Zahlung jetzt: {0} von {1}
 warn.tooLate	Vor Spielende nicht zu schaffen
 warn.likelyLate	Frist wird wohl verpasst
-market.eta	Knoten: {0} · Züge ≈ {1}
+market.eta	{0} · Züge ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	gleiche Richtung
 market.hint.touch	Tippe auf einen Auftrag, um seine Route auf der Karte zu sehen; tippe erneut, um ihn anzunehmen.
@@ -512,7 +512,7 @@ opt.passPorts	Durch Häfen fahren (Halt nach Wahl)
 setup.aiLevel	KI-Schwierigkeit
 setup.aiEasy	Leicht
 setup.aiNormal	Normal
-turn.rollHint.pass	Das Schiff fährt genau die gewürfelte Zahl an Knoten; im Hafen kannst du anhalten oder weiterfahren.
+turn.rollHint.pass	Das Schiff fährt genau die Augensumme zweier Würfel (ein Pasch gibt +2); im Hafen darfst du halten oder weiterfahren.
 menu.vibrate	Vibration
 menu.stats	Statistik
 stats.line1	Gespielte Partien: {0} · Siege: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Deckt Geldschäden durch Stürme, Eis, Pannen, verrutschte Lad
 upg.ExtraHold	Dritter Laderaum
 upg.ExtraHold.hint	Das Schiff nimmt drei Aufträge statt zwei.
 upg.FastEngine	Hochleistungsmotor
-upg.FastEngine.hint	+1 auf jeden Würfelwurf.
+upg.FastEngine.hint	+2 auf jeden Wurf.
 upg.EcoEngine	LNG-Motor
 upg.EcoEngine.hint	Treibstoff 40 % billiger, keine EU-CO2-Abgabe.
 turn.freeHolds	Freie Laderäume: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Wird freigeschaltet, sobald du die vorige Mission abschließt
 camp.play	Spielen
 camp.replay	Nochmal
 card.Boost	Volle Fahrt
-card.Boost.hint	+2 auf den nächsten Wurf
+card.Boost.hint	+4 auf den nächsten Wurf
 card.Pilot	Lotse
 card.Pilot.hint	Nächste Fahrt: keine Gefahren, Kanäle gratis
 card.Rush	Eilcharter
@@ -721,11 +721,11 @@ goal.Terminals	Kaufe in {1} Runden Terminals in {0} Häfen
 goal.Hot	Schnapp dir in {1} Runden {0} Top-Charter
 goal.Lead	Liege in {1} Runden um {0} vor allen Gegnern
 guide.offer.title	Erste Fahrt
-guide.offer.text	Ein kurzes Tutorial: Pfeile zeigen dir, wie du Fracht annimmst, würfelst, eine Route wählst und lieferst. Das dauert nur ein paar Minuten.
+guide.offer.text	Ein kurzes Tutorial: Pfeile zeigen, wie du Fracht nimmst, würfelst, eine Route wählst und lieferst. Es dauert ein paar Minuten.
 guide.offer.yes	Tutorial starten
 guide.offer.no	Nur die Regeln
 guide.take	Nimm diese Fracht an
-guide.roll	Würfle
+guide.roll	Würfeln
 guide.sail	Hierher fahren – klicke auf den Ring
 guide.sail.touch	Hierher fahren – tippe auf den Ring
 guide.confirm	Drücke „Fahren“
@@ -867,7 +867,7 @@ camera.pan	Schiff im Bild halten
 camera.zoom	Folgen und zoomen
 menu.fx	Effekte über der Karte
 fx.portBanner	Banner „Einlaufen in den Hafen“
-fx.bigDice	Großer Würfel auf der Karte
+fx.bigDice	Große Würfel auf der Karte
 fx.fly	Münzen und Fracht bei Lieferung
 fx.reports	Karten mit Ereignissen und Zugergebnis
 fx.roundSummary	Fenster „Bilanz der Runde“
@@ -882,10 +882,10 @@ toast.adBonus	+{0} für das Video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Klassenfähigkeiten –
 perk.Universal	nimmt jede Fracht, erhält aber nur 85 % der Rate.
-perk.Container	Liniendienst: Der Würfel zeigt nie weniger als 2.
-perk.Tanker	+10 % für Fahrten ab 20 Knoten.
+perk.Container	Linienfahrplan: Die Augensumme ist nie kleiner als 6.
+perk.Tanker	+10 % für Reisen ab 6.400 Meilen.
 perk.Bulker	Treibstoff −25 %, Hafengebühren halbiert.
-perk.RoRo	+2 auf den nächsten Wurf nach einer Lieferung.
+perk.RoRo	+4 auf den nächsten Wurf nach einer Lieferung.
 upg.StrongHull	Verstärkter Rumpf
 upg.StrongHull.hint	Stürme, verrutschte Ladung und verlorene Container kosten nur die Hälfte; ein Sturm kostet keinen Zug mehr.
 upg.Security	Bewaffnete Wachleute
@@ -932,3 +932,119 @@ consent.no	Nur normale Werbung
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Keltische See
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gastanker
+class.CarCarrier	Autotransporter
+class.Cruise	Kreuzfahrtschiff
+perk.Gas	fährt nur LNG; das verdampfende Gas treibt die Motoren: Treibstoff −40 %.
+perk.CarCarrier	fährt E-Autos (Ro-Ro) auf Zusatzdecks: +1 Laderaum.
+perk.Cruise	fährt nur Passagiere; Häfen empfangen Liner ohne Gebühren.
+cargo.Gas	LNG
+cargo.Passengers	Passagiere
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Stufe I
+level.2	Stufe II
+level.3	Stufe III
+level.4	Stufe IV
+log.levelUp	{0} bringt „{1}“ auf {2} für {3}
+toast.levelUp	„{0}“ ist jetzt {1}
+err.upgradeByLevel	Bei diesem Modell wachsen Laderäume und Tempo mit der Stufe
+fleet.levelTitle	Modellstufe von „{0}“: {1}
+fleet.levelHint.2	Ein Laderaum mehr.
+fleet.levelHint.3	Stärkere Motoren: +2 auf jeden Wurf.
+fleet.levelHint.4	Flaggschiff: ein Laderaum mehr (bis vier) und +10 % für jede Lieferung.
+fleet.levelMax	Höchste Stufe erreicht
+fleet.models	Modelle mit Stufen I–IV ({0}):
+fleet.modelsHint	Gastanker, Autotransporter und Kreuzfahrtschiff wachsen mit ihrer Stufe: mehr Laderäume, stärkere Motoren, neues Aussehen. In jeder Partie verfügbar.
+dice.double	Pasch
+setup.mapScale	Reiselänge
+setup.mapScale.0	Kurze Reisen
+setup.mapScale.1	Normal
+setup.mapScale.2	Lange Reisen
+setup.mapScale.hint	Ein Knoten sind etwa {0} Seemeilen. Kürzere Schritte bedeuten längere Reisen und mehr Ereignisse auf See.
+unit.nm	{0} sm
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venedig
+port.GOA	Genua
+port.LIS	Lissabon
+port.ALY	Alexandria
+port.CCU	Kolkata
+port.HAV	Havanna
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Gelbes Meer
+wp.SHDG	Kap Chengshan
+wp.BOHA	Bohai-Straße
+wp.CAMU	Kap Cà Mau
+wp.GTHA	Golf von Thailand
+wp.PALO	Kap Palos
+wp.NAO	Kap La Nao
+wp.NILE	Nildelta
+wp.SFOA	Vor San Francisco
+wp.IRS	Irische See
+wp.ANGN	Anglesey
+wp.OTRA	Straße von Otranto
+wp.ADRC	Adria
+port.SHA.hist	Seit 2010 der größte Containerhafen der Welt; das Terminal Yangshan liegt auf Inseln vor der Küste.
+port.SIN.hist	1819 als Freihafen gegründet, heute der größte Umschlagplatz der Welt.
+port.PUS.hist	Koreas wichtigstes Tor zur Welt: Hier läuft der Großteil der Container des Landes.
+port.YOK.hist	1859 für den Außenhandel geöffnet, wurde es Japans Fenster zum Westen.
+port.HKG.hist	Freihafen seit 1841 und jahrzehntelang der größte Containerhafen der Erde.
+port.VVO.hist	1860 gegründet; Endpunkt der Transsibirischen Eisenbahn.
+port.BOM.hist	Die Docks der 1870er machten Bombay zum „Tor Indiens“.
+port.CMB.hist	Arabische, portugiesische und niederländische Händler legten hier an; heute ein Knoten im Indischen Ozean.
+port.DXB.hist	Jebel Ali, 1979 in die Wüste gegraben, ist der größte künstliche Hafen.
+port.JED.hist	Jahrhundertelang das Seetor für Pilger nach Mekka.
+port.PSD.hist	1859 für den Bau des Suezkanals gegründet, an seiner Nordeinfahrt.
+port.PIR.hist	Seit dem 5. Jahrhundert v. Chr. der Hafen Athens.
+port.IST.hist	1600 Jahre lang Hauptstadt von Weltreichen, Wächter des Bosporus.
+port.NVS.hist	Russlands größter Hafen am Schwarzen Meer: Öl und Getreide.
+port.LED.hist	Peter der Große gründete die Stadt 1703 als „Fenster nach Europa“.
+port.MMK.hist	Die größte Stadt nördlich des Polarkreises; ihr Hafen friert nie zu.
+port.RTM.hist	An der Rheinmündung; ein halbes Jahrhundert lang Europas größter Hafen.
+port.HAM.hist	Hansestadt seit dem Mittelalter, „Deutschlands Tor zur Welt“.
+port.TNG.hist	Tanger Med, 2007 eröffnet, ist Afrikas größter Containerhafen.
+port.LOS.hist	Nigerias Haupthafen, Tor zur größten Wirtschaft Westafrikas.
+port.DUR.hist	1824 als Port Natal gegründet; heute Afrikas geschäftigster Containerhafen.
+port.SSZ.hist	Lateinamerikas größter Hafen; im 19. Jahrhundert wurde er mit Kaffee reich.
+port.ONX.hist	Bewacht die karibische Einfahrt des 1914 eröffneten Panamakanals.
+port.NYC.hist	Einwanderer kamen über Ellis Island; 1956 begann hier die Containerschifffahrt.
+port.LAX.hist	Zusammen mit Long Beach der größte Containerhafen Amerikas.
+port.YVR.hist	Kanadas größter Hafen, seit 1887 per Bahn mit dem Atlantik verbunden.
+port.SYD.hist	Hier landeten 1788 die ersten europäischen Siedler Australiens.
+port.HOU.hist	Ein 80 km langer Schiffskanal machte Houston zum Riesen für Öl und Chemie.
+port.BUE.hist	Getreide und Rindfleisch der Pampa verließen das Land über den Río de la Plata.
+port.VAP.hist	Das „Juwel des Pazifiks“ vor der Eröffnung des Panamakanals.
+port.CLL.hist	Von hier brachten spanische Galeonen peruanisches Silber fort.
+port.DKR.hist	Afrikas westlichster Hafen, ein Halt auf dem Weg nach Südamerika.
+port.CPT.hist	1652 als Versorgungsstation auf dem Weg nach Indien gegründet.
+port.MBA.hist	Ostafrikas ältester Hafen; Fort Jesus bewacht ihn seit 1593.
+port.FRE.hist	Westaustraliens Haupthafen, gegründet 1829.
+port.JKT.hist	Als Batavia war es die Hauptstadt der Niederländischen Ostindien-Kompanie.
+port.MNL.hist	250 Jahre lang segelten die Manila-Galeonen von hier nach Acapulco.
+port.LON.hist	Einst der geschäftigste Hafen der Welt, Herz eines Weltreichs.
+port.DUB.hist	841 von Wikingern an der Mündung des Liffey gegründet.
+port.TAO.hist	Einst deutsches Pachtgebiet, heute einer der größten Häfen Chinas für Container und Erz.
+port.TSN.hist	Pekings Tor zum Meer und einer der größten Häfen der Welt.
+port.KHH.hist	Taiwans größter Hafen, über ihn läuft der Großteil der Container der Insel.
+port.PKG.hist	Malaysias geschäftigster Hafen, an der Straße von Malakka.
+port.LCH.hist	Thailands wichtigster Tiefwasserhafen und Zentrum des Autoexports.
+port.SAV.hist	1733 gegründet; heute einer der am schnellsten wachsenden Containerhäfen der USA.
+port.VLC.hist	Der geschäftigste Containerhafen des Mittelmeers.
+port.VCE.hist	Die Republik Venedig beherrschte jahrhundertelang den Handel mit dem Orient.
+port.GOA.hist	Geburtsort des Kolumbus und Venedigs große Rivalin im mittelalterlichen Handel.
+port.LIS.hist	Von hier segelte Vasco da Gama 1497 nach Indien.
+port.ALY.hist	Von Alexander dem Großen gegründet; ihr Leuchtturm Pharos war ein Weltwunder.
+port.CCU.hist	Hauptstadt Britisch-Indiens; aus ihren Docks gingen Jute und Tee in die Welt.
+port.HAV.hist	Hier sammelten sich die spanischen Silberflotten vor der Atlantiküberquerung.
+port.RIO.hist	Das Gold aus Minas Gerais wurde über die Guanabara-Bucht verschifft.
+port.SFO.hist	Der Goldrausch von 1849 machte es fast über Nacht zur Großstadt.
+port.LPL.hist	Hier eröffnete 1715 das erste kommerzielle Nassdock der Welt.

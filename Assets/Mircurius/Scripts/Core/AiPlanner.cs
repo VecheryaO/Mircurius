@@ -35,8 +35,9 @@ namespace Mircurius.Core
 
             if (level == 1)
             {
-                if (comp.Money > Rules.ShipPrice + 800_000 && comp.Ships.Count < 2 && g.CanBuyShip(comp, out _) && g.Round < g.Settings.Rounds - 6)
-                    g.BuyShip(comp, BestClassFor(g));
+                var cls = BestClassFor(g);
+                if (comp.Money > Game.ShipPriceOf(cls) + 800_000 && comp.Ships.Count < 2 && g.CanBuyShip(comp, out _, cls) && g.Round < g.Settings.Rounds - 6)
+                    g.BuyShip(comp, cls);
             }
             else if (level >= 2)
             {
@@ -197,16 +198,24 @@ namespace Mircurius.Core
             }
         }
 
+        /// <summary>
+        /// Класс нового судна. Без специализации — универсал; со специализацией — под самый частый груз биржи.
+        /// Модели с уровнями (газовоз, автовоз, круизный) — только под свой груз: на нём они и окупаются.
+        /// </summary>
         static ShipClass BestClassFor(Game g)
         {
             var counts = new Dictionary<CargoType, int>();
             foreach (var list in g.Market) foreach (var c in list) counts[c.Cargo] = counts.TryGetValue(c.Cargo, out var n) ? n + 1 : 1;
             var top = counts.OrderByDescending(kv => kv.Value).First().Key;
+            if (!g.Settings.Specialization)
+                return top == CargoType.Gas ? ShipClass.Gas : top == CargoType.Passengers ? ShipClass.Cruise : ShipClass.Universal;
             switch (top)
             {
                 case CargoType.Oil: return ShipClass.Tanker;
                 case CargoType.Bulk: return ShipClass.Bulker;
                 case CargoType.RoRo: return ShipClass.RoRo;
+                case CargoType.Gas: return ShipClass.Gas;
+                case CargoType.Passengers: return ShipClass.Cruise;
                 default: return ShipClass.Container;
             }
         }
@@ -288,8 +297,8 @@ namespace Mircurius.Core
             var ports = cargo.Select(c => c.To).Distinct().ToList();
             order = null; bestTurns = 1;
             double bestNet = double.MinValue;
-            float speed = Game.AvgNodesPerTurn + (ship.Has(Upgrade.FastEngine) ? 1f : 0f);
-            long fuelPerNode = (long)Rules.FuelPerStep * g.ShipFuelPct(ship) / 100;
+            float speed = Game.AvgNodesPerTurn + Game.SpeedBonus(ship);
+            long fuelPct = g.ShipFuelPct(ship);
             foreach (var perm in Permutations(ports))
             {
                 double net = 0; int node = ship.Node; int dist = 0;
@@ -300,7 +309,7 @@ namespace Mircurius.Core
                     if (leg == null) { ok = false; break; }
                     int d = leg.Path.Count - 1;
                     dist += d;
-                    net -= d * fuelPerNode;
+                    net -= Game.FuelCost(g.Map.Miles(leg), fuelPct);
                     foreach (int ei in leg.PathEdges)
                     {
                         var tag = g.Map.Edges[ei].Tag;
@@ -358,18 +367,24 @@ namespace Mircurius.Core
             int ships = comp.Ships.Count(s => !s.Sunk);
             if (ships < g.MaxShips)
             {
-                long need = Rules.ShipPrice + ShipReserve - comp.Money;
+                var cls = BestClassFor(g);
+                long shipPrice = Game.ShipPriceOf(cls);
+                long need = shipPrice + ShipReserve - comp.Money;
                 long borrow = need > 0 ? ((need + Rules.LoanStep - 1) / Rules.LoanStep) * Rules.LoanStep : 0;
                 bool canFinance = borrow == 0 || (g.Settings.Finance && comp.Debt + borrow <= Rules.MaxDebt);
-                long depreciation = Math.Min(Rules.ShipPrice / 50 * left, Rules.ShipPrice / 2);
+                long depreciation = Math.Min(shipPrice / 50 * left, shipPrice / 2);
                 long gain = ShipEarnPerRound * Math.Max(0, left - 2) - depreciation - borrow * Rules.LoanInterestPct / 100 * left;
                 bool worth = record ? left > 8 : gain > 200_000;
                 if (worth && canFinance)
                 {
                     for (long b = 0; b < borrow; b += Rules.LoanStep) g.Borrow(comp);
-                    if (g.CanBuyShip(comp, out _)) g.BuyShip(comp, g.Settings.Specialization ? BestClassFor(g) : ShipClass.Universal);
+                    if (g.CanBuyShip(comp, out _, cls)) g.BuyShip(comp, cls);
                 }
             }
+
+            // Уровень модели: следующий, если деньги останутся на запас и до конца партии он успеет окупиться.
+            if (ship.Leveled && left > 6 && g.CanLevelUp(ship, out _) && comp.Money - Game.LevelUpCost(ship) >= CashReserve)
+                g.LevelUp(ship);
 
             // Модернизация текущего судна.
             foreach (var u in Game.AllUpgrades)
@@ -498,7 +513,7 @@ namespace Mircurius.Core
                 if (d == int.MaxValue) continue;
                 var usable = g.Market[p].Where(c => !g.Settings.Specialization || CargoInfo.CanCarry(ship.Class, c.Cargo));
                 float market = strong
-                    ? usable.Select(c => (float)(c.Pay + MissionBonus(g, ship, c) - c.Distance * Rules.FuelPerStep) / (c.Distance / Game.AvgNodesPerTurn + 1)).DefaultIfEmpty(0).Max() * 4
+                    ? usable.Select(c => (float)(c.Pay + MissionBonus(g, ship, c) - Game.FuelCost(c.Miles, 100)) / (c.Distance / Game.AvgNodesPerTurn + 1)).DefaultIfEmpty(0).Max() * 4
                     : usable.Select(c => (float)(c.Pay + MissionBonus(g, ship, c))).DefaultIfEmpty(0).Max();
                 // Задание «терминалы»: свободный терминал по карману — тоже повод зайти в порт.
                 if (MissionWantsTerminals(g, g.Companies[ship.Owner]) && g.TerminalOwner[p] < 0 && g.Companies[ship.Owner].Money >= Game.TerminalPrice(p) + 150_000)

@@ -197,7 +197,7 @@ turn.late	lewat, giliran: {0}
 turn.left	baki giliran: {0}
 turn.noDeadline	tiada tarikh akhir
 turn.roll	Baling dadu
-turn.rollHint	Kapal bergerak tepat mengikut nombor dadu; masuk ke pelabuhan menamatkan langkah.
+turn.rollHint	Kapal bergerak tepat jumlah dua dadu (dadu berganda +2); memasuki pelabuhan menamatkan langkah.
 turn.choose	Pilih petak yang diserlahkan pada peta
 turn.chooseHint.desktop	Halakan kursor untuk melihat laluan. Tab — tukar pilihan, Enter — belayar, Space — ke kapal.
 turn.chooseHint.touch	Ketik cincin untuk melihat laluan; ketik sekali lagi atau butang di atas untuk belayar.
@@ -469,11 +469,11 @@ tut.next	Seterusnya
 tut.play	Main
 tut.skip	Langkau
 tut.1.title	Matlamat
-tut.1.text	Anda menerajui syarikat perkapalan pada tahun 2026. Bawa kargo antara 39 pelabuhan dunia dan jana keuntungan. Permainan berlangsung untuk bilangan pusingan yang ditetapkan; satu pusingan ialah dua minggu. Dalam mod “Modal”, syarikat paling bernilai menang; dalam mod “Rekod”, syarikat dengan penghantaran terbanyak.
+tut.1.text	Anda menerajui syarikat perkapalan pada tahun 2026. Bawa kargo antara 55 pelabuhan dunia dan jana keuntungan. Permainan berlangsung untuk bilangan pusingan yang ditetapkan; satu pusingan ialah dua minggu. Dalam mod “Modal”, syarikat paling bernilai menang; dalam mod “Rekod”, syarikat dengan penghantaran terbanyak.
 tut.2.title	Kontrak
 tut.2.text	Di pelabuhan, buka bursa kargo dan ambil kontrak: kargo, destinasi dan kadar. Kapal anda mempunyai dua ruang kargo. Pilih kargo yang sehala — dua ruang kargo menuju arah yang sama paling menguntungkan. Setiap kontrak menunjukkan berapa giliran pelayaran itu dan baki wang selepas bahan api dan caj.
 tut.3.title	Giliran anda
-tut.3.text	Baling dadu: kapal bergerak tepat sebanyak itu petak. Masuk ke mana-mana pelabuhan bermakna wajib berhenti. Cincin yang diserlahkan pada peta menunjukkan ke mana anda boleh pergi. Anda dibayar apabila masuk ke pelabuhan destinasi.
+tut.3.text	Baling dua dadu: kapal bergerak tepat sebanyak itu petak, dan dadu berganda menambah +2. Satu petak ialah jarak tetap di laut, jadi pelayaran jauh mengambil lebih banyak giliran. Memasuki mana-mana pelabuhan ialah hentian wajib. Gelang yang diserlahkan pada peta menunjukkan ke mana anda boleh pergi. Anda dibayar apabila memasuki pelabuhan destinasi.
 tut.4.title	Laut tidak berbelas kasihan
 tut.4.text	Bulatan merah ialah petak peristiwa: ribut, isyarat SOS, lanun, ais. Kadangkala anda perlu membuat keputusan. Suez dan Panama mengenakan caj, Laluan Laut Utara hanya dibuka dari Julai hingga Oktober. Setiap tiga pusingan ada berita pasaran: mogok, ledakan kadar, kemarau di Panama.
 tut.5.title	Penamat permainan
@@ -482,7 +482,7 @@ setup.continue	Sambung permainan
 setup.continueHint	Permainan disimpan secara automatik pada awal setiap giliran.
 setup.modeCapitalHint	Syarikat paling bernilai menang: tunai ditambah kapal yang dibeli, ditolak susut nilai.
 setup.modeRecordHint	Penghantaran tepat pada masa — 2 mata, lewat — 1. Jika seri, wang menjadi penentu.
-coach.preroll.port	Ambil dahulu kontrak dari bursa di bawah — kadnya menunjukkan laluan pada peta. Kemudian baling dadu.
+coach.preroll.port	Ambil dahulu kontrak dari bursa di bawah — kad itu menunjukkan laluan pada peta. Kemudian baling dadu.
 coach.preroll.sea	Baling dadu: kapal akan bergerak tepat sebanyak itu petak.
 coach.choose.touch	Ketik cincin yang diserlahkan untuk melihat laluan, kemudian ketik sekali lagi atau tekan Belayar.
 coach.choose.desktop	Halakan kursor ke cincin yang diserlahkan untuk melihat laluan, kemudian klik untuk belayar.
@@ -494,7 +494,7 @@ turn.eta	Petak ke pelabuhan: {0} · giliran ≈ {1} · {2}
 turn.payNow	Dibayar sekarang: {0} daripada {1}
 warn.tooLate	Tidak sempat sebelum permainan tamat
 warn.likelyLate	Berkemungkinan melepasi tarikh akhir
-market.eta	Petak: {0} · giliran ≈ {1}
+market.eta	{0} · giliran ≈ {1}
 market.net	Bersih ≈ {0}
 market.sameWay	sehala
 market.hint.touch	Ketik kad untuk melihat laluannya pada peta; ketik sekali lagi untuk mengambilnya.
@@ -512,7 +512,7 @@ opt.passPorts	Melalui pelabuhan (berhenti jika mahu)
 setup.aiLevel	Tahap AI
 setup.aiEasy	Mudah
 setup.aiNormal	Biasa
-turn.rollHint.pass	Kapal bergerak tepat mengikut nombor dadu; di pelabuhan anda boleh berhenti atau terus belayar.
+turn.rollHint.pass	Kapal bergerak tepat jumlah dua dadu (dadu berganda +2); di pelabuhan anda boleh berhenti atau teruskan.
 menu.vibrate	Getaran
 menu.stats	Statistik
 stats.line1	Permainan dimainkan: {0} · menang: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Melindungi kerugian wang akibat ribut, ais, kerosakan, kargo t
 upg.ExtraHold	Ruang kargo ketiga
 upg.ExtraHold.hint	Kapal membawa tiga kontrak, bukan dua.
 upg.FastEngine	Enjin laju
-upg.FastEngine.hint	+1 untuk setiap balingan dadu.
+upg.FastEngine.hint	+2 untuk setiap balingan.
 upg.EcoEngine	Enjin LNG
 upg.EcoEngine.hint	Bahan api 40% lebih murah dan caj karbon EU tidak dikenakan.
 turn.freeHolds	Ruang kargo kosong: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Dibuka selepas anda menyelesaikan misi sebelumnya
 camp.play	Main
 camp.replay	Main semula
 card.Boost	Laju Penuh
-card.Boost.hint	+2 untuk balingan seterusnya
+card.Boost.hint	+4 untuk balingan seterusnya
 card.Pilot	Jurupandu
 card.Pilot.hint	Pelayaran seterusnya: bahaya tidak menjejaskan, terusan percuma
 card.Rush	Carter Segera
@@ -721,7 +721,7 @@ goal.Terminals	Beli terminal di {0} pelabuhan dalam {1} pusingan
 goal.Hot	Rebut {0} carter hangat dalam {1} pusingan
 goal.Lead	Dahului semua pesaing sebanyak {0} dalam {1} pusingan
 guide.offer.title	Pelayaran sulung
-guide.offer.text	Tutorial ringkas: anak panah akan menunjukkan cara mengambil kargo, membaling dadu, memilih laluan dan membuat penghantaran. Hanya mengambil masa beberapa minit.
+guide.offer.text	Tutorial ringkas: anak panah akan menunjukkan cara mengambil kargo, membaling dadu, memilih laluan dan menghantar. Ia mengambil beberapa minit.
 guide.offer.yes	Mula tutorial
 guide.offer.no	Peraturan sahaja
 guide.take	Ambil kargo ini
@@ -882,10 +882,10 @@ toast.adBonus	+{0} kerana menonton video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Kebolehan kelas —
 perk.Universal	membawa apa-apa kargo, tetapi hanya menerima 85% kadar.
-perk.Container	jadual tetap: dadu tidak pernah kurang daripada 2.
-perk.Tanker	+10% untuk pelayaran 20 petak atau lebih.
+perk.Container	jadual pelayaran tetap: jumlah dadu tidak pernah kurang daripada 6.
+perk.Tanker	+10% untuk pelayaran 6,400 batu atau lebih.
 perk.Bulker	bahan api −25%, caj pelabuhan separuh.
-perk.RoRo	+2 untuk balingan seterusnya selepas penghantaran.
+perk.RoRo	+4 untuk balingan seterusnya selepas penghantaran.
 upg.StrongHull	Badan kapal diperkukuh
 upg.StrongHull.hint	Ribut, kargo teranjak dan kontena hilang hanya merugikan separuh; ribut tidak lagi menghabiskan giliran.
 upg.Security	Pengawal bersenjata
@@ -932,3 +932,119 @@ consent.no	Iklan biasa sahaja
 port.LON	London
 port.DUB	Dublin
 wp.CELT	Laut Celtic
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Kapal gas
+class.CarCarrier	Kapal pengangkut kereta
+class.Cruise	Kapal persiaran
+perk.Gas	hanya membawa LNG; gas yang menyejat menjadi bahan api enjin: bahan api −40%.
+perk.CarCarrier	membawa kereta elektrik (ro-ro) di dek tambahan: +1 petak kargo.
+perk.Cruise	hanya membawa penumpang; pelabuhan menerima kapal persiaran tanpa caj.
+cargo.Gas	LNG
+cargo.Passengers	Penumpang
+cargo.short.Gas	LNG
+cargo.short.Passengers	PNP
+level.1	Tahap I
+level.2	Tahap II
+level.3	Tahap III
+level.4	Tahap IV
+log.levelUp	{0} menaikkan “{1}” ke {2} dengan harga {3}
+toast.levelUp	“{0}” kini {1}
+err.upgradeByLevel	Bagi model ini, petak kargo dan kelajuan bertambah mengikut tahap
+fleet.levelTitle	Tahap model “{0}”: {1}
+fleet.levelHint.2	Satu lagi petak kargo.
+fleet.levelHint.3	Enjin lebih berkuasa: +2 untuk setiap balingan.
+fleet.levelHint.4	Kapal utama: satu lagi petak kargo (hingga empat) dan +10% untuk setiap penghantaran.
+fleet.levelMax	Tahap tertinggi dicapai
+fleet.models	Model dengan tahap I–IV ({0}):
+fleet.modelsHint	Kapal gas, kapal pengangkut kereta dan kapal persiaran berkembang mengikut tahap: lebih banyak petak kargo, enjin lebih berkuasa, rupa baharu. Tersedia dalam setiap permainan.
+dice.double	berganda
+setup.mapScale	Panjang pelayaran
+setup.mapScale.0	Pelayaran pendek
+setup.mapScale.1	Biasa
+setup.mapScale.2	Pelayaran jauh
+setup.mapScale.hint	Satu petak kira-kira {0} batu nautika. Langkah lebih pendek bermakna pelayaran lebih panjang dan lebih banyak peristiwa di laut.
+unit.nm	{0} batu nautika
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Pelabuhan Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venice
+port.GOA	Genoa
+port.LIS	Lisbon
+port.ALY	Iskandariah
+port.CCU	Kolkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Laut Kuning
+wp.SHDG	Tanjung Chengshan
+wp.BOHA	Selat Bohai
+wp.CAMU	Tanjung Cà Mau
+wp.GTHA	Teluk Siam
+wp.PALO	Tanjung Palos
+wp.NAO	Tanjung La Nao
+wp.NILE	Delta Nil
+wp.SFOA	Luar San Francisco
+wp.IRS	Laut Ireland
+wp.ANGN	Anglesey
+wp.OTRA	Selat Otranto
+wp.ADRC	Laut Adriatik
+port.SHA.hist	Pelabuhan kontena terbesar di dunia sejak 2010; terminal Yangshan terletak di pulau-pulau di laut.
+port.SIN.hist	Diasaskan sebagai pelabuhan bebas pada 1819, kini hab pemindahan kapal terbesar di dunia.
+port.PUS.hist	Pintu laut utama Korea: kebanyakan kontena negara itu melalui sini.
+port.YOK.hist	Dibuka kepada perdagangan asing pada 1859 dan menjadi jendela Jepun ke Barat.
+port.HKG.hist	Pelabuhan bebas sejak 1841 dan selama berdekad pelabuhan kontena paling sibuk di dunia.
+port.VVO.hist	Diasaskan pada 1860; hujung Landasan Kereta Api Trans-Siberia.
+port.BOM.hist	Dok tahun 1870-an menjadikan Bombay “Pintu Gerbang India”.
+port.CMB.hist	Pedagang Arab, Portugis dan Belanda singgah di sini; kini nod Lautan Hindi.
+port.DXB.hist	Jebel Ali, digali di padang pasir pada 1979, ialah pelabuhan buatan manusia terbesar.
+port.JED.hist	Berabad-abad lamanya pintu laut jemaah haji ke Mekah.
+port.PSD.hist	Diasaskan pada 1859 untuk membina Terusan Suez, di pintu masuk utaranya.
+port.PIR.hist	Pelabuhan Athens sejak abad ke-5 SM.
+port.IST.hist	Selama 1,600 tahun ibu kota empayar, penjaga Bosporus.
+port.NVS.hist	Pelabuhan terbesar Rusia di Laut Hitam: minyak dan bijirin.
+port.LED.hist	Peter Agung mengasaskan bandar ini pada 1703 sebagai “jendela ke Eropah”.
+port.MMK.hist	Bandar terbesar di utara Bulatan Artik; pelabuhannya tidak pernah membeku.
+port.RTM.hist	Di muara Rhine; selama setengah abad pelabuhan terbesar Eropah.
+port.HAM.hist	Bandar Hansa sejak Zaman Pertengahan, “pintu Jerman ke dunia”.
+port.TNG.hist	Tanger Med, dibuka pada 2007, ialah pelabuhan kontena terbesar di Afrika.
+port.LOS.hist	Pelabuhan utama Nigeria, pintu ekonomi terbesar Afrika Barat.
+port.DUR.hist	Diasaskan sebagai Port Natal pada 1824; kini pelabuhan kontena paling sibuk di Afrika.
+port.SSZ.hist	Pelabuhan terbesar Amerika Latin; kopi menjadikannya kaya pada abad ke-19.
+port.ONX.hist	Mengawal pintu masuk Caribbean Terusan Panama yang dibuka pada 1914.
+port.NYC.hist	Pendatang tiba melalui Pulau Ellis; perkapalan kontena bermula di sini pada 1956.
+port.LAX.hist	Bersama Long Beach, pelabuhan kontena terbesar di benua Amerika.
+port.YVR.hist	Pelabuhan terbesar Kanada, dihubungkan ke Atlantik dengan kereta api sejak 1887.
+port.SYD.hist	Peneroka Eropah pertama Australia mendarat di sini pada 1788.
+port.HOU.hist	Terusan kapal sepanjang 80 km menjadikan Houston gergasi minyak dan kimia.
+port.BUE.hist	Bijirin dan daging lembu pampas dihantar melalui Río de la Plata.
+port.VAP.hist	“Permata Pasifik” sebelum Terusan Panama dibuka.
+port.CLL.hist	Dari sini galiung Sepanyol membawa perak Peru.
+port.DKR.hist	Pelabuhan paling barat Afrika, persinggahan ke Amerika Selatan.
+port.CPT.hist	Diasaskan pada 1652 sebagai stesen bekalan di laluan ke India.
+port.MBA.hist	Pelabuhan tertua Afrika Timur; Kota Jesus mengawalnya sejak 1593.
+port.FRE.hist	Pelabuhan utama Australia Barat, diasaskan pada 1829.
+port.JKT.hist	Sebagai Batavia, ia ibu kota Syarikat Hindia Timur Belanda.
+port.MNL.hist	Selama 250 tahun galiung Manila belayar dari sini ke Acapulco.
+port.LON.hist	Suatu ketika pelabuhan paling sibuk di dunia, jantung sebuah empayar global.
+port.DUB.hist	Diasaskan oleh Viking pada 841 di muara Sungai Liffey.
+port.TAO.hist	Bekas konsesi Jerman, kini antara pelabuhan terbesar China untuk kontena dan bijih.
+port.TSN.hist	Pintu laut Beijing dan antara pelabuhan terbesar di dunia.
+port.KHH.hist	Pelabuhan terbesar Taiwan, tempat kebanyakan kontena pulau itu melalui.
+port.PKG.hist	Pelabuhan paling sibuk di Malaysia, di Selat Melaka.
+port.LCH.hist	Pelabuhan laut dalam utama Thailand dan hab eksport kereta.
+port.SAV.hist	Diasaskan pada 1733; kini antara pelabuhan kontena paling pesat berkembang di AS.
+port.VLC.hist	Pelabuhan kontena paling sibuk di Laut Mediterranean.
+port.VCE.hist	Republik Venice menguasai perdagangan dengan Timur selama berabad-abad.
+port.GOA.hist	Tempat lahir Columbus dan saingan besar Venice dalam perdagangan zaman pertengahan.
+port.LIS.hist	Dari sini Vasco da Gama belayar ke India pada 1497.
+port.ALY.hist	Diasaskan oleh Iskandar Agung; rumah api Pharosnya antara keajaiban dunia.
+port.CCU.hist	Ibu kota India British; jut dan teh dihantar dari doknya.
+port.HAV.hist	Armada harta Sepanyol berkumpul di sini sebelum merentasi Atlantik.
+port.RIO.hist	Emas Minas Gerais dihantar melalui Teluk Guanabara.
+port.SFO.hist	Demam emas 1849 menjadikannya bandar besar hampir dalam semalam.
+port.LPL.hist	Dok basah komersial pertama di dunia dibuka di sini pada 1715.

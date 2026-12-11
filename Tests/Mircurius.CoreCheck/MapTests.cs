@@ -40,8 +40,10 @@ namespace Mircurius.CoreCheck
             if (!nearPort && Inside(poly, (ax + bx) / 2, (ay + by) / 2)) return true;
             if (nearPort)
             {
-                // У порта прощаем касание берега: проверяем только среднюю часть отрезка.
-                double t0 = 0.3, t1 = 0.7;
+                // У порта прощаем касание берега: проверяем только среднюю часть отрезка. С 1.4.0 рёбра короче
+                // (шаг в милях), поэтому прощаем не меньше 1,5° у концов — как раньше давали 30% длинного ребра.
+                double len = Math.Sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay));
+                double t0 = Math.Max(0.3, Math.Min(0.45, 1.5 / Math.Max(len, 0.01))), t1 = 1 - t0;
                 double cx = ax + (bx - ax) * t0, cy = ay + (by - ay) * t0, dx = ax + (bx - ax) * t1, dy = ay + (by - ay) * t1;
                 ax = cx; ay = cy; bx = dx; by = dy;
                 if (Inside(poly, (ax + bx) / 2, (ay + by) / 2)) return true;
@@ -128,20 +130,12 @@ namespace Mircurius.CoreCheck
         [Test]
         public static void OldSaves_ShipsMoveToNearestNodeOfNewMap()
         {
-            var map = new MapGraph();
-            var old = MapLegacy.V5;
-            Check.True(map.FixedNodes >= old.FixedNodes, "новые порты и ориентиры только добавляются");
-            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(old.Nodes[i].Key, map.Nodes[MapLegacy.RemapV5(map, i)].Key, "порт/ориентир переносится в себя же");
-            for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
-            {
-                int n = MapLegacy.RemapV5(map, i);
-                Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0, "узел " + i + " переносится в море");
-                var a = old.Nodes[i]; var b = map.Nodes[n];
-                float d = MathF.Sqrt(MapGraph.WrapLon(a.Lon - b.Lon) * MapGraph.WrapLon(a.Lon - b.Lon) + (a.Lat - b.Lat) * (a.Lat - b.Lat));
-                Check.True(d <= MapGraph.StepDegrees * 1.5f, $"узел {i} переносится недалеко ({d:0.0}°)");
-            }
-            Check.Equal(-1, MapLegacy.RemapV5(map, old.Nodes.Count + 5), "чужой номер не переносится");
+            LegacyMovesNearby(MapLegacy.V5, MapLegacy.RemapV5);
+            Check.Equal(-1, MapLegacy.RemapV5(new MapGraph(), MapLegacy.V5.Nodes.Count + 5), "чужой номер не переносится");
         }
+
+        [Test]
+        public static void Legacy_V9NodesMoveToNearbySea() => LegacyMovesNearby(MapLegacy.V9, MapLegacy.RemapV9);
 
         [Test]
         public static void Legacy_V7NodesMoveToNearbySea() => LegacyMovesNearby(MapLegacy.V7, MapLegacy.RemapV7);
@@ -151,16 +145,23 @@ namespace Mircurius.CoreCheck
 
         static void LegacyMovesNearby(MapGraph old, Func<MapGraph, int, int> remap)
         {
-            var map = new MapGraph();
-            Check.True(map.FixedNodes >= old.FixedNodes, "новые порты и ориентиры только добавляются");
-            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(old.Nodes[i].Key, map.Nodes[remap(map, i)].Key, "порт/ориентир переносится в себя же");
-            for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
+            foreach (int scale in new[] { 0, MapGraph.NormalScale, 2 })
+            {
+            var map = new MapGraph(scale);
+            for (int i = 0; i < old.Nodes.Count; i++)
             {
                 int n = remap(map, i);
-                Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0, "узел " + i + " переносится в море");
+                // Порт и ориентир, который остался узлом, переносятся в себя же; прочие — в ближайшую морскую точку.
+                if (i < old.FixedNodes && map.ByKey.ContainsKey(old.Nodes[i].Key))
+                {
+                    Check.Equal(old.Nodes[i].Key, map.Nodes[n].Key, "порт/ориентир переносится в себя же");
+                    continue;
+                }
+                Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0 && map.Nodes[n].Edges.Count > 0, "узел " + i + " переносится в море");
                 var a = old.Nodes[i]; var b = map.Nodes[n];
                 float d = MathF.Sqrt(MapGraph.WrapLon(a.Lon - b.Lon) * MapGraph.WrapLon(a.Lon - b.Lon) + (a.Lat - b.Lat) * (a.Lat - b.Lat));
                 Check.True(d <= MapGraph.StepDegrees * 1.5f, $"узел {i} переносится недалеко ({d:0.0}°)");
+            }
             }
         }
 

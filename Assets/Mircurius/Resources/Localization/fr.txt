@@ -196,8 +196,8 @@ turn.distance	port à {0} cases · {1}
 turn.late	retard, tours : {0}
 turn.left	tours restants : {0}
 turn.noDeadline	sans délai
-turn.roll	Lancer le dé
-turn.rollHint	Le navire avance d'autant de cases que le dé indique ; entrer au port l'arrête.
+turn.roll	Lancer les dés
+turn.rollHint	Le navire avance exactement de la somme des deux dés (un double ajoute +2) ; entrer dans un port termine le déplacement.
 turn.choose	Choisissez une case en surbrillance sur la carte
 turn.chooseHint.desktop	Survolez pour voir la route. Tab — options, Entrée — appareiller, Espace — vers le navire.
 turn.chooseHint.touch	Touchez un anneau pour voir la route ; touchez encore ou le bouton ci-dessus pour appareiller.
@@ -469,11 +469,11 @@ tut.next	Suivant
 tut.play	Jouer
 tut.skip	Passer
 tut.1.title	Objectif
-tut.1.text	Vous dirigez une compagnie maritime en 2026. Transportez des marchandises entre 39 ports du monde et gagnez de l'argent. Une partie dure un nombre de manches fixé à l'avance ; une manche représente deux semaines. En mode « Capital », la compagnie la plus valorisée l'emporte ; en mode « Record », celle qui a effectué le plus de livraisons.
+tut.1.text	Vous dirigez une compagnie maritime en 2026. Transportez des marchandises entre 55 ports du monde et gagnez de l'argent. Une partie dure un nombre de manches fixé à l'avance ; une manche représente deux semaines. En mode « Capital », la compagnie la plus valorisée l'emporte ; en mode « Record », celle qui a effectué le plus de livraisons.
 tut.2.title	Contrats
 tut.2.text	Au port, ouvrez la bourse de fret et prenez un contrat : marchandise, destination et taux de fret. Votre navire a deux cales. Choisissez des cargaisons qui vont dans la même direction : deux cales vers le même cap, c'est le plus rentable. Chaque contrat indique combien de tours prendra le trajet et ce qu'il restera après carburant et droits.
 tut.3.title	Votre tour
-tut.3.text	Lancez le dé : le navire avance d'exactement autant de cases. Entrer dans un port impose toujours l'arrêt. Les anneaux en surbrillance sur la carte indiquent où vous pouvez aller. Vous êtes payé en entrant dans le port de destination.
+tut.3.text	Lancez deux dés : le navire avance d’exactement autant de cases, et un double ajoute +2. Une case est une distance fixe en mer : les longs voyages prennent donc plus de tours. Entrer dans un port est un arrêt obligatoire. Les anneaux en surbrillance sur la carte montrent où aller. Vous êtes payé en entrant dans le port de destination.
 tut.4.title	La mer est impitoyable
 tut.4.text	Les cercles rouges sont des cases événement : tempêtes, appels SOS, pirates, glaces. Parfois, il faut prendre une décision. Suez et Panama sont payants, la Route maritime du Nord n'est ouverte que de juillet à octobre. Toutes les trois manches arrivent des actualités du marché : grèves, envolée des taux, sécheresse à Panama.
 tut.5.title	Fin de partie
@@ -482,8 +482,8 @@ setup.continue	Reprendre la partie
 setup.continueHint	La partie est sauvegardée automatiquement au début de chaque tour.
 setup.modeCapitalHint	La compagnie la plus valorisée l'emporte : argent plus navires achetés, moins l'usure.
 setup.modeRecordHint	Livraison à temps — 2 points, en retard — 1. En cas d'égalité, l'argent départage.
-coach.preroll.port	Prenez d'abord un contrat à la bourse ci-dessous : son itinéraire s'affiche sur la carte. Puis lancez le dé.
-coach.preroll.sea	Lancez le dé : le navire avancera d'exactement autant de cases.
+coach.preroll.port	Prenez d’abord un contrat à la bourse ci-dessous — la carte montre l’itinéraire. Puis lancez les dés.
+coach.preroll.sea	Lancez les dés : le navire avancera d’exactement autant de cases.
 coach.choose.touch	Touchez un anneau en surbrillance pour voir le trajet, puis touchez-le à nouveau ou appuyez sur Appareiller.
 coach.choose.desktop	Survolez un anneau en surbrillance pour voir le trajet, puis cliquez pour appareiller.
 coach.post.port	Ici, vous pouvez décharger et prendre une nouvelle cargaison. Ensuite, finissez votre tour.
@@ -494,7 +494,7 @@ turn.eta	Cases jusqu'au port : {0} · tours ≈ {1} · {2}
 turn.payNow	Payé maintenant : {0} sur {1}
 warn.tooLate	Impossible d'arriver avant la fin de la partie
 warn.likelyLate	Retard probable sur le délai
-market.eta	Cases : {0} · tours ≈ {1}
+market.eta	{0} · tours ≈ {1}
 market.net	Net ≈ {0}
 market.sameWay	même direction
 market.hint.touch	Touchez un contrat pour afficher son itinéraire sur la carte ; touchez-le encore pour le prendre.
@@ -512,7 +512,7 @@ opt.passPorts	Traverser les ports (arrêt au choix)
 setup.aiLevel	Difficulté de l'IA
 setup.aiEasy	Facile
 setup.aiNormal	Normal
-turn.rollHint.pass	Le navire avance d'autant de cases que le dé indique ; au port, vous pouvez vous arrêter ou continuer.
+turn.rollHint.pass	Le navire avance exactement de la somme des deux dés (un double ajoute +2) ; dans un port, vous pouvez vous arrêter ou continuer.
 menu.vibrate	Vibration
 menu.stats	Statistiques
 stats.line1	Parties jouées : {0} · victoires : {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Couvre les pertes d'argent dues aux tempêtes, glaces, pannes,
 upg.ExtraHold	Troisième cale
 upg.ExtraHold.hint	Le navire prend trois contrats au lieu de deux.
 upg.FastEngine	Moteur rapide
-upg.FastEngine.hint	+1 à chaque lancer de dé.
+upg.FastEngine.hint	+2 à chaque lancer de dés.
 upg.EcoEngine	Moteur au GNL
 upg.EcoEngine.hint	Carburant 40 % moins cher, pas de taxe carbone UE.
 turn.freeHolds	Cales libres : {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Débloquée une fois la mission précédente réussie
 camp.play	Jouer
 camp.replay	Rejouer
 card.Boost	Pleins gaz
-card.Boost.hint	+2 au prochain lancer
+card.Boost.hint	+4 au prochain lancer
 card.Pilot	Pilote
 card.Pilot.hint	Prochain trajet : aucun danger, canaux gratuits
 card.Rush	Fret express
@@ -721,11 +721,11 @@ goal.Terminals	Achetez des terminaux dans {0} ports en {1} manches
 goal.Hot	Raflez {0} frets en or en {1} manches
 goal.Lead	Devancez tous vos rivaux de {0} en {1} manches
 guide.offer.title	Première traversée
-guide.offer.text	Un court tutoriel : des flèches vous montreront comment prendre une cargaison, lancer le dé, choisir une route et livrer. Cela ne prend que quelques minutes.
+guide.offer.text	Un court tutoriel : des flèches vous montreront comment prendre une cargaison, lancer les dés, choisir un itinéraire et livrer. Cela prend quelques minutes.
 guide.offer.yes	Lancer le tutoriel
 guide.offer.no	Juste les règles
 guide.take	Prenez cette cargaison
-guide.roll	Lancez le dé
+guide.roll	Lancez les dés
 guide.sail	Allez ici — cliquez sur l'anneau
 guide.sail.touch	Allez ici — touchez l'anneau
 guide.confirm	Appuyez sur « Appareiller »
@@ -867,7 +867,7 @@ camera.pan	Garder le navire visible
 camera.zoom	Suivre et zoomer
 menu.fx	Effets sur la carte
 fx.portBanner	Bandeau « Entrée au port »
-fx.bigDice	Grand dé sur la carte
+fx.bigDice	Grands dés sur la carte
 fx.fly	Pièces et cargaisons à la livraison
 fx.reports	Cartes d'événements et bilan du tour
 fx.roundSummary	Fenêtre « Bilan de la manche »
@@ -882,10 +882,10 @@ toast.adBonus	+{0} pour avoir regardé la vidéo
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Capacités des classes —
 perk.Universal	prend tout type de fret, mais ne touche que 85 % du taux.
-perk.Container	ligne régulière : le dé n'affiche jamais moins de 2.
-perk.Tanker	+10 % pour les trajets de 20 cases ou plus.
+perk.Container	horaire de ligne : la somme des dés n’est jamais inférieure à 6.
+perk.Tanker	+10 % pour les voyages de 6 400 milles ou plus.
 perk.Bulker	carburant −25 %, droits de port divisés par deux.
-perk.RoRo	+2 au prochain lancer après une livraison.
+perk.RoRo	+4 au prochain lancer après une livraison.
 upg.StrongHull	Coque renforcée
 upg.StrongHull.hint	Tempêtes, ripages de cargaison et conteneurs perdus coûtent moitié moins ; une tempête ne fait plus perdre de tour.
 upg.Security	Gardes armés
@@ -932,3 +932,119 @@ consent.no	Publicités classiques uniquement
 port.LON	Londres
 port.DUB	Dublin
 wp.CELT	Mer Celtique
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Méthanier
+class.CarCarrier	Transporteur de voitures
+class.Cruise	Paquebot de croisière
+perk.Gas	transporte uniquement du GNL ; le gaz d’évaporation alimente les moteurs : carburant −40 %.
+perk.CarCarrier	transporte des voitures électriques (ro-ro) sur des ponts supplémentaires : +1 cale.
+perk.Cruise	transporte uniquement des passagers ; les ports accueillent les paquebots sans droits.
+cargo.Gas	GNL
+cargo.Passengers	Passagers
+cargo.short.Gas	GNL
+cargo.short.Passengers	PAX
+level.1	Niveau I
+level.2	Niveau II
+level.3	Niveau III
+level.4	Niveau IV
+log.levelUp	{0} fait passer « {1} » au {2} pour {3}
+toast.levelUp	« {0} » est désormais au {1}
+err.upgradeByLevel	Sur ce modèle, les cales et la vitesse viennent avec le niveau
+fleet.levelTitle	Niveau du modèle « {0} » : {1}
+fleet.levelHint.2	Une cale de plus.
+fleet.levelHint.3	Moteurs plus puissants : +2 à chaque lancer.
+fleet.levelHint.4	Navire amiral : une cale de plus (jusqu’à quatre) et +10 % à chaque livraison.
+fleet.levelMax	Niveau maximal atteint
+fleet.models	Modèles à niveaux I–IV ({0}) :
+fleet.modelsHint	Le méthanier, le transporteur de voitures et le paquebot progressent avec leur niveau : plus de cales, des moteurs plus puissants, un nouveau look. Disponibles dans toute partie.
+dice.double	double
+setup.mapScale	Longueur des voyages
+setup.mapScale.0	Voyages courts
+setup.mapScale.1	Normale
+setup.mapScale.2	Voyages longs
+setup.mapScale.hint	Une case vaut environ {0} milles marins. Des pas plus courts signifient des voyages plus longs et plus d’événements en mer.
+unit.nm	{0} milles
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valence
+port.VCE	Venise
+port.GOA	Gênes
+port.LIS	Lisbonne
+port.ALY	Alexandrie
+port.CCU	Calcutta
+port.HAV	La Havane
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Mer Jaune
+wp.SHDG	Cap Chengshan
+wp.BOHA	Détroit de Bohai
+wp.CAMU	Cap Cà Mau
+wp.GTHA	Golfe de Thaïlande
+wp.PALO	Cap de Palos
+wp.NAO	Cap de la Nao
+wp.NILE	Delta du Nil
+wp.SFOA	Au large de San Francisco
+wp.IRS	Mer d’Irlande
+wp.ANGN	Anglesey
+wp.OTRA	Canal d’Otrante
+wp.ADRC	Mer Adriatique
+port.SHA.hist	Premier port à conteneurs du monde depuis 2010 ; son terminal de Yangshan est bâti sur des îles au large.
+port.SIN.hist	Fondé comme port franc en 1819, c’est aujourd’hui le premier hub de transbordement du monde.
+port.PUS.hist	Principale porte maritime de la Corée, par où passe la majorité de ses conteneurs.
+port.YOK.hist	Ouvert au commerce étranger en 1859, il devint la fenêtre du Japon sur l’Occident.
+port.HKG.hist	Port franc depuis 1841 et, pendant des décennies, premier port à conteneurs du monde.
+port.VVO.hist	Fondé en 1860 ; terminus du Transsibérien.
+port.BOM.hist	Ses docks des années 1870 firent de Bombay la « Porte de l’Inde ».
+port.CMB.hist	Marchands arabes, portugais et hollandais y faisaient escale ; c’est aujourd’hui un hub de l’océan Indien.
+port.DXB.hist	Jebel Ali, creusé dans le désert en 1979, est le plus grand port artificiel.
+port.JED.hist	Pendant des siècles, la porte maritime des pèlerins vers La Mecque.
+port.PSD.hist	Fondé en 1859 pour construire le canal de Suez, à son entrée nord.
+port.PIR.hist	Le port d’Athènes depuis le Ve siècle av. J.-C.
+port.IST.hist	Capitale d’empires pendant 1 600 ans, gardienne du Bosphore.
+port.NVS.hist	Premier port russe de la mer Noire : pétrole et céréales.
+port.LED.hist	Pierre le Grand fonda la ville en 1703 comme « fenêtre sur l’Europe ».
+port.MMK.hist	La plus grande ville au nord du cercle polaire ; son port ne gèle jamais.
+port.RTM.hist	À l’embouchure du Rhin ; premier port d’Europe depuis un demi-siècle.
+port.HAM.hist	Ville hanséatique depuis le Moyen Âge, « porte de l’Allemagne sur le monde ».
+port.TNG.hist	Tanger Med, ouvert en 2007, est le premier port à conteneurs d’Afrique.
+port.LOS.hist	Principal port du Nigeria, porte de la première économie d’Afrique de l’Ouest.
+port.DUR.hist	Fondé en 1824 sous le nom de Port Natal ; aujourd’hui le port à conteneurs le plus actif d’Afrique.
+port.SSZ.hist	Premier port d’Amérique latine ; le café l’a enrichi au XIXe siècle.
+port.ONX.hist	Garde l’entrée caraïbe du canal de Panama, ouvert en 1914.
+port.NYC.hist	Les immigrants arrivaient par Ellis Island ; le transport par conteneurs est né ici en 1956.
+port.LAX.hist	Avec Long Beach, le premier port à conteneurs des Amériques.
+port.YVR.hist	Premier port du Canada, relié à l’Atlantique par le rail depuis 1887.
+port.SYD.hist	Les premiers colons européens d’Australie débarquèrent ici en 1788.
+port.HOU.hist	Un chenal de 80 km a fait de Houston un géant du pétrole et de la chimie.
+port.BUE.hist	Les céréales et le bœuf de la pampa partaient par le Río de la Plata.
+port.VAP.hist	Le « Joyau du Pacifique » avant l’ouverture du canal de Panama.
+port.CLL.hist	D’ici, les galions espagnols emportaient l’argent du Pérou.
+port.DKR.hist	Le port le plus occidental d’Afrique, escale vers l’Amérique du Sud.
+port.CPT.hist	Fondé en 1652 comme station de ravitaillement sur la route des Indes.
+port.MBA.hist	Le plus vieux port d’Afrique de l’Est ; Fort Jésus le garde depuis 1593.
+port.FRE.hist	Principal port d’Australie-Occidentale, fondé en 1829.
+port.JKT.hist	Sous le nom de Batavia, capitale de la Compagnie néerlandaise des Indes orientales.
+port.MNL.hist	Pendant 250 ans, les galions de Manille partaient d’ici vers Acapulco.
+port.LON.hist	Autrefois le port le plus actif du monde, cœur d’un empire mondial.
+port.DUB.hist	Fondé par les Vikings en 841 à l’embouchure de la Liffey.
+port.TAO.hist	Ancienne concession allemande, aujourd’hui l’un des grands ports chinois pour les conteneurs et le minerai.
+port.TSN.hist	La porte maritime de Pékin et l’un des plus grands ports du monde.
+port.KHH.hist	Premier port de Taïwan, par où passent la plupart des conteneurs de l’île.
+port.PKG.hist	Le port le plus actif de Malaisie, sur le détroit de Malacca.
+port.LCH.hist	Principal port en eau profonde de Thaïlande et plaque tournante de l’export automobile.
+port.SAV.hist	Fondé en 1733 ; aujourd’hui l’un des ports à conteneurs à la plus forte croissance des États-Unis.
+port.VLC.hist	Le port à conteneurs le plus actif de la Méditerranée.
+port.VCE.hist	La République de Venise domina pendant des siècles le commerce avec l’Orient.
+port.GOA.hist	Patrie de Christophe Colomb et grande rivale de Venise dans le commerce médiéval.
+port.LIS.hist	Vasco de Gama partit d’ici pour les Indes en 1497.
+port.ALY.hist	Fondée par Alexandre le Grand ; son phare était une merveille du monde.
+port.CCU.hist	Capitale de l’Inde britannique ; jute et thé partaient de ses docks.
+port.HAV.hist	Les flottes espagnoles du trésor s’y rassemblaient avant de traverser l’Atlantique.
+port.RIO.hist	L’or du Minas Gerais était expédié par la baie de Guanabara.
+port.SFO.hist	La ruée vers l’or de 1849 en fit une grande ville presque du jour au lendemain.
+port.LPL.hist	Le premier bassin à flot commercial du monde y ouvrit en 1715.

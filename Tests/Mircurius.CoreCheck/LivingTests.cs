@@ -31,12 +31,13 @@ namespace Mircurius.CoreCheck
             long rivalBefore = rival.Money, meBefore = me.Money;
             int prev = g.Map.Edges[g.Map.Nodes[g.Map.PortNode[port]].Edges[0]].Other(g.Map.PortNode[port]);
             rs.Node = prev;
-            var rep = g.ApplyMove(rs, g.Map.ShortestPath(prev, g.Map.PortNode[port], null));
+            var rivalMove = g.Map.ShortestPath(prev, g.Map.PortNode[port], null);
+            var rep = g.ApplyMove(rs, rivalMove);
             long fee = Game.TerminalFee(port);
             Check.Equal(meBefore + fee, me.Money, "владелец получил сбор");
             Check.True(rep.Lines.Any(l => l.Key == "rep.terminalFee"), "в отчёте соперника — сбор терминала");
             long portFee = g.Settings.Fees ? WorldData.Ports[port].Fee + (WorldData.Ports[port].Eu ? Rules.EuEtsFee : 0) : 0;
-            Check.Equal(rivalBefore - fee - portFee - Rules.FuelPerStep, rival.Money, "соперник заплатил сбор, портовый сбор и топливо");
+            Check.Equal(rivalBefore - fee - portFee - Game.FuelCost(g.Map.Miles(rivalMove), 100), rival.Money, "соперник заплатил сбор, портовый сбор и топливо");
 
             // Своё судно у своего причала портовый сбор не платит.
             ship.Node = prev;
@@ -136,7 +137,7 @@ namespace Mircurius.CoreCheck
             Check.True(g.PlayCard(ship, Tactic.Boost), "сыграли «Форсаж»");
             Check.Equal(0, me.Hand.Count, "карта ушла с руки");
             int r = g.RollDice();
-            Check.Equal(g.LastDie + 2, r, "+2 к броску");
+            Check.Equal(g.LastDie + g.LastDoubleBonus + Rules.BoostBonus, r, "+" + Rules.BoostBonus + " к броску");
             Check.True(!g.PlayCard(ship, Tactic.Boost), "второй «Форсаж» — нет карты");
 
             // Рука не больше трёх карт.
@@ -149,11 +150,12 @@ namespace Mircurius.CoreCheck
             ship.Node = suezA;
             g.PlayCard(ship, Tactic.Pilot);
             long before = me.Money;
-            var rep = g.ApplyMove(ship, g.Map.ShortestPath(suezA, suezB, null));
+            var suezMove = g.Map.ShortestPath(suezA, suezB, null);
+            var rep = g.ApplyMove(ship, suezMove);
             Check.True(rep.Lines.Any(l => l.Key == "rep.pilotCanal") && !rep.Lines.Any(l => l.Key == "rep.suez"), "Суэц без сбора");
             Check.True(!ship.Pilot, "«Лоцман» на один переход");
             int fee = g.Map.Nodes[suezB].Port >= 0 && g.Settings.Fees ? WorldData.Ports[g.Map.Nodes[suezB].Port].Fee : 0;
-            Check.Equal(before - Rules.FuelPerStep - fee, me.Money, "заплачено только топливо (и сбор порта)");
+            Check.Equal(before - Game.FuelCost(g.Map.Miles(suezMove), 100) - fee, me.Money, "заплачено только топливо (и сбор порта)");
 
             // «Срочный фрахт»: двойная оплата, короткий срок, первым в очереди.
             var g2 = NewGame(seed: 21);
@@ -163,7 +165,7 @@ namespace Mircurius.CoreCheck
             var rush = g2.Market[port][0];
             Check.True(rush.Rush, "срочный — первый на бирже");
             Check.Equal(Rules.ContractsPerPort, g2.Market[port].Count, "на бирже по-прежнему три");
-            Check.Equal((int)Math.Ceiling(rush.Distance / 3.2) + 1, rush.DeadlineTurns, "короткий срок");
+            Check.Equal(Game.RushDeadlineFor(rush.Distance), rush.DeadlineTurns, "короткий срок");
             Check.Equal(0, g2.TakeCost(s2, rush, out _), "без брокера");
 
             // «Полис»: ущерб от события не списан.
@@ -178,11 +180,12 @@ namespace Mircurius.CoreCheck
                 int prev = g3.Map.Edges[ev.Edges[0]].Other(ev.Id);
                 ship3.Node = prev;
                 long b = g3.Active.Money;
-                var rep3 = g3.ApplyMove(ship3, g3.Map.ShortestPath(prev, ev.Id, null));
+                var move3 = g3.Map.ShortestPath(prev, ev.Id, null);
+                var rep3 = g3.ApplyMove(ship3, move3);
                 if (!ship3.Shield)
                 {
                     shielded++;
-                    Check.Equal(b - Rules.FuelPerStep, g3.Active.Money, "ущерб покрыт «Полисом»");
+                    Check.Equal(b - Game.FuelCost(g3.Map.Miles(move3), 100), g3.Active.Money, "ущерб покрыт «Полисом»");
                 }
             }
             Check.True(shielded > 0, "нашлось событие с убытком");
@@ -210,11 +213,11 @@ namespace Mircurius.CoreCheck
             }
             Check.True(hits > trials * 0.38 && hits < trials * 0.62, "шторм бьёт примерно в половине случаев: " + hits);
 
-            ship.Node = from;
+            ship.Node = from; ship.Wear = 0;   // после сотни штормов судно изношено — поломка не про «Лоцмана»
             g.GiveCard(g.Active, Tactic.Pilot, null);
             g.PlayCard(ship, Tactic.Pilot);
             var safe = g.ApplyMove(ship, g.Map.ShortestPath(from, storm.Center, null));
-            Check.True(safe.Lines.Any(l => l.Key == "rep.pilotSafe") && safe.EventTitle == null, "«Лоцман» проводит без потерь");
+            Check.True(safe.Lines.Any(l => l.Key == "rep.pilotSafe") && safe.EventTitle == null, "«Лоцман» проводит без потерь: " + string.Join(",", safe.Lines.Select(l => l.Key)) + " / " + safe.EventTitle?.Key + " hand=" + string.Join(",", g.Active.Hand) + " pilot=" + ship.Pilot);
 
             // Лёд — только в июле и октябре на СМП.
             var arctic = NewGame(s => s.Scenario = Scenario.ArcticSummer);

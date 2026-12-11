@@ -151,12 +151,13 @@ namespace Mircurius.CoreCheck
         {
             Check.Equal(port, c.From, "контракт из своего порта");
             Check.True(c.To != c.From && c.To >= 0 && c.To < WorldData.Ports.Length, "порт назначения");
-            Check.True(c.Distance >= Rules.MinContractDistance, "минимальная дальность");
+            Check.True(c.Miles >= Rules.MinContractNm, "минимальная дальность в милях");
+            Check.Equal(g.PortMiles(c.From, c.To), c.Miles, "мили контракта — по карте");
             Check.True(c.Pay > 0 && c.Pay % 1000 == 0, "ставка круглая и положительная: " + c.Pay);
-            Check.Equal((int)Math.Ceiling(c.Distance / 2.5) + 2, c.DeadlineTurns, "срок доставки");
-            // Ставка ≈ 22 тыс × узлы × груз × (0,85…1,2) × (1 + 0,05 × размер порта) [× 1,4 при буме].
-            double perNode = c.Pay / (double)c.Distance / Rules.RatePerNode;
-            Check.True(perNode > 0.8 && perNode < 2.9, $"ставка за узел вне коридора: {perNode:0.00}");
+            Check.Equal(Game.DeadlineFor(c.Distance), c.DeadlineTurns, "срок доставки");
+            // Ставка ≈ 6 850 $ за 100 миль × груз × (0,85…1,2) × (1 + 0,05 × размер порта) [× 1,4 при буме].
+            double perMile = c.Pay / (double)c.Miles / (Rules.RatePer100Nm / 100.0);
+            Check.True(perMile > 0.8 && perMile < 2.9, $"ставка за милю вне коридора: {perMile:0.00}");
         }
 
         [Test]
@@ -255,7 +256,7 @@ namespace Mircurius.CoreCheck
             long before = comp.Money;
             g.ApplyMove(ship, path);
             Check.True(ship.Holds[0] == cargo, "в закрытом порту груз остаётся в трюме");
-            long fuel = (path.Path.Count - 1) * (long)Rules.FuelPerStep;
+            long fuel = Game.FuelCost(g.Map.Miles(path), 100);
             long canals = path.PathEdges.Sum(e => g.Map.Edges[e].Tag == "suez" ? Rules.SuezFee : g.Map.Edges[e].Tag == "panama" ? Rules.PanamaFee : 0);
             Check.Equal(before - fuel - canals, comp.Money, "в закрытом порту платим только за переход");
 
@@ -291,7 +292,7 @@ namespace Mircurius.CoreCheck
                 Check.True(est.Path != null, "есть путь");
                 int canals = est.Path.PathEdges.Count(e => g.Map.Edges[e].Tag == "suez") * Rules.SuezFee +
                              est.Path.PathEdges.Count(e => g.Map.Edges[e].Tag == "panama") * Rules.PanamaFee;
-                Check.Equal(c.Pay - est.Distance * (long)Rules.FuelPerStep - canals, est.Net, "чистыми = ставка − топливо − каналы");
+                Check.Equal(c.Pay - Game.FuelCost(est.Miles, 100) - canals, est.Net, "чистыми = ставка − топливо − каналы");
                 Check.True(est.Turns >= 1, "хотя бы один ход");
             }
         }
@@ -330,8 +331,8 @@ namespace Mircurius.CoreCheck
             var g = new Game(AiDriver.Settings(3, 1));
             string s = g.Serialize();
             Check.True(Game.Deserialize(s.Substring(0, s.Length / 2)) == null, "обрезанный файл");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n9\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
-            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n9\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n10\n", "MIRCURIUS-SAVE\n99\n")) == null, "версия из будущего");
+            Check.True(Game.Deserialize(s.Replace("MIRCURIUS-SAVE\n10\n", "MIRCURIUS-SAVE\n2\n")) == null, "сохранение 1.0 (старая карта)");
         }
 
         // ───────────────────────── целые партии ─────────────────────────

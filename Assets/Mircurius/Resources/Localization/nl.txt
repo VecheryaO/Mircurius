@@ -196,8 +196,8 @@ turn.distance	{0} vakken tot haven · {1}
 turn.late	te laat, beurten: {0}
 turn.left	beurten over: {0}
 turn.noDeadline	geen termijn
-turn.roll	Gooi de dobbelsteen
-turn.rollHint	Het schip vaart precies het gegooide aantal vakken; een haven binnenlopen beëindigt de zet.
+turn.roll	Gooi de dobbelstenen
+turn.rollHint	Het schip vaart precies de som van twee dobbelstenen (dubbel geeft +2); een haven binnenlopen beëindigt de zet.
 turn.choose	Kies een opgelicht vak op de kaart
 turn.chooseHint.desktop	Wijs aan om de route te zien. Tab — opties doorlopen, Enter — varen, spatie — naar schip.
 turn.chooseHint.touch	Tik op een ring om de route te zien; tik nogmaals of op de knop hierboven om te varen.
@@ -469,11 +469,11 @@ tut.next	Verder
 tut.play	Spelen
 tut.skip	Overslaan
 tut.1.title	Doel
-tut.1.text	Je leidt een rederij in 2026. Vervoer lading tussen 39 wereldhavens en verdien geld. Een spel duurt een vast aantal rondes; een ronde is twee weken. In de modus Kapitaal wint het meest waardevolle bedrijf, in de modus Record het bedrijf met de meeste leveringen.
+tut.1.text	Je leidt een rederij in 2026. Vervoer lading tussen 55 wereldhavens en verdien geld. Een spel duurt een vast aantal rondes; een ronde is twee weken. In de modus Kapitaal wint het meest waardevolle bedrijf, in de modus Record het bedrijf met de meeste leveringen.
 tut.2.title	Contracten
 tut.2.text	Open in de haven de vrachtbeurs en neem een contract: lading, bestemming en tarief. Je schip heeft twee ruimen. Kies lading die dezelfde kant op gaat — twee ruimen in één richting leveren het meest op. Bij elk contract zie je hoeveel beurten de reis duurt en wat er na brandstof en heffingen overblijft.
 tut.3.title	Jouw beurt
-tut.3.text	Gooi de dobbelsteen: het schip vaart precies zoveel vakken. Elke haven die je binnenloopt, is een verplichte stop. Opgelichte ringen op de kaart tonen waar je heen kunt. Je wordt betaald zodra je de bestemmingshaven binnenloopt.
+tut.3.text	Gooi twee dobbelstenen: het schip vaart precies zoveel vakken en dubbel geeft +2. Een vak is een vaste afstand op zee, dus lange reizen kosten meer beurten. Elke haven is een verplichte stop. De oplichtende ringen op de kaart tonen waar je heen kunt. Je wordt betaald bij aankomst in de bestemmingshaven.
 tut.4.title	De zee is genadeloos
 tut.4.text	Rode cirkels zijn gebeurtenisvakken: stormen, noodsignalen, piraten, ijs. Soms moet je een keuze maken. Suez en Panama kosten geld, de Noordelijke Zeeroute is alleen open van juli tot oktober. Elke drie rondes is er marktnieuws: stakingen, hoge tarieven, droogte in Panama.
 tut.5.title	Einde van het spel
@@ -482,8 +482,8 @@ setup.continue	Spel voortzetten
 setup.continueHint	Het spel wordt aan het begin van elke beurt automatisch opgeslagen.
 setup.modeCapitalHint	Het meest waardevolle bedrijf wint: geld plus gekochte schepen min slijtage.
 setup.modeRecordHint	Levering op tijd — 2 punten, te laat — 1. Bij gelijke stand beslist het geld.
-coach.preroll.port	Neem eerst een contract op de beurs hieronder — de kaart toont dan de route. Gooi daarna de dobbelsteen.
-coach.preroll.sea	Gooi de dobbelsteen: het schip vaart precies zoveel vakken.
+coach.preroll.port	Neem eerst een contract van de beurs hieronder — de kaart toont de route. Gooi daarna de dobbelstenen.
+coach.preroll.sea	Gooi de dobbelstenen: het schip vaart precies zoveel vakken.
 coach.choose.touch	Tik op een opgelichte ring om de route te zien, tik dan nogmaals of druk op Varen.
 coach.choose.desktop	Wijs een opgelichte ring aan om de route te zien en klik om te varen.
 coach.post.port	Hier kun je lossen en nieuwe lading nemen. Klaar? Beëindig dan je beurt.
@@ -494,7 +494,7 @@ turn.eta	Vakken tot haven: {0} · beurten ≈ {1} · {2}
 turn.payNow	Nu uitbetaald: {0} van {1}
 warn.tooLate	Niet haalbaar voor het einde van het spel
 warn.likelyLate	Waarschijnlijk te laat
-market.eta	Vakken: {0} · beurten ≈ {1}
+market.eta	{0} · beurten ≈ {1}
 market.net	Netto ≈ {0}
 market.sameWay	zelfde kant op
 market.hint.touch	Tik op een kaart om de route te tonen; tik nogmaals om het contract te nemen.
@@ -512,7 +512,7 @@ opt.passPorts	Door havens varen (stoppen naar keuze)
 setup.aiLevel	AI-niveau
 setup.aiEasy	Makkelijk
 setup.aiNormal	Normaal
-turn.rollHint.pass	Het schip vaart precies het gegooide aantal vakken; in een haven kun je stoppen of doorvaren.
+turn.rollHint.pass	Het schip vaart precies de som van twee dobbelstenen (dubbel geeft +2); in een haven mag je stoppen of doorvaren.
 menu.vibrate	Trillen
 menu.stats	Statistieken
 stats.line1	Gespeeld: {0} · gewonnen: {1}
@@ -593,7 +593,7 @@ fin.insuranceHint	Dekt geldverlies door stormen, ijs, pech, verschoven lading en
 upg.ExtraHold	Derde ruim
 upg.ExtraHold.hint	Het schip vervoert drie contracten in plaats van twee.
 upg.FastEngine	Snelle motor
-upg.FastEngine.hint	+1 op elke worp.
+upg.FastEngine.hint	+2 op elke worp.
 upg.EcoEngine	LNG-motor
 upg.EcoEngine.hint	Brandstof is 40% goedkoper en de EU-CO2-heffing geldt niet.
 turn.freeHolds	Vrije ruimen: {0}
@@ -697,7 +697,7 @@ camp.lockedPrev	Wordt ontgrendeld als je de vorige missie voltooit
 camp.play	Spelen
 camp.replay	Opnieuw
 card.Boost	Volle kracht
-card.Boost.hint	+2 op de volgende worp
+card.Boost.hint	+4 op de volgende worp
 card.Pilot	Loods
 card.Pilot.hint	Volgende doortocht: gevaren deren je niet, kanalen zijn gratis
 card.Rush	Spoedcharter
@@ -721,11 +721,11 @@ goal.Terminals	Koop terminals in {0} havens binnen {1} rondes
 goal.Hot	Pak {0} topvrachten binnen {1} rondes
 goal.Lead	Sta binnen {1} rondes {0} voor op elke rivaal
 guide.offer.title	Eerste reis
-guide.offer.text	Een korte tutorial: pijlen laten zien hoe je lading neemt, de dobbelsteen gooit, een route kiest en lading aflevert. Het duurt een paar minuten.
+guide.offer.text	Een korte tutorial: pijlen laten zien hoe je lading neemt, gooit, een route kiest en levert. Het duurt een paar minuten.
 guide.offer.yes	Tutorial starten
 guide.offer.no	Alleen de regels
 guide.take	Neem deze lading
-guide.roll	Gooi de dobbelsteen
+guide.roll	Gooi de dobbelstenen
 guide.sail	Vaar hierheen — klik op de ring
 guide.sail.touch	Vaar hierheen — tik op de ring
 guide.confirm	Druk op Varen
@@ -867,7 +867,7 @@ camera.pan	Schip in beeld houden
 camera.zoom	Volgen en inzoomen
 menu.fx	Effecten op de kaart
 fx.portBanner	Banner “Haven binnen”
-fx.bigDice	Grote dobbelsteen op de kaart
+fx.bigDice	Grote dobbelstenen op de kaart
 fx.fly	Munten en lading bij levering
 fx.reports	Kaartjes met gebeurtenissen en beurtoverzicht
 fx.roundSummary	Venster “Resultaten ronde”
@@ -882,10 +882,10 @@ toast.adBonus	+{0} voor het bekijken van de video
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	Klassevaardigheden —
 perk.Universal	neemt elke lading, maar krijgt 85% van het tarief.
-perk.Container	lijndienst: de dobbelsteen gooit nooit minder dan 2.
-perk.Tanker	+10% voor reizen van 20 vakken of meer.
+perk.Container	lijndienst: de som van de dobbelstenen is nooit lager dan 6.
+perk.Tanker	+10% voor reizen van 6.400 mijl of meer.
 perk.Bulker	brandstof −25%, havengeld gehalveerd.
-perk.RoRo	+2 op de volgende worp na een levering.
+perk.RoRo	+4 op de volgende worp na een levering.
 upg.StrongHull	Versterkte romp
 upg.StrongHull.hint	Stormen, verschoven lading en verloren containers kosten de helft; een storm kost geen beurt meer.
 upg.Security	Gewapende bewakers
@@ -932,3 +932,119 @@ consent.no	Alleen gewone advertenties
 port.LON	Londen
 port.DUB	Dublin
 wp.CELT	Keltische Zee
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	Gastanker
+class.CarCarrier	Autoschip
+class.Cruise	Cruiseschip
+perk.Gas	vervoert alleen LNG; verdampend gas drijft de motoren aan: brandstof −40%.
+perk.CarCarrier	vervoert elektrische auto’s (ro-ro) op extra dekken: +1 ruim.
+perk.Cruise	vervoert alleen passagiers; havens ontvangen cruiseschepen zonder havengeld.
+cargo.Gas	LNG
+cargo.Passengers	Passagiers
+cargo.short.Gas	LNG
+cargo.short.Passengers	PAX
+level.1	Niveau I
+level.2	Niveau II
+level.3	Niveau III
+level.4	Niveau IV
+log.levelUp	{0} brengt “{1}” naar {2} voor {3}
+toast.levelUp	“{0}” is nu {1}
+err.upgradeByLevel	Bij dit model groeien ruimen en snelheid mee met het niveau
+fleet.levelTitle	Modelniveau van “{0}”: {1}
+fleet.levelHint.2	Eén ruim extra.
+fleet.levelHint.3	Sterkere motoren: +2 op elke worp.
+fleet.levelHint.4	Vlaggenschip: één ruim extra (tot vier) en +10% voor elke levering.
+fleet.levelMax	Hoogste niveau bereikt
+fleet.models	Modellen met niveaus I–IV ({0}):
+fleet.modelsHint	Gastanker, autoschip en cruiseschip groeien met hun niveau: meer ruimen, sterkere motoren, een nieuw uiterlijk. In elk spel beschikbaar.
+dice.double	dubbel
+setup.mapScale	Reisduur
+setup.mapScale.0	Korte reizen
+setup.mapScale.1	Normaal
+setup.mapScale.2	Lange reizen
+setup.mapScale.hint	Eén vak is ongeveer {0} zeemijl. Kortere stappen betekenen langere reizen en meer gebeurtenissen op zee.
+unit.nm	{0} zeemijl
+port.TAO	Qingdao
+port.TSN	Tianjin
+port.KHH	Kaohsiung
+port.PKG	Port Klang
+port.LCH	Laem Chabang
+port.SAV	Savannah
+port.VLC	Valencia
+port.VCE	Venetië
+port.GOA	Genua
+port.LIS	Lissabon
+port.ALY	Alexandrië
+port.CCU	Kolkata
+port.HAV	Havana
+port.RIO	Rio de Janeiro
+port.SFO	San Francisco
+port.LPL	Liverpool
+wp.YLW	Gele Zee
+wp.SHDG	Kaap Chengshan
+wp.BOHA	Straat Bohai
+wp.CAMU	Kaap Cà Mau
+wp.GTHA	Golf van Thailand
+wp.PALO	Kaap Palos
+wp.NAO	Kaap La Nao
+wp.NILE	Nijldelta
+wp.SFOA	Voor San Francisco
+wp.IRS	Ierse Zee
+wp.ANGN	Anglesey
+wp.OTRA	Straat van Otranto
+wp.ADRC	Adriatische Zee
+port.SHA.hist	Sinds 2010 de grootste containerhaven ter wereld; de Yangshan-terminal ligt op eilanden voor de kust.
+port.SIN.hist	In 1819 gesticht als vrijhaven, nu de grootste overslaghaven ter wereld.
+port.PUS.hist	Koreas belangrijkste poort: hier gaat het merendeel van de containers van het land door.
+port.YOK.hist	In 1859 opengesteld voor buitenlandse handel en zo Japans venster op het Westen.
+port.HKG.hist	Vrijhaven sinds 1841 en decennialang de drukste containerhaven op aarde.
+port.VVO.hist	Gesticht in 1860; eindpunt van de Trans-Siberische spoorlijn.
+port.BOM.hist	De dokken uit de jaren 1870 maakten Bombay de “Poort van India”.
+port.CMB.hist	Arabische, Portugese en Nederlandse handelaren legden hier aan; nu een knooppunt in de Indische Oceaan.
+port.DXB.hist	Jebel Ali, in 1979 uit de woestijn gegraven, is de grootste kunstmatige haven.
+port.JED.hist	Eeuwenlang de zeepoort voor pelgrims naar Mekka.
+port.PSD.hist	In 1859 gesticht voor de aanleg van het Suezkanaal, bij de noordelijke ingang.
+port.PIR.hist	Sinds de 5e eeuw v.Chr. de haven van Athene.
+port.IST.hist	1600 jaar lang hoofdstad van rijken, bewaker van de Bosporus.
+port.NVS.hist	Ruslands grootste haven aan de Zwarte Zee: olie en graan.
+port.LED.hist	Peter de Grote stichtte de stad in 1703 als “venster op Europa”.
+port.MMK.hist	De grootste stad boven de poolcirkel; de haven vriest nooit dicht.
+port.RTM.hist	Aan de monding van de Rijn; een halve eeuw lang de grootste haven van Europa.
+port.HAM.hist	Hanzestad sinds de middeleeuwen, “Duitslands poort naar de wereld”.
+port.TNG.hist	Tanger Med, geopend in 2007, is de grootste containerhaven van Afrika.
+port.LOS.hist	De belangrijkste haven van Nigeria, poort naar de grootste economie van West-Afrika.
+port.DUR.hist	In 1824 gesticht als Port Natal; nu de drukste containerhaven van Afrika.
+port.SSZ.hist	De grootste haven van Latijns-Amerika; koffie maakte haar rijk in de 19e eeuw.
+port.ONX.hist	Bewaakt de Caribische ingang van het Panamakanaal, geopend in 1914.
+port.NYC.hist	Immigranten kwamen via Ellis Island; de containervaart begon hier in 1956.
+port.LAX.hist	Samen met Long Beach de grootste containerhaven van Amerika.
+port.YVR.hist	De grootste haven van Canada, sinds 1887 per spoor verbonden met de Atlantische kust.
+port.SYD.hist	De eerste Europese kolonisten van Australië gingen hier in 1788 aan land.
+port.HOU.hist	Een scheepvaartkanaal van 80 km maakte Houston tot een reus in olie en chemie.
+port.BUE.hist	Graan en rundvlees van de pampa’s vertrokken via de Río de la Plata.
+port.VAP.hist	Het “Juweel van de Stille Oceaan” vóór de opening van het Panamakanaal.
+port.CLL.hist	Vanaf hier vervoerden Spaanse galjoenen het Peruaanse zilver.
+port.DKR.hist	De westelijkste haven van Afrika, een tussenstop op weg naar Zuid-Amerika.
+port.CPT.hist	In 1652 gesticht als verversingspost op de route naar Indië.
+port.MBA.hist	De oudste haven van Oost-Afrika; Fort Jesus bewaakt haar sinds 1593.
+port.FRE.hist	De belangrijkste haven van West-Australië, gesticht in 1829.
+port.JKT.hist	Als Batavia was het de hoofdstad van de Verenigde Oost-Indische Compagnie.
+port.MNL.hist	250 jaar lang voeren de Manilla-galjoenen van hier naar Acapulco.
+port.LON.hist	Ooit de drukste haven ter wereld, het hart van een wereldrijk.
+port.DUB.hist	In 841 door Vikingen gesticht aan de monding van de Liffey.
+port.TAO.hist	Voormalige Duitse concessie, nu een van Chinas grootste havens voor containers en erts.
+port.TSN.hist	Pekings poort naar zee en een van de grootste havens ter wereld.
+port.KHH.hist	De grootste haven van Taiwan, waar de meeste containers van het eiland doorheen gaan.
+port.PKG.hist	De drukste haven van Maleisië, aan de Straat van Malakka.
+port.LCH.hist	De belangrijkste diepzeehaven van Thailand en een centrum voor autoexport.
+port.SAV.hist	Gesticht in 1733; nu een van de snelst groeiende containerhavens van de VS.
+port.VLC.hist	De drukste containerhaven van de Middellandse Zee.
+port.VCE.hist	De Republiek Venetië beheerste eeuwenlang de handel met het Oosten.
+port.GOA.hist	Geboorteplaats van Columbus en de grote rivaal van Venetië in de middeleeuwse handel.
+port.LIS.hist	Vanaf hier zeilde Vasco da Gama in 1497 naar India.
+port.ALY.hist	Gesticht door Alexander de Grote; haar vuurtoren Pharos was een wereldwonder.
+port.CCU.hist	Hoofdstad van Brits-Indië; jute en thee vertrokken uit haar dokken.
+port.HAV.hist	Hier verzamelden de Spaanse zilvervloten zich voor de oversteek van de Atlantische Oceaan.
+port.RIO.hist	Het goud van Minas Gerais werd via de Guanabarabaai verscheept.
+port.SFO.hist	De goldrush van 1849 maakte er bijna van de ene dag op de andere een grote stad van.
+port.LPL.hist	Hier opende in 1715 het eerste commerciële natte dok ter wereld.

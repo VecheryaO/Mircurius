@@ -95,11 +95,12 @@ namespace Mircurius.UI
             }).Every(16).Until(() => finished || host.panel == null);
         }
 
-        // ───────────────────────── большой кубик ─────────────────────────
+        // ───────────────────────── два больших кубика ─────────────────────────
 
-        VisualElement _diceStage, _bigDie, _diceChips;
+        VisualElement _diceStage, _diceChips;
+        readonly VisualElement[] _bigDice = new VisualElement[2];
         Label _diceTotal;
-        readonly VisualElement[] _pips = new VisualElement[9];
+        readonly VisualElement[][] _pips = { new VisualElement[9], new VisualElement[9] };
 
         static readonly int[][] PipFaces =
         {
@@ -113,29 +114,36 @@ namespace Mircurius.UI
             _diceStage = new VisualElement();
             _diceStage.AddToClassList("dice-stage");
             _diceStage.pickingMode = PickingMode.Ignore;
-            _bigDie = new VisualElement();
-            _bigDie.AddToClassList("big-die");
-            _bigDie.pickingMode = PickingMode.Ignore;
-            for (int r = 0; r < 3; r++)
+            var pair = Row("dice-pair");
+            pair.pickingMode = PickingMode.Ignore;
+            for (int d = 0; d < 2; d++)
             {
-                var row = new VisualElement();
-                row.AddToClassList("pip-row");
-                row.pickingMode = PickingMode.Ignore;
-                for (int c = 0; c < 3; c++)
+                var die = new VisualElement();
+                die.AddToClassList("big-die");
+                die.pickingMode = PickingMode.Ignore;
+                for (int r = 0; r < 3; r++)
                 {
-                    var cell = new VisualElement();
-                    cell.AddToClassList("pip-cell");
-                    cell.pickingMode = PickingMode.Ignore;
-                    var pip = new VisualElement();
-                    pip.AddToClassList("pip");
-                    pip.pickingMode = PickingMode.Ignore;
-                    cell.Add(pip);
-                    row.Add(cell);
-                    _pips[r * 3 + c] = pip;
+                    var row = new VisualElement();
+                    row.AddToClassList("pip-row");
+                    row.pickingMode = PickingMode.Ignore;
+                    for (int c = 0; c < 3; c++)
+                    {
+                        var cell = new VisualElement();
+                        cell.AddToClassList("pip-cell");
+                        cell.pickingMode = PickingMode.Ignore;
+                        var pip = new VisualElement();
+                        pip.AddToClassList("pip");
+                        pip.pickingMode = PickingMode.Ignore;
+                        cell.Add(pip);
+                        row.Add(cell);
+                        _pips[d][r * 3 + c] = pip;
+                    }
+                    die.Add(row);
                 }
-                _bigDie.Add(row);
+                _bigDice[d] = die;
+                pair.Add(die);
             }
-            _diceStage.Add(_bigDie);
+            _diceStage.Add(pair);
             _diceChips = Row("dice-chips");
             _diceChips.pickingMode = PickingMode.Ignore;
             _diceStage.Add(_diceChips);
@@ -157,20 +165,27 @@ namespace Mircurius.UI
             var c = FreeCenter();
             _diceStage.style.left = c.x;
             _diceStage.style.top = c.y;
-            _bigDie.style.borderTopColor = tint; _bigDie.style.borderBottomColor = tint;
-            _bigDie.style.borderLeftColor = tint; _bigDie.style.borderRightColor = tint;
+            foreach (var die in _bigDice)
+            {
+                die.style.borderTopColor = tint; die.style.borderBottomColor = tint;
+                die.style.borderLeftColor = tint; die.style.borderRightColor = tint;
+            }
         }
 
-        /// <summary>Кадр броска: грань, поворот, масштаб и подскок (в пикселях вверх).</summary>
-        public void DiceFrame(int face, float angle, float scale, float hop)
+        /// <summary>Кадр броска: грани обоих кубиков, поворот, масштаб и подскок (второй кубик — зеркально и в противофазе).</summary>
+        public void DiceFrame(int face1, int face2, float angle, float scale, float hop)
         {
-            if (_bigDie == null) return;
-            face = Mathf.Clamp(face, 1, 6);
-            for (int i = 0; i < 9; i++) _pips[i].style.visibility = Visibility.Hidden;
-            foreach (int i in PipFaces[face]) _pips[i].style.visibility = Visibility.Visible;
-            _bigDie.style.rotate = new Rotate(angle);
-            _bigDie.style.scale = new Scale(new Vector3(scale, scale, 1));
-            _bigDie.style.translate = new Translate(0, -hop);
+            if (_bigDice[0] == null) return;
+            int[] faces = { Mathf.Clamp(face1, 1, 6), Mathf.Clamp(face2, 1, 6) };
+            for (int d = 0; d < 2; d++)
+            {
+                for (int i = 0; i < 9; i++) _pips[d][i].style.visibility = Visibility.Hidden;
+                foreach (int i in PipFaces[faces[d]]) _pips[d][i].style.visibility = Visibility.Visible;
+                float a = d == 0 ? angle : -angle * 0.8f, h = d == 0 ? hop : hop * 0.7f;
+                _bigDice[d].style.rotate = new Rotate(a);
+                _bigDice[d].style.scale = new Scale(new Vector3(scale, scale, 1));
+                _bigDice[d].style.translate = new Translate(0, -h);
+            }
         }
 
         /// <summary>Фишка-слагаемое под кубиком: «+1 двигатель», «−1 событие».</summary>

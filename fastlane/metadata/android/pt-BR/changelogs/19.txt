@@ -1,0 +1,5 @@
+Dois dados: o navio avança a soma, e um duplo soma +2. Os passos seguem milhas náuticas reais e o pagamento cresce com a distância.
+Escolha a duração das viagens: curtas, normais ou longas.
+Novos modelos com níveis I–IV: gaseiro, transportador de veículos e navio de cruzeiro. Novas cargas: GNL e passageiros.
+55 portos, entre eles Londres, Dublin, Qingdao, Valência, Veneza, Lisboa e Rio, cada um com uma breve nota histórica.
+Sem compras: o jogo inteiro é grátis.

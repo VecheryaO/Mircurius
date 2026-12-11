@@ -196,8 +196,8 @@ turn.distance	항구까지 {0}칸 · {1}
 turn.late	지연: {0}턴
 turn.left	남은 턴: {0}
 turn.noDeadline	기한 없음
-turn.roll	주사위 굴리기
-turn.rollHint	선박은 나온 눈만큼 정확히 이동해요. 항구에 들어가면 멈춰요.
+turn.roll	주사위 두 개 굴리기
+turn.rollHint	배는 주사위 두 개의 합만큼 정확히 이동합니다(더블이면 +2). 항구에 들어가면 이동이 끝납니다.
 turn.choose	지도에서 강조된 칸을 선택하세요
 turn.chooseHint.desktop	마우스를 올리면 경로가 보여요. Tab: 후보 전환, Enter: 출항, 스페이스: 선박으로 이동.
 turn.chooseHint.touch	고리를 탭하면 경로가 보여요. 한 번 더 탭하거나 위 버튼을 누르면 출항해요.
@@ -469,11 +469,11 @@ tut.next	다음
 tut.play	플레이
 tut.skip	건너뛰기
 tut.1.title	목표
-tut.1.text	2026년의 해운 회사를 운영해 보세요. 전 세계 39개 항구 사이에서 화물을 나르며 돈을 버는 게임이에요. 게임은 정해진 라운드 수만큼 진행되고, 1라운드는 2주예요. ‘자본’ 모드에서는 회사 가치가 가장 높은 회사가, ‘기록’ 모드에서는 배송을 가장 많이 한 회사가 승리해요.
+tut.1.text	2026년의 해운 회사를 운영해 보세요. 전 세계 55개 항구 사이에서 화물을 나르며 돈을 버는 게임이에요. 게임은 정해진 라운드 수만큼 진행되고, 1라운드는 2주예요. ‘자본’ 모드에서는 회사 가치가 가장 높은 회사가, ‘기록’ 모드에서는 배송을 가장 많이 한 회사가 승리해요.
 tut.2.title	계약
 tut.2.text	항구에서 해운 거래소를 열고 계약을 따세요: 화물, 목적지, 운임. 선박에는 화물창이 두 개 있어요. 같은 방향으로 가는 화물을 고르세요 — 두 화물창이 한 방향으로 가면 가장 이득이에요. 계약마다 항해에 걸리는 턴 수와 연료비·요금을 뺀 순이익이 표시돼요.
 tut.3.title	내 턴
-tut.3.text	주사위를 굴리면 선박이 나온 눈만큼 정확히 칸을 이동해요. 어느 항구든 들어가면 반드시 멈춰요. 지도에 강조된 고리가 갈 수 있는 곳이에요. 목적 항구에 들어가면 운임을 받아요.
+tut.3.text	주사위 두 개를 굴리세요. 배는 그 합만큼 정확히 칸을 이동하고, 더블이면 +2가 붙습니다. 한 칸은 바다 위의 일정한 거리라서 먼 항해일수록 더 많은 턴이 걸립니다. 어느 항구든 들어가면 반드시 멈춥니다. 지도에 빛나는 고리가 갈 수 있는 곳입니다. 운임은 목적 항구에 들어갈 때 받습니다.
 tut.4.title	바다는 무자비해요
 tut.4.text	빨간 원은 이벤트 칸이에요: 폭풍, SOS, 해적, 얼음. 때로는 결정을 내려야 해요. 수에즈와 파나마는 통행료가 있고, 북극항로는 7월부터 10월까지만 열려요. 3라운드마다 시장 뉴스가 나와요: 파업, 운임 호황, 파나마 가뭄.
 tut.5.title	게임 종료
@@ -482,8 +482,8 @@ setup.continue	이어하기
 setup.continueHint	매 턴 시작 시 게임이 자동으로 저장돼요.
 setup.modeCapitalHint	회사 가치가 가장 높은 회사가 승리: 자금 + 구매한 선박(감가상각 반영).
 setup.modeRecordHint	기한 내 배송은 2점, 지연은 1점. 동점이면 자금으로 결정해요.
-coach.preroll.port	먼저 아래 거래소에서 계약을 따세요 — 카드를 누르면 지도에 경로가 표시돼요. 그다음 주사위를 굴리세요.
-coach.preroll.sea	주사위를 굴리세요: 선박이 나온 눈만큼 정확히 이동해요.
+coach.preroll.port	먼저 아래 거래소에서 계약을 받으세요. 카드가 지도에 항로를 보여 줍니다. 그다음 주사위를 굴리세요.
+coach.preroll.sea	주사위를 굴리세요. 배가 그 수만큼 정확히 이동합니다.
 coach.choose.touch	강조된 고리를 탭하면 경로가 보여요. 한 번 더 탭하거나 ‘출항’을 누르세요.
 coach.choose.desktop	강조된 고리에 마우스를 올리면 경로가 보여요. 클릭하면 출항해요.
 coach.post.port	여기서 화물을 내리고 새 화물을 실을 수 있어요. 다 했으면 턴을 종료하세요.
@@ -494,7 +494,7 @@ turn.eta	항구까지: {0}칸 · 약 {1}턴 · {2}
 turn.payNow	지금 받는 금액: {0} / {1}
 warn.tooLate	게임 종료 전에 도착할 수 없어요
 warn.likelyLate	기한을 넘길 가능성이 높아요
-market.eta	거리: {0}칸 · 약 {1}턴
+market.eta	{0} · 약 {1}턴
 market.net	순이익 ≈ {0}
 market.sameWay	같은 방향
 market.hint.touch	카드를 탭하면 지도에 경로가 표시돼요. 한 번 더 탭하면 수주해요.
@@ -512,7 +512,7 @@ opt.passPorts	항구 통과 (정박은 선택)
 setup.aiLevel	AI 난이도
 setup.aiEasy	쉬움
 setup.aiNormal	보통
-turn.rollHint.pass	선박은 나온 눈만큼 정확히 이동해요. 항구에서 멈출 수도, 그대로 지나갈 수도 있어요.
+turn.rollHint.pass	배는 주사위 두 개의 합만큼 정확히 이동합니다(더블이면 +2). 항구에서는 멈추거나 계속 갈 수 있습니다.
 menu.vibrate	진동
 menu.stats	통계
 stats.line1	플레이한 게임: {0} · 승리: {1}
@@ -594,7 +594,7 @@ fin.insuranceHint	폭풍, 얼음, 고장, 화물 쏠림, 해적으로 인한 금
 upg.ExtraHold	세 번째 화물창
 upg.ExtraHold.hint	계약을 두 개 대신 세 개 실을 수 있어요.
 upg.FastEngine	고속 엔진
-upg.FastEngine.hint	주사위를 굴릴 때마다 +1.
+upg.FastEngine.hint	모든 굴림에 +2.
 upg.EcoEngine	LNG 엔진
 upg.EcoEngine.hint	연료비 40% 절감, EU 탄소 배출 비용 면제.
 turn.freeHolds	빈 화물창: {0}
@@ -698,7 +698,7 @@ camp.lockedPrev	이전 임무를 완료하면 열려요
 camp.play	플레이
 camp.replay	다시 하기
 card.Boost	전속력
-card.Boost.hint	다음 주사위 +2
+card.Boost.hint	다음 굴림에 +4
 card.Pilot	도선사
 card.Pilot.hint	다음 항해: 위험 무시, 운하 통행료 면제
 card.Rush	긴급 계약
@@ -722,7 +722,7 @@ goal.Terminals	{1}라운드 안에 항구 {0}곳에 터미널 구매
 goal.Hot	{1}라운드 안에 고수익 계약 {0}건 확보
 goal.Lead	{1}라운드 안에 모든 경쟁사보다 {0} 앞서기
 guide.offer.title	첫 항해
-guide.offer.text	짧은 튜토리얼: 화살표를 따라 화물 수주, 주사위 굴리기, 경로 선택, 배송까지 해 봐요. 몇 분이면 끝나요.
+guide.offer.text	짧은 튜토리얼: 화살표가 화물 받기, 주사위 굴리기, 항로 선택, 배달 방법을 안내합니다. 몇 분이면 됩니다.
 guide.offer.yes	튜토리얼 시작
 guide.offer.no	규칙만 보기
 guide.take	이 화물을 수주하세요
@@ -883,10 +883,10 @@ toast.adBonus	동영상 시청으로 +{0}
 # 1.3.5: ship abilities, crew experience, wear and repairs
 perk.title	선종별 능력 —
 perk.Universal	어떤 화물이든 싣지만 운임은 85%만 받아요.
-perk.Container	정기선 운항: 주사위 눈은 최소 2.
-perk.Tanker	20칸 이상 항해하면 +10%.
+perk.Container	정기 항로: 주사위 합이 6 미만이 되지 않습니다.
+perk.Tanker	6,400해리 이상 항해 시 +10%.
 perk.Bulker	연료비 −25%, 항만 사용료 절반.
-perk.RoRo	배송 후 다음 주사위 +2.
+perk.RoRo	배달 후 다음 굴림에 +4.
 upg.StrongHull	강화 선체
 upg.StrongHull.hint	폭풍, 화물 쏠림, 컨테이너 유실 피해가 절반으로 줄고, 폭풍으로 턴을 잃지 않아요.
 upg.Security	무장 경비원
@@ -933,3 +933,119 @@ consent.no	일반 광고만
 port.LON	런던
 port.DUB	더블린
 wp.CELT	켈트해
+# 1.4.0: two dice, miles, ship models with levels, 55 ports
+class.Gas	LNG선
+class.CarCarrier	자동차 운반선
+class.Cruise	크루즈선
+perk.Gas	LNG만 운송; 증발 가스를 연료로 사용: 연료 −40%.
+perk.CarCarrier	추가 갑판에 전기차(로로)를 실음: 화물칸 +1.
+perk.Cruise	승객만 운송; 항구가 크루즈선에 요금을 받지 않음.
+cargo.Gas	LNG
+cargo.Passengers	승객
+cargo.short.Gas	LNG
+cargo.short.Passengers	승객
+level.1	레벨 I
+level.2	레벨 II
+level.3	레벨 III
+level.4	레벨 IV
+log.levelUp	{0}: ‘{1}’ {2} 달성, {3}
+toast.levelUp	‘{0}’ 이제 {1}
+err.upgradeByLevel	이 모델은 화물칸과 속도가 레벨과 함께 오릅니다
+fleet.levelTitle	‘{0}’ 모델 레벨: {1}
+fleet.levelHint.2	화물칸 하나 추가.
+fleet.levelHint.3	더 강한 엔진: 모든 굴림에 +2.
+fleet.levelHint.4	기함: 화물칸 하나 추가(최대 4개), 배달마다 +10%.
+fleet.levelMax	최고 레벨 달성
+fleet.models	레벨 I–IV 모델({0}):
+fleet.modelsHint	LNG선, 자동차 운반선, 크루즈선은 레벨과 함께 성장합니다: 화물칸 증가, 더 강한 엔진, 새로운 외형. 모든 게임에서 사용할 수 있습니다.
+dice.double	더블
+setup.mapScale	항해 길이
+setup.mapScale.0	짧은 항해
+setup.mapScale.1	보통
+setup.mapScale.2	긴 항해
+setup.mapScale.hint	한 칸은 약 {0}해리입니다. 보폭이 짧을수록 항해가 길어지고 바다 위 이벤트가 늘어납니다.
+unit.nm	{0}해리
+port.TAO	칭다오
+port.TSN	톈진
+port.KHH	가오슝
+port.PKG	포트클랑
+port.LCH	램차방
+port.SAV	서배너
+port.VLC	발렌시아
+port.VCE	베네치아
+port.GOA	제노바
+port.LIS	리스본
+port.ALY	알렉산드리아
+port.CCU	콜카타
+port.HAV	아바나
+port.RIO	리우데자네이루
+port.SFO	샌프란시스코
+port.LPL	리버풀
+wp.YLW	황해
+wp.SHDG	청산곶
+wp.BOHA	보하이 해협
+wp.CAMU	까마우곶
+wp.GTHA	타이만
+wp.PALO	팔로스곶
+wp.NAO	라나오곶
+wp.NILE	나일강 삼각주
+wp.SFOA	샌프란시스코 앞바다
+wp.IRS	아이리시해
+wp.ANGN	앵글시
+wp.OTRA	오트란토 해협
+wp.ADRC	아드리아해
+port.SHA.hist	2010년부터 세계 최대 컨테이너항. 양산 터미널은 바다 위 섬들에 세워졌습니다.
+port.SIN.hist	1819년 자유항으로 세워져 지금은 세계 최대 환적 허브입니다.
+port.PUS.hist	한국의 주요 해상 관문으로, 국내 컨테이너 대부분이 이곳을 거칩니다.
+port.YOK.hist	1859년 대외 무역에 개항하여 일본의 서양 창구가 되었습니다.
+port.HKG.hist	1841년부터 자유항이며 수십 년간 세계에서 가장 붐비는 컨테이너항이었습니다.
+port.VVO.hist	1860년 건설. 시베리아 횡단 철도의 종착지입니다.
+port.BOM.hist	1870년대 부두가 봄베이를 ‘인도의 관문’으로 만들었습니다.
+port.CMB.hist	아랍, 포르투갈, 네덜란드 상인이 들르던 곳으로 지금은 인도양의 요충지입니다.
+port.DXB.hist	1979년 사막을 파서 만든 제벨알리는 세계 최대 인공 항구입니다.
+port.JED.hist	수 세기 동안 메카로 향하는 순례자들의 바다 관문이었습니다.
+port.PSD.hist	1859년 수에즈 운하 건설을 위해 운하 북쪽 입구에 세워졌습니다.
+port.PIR.hist	기원전 5세기부터 아테네의 항구입니다.
+port.IST.hist	1,600년 동안 제국의 수도였으며 보스포루스 해협을 지켰습니다.
+port.NVS.hist	흑해에 있는 러시아 최대 항구로 석유와 곡물을 실어 냅니다.
+port.LED.hist	표트르 대제가 1703년 ‘유럽으로 향한 창’으로 세웠습니다.
+port.MMK.hist	북극권 너머 최대 도시로, 항구가 얼지 않습니다.
+port.RTM.hist	라인강 하구에 있으며 반세기 동안 유럽 최대 항구였습니다.
+port.HAM.hist	중세부터 한자 도시였으며 ‘세계로 향한 독일의 관문’입니다.
+port.TNG.hist	2007년 개항한 탕헤르 메드는 아프리카 최대 컨테이너항입니다.
+port.LOS.hist	나이지리아의 주요 항구로, 서아프리카 최대 경제의 관문입니다.
+port.DUR.hist	1824년 포트나탈로 세워졌고 지금은 아프리카에서 가장 붐비는 컨테이너항입니다.
+port.SSZ.hist	중남미 최대 항구로, 19세기 커피로 부유해졌습니다.
+port.ONX.hist	1914년 개통한 파나마 운하의 카리브해 쪽 입구를 지킵니다.
+port.NYC.hist	이민자들이 엘리스섬을 거쳐 들어왔고, 1956년 이곳에서 컨테이너 운송이 시작되었습니다.
+port.LAX.hist	롱비치와 함께 아메리카 대륙 최대 컨테이너항입니다.
+port.YVR.hist	캐나다 최대 항구로, 1887년부터 철도로 대서양과 이어져 있습니다.
+port.SYD.hist	1788년 오스트레일리아 최초의 유럽인 정착민이 이곳에 상륙했습니다.
+port.HOU.hist	80km 길이의 운하가 휴스턴을 석유·화학의 거인으로 만들었습니다.
+port.BUE.hist	팜파스의 곡물과 쇠고기가 라플라타강을 통해 수출되었습니다.
+port.VAP.hist	파나마 운하 개통 전 ‘태평양의 보석’이었습니다.
+port.CLL.hist	스페인 갤리언선이 이곳에서 페루의 은을 실어 갔습니다.
+port.DKR.hist	아프리카 최서단 항구로, 남미로 가는 길의 기항지입니다.
+port.CPT.hist	1652년 인도 항로의 보급 기지로 세워졌습니다.
+port.MBA.hist	동아프리카에서 가장 오래된 항구. 1593년부터 예수 요새가 지키고 있습니다.
+port.FRE.hist	서오스트레일리아의 주요 항구로 1829년 세워졌습니다.
+port.JKT.hist	바타비아라는 이름으로 네덜란드 동인도 회사의 본거지였습니다.
+port.MNL.hist	250년 동안 마닐라 갤리언선이 이곳에서 아카풀코로 항해했습니다.
+port.LON.hist	한때 세계에서 가장 붐비는 항구였으며 세계 제국의 심장이었습니다.
+port.DUB.hist	841년 바이킹이 리피강 하구에 세웠습니다.
+port.TAO.hist	옛 독일 조차지로, 지금은 중국 최대급 컨테이너·광석 항구입니다.
+port.TSN.hist	베이징의 바다 관문이자 세계 최대급 항구입니다.
+port.KHH.hist	타이완 최대 항구로, 섬의 컨테이너 대부분이 이곳을 거칩니다.
+port.PKG.hist	믈라카 해협에 있는 말레이시아에서 가장 붐비는 항구입니다.
+port.LCH.hist	태국의 주요 심해항이자 자동차 수출 거점입니다.
+port.SAV.hist	1733년 세워졌으며 지금은 미국에서 가장 빠르게 성장하는 컨테이너항 중 하나입니다.
+port.VLC.hist	지중해에서 가장 붐비는 컨테이너항입니다.
+port.VCE.hist	베네치아 공화국은 수 세기 동안 동방 무역을 지배했습니다.
+port.GOA.hist	콜럼버스의 고향이자 중세 무역에서 베네치아의 큰 경쟁자였습니다.
+port.LIS.hist	1497년 바스쿠 다 가마가 이곳에서 인도로 출항했습니다.
+port.ALY.hist	알렉산드로스 대왕이 세웠고, 파로스 등대는 세계 7대 불가사의였습니다.
+port.CCU.hist	영국령 인도의 수도로, 부두에서 황마와 차가 실려 나갔습니다.
+port.HAV.hist	스페인 보물 선단이 대서양을 건너기 전 이곳에 모였습니다.
+port.RIO.hist	미나스제라이스의 금이 과나바라만을 통해 실려 나갔습니다.
+port.SFO.hist	1849년 골드러시로 거의 하룻밤 사이에 대도시가 되었습니다.
+port.LPL.hist	1715년 세계 최초의 상업용 습식 독이 이곳에 문을 열었습니다.

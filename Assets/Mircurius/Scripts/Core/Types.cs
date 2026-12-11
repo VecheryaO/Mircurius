@@ -4,8 +4,9 @@ using System.Collections.Generic;
 namespace Mircurius.Core
 {
     public enum NodeKind { Sea, Port, Event, Strait }
-    public enum CargoType { Container, Oil, Bulk, RoRo, Reefer }
-    public enum ShipClass { Universal, Container, Tanker, Bulker, RoRo }
+    public enum CargoType { Container, Oil, Bulk, RoRo, Reefer, Gas, Passengers }
+    /// <summary>Gas, CarCarrier и Cruise (1.4.0) — модели с уровнями I–IV.</summary>
+    public enum ShipClass { Universal, Container, Tanker, Bulker, RoRo, Gas, CarCarrier, Cruise }
     public enum VictoryMode { Capital, Record, Solo }
 
     /// <summary>Сценарий партии: особые условия с первого раунда.</summary>
@@ -46,7 +47,7 @@ namespace Mircurius.Core
     public static class CargoInfo
     {
         public static readonly CargoType[] All =
-            { CargoType.Container, CargoType.Oil, CargoType.Bulk, CargoType.RoRo, CargoType.Reefer };
+            { CargoType.Container, CargoType.Oil, CargoType.Bulk, CargoType.RoRo, CargoType.Reefer, CargoType.Gas, CargoType.Passengers };
 
         public static string Name(CargoType t) => Loc.T("cargo." + t);
         public static string Short(CargoType t) => Loc.T("cargo.short." + t);
@@ -63,6 +64,8 @@ namespace Mircurius.Core
             CargoType.Bulk => 1.20f,
             CargoType.RoRo => 1.27f,
             CargoType.Reefer => 1.35f,
+            CargoType.Gas => 1.30f,
+            CargoType.Passengers => 1.30f,
             _ => 1f
         };
 
@@ -70,13 +73,23 @@ namespace Mircurius.Core
 
         public static bool CanCarry(ShipClass c, CargoType t) => c switch
         {
-            ShipClass.Universal => true,
+            // Сжиженный газ и пассажиров универсал не возит: нужны криогенные танки и каюты.
+            ShipClass.Universal => t != CargoType.Gas && t != CargoType.Passengers,
             ShipClass.Container => t == CargoType.Container || t == CargoType.Reefer,
             ShipClass.Tanker => t == CargoType.Oil,
             ShipClass.Bulker => t == CargoType.Bulk,
             ShipClass.RoRo => t == CargoType.RoRo,
+            ShipClass.Gas => t == CargoType.Gas,
+            ShipClass.CarCarrier => t == CargoType.RoRo,
+            ShipClass.Cruise => t == CargoType.Passengers,
             _ => false
         };
+
+        /// <summary>Модель с уровнями I–IV (газовоз, автовоз, круизный лайнер).</summary>
+        public static bool HasLevels(ShipClass c) => c == ShipClass.Gas || c == ShipClass.CarCarrier || c == ShipClass.Cruise;
+
+        public const int MaxLevel = 4;
+        public static readonly ShipClass[] LevelModels = { ShipClass.Gas, ShipClass.CarCarrier, ShipClass.Cruise };
     }
 
     public sealed class PlayerSetup
@@ -114,6 +127,8 @@ namespace Mircurius.Core
         public bool Wear = true;
         /// <summary>Задание кампании (индекс в Campaign.Missions), −1 — обычная партия.</summary>
         public int Mission = -1;
+        /// <summary>1.4.0: дальность карты — 0 короткие рейсы, 1 обычные, 2 дальние (длина шага в милях).</summary>
+        public int MapScale = MapGraph.NormalScale;
     }
 
     public sealed class Contract
@@ -123,6 +138,7 @@ namespace Mircurius.Core
         public int From, To;          // индексы портов
         public int Pay;               // $
         public int Distance;          // в узлах по кратчайшему пути
+        public int Miles;             // в милях по кратчайшему пути (1.4.0: ставка считается от миль)
         public int DeadlineTurns;     // ходов компании на доставку
         public int TurnsElapsed;      // с момента погрузки
         /// <summary>Выгодный фрахт (v1.3): +50% к ставке, лежит на бирже до ExpiresRound — кто первым придёт, тот и возьмёт.</summary>
@@ -144,8 +160,8 @@ namespace Mircurius.Core
         public ShipClass Class;
         public int Owner;
         public int Node;
-        /// <summary>Трюмы: третий доступен только с модернизацией ExtraHold (см. HoldCount).</summary>
-        public readonly Contract[] Holds = new Contract[3];
+        /// <summary>Трюмы: третий — с модернизацией ExtraHold или уровнем модели, четвёртый — только у моделей (см. HoldCount).</summary>
+        public readonly Contract[] Holds = new Contract[4];
         public int SkipTurns;
         public int RollBonus;
         public bool Sunk;
@@ -157,12 +173,22 @@ namespace Mircurius.Core
         // v1.3.5
         public int Xp;                // доставки в срок — опыт экипажа
         public int Wear;              // износ 0…100 (модуль «Износ»)
+        // 1.4.0
+        /// <summary>Уровень модели I–IV (у газовоза, автовоза и лайнера; у прочих классов всегда 1).</summary>
+        public int Level = 1;
+        public bool Leveled => CargoInfo.HasLevels(Class);
 
         /// <summary>Звание экипажа: 0 — новички, 1 — опытный (≥3 доставок в срок), 2 — ветераны (≥7).</summary>
         public int CrewRank => Xp >= Rules.CrewVeteranXp ? 2 : Xp >= Rules.CrewSkilledXp ? 1 : 0;
 
         public bool Has(Upgrade u) => (Upgrades & u) != 0;
-        public int HoldCount => Has(Upgrade.ExtraHold) ? 3 : 2;
+        /// <summary>
+        /// Трюмы: обычно 2, третий — модернизация. У моделей: II уровень — третий, IV — четвёртый;
+        /// автовоз берёт на трюм больше с первого уровня.
+        /// </summary>
+        public int HoldCount => Leveled
+            ? Math.Min(4, (Level >= 4 ? 4 : Level >= 2 ? 3 : 2) + (Class == ShipClass.CarCarrier && Level < 4 ? 1 : 0))
+            : Has(Upgrade.ExtraHold) ? 3 : 2;
         public int FreeHolds { get { int n = 0; for (int i = 0; i < HoldCount; i++) if (Holds[i] == null) n++; return n; } }
         public bool HasCargo { get { foreach (var h in Holds) if (h != null) return true; return false; } }
         public int CargoCount { get { int n = 0; foreach (var h in Holds) if (h != null) n++; return n; } }
@@ -195,7 +221,7 @@ namespace Mircurius.Core
         public long TerminalValue;    // остаточная стоимость терминалов (считает Game)
         public long TerminalIncome;   // заработано терминалами за партию
         public int HotTaken;          // взято выгодных фрахтов
-        public readonly int[] DeliveredCargo = new int[5];        // доставок по типам груза
+        public readonly int[] DeliveredCargo = new int[7];        // доставок по типам груза
         // v1.3.4: деньги за видео (бесплатная версия) — в рекорды и достижения не идут.
         public long AdBonus;
         public int AdBonusRound;      // раунд последнего бонуса (0 — не брали)
@@ -261,5 +287,8 @@ namespace Mircurius.Core
             if (a >= 1_000) return sign + Loc.F("money.k", Loc.Num(a / 1000, "0"));
             return sign + Loc.F("money.u", Loc.Num(a, "0"));
         }
+
+        /// <summary>Расстояние в морских милях: «7 330 миль».</summary>
+        public static string Miles(int nm) => Loc.F("unit.nm", Loc.Num(Math.Max(0, nm), "#,0"));
     }
 }
