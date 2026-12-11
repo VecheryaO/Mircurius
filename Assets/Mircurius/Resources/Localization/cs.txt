@@ -469,7 +469,7 @@ tut.next	Další
 tut.play	Hrát
 tut.skip	Přeskočit
 tut.1.title	Cíl hry
-tut.1.text	Vedete lodní společnost v roce 2026. Převážejte náklad mezi 37 přístavy světa a vydělávejte. Hra trvá stanovený počet kol, jedno kolo jsou dva týdny. V režimu „Kapitál“ vyhrává nejcennější společnost, v režimu „Rekord“ ta, která má nejvíc doručení.
+tut.1.text	Vedete lodní společnost v roce 2026. Převážejte náklad mezi 39 přístavy světa a vydělávejte. Hra trvá stanovený počet kol, jedno kolo jsou dva týdny. V režimu „Kapitál“ vyhrává nejcennější společnost, v režimu „Rekord“ ta, která má nejvíc doručení.
 tut.2.title	Zakázky
 tut.2.text	V přístavu otevřete fraktovou burzu a vezměte zakázku: náklad, cílový přístav a sazba. Vaše loď má dvě podpalubí. Vybírejte náklady stejným směrem – dvě podpalubí naložená jedním směrem se vyplatí nejvíc. U každé zakázky vidíte, kolik tahů plavba zabere a kolik vám zůstane po odečtení paliva a poplatků.
 tut.3.title	Váš tah
@@ -928,3 +928,7 @@ consent.title	Reklamy v Mircurius
 consent.text	Mircurius je zdarma díky reklamám. Povolit personalizované reklamy? Pokud odmítnete, budou se zobrazovat běžné, nepersonalizované reklamy. Volbu můžete kdykoli změnit v menu: „Soukromí v reklamách“.
 consent.yes	Povolit
 consent.no	Jen běžné reklamy
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Londýn
+port.DUB	Dublin
+wp.CELT	Keltské moře

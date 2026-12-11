@@ -130,8 +130,8 @@ namespace Mircurius.CoreCheck
         {
             var map = new MapGraph();
             var old = MapLegacy.V5;
-            Check.Equal(map.FixedNodes, old.FixedNodes, "порты и ориентиры те же");
-            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(i, MapLegacy.RemapV5(map, i), "порт/ориентир сохраняет номер");
+            Check.True(map.FixedNodes >= old.FixedNodes, "новые порты и ориентиры только добавляются");
+            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(old.Nodes[i].Key, map.Nodes[MapLegacy.RemapV5(map, i)].Key, "порт/ориентир переносится в себя же");
             for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
             {
                 int n = MapLegacy.RemapV5(map, i);
@@ -144,15 +144,19 @@ namespace Mircurius.CoreCheck
         }
 
         [Test]
-        public static void Legacy_V7NodesMoveToNearbySea()
+        public static void Legacy_V7NodesMoveToNearbySea() => LegacyMovesNearby(MapLegacy.V7, MapLegacy.RemapV7);
+
+        [Test]
+        public static void Legacy_V8NodesMoveToNearbySea() => LegacyMovesNearby(MapLegacy.V8, MapLegacy.RemapV8);
+
+        static void LegacyMovesNearby(MapGraph old, Func<MapGraph, int, int> remap)
         {
             var map = new MapGraph();
-            var old = MapLegacy.V7;
-            Check.Equal(map.FixedNodes, old.FixedNodes, "порты и ориентиры те же");
-            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(i, MapLegacy.RemapV7(map, i), "порт/ориентир сохраняет номер");
+            Check.True(map.FixedNodes >= old.FixedNodes, "новые порты и ориентиры только добавляются");
+            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(old.Nodes[i].Key, map.Nodes[remap(map, i)].Key, "порт/ориентир переносится в себя же");
             for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
             {
-                int n = MapLegacy.RemapV7(map, i);
+                int n = remap(map, i);
                 Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0, "узел " + i + " переносится в море");
                 var a = old.Nodes[i]; var b = map.Nodes[n];
                 float d = MathF.Sqrt(MapGraph.WrapLon(a.Lon - b.Lon) * MapGraph.WrapLon(a.Lon - b.Lon) + (a.Lat - b.Lat) * (a.Lat - b.Lat));
@@ -171,6 +175,8 @@ namespace Mircurius.CoreCheck
             Check.True(sharp.Count == 0, "узкие развилки:\n" + string.Join("\n", sharp));
             var cross = MapAudit.Crossings();
             Check.True(cross.Count == 0, "пересечения линий:\n" + string.Join("\n", cross));
+            var near = MapAudit.PortNearMisses(1.2f);
+            Check.True(near.Count == 0, "порт вплотную к чужой линии (ветка в порт и линия рядом читаются как петля):\n" + string.Join("\n", near));
             var rings = MapAudit.SmallRings(60f);
             Check.True(rings.Count == 0, "маленькие кольца:\n" + string.Join("\n", rings.Select(r => r.text)));
         }

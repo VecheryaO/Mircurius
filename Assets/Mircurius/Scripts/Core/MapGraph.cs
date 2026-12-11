@@ -57,11 +57,15 @@ namespace Mircurius.Core
 
         public MapGraph() : this(WorldData.Waypoints, WorldData.Routes) { }
 
-        /// <summary>Граф по заданным ориентирам и линиям (прежние версии карты — для чтения старых сохранений).</summary>
-        public MapGraph(WaypointDef[] waypoints, RouteDef[] routes)
+        /// <summary>
+        /// Граф по заданным ориентирам и линиям (прежние версии карты — для чтения старых сохранений).
+        /// portCount — сколько первых портов было на той карте (-1 — все).
+        /// </summary>
+        public MapGraph(WaypointDef[] waypoints, RouteDef[] routes, int portCount = -1)
         {
-            PortNode = new int[WorldData.Ports.Length];
-            for (int i = 0; i < WorldData.Ports.Length; i++)
+            int ports = portCount < 0 ? WorldData.Ports.Length : portCount;
+            PortNode = new int[ports];
+            for (int i = 0; i < ports; i++)
             {
                 var p = WorldData.Ports[i];
                 PortNode[i] = AddNode(p.Lon, p.Lat, NodeKind.Port, "port." + p.Id, p.Id, i);

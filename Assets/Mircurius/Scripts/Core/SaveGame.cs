@@ -18,7 +18,9 @@ namespace Mircurius.Core
         // v6 (1.3.4): деньги за видео у компании; карта без коротких петель (узлы v3–v5 переносятся через MapLegacy).
         // v7 (1.3.5): модуль «Износ», опыт экипажа и износ судна.
         // v8 (1.3.6): карта без узких «шпилек» у портов (узлы v6–v7 переносятся через MapLegacy.RemapV7).
-        const int SaveVersion = 8;
+        // v9 (1.3.7): Кейптаун и Джакарта на линиях, порты Лондон и Дублин (39 портов; узлы v8 — через MapLegacy.RemapV8,
+        //             у старых сохранений терминалы и биржа только для первых 37 портов).
+        const int SaveVersion = 9;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -106,16 +108,19 @@ namespace Mircurius.Core
                 g.Rng.State = r.U();
                 g.Round = r.I(); g.CurrentCompany = r.I(); g.CurrentShip = r.I(); g.IsOver = r.B(); g.LastRoll = r.I(); g.SoloRound = r.I();
                 g._nextContractId = r.I(); g._nextShipId = r.I();
+                int savedPorts = version >= 9 ? WorldData.Ports.Length : MapLegacy.OldPorts;
                 if (version >= 5)
                 {
                     g.MissionRound = r.I();
-                    for (int p = 0; p < g.TerminalOwner.Length; p++) { g.TerminalOwner[p] = r.I(); if (g.TerminalOwner[p] < -1 || g.TerminalOwner[p] >= players) return null; }
+                    for (int p = 0; p < g.TerminalOwner.Length; p++) g.TerminalOwner[p] = -1;
+                    for (int p = 0; p < savedPorts; p++) { g.TerminalOwner[p] = r.I(); if (g.TerminalOwner[p] < -1 || g.TerminalOwner[p] >= players) return null; }
                     int hz = r.I();
                     for (int k = 0; k < hz; k++)
                     {
                         var h = new Hazard { Kind = (HazardKind)r.I(), Center = r.I(), Radius = r.I(), UntilRound = r.I() };
                         if (version < 6) h.Center = MapLegacy.RemapV5(g.Map, h.Center);        // карта до 1.3.4
                         else if (version < 8) h.Center = MapLegacy.RemapV7(g.Map, h.Center);   // карта 1.3.4–1.3.5
+                        else if (version < 9) h.Center = MapLegacy.RemapV8(g.Map, h.Center);   // карта 1.3.6
                         if (h.Center < 0 || h.Center >= g.Map.Nodes.Count) return null;
                         g.RebuildHazard(h);
                         g.Hazards.Add(h);
@@ -149,13 +154,14 @@ namespace Mircurius.Core
                         // Карта до 1.3.4: промежуточные узлы пронумерованы иначе — судно ставим в ближайшую точку новой карты.
                         if (version < 6) sh.Node = MapLegacy.RemapV5(g.Map, sh.Node);
                         else if (version < 8) sh.Node = MapLegacy.RemapV7(g.Map, sh.Node);   // карта 1.3.4–1.3.5
+                        else if (version < 9) sh.Node = MapLegacy.RemapV8(g.Map, sh.Node);   // карта 1.3.6
                         for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
                         c.Ships.Add(sh);
                     }
                     g.Companies.Add(c);
                 }
 
-                foreach (var list in g.Market) { int n = r.I(); for (int k = 0; k < n; k++) list.Add(ReadContract(r, version)); }
+                for (int p = 0; p < savedPorts; p++) { int n = r.I(); for (int k = 0; k < n; k++) g.Market[p].Add(ReadContract(r, version)); }
                 foreach (var list in g.Market) foreach (var ct in list) if (ct.From < 0 || ct.To < 0 || ct.To >= WorldData.Ports.Length) return null;
 
                 int fx = r.I();

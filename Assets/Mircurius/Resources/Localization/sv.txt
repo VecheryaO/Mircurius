@@ -469,7 +469,7 @@ tut.next	Nästa
 tut.play	Spela
 tut.skip	Hoppa över
 tut.1.title	Mål
-tut.1.text	Du driver ett rederi år 2026. Frakta last mellan 37 hamnar runt om i världen och tjäna pengar. Ett spel pågår ett bestämt antal rundor; en runda är två veckor. I läget ”Kapital” vinner det mest värda rederiet, i läget ”Rekord” det med flest leveranser.
+tut.1.text	Du driver ett rederi år 2026. Frakta last mellan 39 hamnar runt om i världen och tjäna pengar. Ett spel pågår ett bestämt antal rundor; en runda är två veckor. I läget ”Kapital” vinner det mest värda rederiet, i läget ”Rekord” det med flest leveranser.
 tut.2.title	Kontrakt
 tut.2.text	Öppna fraktbörsen i hamn och ta ett kontrakt: last, destination och frakt. Ditt fartyg har två lastrum. Välj last som ska åt samma håll – två lastrum åt samma riktning lönar sig bäst. Varje kontrakt visar hur många drag resan tar och vad som blir kvar efter bränsle och avgifter.
 tut.3.title	Ditt drag
@@ -928,3 +928,7 @@ consent.title	Reklam i Mircurius
 consent.text	Mircurius är gratis tack vare reklam. Vill du tillåta anpassad reklam? Om du avböjer visas vanlig, icke-anpassad reklam. Du kan ändra detta när som helst i menyn: ”Integritetsval för annonser”.
 consent.yes	Tillåt
 consent.no	Bara vanlig reklam
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Keltiska havet

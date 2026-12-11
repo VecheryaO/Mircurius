@@ -469,7 +469,7 @@ tut.next	Înainte
 tut.play	Joacă
 tut.skip	Sari peste
 tut.1.title	Obiectivul
-tut.1.text	Conduci o companie de transport maritim în 2026. Transportă mărfuri între 37 de porturi ale lumii și câștigă bani. O partidă durează un număr stabilit de runde; o rundă înseamnă două săptămâni. În modul „Capital” câștigă cea mai valoroasă companie, în modul „Record” — cea cu cele mai multe livrări.
+tut.1.text	Conduci o companie de transport maritim în 2026. Transportă mărfuri între 39 de porturi ale lumii și câștigă bani. O partidă durează un număr stabilit de runde; o rundă înseamnă două săptămâni. În modul „Capital” câștigă cea mai valoroasă companie, în modul „Record” — cea cu cele mai multe livrări.
 tut.2.title	Contractele
 tut.2.text	În port, deschide bursa de navlu și ia un contract: marfa, destinația și tariful. Nava ta are două cale. Alege mărfuri care merg în aceeași direcție — două cale spre aceeași destinație aduc cel mai mult. Fiecare contract arată câte ture durează cursa și cât rămâne după combustibil și taxe.
 tut.3.title	Tura ta
@@ -928,3 +928,7 @@ consent.title	Reclame în Mircurius
 consent.text	Mircurius este gratuit datorită reclamelor. Permiți reclamele personalizate? Dacă refuzi, vei vedea reclame obișnuite, nepersonalizate. Poți schimba oricând alegerea din meniu: „Confidențialitatea reclamelor”.
 consent.yes	Permit
 consent.no	Doar reclame obișnuite
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Londra
+port.DUB	Dublin
+wp.CELT	Marea Celtică

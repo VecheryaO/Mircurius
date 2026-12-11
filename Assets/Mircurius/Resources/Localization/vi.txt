@@ -469,7 +469,7 @@ tut.next	Tiếp
 tut.play	Chơi
 tut.skip	Bỏ qua
 tut.1.title	Mục tiêu
-tut.1.text	Bạn điều hành một công ty vận tải biển năm 2026. Chở hàng giữa 37 cảng trên thế giới và kiếm tiền. Mỗi ván kéo dài một số vòng định trước; mỗi vòng là hai tuần. Ở chế độ “Vốn”, công ty giá trị nhất sẽ thắng; ở chế độ “Kỷ lục”, công ty giao nhiều hàng nhất sẽ thắng.
+tut.1.text	Bạn điều hành một công ty vận tải biển năm 2026. Chở hàng giữa 39 cảng trên thế giới và kiếm tiền. Mỗi ván kéo dài một số vòng định trước; mỗi vòng là hai tuần. Ở chế độ “Vốn”, công ty giá trị nhất sẽ thắng; ở chế độ “Kỷ lục”, công ty giao nhiều hàng nhất sẽ thắng.
 tut.2.title	Hợp đồng
 tut.2.text	Ở cảng, hãy mở sàn cước và nhận hợp đồng: hàng, cảng đích và giá cước. Tàu của bạn có hai hầm hàng. Hãy chọn hàng đi cùng hướng — hai hầm cùng một hướng là lời nhất. Mỗi hợp đồng cho biết hải trình mất bao nhiêu lượt và còn lại bao nhiêu sau khi trừ nhiên liệu và phí.
 tut.3.title	Lượt của bạn
@@ -928,3 +928,7 @@ consent.title	Quảng cáo trong Mircurius
 consent.text	Mircurius miễn phí nhờ quảng cáo. Cho phép quảng cáo được cá nhân hóa? Nếu từ chối, bạn sẽ thấy quảng cáo thông thường, không được cá nhân hóa. Bạn có thể thay đổi lựa chọn bất cứ lúc nào trong menu: “Tùy chọn quyền riêng tư quảng cáo”.
 consent.yes	Cho phép
 consent.no	Chỉ quảng cáo thường
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Luân Đôn
+port.DUB	Dublin
+wp.CELT	Biển Celtic

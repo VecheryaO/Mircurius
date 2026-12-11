@@ -469,7 +469,7 @@ tut.next	Seterusnya
 tut.play	Main
 tut.skip	Langkau
 tut.1.title	Matlamat
-tut.1.text	Anda menerajui syarikat perkapalan pada tahun 2026. Bawa kargo antara 37 pelabuhan dunia dan jana keuntungan. Permainan berlangsung untuk bilangan pusingan yang ditetapkan; satu pusingan ialah dua minggu. Dalam mod “Modal”, syarikat paling bernilai menang; dalam mod “Rekod”, syarikat dengan penghantaran terbanyak.
+tut.1.text	Anda menerajui syarikat perkapalan pada tahun 2026. Bawa kargo antara 39 pelabuhan dunia dan jana keuntungan. Permainan berlangsung untuk bilangan pusingan yang ditetapkan; satu pusingan ialah dua minggu. Dalam mod “Modal”, syarikat paling bernilai menang; dalam mod “Rekod”, syarikat dengan penghantaran terbanyak.
 tut.2.title	Kontrak
 tut.2.text	Di pelabuhan, buka bursa kargo dan ambil kontrak: kargo, destinasi dan kadar. Kapal anda mempunyai dua ruang kargo. Pilih kargo yang sehala — dua ruang kargo menuju arah yang sama paling menguntungkan. Setiap kontrak menunjukkan berapa giliran pelayaran itu dan baki wang selepas bahan api dan caj.
 tut.3.title	Giliran anda
@@ -928,3 +928,7 @@ consent.title	Iklan dalam Mircurius
 consent.text	Mircurius percuma kerana iklan. Benarkan iklan yang diperibadikan? Jika anda menolak, anda akan melihat iklan biasa yang tidak diperibadikan. Anda boleh menukarnya bila-bila masa dalam menu: “Pilihan privasi iklan”.
 consent.yes	Benarkan
 consent.no	Iklan biasa sahaja
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Laut Celtic

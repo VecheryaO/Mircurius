@@ -469,7 +469,7 @@ tut.next	Susunod
 tut.play	Maglaro
 tut.skip	Laktawan
 tut.1.title	Layunin
-tut.1.text	Ikaw ang nagpapatakbo ng isang shipping company sa 2026. Magdala ng kargamento sa pagitan ng 37 port sa mundo at kumita. Tumatagal ang laro nang takdang bilang ng round; dalawang linggo ang isang round. Sa mode na “Kapital”, panalo ang pinakamahalagang kompanya; sa “Rekord”, ang may pinakamaraming delivery.
+tut.1.text	Ikaw ang nagpapatakbo ng isang shipping company sa 2026. Magdala ng kargamento sa pagitan ng 39 port sa mundo at kumita. Tumatagal ang laro nang takdang bilang ng round; dalawang linggo ang isang round. Sa mode na “Kapital”, panalo ang pinakamahalagang kompanya; sa “Rekord”, ang may pinakamaraming delivery.
 tut.2.title	Mga kontrata
 tut.2.text	Sa port, buksan ang merkado ng kargamento at kumuha ng kontrata: karga, destinasyon at bayad. May dalawang bodega ang barko mo. Pumili ng kargang pareho ang direksiyon — pinakamalaki ang kita kapag iisa ang direksiyon ng dalawang bodega. Makikita sa bawat kontrata kung ilang turn ang biyahe at magkano ang matitira pagkatapos ng fuel at mga fee.
 tut.3.title	Ang turn mo
@@ -928,3 +928,7 @@ consent.title	Ads sa Mircurius
 consent.text	Libre ang Mircurius dahil sa ads. Payagan ang personalized ads? Kapag tumanggi ka, makakakita ka ng karaniwang ads na hindi personalized. Puwede mo itong baguhin anumang oras sa menu: “Mga opsiyon sa privacy ng ads”.
 consent.yes	Payagan
 consent.no	Karaniwang ads lang
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Dagat Seltiko

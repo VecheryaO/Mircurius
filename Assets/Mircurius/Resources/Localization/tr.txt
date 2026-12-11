@@ -469,7 +469,7 @@ tut.next	İleri
 tut.play	Oyna
 tut.skip	Geç
 tut.1.title	Oyunun amacı
-tut.1.text	2026 yılında bir denizcilik şirketi yönetiyorsun. Dünyanın 37 limanı arasında yük taşı ve para kazan. Oyun belirlenen sayıda tur sürer; bir tur iki haftadır. “Sermaye” modunda en değerli şirket, “Rekor” modunda en çok teslimat yapan şirket kazanır.
+tut.1.text	2026 yılında bir denizcilik şirketi yönetiyorsun. Dünyanın 39 limanı arasında yük taşı ve para kazan. Oyun belirlenen sayıda tur sürer; bir tur iki haftadır. “Sermaye” modunda en değerli şirket, “Rekor” modunda en çok teslimat yapan şirket kazanır.
 tut.2.title	Sözleşmeler
 tut.2.text	Limanda navlun borsasını aç ve bir sözleşme al: yük, varış limanı ve ücret. Geminin iki ambarı var. Aynı yöne giden yükleri seç — iki ambarın da aynı yöne gitmesi en kârlısıdır. Her sözleşmenin altında seferin kaç hamle süreceği ve yakıt ile ücretlerden sonra net ne kalacağı görünür.
 tut.3.title	Hamle
@@ -928,3 +928,7 @@ consent.title	Mircurius'ta reklamlar
 consent.text	Mircurius reklamlar sayesinde ücretsiz. Kişiselleştirilmiş reklamlara izin veriyor musun? Reddedersen normal, kişiselleştirilmemiş reklamlar görürsün. Bunu istediğin zaman menüden değiştirebilirsin: “Reklam gizliliği”.
 consent.yes	İzin ver
 consent.no	Yalnızca normal reklamlar
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Londra
+port.DUB	Dublin
+wp.CELT	Kelt Denizi

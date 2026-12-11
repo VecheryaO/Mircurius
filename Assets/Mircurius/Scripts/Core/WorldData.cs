@@ -72,6 +72,9 @@ namespace Mircurius.Core
             new PortDef("FRE", "Фримантл",        115.74f, -32.05f, 15000, false, 2),
             new PortDef("JKT", "Джакарта",        106.88f,  -6.10f, 20000, false, 2),
             new PortDef("MNL", "Манила",          120.95f,  14.60f, 15000, false, 2),
+            // 1.3.7: Британия и Ирландия (новые порты — только в конец списка: номера портов в сохранениях)
+            new PortDef("LON", "Лондон",            1.55f,  51.50f, 25000, false, 3),
+            new PortDef("DUB", "Дублин",           -6.05f,  53.35f, 12000, true,  1),
         };
 
         public static readonly WaypointDef[] Waypoints =
@@ -103,7 +106,7 @@ namespace Mircurius.Core
             new WaypointDef("CORL", "Коралловое море",    150.00f, -14.00f),
             new WaypointDef("CORL2","Коралловое море",    155.00f, -25.00f),
             new WaypointDef("SYDN", "Подход к Сиднею",    154.50f, -31.50f),
-            new WaypointDef("SUND", "Зондский пролив",    106.00f,  -6.20f),
+            new WaypointDef("SUND", "Зондский пролив",    106.20f,  -5.80f),
             // Индийский океан
             new WaypointDef("BENG", "Бенгальский залив",   88.00f,   5.50f),
             new WaypointDef("LKA",  "Южнее Шри-Ланки",     79.60f,   5.60f),
@@ -242,6 +245,7 @@ namespace Mircurius.Core
             new WaypointDef("CHK2", "Чукотское море",    -170.00f,  67.50f),
             new WaypointDef("BERG", "Берингов пролив",   -168.90f,  65.80f),
             new WaypointDef("BERS", "Берингово море",    -172.00f,  58.00f),
+            new WaypointDef("CELT", "Кельтское море",     -6.30f,  50.20f),   // 1.3.7: путь в Дублин (ориентиры дописываются в конец)
         };
 
         public static readonly RouteDef[] Routes =
@@ -265,10 +269,10 @@ namespace Mircurius.Core
             new RouteDef(null, "HORN", "SOMA", "MOZ1", "MOZ2", "NATL", "DUR"),
             new RouteDef(null, "DUR", "SIO1", "SIO2", "SIO3", "GAB", "TAS", "TASS", "SYD"),
             new RouteDef(null, "SIO2", "SUM"),
-            new RouteDef(null, "SIO3", "WAUS", "SUM", "SUND", "KARI", "SIN"),
+            new RouteDef(null, "SIO3", "WAUS", "SUM", "SUND", "JKT", "KARI", "SIN"),   // 1.3.7: Джакарта прямо на пути через Зондский пролив
             new RouteDef(null, "KARI", "JAVA", "LOMB", "TIMR", "ARAF", "TORR", "CORL", "CORL2", "SYDN", "SYD"),
             // Африка
-            new RouteDef(null, "DUR", "AGUL", "CAPE", "NAMB", "ANGL", "GUIN", "LOS"),
+            new RouteDef(null, "DUR", "AGUL", "CAPE", "CPT", "NAMB", "ANGL", "GUIN", "LOS"),   // 1.3.7: Кейптаун прямо на пути вокруг Африки
             new RouteDef(null, "GUIN", "WAFR", "CVRD", "CANR", "MORC", "GIBW", "TNG"),
             new RouteDef(null, "NAMB", "SROQ"),   // 1.3.6: не от мыса рядом с линией на Намибию
             // Средиземное и Чёрное моря
@@ -277,7 +281,8 @@ namespace Mircurius.Core
             new RouteDef(null, "CRET", "AEGS", "AEGN", "DARD", "MARM", "IST"),
             new RouteDef(null, "IST", "BOSP", "BLK1", "BLK2", "NVS"),
             // Европа
-            new RouteDef(null, "GIBW", "CSV", "PORT", "FIN", "BISC", "USHT", "CHAN", "DOVR", "RTM"),
+            new RouteDef(null, "GIBW", "CSV", "PORT", "FIN", "BISC", "USHT", "CHAN", "DOVR", "LON", "RTM"),   // 1.3.7: Лондон на линии
+            new RouteDef(null, "USHT", "CELT", "DUB"),   // 1.3.7: Дублин через Кельтское море, в обход Корнуолла
             new RouteDef(null, "RTM", "NSEA", "GBGT", "HAM"),
             new RouteDef(null, "NSEA", "NSEN", "SKAG", "SKGN", "KATT", "ORES", "BAL1", "BAL2", "GOF", "GOF2", "LED"),
             new RouteDef(null, "NSEN", "NORW", "NORW2", "LOFO", "NCAP", "KOLA", "MMK"),
@@ -300,10 +305,8 @@ namespace Mircurius.Core
             new RouteDef(null, "CHL2", "VAP"),
             new RouteDef(null, "PERU", "CLL"),
             new RouteDef(null, "CVRD", "DKR"),
-            new RouteDef(null, "CAPE", "CPT"),
             new RouteDef(null, "SOMA", "MBA"),
             new RouteDef(null, "SIO3", "FRE"),
-            new RouteDef(null, "JAVA", "JKT"),   // 1.3.6: не от пролива Каримата рядом с линией на Зондский пролив
             new RouteDef(null, "SCS2", "MNL"),
             // Северный морской путь (только летом)
             new RouteDef("nsr", "KOLA", "BRNT", "KGAT", "KARA", "VILK", "LAPT", "SANN", "ESIB", "CHUK", "CHK2", "BERG", "BERS", "NPC2"),

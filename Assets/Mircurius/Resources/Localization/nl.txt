@@ -469,7 +469,7 @@ tut.next	Verder
 tut.play	Spelen
 tut.skip	Overslaan
 tut.1.title	Doel
-tut.1.text	Je leidt een rederij in 2026. Vervoer lading tussen 37 wereldhavens en verdien geld. Een spel duurt een vast aantal rondes; een ronde is twee weken. In de modus Kapitaal wint het meest waardevolle bedrijf, in de modus Record het bedrijf met de meeste leveringen.
+tut.1.text	Je leidt een rederij in 2026. Vervoer lading tussen 39 wereldhavens en verdien geld. Een spel duurt een vast aantal rondes; een ronde is twee weken. In de modus Kapitaal wint het meest waardevolle bedrijf, in de modus Record het bedrijf met de meeste leveringen.
 tut.2.title	Contracten
 tut.2.text	Open in de haven de vrachtbeurs en neem een contract: lading, bestemming en tarief. Je schip heeft twee ruimen. Kies lading die dezelfde kant op gaat — twee ruimen in één richting leveren het meest op. Bij elk contract zie je hoeveel beurten de reis duurt en wat er na brandstof en heffingen overblijft.
 tut.3.title	Jouw beurt
@@ -928,3 +928,7 @@ consent.title	Advertenties in Mircurius
 consent.text	Mircurius is gratis dankzij advertenties. Gepersonaliseerde advertenties toestaan? Als je weigert, zie je gewone, niet-gepersonaliseerde advertenties. Je kunt dit altijd wijzigen in het menu: “Privacyopties voor advertenties”.
 consent.yes	Toestaan
 consent.no	Alleen gewone advertenties
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Londen
+port.DUB	Dublin
+wp.CELT	Keltische Zee

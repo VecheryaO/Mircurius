@@ -469,7 +469,7 @@ tut.next	Weiter
 tut.play	Spielen
 tut.skip	Überspringen
 tut.1.title	Spielziel
-tut.1.text	Du leitest im Jahr 2026 eine Reederei. Transportiere Fracht zwischen 37 Häfen der Welt und verdiene Geld. Eine Partie dauert eine festgelegte Zahl von Runden; eine Runde entspricht zwei Wochen. Im Modus „Kapital“ gewinnt die wertvollste Firma, im Modus „Rekord“ die mit den meisten Lieferungen.
+tut.1.text	Du leitest im Jahr 2026 eine Reederei. Transportiere Fracht zwischen 39 Häfen der Welt und verdiene Geld. Eine Partie dauert eine festgelegte Zahl von Runden; eine Runde entspricht zwei Wochen. Im Modus „Kapital“ gewinnt die wertvollste Firma, im Modus „Rekord“ die mit den meisten Lieferungen.
 tut.2.title	Aufträge
 tut.2.text	Öffne im Hafen die Frachtbörse und nimm einen Auftrag an: Fracht, Zielhafen und Rate. Dein Schiff hat zwei Laderäume. Wähle Fracht in dieselbe Richtung – zwei Laderäume mit demselben Kurs lohnen sich am meisten. Bei jedem Auftrag siehst du, wie viele Züge die Fahrt dauert und was nach Treibstoff und Gebühren übrig bleibt.
 tut.3.title	Dein Zug
@@ -928,3 +928,7 @@ consent.title	Werbung in Mircurius
 consent.text	Mircurius ist dank Werbung kostenlos. Personalisierte Werbung erlauben? Wenn du ablehnst, siehst du normale, nicht personalisierte Werbung. Du kannst das jederzeit im Menü ändern: „Datenschutz für Werbung“.
 consent.yes	Erlauben
 consent.no	Nur normale Werbung
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Keltische See

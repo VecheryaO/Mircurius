@@ -469,7 +469,7 @@ tut.next	Dalej
 tut.play	Graj
 tut.skip	Pomiń
 tut.1.title	Cel gry
-tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 37 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
+tut.1.text	Prowadzisz firmę żeglugową w 2026 roku. Przewoź ładunki między 39 portami świata i zarabiaj. Partia trwa ustaloną liczbę rund, a runda to dwa tygodnie. W trybie „Kapitał” wygrywa najcenniejsza firma, w trybie „Rekord” — ta, która zrealizuje najwięcej dostaw.
 tut.2.title	Kontrakty
 tut.2.text	W porcie otwórz giełdę frachtową i weź kontrakt: ładunek, port docelowy i stawka. Statek ma dwie ładownie. Wybieraj ładunki płynące w tę samą stronę — dwie ładownie w jednym kierunku opłacają się najbardziej. Przy każdym kontrakcie widać, ile tur zajmie rejs i ile zostanie na czysto po odliczeniu paliwa i opłat.
 tut.3.title	Twoja tura
@@ -928,3 +928,7 @@ consent.title	Reklamy w Mircurius
 consent.text	Gra Mircurius jest darmowa dzięki reklamom. Zezwolić na reklamy spersonalizowane? Jeśli odmówisz, będziesz widzieć zwykłe, niespersonalizowane reklamy. Wybór możesz zmienić w każdej chwili w menu: „Prywatność reklam”.
 consent.yes	Zezwól
 consent.no	Tylko zwykłe reklamy
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Londyn
+port.DUB	Dublin
+wp.CELT	Morze Celtyckie

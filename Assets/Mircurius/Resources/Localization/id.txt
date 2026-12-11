@@ -469,7 +469,7 @@ tut.next	Lanjut
 tut.play	Main
 tut.skip	Lewati
 tut.1.title	Tujuan
-tut.1.text	Anda memimpin perusahaan pelayaran pada tahun 2026. Angkut kargo antara 37 pelabuhan dunia dan raih keuntungan. Permainan berlangsung selama sejumlah ronde; satu ronde sama dengan dua minggu. Di mode “Modal”, perusahaan paling bernilai yang menang; di mode “Rekor”, perusahaan dengan pengiriman terbanyak.
+tut.1.text	Anda memimpin perusahaan pelayaran pada tahun 2026. Angkut kargo antara 39 pelabuhan dunia dan raih keuntungan. Permainan berlangsung selama sejumlah ronde; satu ronde sama dengan dua minggu. Di mode “Modal”, perusahaan paling bernilai yang menang; di mode “Rekor”, perusahaan dengan pengiriman terbanyak.
 tut.2.title	Kontrak
 tut.2.text	Di pelabuhan, buka bursa kargo dan ambil kontrak: kargo, tujuan, dan tarif. Kapal Anda punya dua palka. Pilih kargo yang searah — dua palka ke arah yang sama paling menguntungkan. Setiap kontrak menunjukkan berapa giliran perjalanannya dan berapa sisa uang setelah bahan bakar dan biaya.
 tut.3.title	Giliran Anda
@@ -928,3 +928,7 @@ consent.title	Iklan di Mircurius
 consent.text	Mircurius gratis berkat iklan. Izinkan iklan yang dipersonalisasi? Jika Anda menolak, Anda akan melihat iklan biasa yang tidak dipersonalisasi. Anda bisa mengubahnya kapan saja di menu: “Opsi privasi iklan”.
 consent.yes	Izinkan
 consent.no	Iklan biasa saja
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Laut Keltik

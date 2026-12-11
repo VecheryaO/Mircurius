@@ -1,6 +1,6 @@
 Patakbuhin ang isang shipping company at bumuo ng imperyong pandagat sa mapa ng mundo ng 2026.
 
-Ang Mircurius ay isang turn-based na economic strategy game na hango sa mga klasikong board game. Kumuha ng kontrata sa merkado ng kargamento, i-roll ang dice at ilayag ang barko mo sa mga ruta sa dagat sa pagitan ng 37 port sa anim na kontinente: mula Shanghai at Singapore hanggang Rotterdam, New York at Santos.
+Ang Mircurius ay isang turn-based na economic strategy game na hango sa mga klasikong board game. Kumuha ng kontrata sa merkado ng kargamento, i-roll ang dice at ilayag ang barko mo sa mga ruta sa dagat sa pagitan ng 39 port sa anim na kontinente: mula Shanghai at Singapore hanggang Rotterdam, New York at Santos.
 
 PAANO MAGLARO
 • Sa port, pumili ng kontrata: container, langis at LNG, butil at mineral, electric car o reefer na karga.

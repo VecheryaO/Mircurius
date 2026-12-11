@@ -224,6 +224,7 @@ namespace Mircurius.Core
             { "CMB", CargoType.Reefer }, { "LOS", CargoType.Oil }, { "ONX", CargoType.Reefer },
             { "HOU", CargoType.Oil }, { "FRE", CargoType.Bulk }, { "BUE", CargoType.Bulk }, { "VAP", CargoType.Reefer },
             { "MBA", CargoType.Container }, { "JKT", CargoType.Container },
+            { "LON", CargoType.Container }, { "DUB", CargoType.RoRo },
         };
 
         public void RefillMarket(int port)

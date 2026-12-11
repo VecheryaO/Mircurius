@@ -1,6 +1,6 @@
 Prenez la tête d'une compagnie maritime et bâtissez un empire des mers sur la carte du monde de 2026.
 
-Mircurius est un jeu de stratégie économique au tour par tour, dans l'esprit des grands jeux de société classiques. Signez des contrats à la bourse de fret, lancez le dé et menez votre navire le long des routes maritimes, à travers 37 ports sur six continents : de Shanghai et Singapour à Rotterdam, New York et Santos.
+Mircurius est un jeu de stratégie économique au tour par tour, dans l'esprit des grands jeux de société classiques. Signez des contrats à la bourse de fret, lancez le dé et menez votre navire le long des routes maritimes, à travers 39 ports sur six continents : de Shanghai et Singapour à Rotterdam, New York et Santos.
 
 COMMENT JOUER
 • Au port, choisissez un contrat : conteneurs, pétrole et GNL, céréales et minerai, voitures électriques ou fret réfrigéré.

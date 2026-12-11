@@ -469,7 +469,7 @@ tut.next	Tovább
 tut.play	Játék
 tut.skip	Kihagyás
 tut.1.title	A cél
-tut.1.text	Hajózási céget vezetsz 2026-ban. Szállíts rakományt a világ 37 kikötője között, és keress pénzt. A játszma meghatározott számú fordulóig tart; egy forduló két hét. „Tőke” módban a legértékesebb cég nyer, „Rekord” módban az, amelyik a legtöbbet szállította le.
+tut.1.text	Hajózási céget vezetsz 2026-ban. Szállíts rakományt a világ 39 kikötője között, és keress pénzt. A játszma meghatározott számú fordulóig tart; egy forduló két hét. „Tőke” módban a legértékesebb cég nyer, „Rekord” módban az, amelyik a legtöbbet szállította le.
 tut.2.title	Megbízások
 tut.2.text	Kikötőben nyisd meg a fuvartőzsdét, és vállalj el egy megbízást: rakomány, célkikötő és díj. A hajódnak két rakterje van. Válassz egy irányba tartó rakományokat – a két, egy irányba tartó raktér hozza a legtöbbet. Minden megbízásnál látod, hány körig tart az út, és mennyi marad az üzemanyag és a díjak után.
 tut.3.title	A te köröd
@@ -928,3 +928,7 @@ consent.title	Reklámok a Mircuriusban
 consent.text	A Mircurius a reklámoknak köszönhetően ingyenes. Engedélyezed a személyre szabott reklámokat? Ha elutasítod, általános, nem személyre szabott reklámokat fogsz látni. Ezt bármikor módosíthatod a menüben: „Hirdetési adatvédelem”.
 consent.yes	Engedélyezem
 consent.no	Csak általános reklámok
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Kelta-tenger

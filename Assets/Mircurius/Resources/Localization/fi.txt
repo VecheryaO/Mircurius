@@ -469,7 +469,7 @@ tut.next	Seuraava
 tut.play	Pelaa
 tut.skip	Ohita
 tut.1.title	Tavoite
-tut.1.text	Johdat varustamoa vuonna 2026. Kuljeta lastia 37 maailman sataman välillä ja tee rahaa. Peli kestää sovitun määrän kierroksia; kierros on kaksi viikkoa. Pääoma-tilassa voittaa arvokkain yhtiö, Ennätys-tilassa se, jolla on eniten toimituksia.
+tut.1.text	Johdat varustamoa vuonna 2026. Kuljeta lastia 39 maailman sataman välillä ja tee rahaa. Peli kestää sovitun määrän kierroksia; kierros on kaksi viikkoa. Pääoma-tilassa voittaa arvokkain yhtiö, Ennätys-tilassa se, jolla on eniten toimituksia.
 tut.2.title	Sopimukset
 tut.2.text	Avaa satamassa rahtipörssi ja ota sopimus: lasti, määränpää ja rahti. Aluksessasi on kaksi ruumaa. Valitse samaan suuntaan meneviä lasteja – kaksi samaan suuntaan lastattua ruumaa kannattaa parhaiten. Jokaisessa sopimuksessa näkyy, montako vuoroa matka kestää ja paljonko jää käteen polttoaineen ja maksujen jälkeen.
 tut.3.title	Sinun vuorosi
@@ -928,3 +928,7 @@ consent.title	Mainokset pelissä Mircurius
 consent.text	Mircurius on ilmainen mainosten ansiosta. Sallitaanko personoidut mainokset? Jos kieltäydyt, näet tavallisia, ei-personoituja mainoksia. Voit muuttaa valintaa milloin tahansa valikossa: ”Mainosten tietosuoja-asetukset”.
 consent.yes	Salli
 consent.no	Vain tavalliset mainokset
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	Lontoo
+port.DUB	Dublin
+wp.CELT	Kelttiläinen meri

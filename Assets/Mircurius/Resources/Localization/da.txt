@@ -469,7 +469,7 @@ tut.next	Næste
 tut.play	Spil
 tut.skip	Spring over
 tut.1.title	Mål
-tut.1.text	Du driver et rederi i 2026. Fragt last mellem 37 havne verden over, og tjen penge. Et spil varer et fast antal runder; en runde er to uger. I tilstanden Kapital vinder det mest værdifulde selskab, i tilstanden Rekord det med flest leveringer.
+tut.1.text	Du driver et rederi i 2026. Fragt last mellem 39 havne verden over, og tjen penge. Et spil varer et fast antal runder; en runde er to uger. I tilstanden Kapital vinder det mest værdifulde selskab, i tilstanden Rekord det med flest leveringer.
 tut.2.title	Kontrakter
 tut.2.text	I havn åbner du fragtbørsen og tager en kontrakt: last, destination og rate. Dit skib har to lastrum. Vælg last, der skal samme vej — to lastrum i samme retning betaler sig bedst. Ved hver kontrakt kan du se, hvor mange ture rejsen tager, og hvad der er tilbage efter brændstof og afgifter.
 tut.3.title	Din tur
@@ -928,3 +928,7 @@ consent.title	Reklamer i Mircurius
 consent.text	Mircurius er gratis takket være reklamer. Vil du tillade personlige reklamer? Hvis du siger nej, får du almindelige, ikke-personlige reklamer. Du kan altid ændre det i menuen: »Privatlivsindstillinger for annoncer«.
 consent.yes	Tillad
 consent.no	Kun almindelige reklamer
+# 1.3.7: London, Dublin, Celtic Sea
+port.LON	London
+port.DUB	Dublin
+wp.CELT	Det Keltiske Hav

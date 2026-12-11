@@ -140,6 +140,106 @@ namespace Mircurius.CoreCheck
             return list;
         }
 
+        /// <summary>
+        /// Порты, к которым вплотную подходит чужая линия или чужая точка: ветка в порт и линия мимо него
+        /// на экране почти смыкаются и читаются как петля (так было у Кейптауна и Джакарты).
+        /// </summary>
+        public static List<string> PortNearMisses(float minDist)
+        {
+            var map = new MapGraph();
+            var list = new List<string>();
+            foreach (var p in map.Nodes)
+            {
+                if (p.Port < 0) continue;
+                var near = new HashSet<int>(p.Edges.Select(ei => map.Edges[ei].Other(p.Id))) { p.Id };
+                float best = float.MaxValue; string what = null;
+                foreach (var e in map.Edges)
+                {
+                    if (e.A == p.Id || e.B == p.Id) continue;
+                    var a = map.Nodes[e.A]; var b = map.Nodes[e.B];
+                    float ax = Dx(p, a), ay = a.Lat - p.Lat, bx = Dx(p, b), by = b.Lat - p.Lat;
+                    if (MathF.Abs(ax) > 30 || MathF.Abs(bx) > 30) continue;
+                    float dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+                    float t = len2 > 0 ? Math.Clamp(-(ax * dx + ay * dy) / len2, 0f, 1f) : 0f;
+                    float px = ax + dx * t, py = ay + dy * t;
+                    float d = MathF.Sqrt(px * px + py * py);
+                    // Соседняя точка самого порта — не помеха, если линия идёт от неё прочь (t у её конца).
+                    bool fromNeighbour = (near.Contains(e.A) && t < 0.02f) || (near.Contains(e.B) && t > 0.98f);
+                    if (fromNeighbour) continue;
+                    // Линии от соседей порта — углы того же пути (у тупика их проверяет угол ниже).
+                    if (near.Contains(e.A) || near.Contains(e.B)) continue;
+                    if (d < best) { best = d; what = $"{Name(map, e.A)}–{Name(map, e.B)}"; }
+                }
+                if (best < minDist) list.Add($"{p.Key}: {best:0.00}° до линии {what}");
+                // Тупиковая ветка в порт под острым углом к линии от той же точки: ветка и линия смыкаются в петлю.
+                if (p.Edges.Count == 1)
+                {
+                    int j = map.Edges[p.Edges[0]].Other(p.Id);
+                    var jn = map.Nodes[j];
+                    float sx = Dx(jn, p), sy = p.Lat - jn.Lat;
+                    foreach (int ei in jn.Edges)
+                    {
+                        int o = map.Edges[ei].Other(j);
+                        if (o == p.Id) continue;
+                        var on = map.Nodes[o];
+                        float ox = Dx(jn, on), oy = on.Lat - jn.Lat;
+                        float cos = (sx * ox + sy * oy) / MathF.Sqrt((sx * sx + sy * sy) * (ox * ox + oy * oy));
+                        float deg = MathF.Acos(Math.Clamp(cos, -1f, 1f)) * 180f / MathF.PI;
+                        if (deg < 45f) list.Add($"{p.Key}: ветка из {Name(map, j)} под {deg:0}° к линии на {Name(map, o)}");
+                    }
+                }
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// Суша закрашивается тем же отсечением ушей, что и MeshBuilder.Polygon: контуры, у которых
+        /// закрашено меньше 99% площади (часть суши пропадает с карты).
+        /// </summary>
+        public static List<string> LandFillGaps()
+        {
+            var list = new List<string>();
+            for (int pi = 0; pi < WorldData.Land.Length; pi++)
+            {
+                var poly = WorldData.Land[pi];
+                var pts = new List<(double x, double y)>();
+                for (int i = 0; i + 1 < poly.Length; i += 2) pts.Add((poly[i], poly[i + 1]));
+                int n = pts.Count;
+                double Cr((double x, double y) a, (double x, double y) b) => a.x * b.y - a.y * b.x;
+                double area = 0; for (int i = 0; i < n; i++) area += Cr(pts[i], pts[(i + 1) % n]);
+                bool ccw = area > 0; area = Math.Abs(area) / 2;
+                var idx = new List<int>(); for (int i = 0; i < n; i++) idx.Add(ccw ? i : n - 1 - i);
+                double filled = 0; int guard = 0;
+                bool InTri((double x, double y) p, (double x, double y) a, (double x, double y) b, (double x, double y) c)
+                {
+                    double d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
+                    double d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
+                    double d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
+                    bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+                    return !(neg && pos);
+                }
+                double Tri((double x, double y) a, (double x, double y) b, (double x, double y) c) => Math.Abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2;
+                while (idx.Count > 3 && guard++ < n * n)
+                {
+                    bool clipped = false;
+                    for (int i = 0; i < idx.Count; i++)
+                    {
+                        int ia = idx[(i + idx.Count - 1) % idx.Count], ib = idx[i], ic = idx[(i + 1) % idx.Count];
+                        var a = pts[ia]; var b = pts[ib]; var c = pts[ic];
+                        if (Cr((b.x - a.x, b.y - a.y), (c.x - b.x, c.y - b.y)) <= 0) continue;
+                        bool inside = false;
+                        for (int j = 0; j < idx.Count && !inside; j++) { int k = idx[j]; if (k == ia || k == ib || k == ic) continue; inside = InTri(pts[k], a, b, c); }
+                        if (inside) continue;
+                        filled += Tri(a, b, c); idx.RemoveAt(i); clipped = true; break;
+                    }
+                    if (!clipped) break;
+                }
+                if (idx.Count == 3) filled += Tri(pts[idx[0]], pts[idx[1]], pts[idx[2]]);
+                if (filled < area * 0.99) list.Add($"суша #{pi} ({n} точек, около {pts[0].x:0},{pts[0].y:0}): закрашено {filled / area:P0}");
+            }
+            return list;
+        }
+
         /// <summary>Узлы и линии в текстовый файл — чтобы нарисовать карту вне Unity.</summary>
         public static void Dump(string path)
         {
@@ -157,6 +257,10 @@ namespace Mircurius.CoreCheck
             foreach (var r in SmallRings(maxPerimeter)) Console.WriteLine(r.text);
             Console.WriteLine("== Пересечения линий ==");
             foreach (var c in Crossings()) Console.WriteLine(c);
+            Console.WriteLine("== Суша закрашена не полностью ==");
+            foreach (var s in LandFillGaps()) Console.WriteLine(s);
+            Console.WriteLine("== Порты впритык к чужой линии (меньше 2.5°) ==");
+            foreach (var s in PortNearMisses(2.5f)) Console.WriteLine(s);
             Console.WriteLine($"== Углы меньше {minDeg}° ==");
             foreach (var s in SharpTurns(minDeg)) Console.WriteLine(s);
         }
