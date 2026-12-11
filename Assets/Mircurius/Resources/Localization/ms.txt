@@ -923,3 +923,8 @@ ev.guarded.title	Pengawal bersenjata
 ev.guarded.text	Bot lanun menghampiri, ternampak pengawal bersenjata di dek lalu berpatah balik.
 tut.6.title	Limbungan dan anak kapal
 tut.6.text	Di limbungan pelabuhan anda boleh menaik taraf kapal: ruang kargo ketiga, enjin, badan kapal diperkukuh, pengawal bersenjata, kelas ais, unit penyejuk beku. Penghantaran tepat pada masa menambah pengalaman anak kapal: anak kapal berpengalaman lebih jarang terjejas oleh bahaya, dan anak kapal veteran menerima +5% bagi setiap penghantaran. Dengan modul “Kehausan”, kapal menjadi haus semasa belayar dan boleh rosak — baikinya di pelabuhan. Dengan pengkhususan, setiap kelas kapal mempunyai kebolehan sendiri.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Iklan dalam Mircurius
+consent.text	Mircurius percuma kerana iklan. Benarkan iklan yang diperibadikan? Jika anda menolak, anda akan melihat iklan biasa yang tidak diperibadikan. Anda boleh menukarnya bila-bila masa dalam menu: “Pilihan privasi iklan”.
+consent.yes	Benarkan
+consent.no	Iklan biasa sahaja

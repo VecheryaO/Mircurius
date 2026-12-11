@@ -923,3 +923,8 @@ ev.guarded.title	Guardie armate
 ev.guarded.text	Dei barchini pirata si sono avvicinati, hanno visto le guardie armate sul ponte e hanno desistito.
 tut.6.title	Cantiere ed equipaggio
 tut.6.text	Nel cantiere di un porto puoi potenziare una nave: terza stiva, motori, scafo rinforzato, guardie armate, classe ghiaccio, impianto frigo. Le consegne puntuali danno esperienza all'equipaggio: un equipaggio esperto subisce meno spesso i pericoli e i veterani guadagnano il 5% in più su ogni consegna. Con il modulo «Usura» le navi si usurano in mare e possono guastarsi: riparale in porto. Con la specializzazione ogni classe di nave ha la sua abilità.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Pubblicità in Mircurius
+consent.text	Mircurius è gratuito grazie alla pubblicità. Consenti gli annunci personalizzati? Se rifiuti, vedrai annunci normali, non personalizzati. Puoi cambiare scelta in qualsiasi momento dal menu: «Privacy degli annunci».
+consent.yes	Consenti
+consent.no	Solo annunci normali

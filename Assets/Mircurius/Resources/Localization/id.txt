@@ -923,3 +923,8 @@ ev.guarded.title	Penjaga bersenjata
 ev.guarded.text	Perahu bajak laut mendekat, melihat penjaga bersenjata di dek, lalu berbalik arah.
 tut.6.title	Galangan dan awak
 tut.6.text	Di galangan pelabuhan Anda bisa meningkatkan kapal: palka ketiga, mesin, lambung diperkuat, penjaga bersenjata, kelas es, unit pendingin. Pengiriman tepat waktu menambah pengalaman awak: awak berpengalaman lebih jarang terkena bahaya, dan awak veteran mendapat +5% dari setiap pengiriman. Dengan modul “Keausan”, kapal menjadi aus selama berlayar dan bisa rusak — perbaiki di pelabuhan. Dengan spesialisasi, setiap kelas kapal punya kemampuan sendiri.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Iklan di Mircurius
+consent.text	Mircurius gratis berkat iklan. Izinkan iklan yang dipersonalisasi? Jika Anda menolak, Anda akan melihat iklan biasa yang tidak dipersonalisasi. Anda bisa mengubahnya kapan saja di menu: “Opsi privasi iklan”.
+consent.yes	Izinkan
+consent.no	Iklan biasa saja

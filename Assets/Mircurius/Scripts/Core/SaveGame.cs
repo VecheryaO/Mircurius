@@ -17,7 +17,8 @@ namespace Mircurius.Core
         // v5 (1.3): терминалы, выгодные фрахты, тактические карты, опасности, кампания.
         // v6 (1.3.4): деньги за видео у компании; карта без коротких петель (узлы v3–v5 переносятся через MapLegacy).
         // v7 (1.3.5): модуль «Износ», опыт экипажа и износ судна.
-        const int SaveVersion = 7;
+        // v8 (1.3.6): карта без узких «шпилек» у портов (узлы v6–v7 переносятся через MapLegacy.RemapV7).
+        const int SaveVersion = 8;
         const int MinSaveVersion = 3;
         const int SavedLogEntries = 150;
 
@@ -113,7 +114,8 @@ namespace Mircurius.Core
                     for (int k = 0; k < hz; k++)
                     {
                         var h = new Hazard { Kind = (HazardKind)r.I(), Center = r.I(), Radius = r.I(), UntilRound = r.I() };
-                        if (version < 6) h.Center = MapLegacy.RemapV5(g.Map, h.Center);   // карта до 1.3.4
+                        if (version < 6) h.Center = MapLegacy.RemapV5(g.Map, h.Center);        // карта до 1.3.4
+                        else if (version < 8) h.Center = MapLegacy.RemapV7(g.Map, h.Center);   // карта 1.3.4–1.3.5
                         if (h.Center < 0 || h.Center >= g.Map.Nodes.Count) return null;
                         g.RebuildHazard(h);
                         g.Hazards.Add(h);
@@ -146,6 +148,7 @@ namespace Mircurius.Core
                         if (version >= 7) { sh.Xp = r.I(); sh.Wear = r.I(); }
                         // Карта до 1.3.4: промежуточные узлы пронумерованы иначе — судно ставим в ближайшую точку новой карты.
                         if (version < 6) sh.Node = MapLegacy.RemapV5(g.Map, sh.Node);
+                        else if (version < 8) sh.Node = MapLegacy.RemapV7(g.Map, sh.Node);   // карта 1.3.4–1.3.5
                         for (int h = 0; h < sh.Holds.Length; h++) sh.Holds[h] = r.B() ? ReadContract(r, version) : null;
                         c.Ships.Add(sh);
                     }

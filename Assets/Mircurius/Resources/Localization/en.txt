@@ -923,3 +923,8 @@ ev.guarded.title	Armed guards
 ev.guarded.text	Pirate skiffs came close, saw the armed guards on deck and turned away.
 tut.6.title	Shipyard and crew
 tut.6.text	At a port shipyard you can upgrade a ship: a third hold, engines, a reinforced hull, armed guards, ice class, a reefer plant. On-time deliveries give the crew experience: an experienced crew is hit by hazards less often, and veterans earn +5% on every delivery. With the Wear module ships wear out at sea and can break down — repair them in port. With specialization each ship class has its own ability.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Ads in Mircurius
+consent.text	Mircurius is free thanks to ads. Allow personalized ads? If you decline, you will see regular, non-personalized ads. You can change this anytime in the menu: “Ad privacy options”.
+consent.yes	Allow
+consent.no	Regular ads only

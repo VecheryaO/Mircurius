@@ -924,3 +924,8 @@ ev.guarded.title	武裝警衛
 ev.guarded.text	海盜快艇逼近，看到甲板上的武裝警衛就掉頭離開了。
 tut.6.title	船廠與船員
 tut.6.text	在港口船廠可以改裝船隻：第三貨艙、引擎、強化船體、武裝警衛、冰級船體、冷藏設備。準時交貨能讓船員累積經驗：熟練船員較少受危險影響，資深船員每次交貨多得5%運費。開啟「磨損」模組後，船隻航行時會磨損，還可能故障——記得在港口維修。開啟專用化後，每種船型都有專屬能力。
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Mircurius中的廣告
+consent.text	Mircurius依靠廣告實現免費。是否允許個人化廣告？如果拒絕，你將看到一般的非個人化廣告。你可以隨時在選單中變更：「廣告隱私權設定」。
+consent.yes	允許
+consent.no	僅一般廣告

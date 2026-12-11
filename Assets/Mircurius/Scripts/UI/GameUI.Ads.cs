@@ -9,9 +9,11 @@ using Unity.Services.LevelPlay;
 namespace Mircurius.UI
 {
     /// <summary>
-    /// Реклама бесплатной версии (раскладка как в Encaja): баннер внизу экрана всё время (место под него отведено),
-    /// полноэкранная реклама после партии и раз в 20 минут игры между ходами, видео за награду —
-    /// пробная партия в платном режиме или деньги в партии против ИИ. Полная версия рекламу не показывает.
+    /// Реклама (раскладка как в Encaja): баннер внизу экрана всё время (место под него отведено),
+    /// полноэкранная реклама после партии и раз в 20 минут игры между ходами, видео за награду — деньги в партии против ИИ.
+    /// С 1.3.6 игра целиком бесплатная; реклама — только Unity LevelPlay + Unity Ads (сеть Google AdMob и Google UMP убраны).
+    /// Согласие на персонализированную рекламу спрашиваем сами (один раз, из главного меню) и передаём в LevelPlay.
+    /// Рекламы нет только у тех, кто купил полную версию до 1.3.6.
     /// </summary>
     public sealed partial class GameUI
     {
@@ -42,15 +44,17 @@ namespace Mircurius.UI
         /// <summary>Идёт обучение — в нём реклама не показывается и время к ней не копится (задаёт контроллер).</summary>
         public Func<bool> InTutorial;
 
-        /// <summary>Видео за награду предлагается: бесплатная версия, магазин ответил, блок задан.</summary>
+        /// <summary>Согласие на персонализированную рекламу: -1 — ещё не спрашивали, 0 — только обычная реклама, 1 — разрешена.</summary>
+        const string AdConsentPref = "mircurius.adConsent";
+        static int AdConsentChoice => PlayerPrefs.GetInt(AdConsentPref, -1);
+
+        /// <summary>Видео за награду предлагается: реклама разрешена этому игроку и блок задан.</summary>
         public bool RewardedOffered => FullVersion.CanShowMenuBanner && !string.IsNullOrEmpty(RewardedAdUnitId) && RewardedSupported;
 
 #if UNITY_ANDROID && !UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
         const bool RewardedSupported = true;
         enum AdsInit { None, Pending, Ready }
 
-        /// <summary>Согласие на рекламу (Google UMP); сама реклама — LevelPlay.</summary>
-        AndroidJavaObject _consent;
 #if MIRCURIUS_REVIEW_GUEST
         bool _legacyBetaDevice;
 #endif
@@ -59,15 +63,15 @@ namespace Mircurius.UI
         LevelPlayInterstitialAd _fullAd;
         LevelPlayRewardedAd _rewardAd;
         Action _onReward;
-        bool _paused, _bannerLoading, _bannerLoaded, _bannerShown, _fullLoading, _fullLoaded, _fullShowing, _rewardLoading, _rewardShowing;
+        bool _densityRead, _consentAsking, _paused, _bannerLoading, _bannerLoaded, _bannerShown, _fullLoading, _fullLoaded, _fullShowing, _rewardLoading, _rewardShowing;
         float _density = 1f, _nextAdsPoll, _initRetryAt, _bannerRetryAt, _fullRetryAt, _nextFullCheck, _playTime = -1f, _playTimeSaveAt,
               _rewardRetryAt, _rewardRetryDelay = 15f, _lastFullAt = float.NegativeInfinity;
 
-        /// <summary>Java-объект согласия, создаётся при первой надобности.</summary>
-        bool EnsureConsent()
+        /// <summary>Реклама на этом устройстве возможна (ключ задан); заодно один раз читаем плотность экрана.</summary>
+        bool AdsAvailable()
         {
-            if (_consent != null) return true;
             if (string.IsNullOrEmpty(LevelPlayAppKey)) return false;
+            if (_densityRead) return true;
 #if MIRCURIUS_REVIEW_GUEST
             if (_legacyBetaDevice) return false;
             // Android 12 and earlier do not enforce the AD_ID manifest permission the beta build removes.
@@ -80,27 +84,28 @@ namespace Mircurius.UI
 #endif
             using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
             using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
-            _consent = new AndroidJavaObject("com.equilibriodev.mircurius.games.AdConsent", activity);
-            _density = _consent.Call<float>("density");
+            using var res = activity.Call<AndroidJavaObject>("getResources");
+            using var metrics = res.Call<AndroidJavaObject>("getDisplayMetrics");
+            _density = metrics.Get<float>("density");
+            _densityRead = true;
             return true;
         }
 
         /// <summary>
-        /// Раз в полсекунды: обновить согласие и, когда рекламу можно запрашивать, запустить LevelPlay.
+        /// Раз в полсекунды: когда игрок уже выбрал, какую рекламу разрешает, запустить LevelPlay.
         /// allowForm — окно согласия можно показать (только главное меню, не посреди партии).
         /// </summary>
         void PollAds(bool allowForm)
         {
-            if (Time.unscaledTime < _nextAdsPoll || !EnsureConsent()) return;
+            if (Time.unscaledTime < _nextAdsPoll || !AdsAvailable()) return;
             _nextAdsPoll = Time.unscaledTime + 0.5f;
-            _consent.Call("check", allowForm);
-            bool changed = _consent.Call<bool>("takeChanged");
-            if (_adsInit != AdsInit.None)
+            if (_adsInit != AdsInit.None) return;
+            if (AdConsentChoice < 0)
             {
-                if (changed) ApplyAdConsent();
+                if (allowForm && !_consentAsking) AskAdConsent();
                 return;
             }
-            if (Time.unscaledTime < _initRetryAt || !_consent.Call<bool>("canRequestAds")) return;
+            if (Time.unscaledTime < _initRetryAt) return;
             ApplyAdConsent();
             _adsInit = AdsInit.Pending;
             LevelPlay.OnInitSuccess += OnAdsInitSuccess;
@@ -108,11 +113,20 @@ namespace Mircurius.UI
             LevelPlay.Init(LevelPlayAppKey);
         }
 
-        /// <summary>Выбор из окна согласия (IAB TCF) — в LevelPlay; вне зоны GDPR ничего не передаём.</summary>
-        void ApplyAdConsent()
+        /// <summary>Выбор игрока — в LevelPlay (сети учитывают его там, где действует GDPR).</summary>
+        void ApplyAdConsent() => LevelPlayPrivacySettings.SetGDPRConsent(AdConsentChoice == 1);
+
+        /// <summary>Окно согласия: персонализированная реклама или только обычная. Закрыть без выбора нельзя.</summary>
+        void AskAdConsent()
         {
-            int gdpr = _consent.Call<int>("gdprConsent");
-            if (gdpr >= 0) LevelPlayPrivacySettings.SetGDPRConsent(gdpr == 1);
+            _consentAsking = true;
+            ShowChoice(T("consent.title"), T("consent.text"), false, T("consent.yes"), T("consent.no"), pick =>
+            {
+                _consentAsking = false;
+                PlayerPrefs.SetInt(AdConsentPref, pick == 0 ? 1 : 0);
+                PlayerPrefs.Save();
+                if (_adsInit != AdsInit.None) ApplyAdConsent();
+            });
         }
 
         void OnAdsInitSuccess(LevelPlayConfiguration config) => _adsInit = AdsInit.Ready;
@@ -424,14 +438,13 @@ namespace Mircurius.UI
                 _rewardAd.DestroyAd();
                 _rewardAd = null;
             }
-            _consent?.Dispose();
-            _consent = null;
         }
 
+        /// <summary>Меню: изменить выбор по персонализированной рекламе (если реклама этому игроку показывается).</summary>
         void AddAdPrivacyOptions(VisualElement menu)
         {
-            if (_consent?.Call<bool>("needsPrivacyOptions") == true)
-                menu.Add(B(T("menu.adPrivacy"), () => _consent.Call("privacyOptions")));
+            if (FullVersion.CanShowMenuBanner && AdsAvailable() && !_consentAsking)
+                menu.Add(B(T("menu.adPrivacy"), AskAdConsent));
         }
 #elif UNITY_EDITOR && !MIRCURIUS_CLOSED_ALPHA
         // Редактор: рекламы нет, но видео за награду «досматривается» сразу — чтобы проверить пробную партию и деньги.

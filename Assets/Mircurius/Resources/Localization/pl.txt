@@ -923,3 +923,8 @@ ev.guarded.title	Uzbrojona ochrona
 ev.guarded.text	Pirackie łodzie podpłynęły, zobaczyły uzbrojoną ochronę na pokładzie i zawróciły.
 tut.6.title	Stocznia i załoga
 tut.6.text	W stoczni w porcie możesz zmodernizować statek: trzecia ładownia, silniki, wzmocniony kadłub, uzbrojona ochrona, klasa lodowa, instalacja chłodnicza. Za dostawy na czas załoga zdobywa doświadczenie: doświadczona załoga rzadziej obrywa od zagrożeń, a weterani dostają +5% do zapłaty. Z modułem „Zużycie” statki zużywają się w rejsach i mogą ulec awarii — naprawiaj je w porcie. Przy specjalizacji każda klasa statków ma własną umiejętność.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Reklamy w Mircurius
+consent.text	Gra Mircurius jest darmowa dzięki reklamom. Zezwolić na reklamy spersonalizowane? Jeśli odmówisz, będziesz widzieć zwykłe, niespersonalizowane reklamy. Wybór możesz zmienić w każdej chwili w menu: „Prywatność reklam”.
+consent.yes	Zezwól
+consent.no	Tylko zwykłe reklamy

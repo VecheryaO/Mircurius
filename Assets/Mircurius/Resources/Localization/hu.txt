@@ -923,3 +923,8 @@ ev.guarded.title	Fegyveres őrség
 ev.guarded.text	Kalózcsónakok jöttek közel, de meglátták a fedélzeten a fegyveres őröket, és elfordultak.
 tut.6.title	Hajógyár és legénység
 tut.6.text	A kikötői hajógyárban fejlesztheted a hajót: harmadik raktér, motorok, megerősített hajótest, fegyveres őrség, jégosztály, hűtőberendezés. Az időben teljesített szállítások tapasztalatot adnak a legénységnek: a tapasztalt legénységet ritkábban sújtják a veszélyek, a veteránok pedig +5%-ot kapnak minden szállításért. A „Kopás” modullal a hajók kopnak az utakon, és elromolhatnak – javítsd őket kikötőben. Specializációval minden hajóosztálynak saját képessége van.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Reklámok a Mircuriusban
+consent.text	A Mircurius a reklámoknak köszönhetően ingyenes. Engedélyezed a személyre szabott reklámokat? Ha elutasítod, általános, nem személyre szabott reklámokat fogsz látni. Ezt bármikor módosíthatod a menüben: „Hirdetési adatvédelem”.
+consent.yes	Engedélyezem
+consent.no	Csak általános reklámok

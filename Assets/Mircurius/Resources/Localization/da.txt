@@ -923,3 +923,8 @@ ev.guarded.title	Bevæbnede vagter
 ev.guarded.text	Piratbåde kom tæt på, så de bevæbnede vagter på dækket og drejede af.
 tut.6.title	Værft og besætning
 tut.6.text	På et værft i havn kan du opgradere et skib: tredje lastrum, motorer, forstærket skrog, bevæbnede vagter, isklasse, køleanlæg. Leveringer til tiden giver besætningen erfaring: en erfaren besætning rammes sjældnere af farer, og veteraner tjener +5 % på hver levering. Med modulet Slid bliver skibene slidt til søs og kan bryde sammen — reparer dem i havn. Med specialisering har hver skibsklasse sin egen evne.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Reklamer i Mircurius
+consent.text	Mircurius er gratis takket være reklamer. Vil du tillade personlige reklamer? Hvis du siger nej, får du almindelige, ikke-personlige reklamer. Du kan altid ændre det i menuen: »Privatlivsindstillinger for annoncer«.
+consent.yes	Tillad
+consent.no	Kun almindelige reklamer

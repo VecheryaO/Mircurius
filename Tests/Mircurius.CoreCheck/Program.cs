@@ -22,6 +22,21 @@ namespace Mircurius.CoreCheck
                     }
                 case "missions":
                     return Simulator.Missions(args.Length > 1 ? int.Parse(args[1]) : 200);
+                case "loops":
+                    {
+                        // Петли карты не длиннее N шагов (по умолчанию 12) — для ручной проверки маршрутов.
+                        var loops = MapTests.ShortLoops(args.Length > 1 ? int.Parse(args[1]) : 12);
+                        foreach (var l in loops) Console.WriteLine(l);
+                        Console.WriteLine("Петель: " + loops.Count);
+                        return 0;
+                    }
+                case "mapdump":
+                    MapAudit.Dump(args[1]);
+                    return 0;
+                case "mapaudit":
+                    MapAudit.Print(args.Length > 1 ? float.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 60f,
+                                   args.Length > 2 ? float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 35f);
+                    return 0;
                 case "value":
                     return Simulator.ValueExperiment(args.Length > 1 ? int.Parse(args[1]) : 4000);
                 default:

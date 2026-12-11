@@ -923,3 +923,8 @@ ev.guarded.title	Silahlı koruma
 ev.guarded.text	Korsan tekneleri yaklaştı, güvertedeki silahlı korumaları görünce geri döndü.
 tut.6.title	Tersane ve mürettebat
 tut.6.text	Limandaki tersanede gemini modernize edebilirsin: üçüncü ambar, motorlar, güçlendirilmiş gövde, silahlı koruma, buz sınıfı, soğutma ünitesi. Zamanında teslimatlar mürettebata deneyim kazandırır: deneyimli mürettebat tehlikelerden daha az etkilenir, kıdemliler her teslimatta +%5 kazanır. “Aşınma” modülü açıkken gemiler seferlerde aşınır ve arızalanabilir — onları limanda onar. Uzmanlık açıkken her gemi sınıfının kendi yeteneği vardır.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Mircurius'ta reklamlar
+consent.text	Mircurius reklamlar sayesinde ücretsiz. Kişiselleştirilmiş reklamlara izin veriyor musun? Reddedersen normal, kişiselleştirilmemiş reklamlar görürsün. Bunu istediğin zaman menüden değiştirebilirsin: “Reklam gizliliği”.
+consent.yes	İzin ver
+consent.no	Yalnızca normal reklamlar

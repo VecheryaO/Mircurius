@@ -923,3 +923,8 @@ ev.guarded.title	Ozbrojená ochrana
 ev.guarded.text	Pirátské čluny se přiblížily, uviděly na palubě ozbrojenou ochranu a otočily se.
 tut.6.title	Loděnice a posádka
 tut.6.text	V přístavní loděnici můžete loď vylepšit: třetí podpalubí, motory, zesílený trup, ozbrojená ochrana, ledová třída, chladicí zařízení. Za doručení včas získává posádka zkušenosti: zkušenou posádku zasáhnou nebezpečí méně často a veteráni dostávají +5 % k platbě. S modulem „Opotřebení“ se lodě na plavbách opotřebovávají a mohou se porouchat – opravujte je v přístavu. Při specializaci má každá třída lodí vlastní schopnost.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Reklamy v Mircurius
+consent.text	Mircurius je zdarma díky reklamám. Povolit personalizované reklamy? Pokud odmítnete, budou se zobrazovat běžné, nepersonalizované reklamy. Volbu můžete kdykoli změnit v menu: „Soukromí v reklamách“.
+consent.yes	Povolit
+consent.no	Jen běžné reklamy

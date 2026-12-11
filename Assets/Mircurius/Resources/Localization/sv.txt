@@ -923,3 +923,8 @@ ev.guarded.title	Beväpnade vakter
 ev.guarded.text	Piratskiffar kom nära, såg de beväpnade vakterna på däck och vände.
 tut.6.title	Varv och besättning
 tut.6.text	På ett varv i hamn kan du uppgradera ett fartyg: tredje lastrum, motorer, förstärkt skrov, beväpnade vakter, isklass, kylanläggning. Leveranser i tid ger besättningen erfarenhet: en erfaren besättning drabbas mer sällan av faror, och veteraner får +5 % på varje leverans. Med modulen ”Slitage” slits fartygen till sjöss och kan haverera – reparera dem i hamn. Med specialisering har varje fartygsklass en egen förmåga.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Reklam i Mircurius
+consent.text	Mircurius är gratis tack vare reklam. Vill du tillåta anpassad reklam? Om du avböjer visas vanlig, icke-anpassad reklam. Du kan ändra detta när som helst i menyn: ”Integritetsval för annonser”.
+consent.yes	Tillåt
+consent.no	Bara vanlig reklam

@@ -1,0 +1,3 @@
+Ahora totalmente gratis: modo «Solo», partida del día, todos los escenarios, IA «Difícil» y tercer buque abiertos a todos. El juego se financia con anuncios.
+Buques: habilidades de clase, experiencia de la tripulación, 4 mejoras nuevas (casco reforzado, escolta armada, clase hielo, planta frigorífica) y un nuevo módulo «Desgaste y reparación».
+Mapa: sin bucles sobrantes cerca de Ciudad del Cabo y otros puertos: los barcos ya no vuelven al puerto que acaban de dejar.

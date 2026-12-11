@@ -372,8 +372,7 @@ namespace Mircurius
                 Glow = PostFx.Enabled,
                 OnGlow = on => PostFx.Enabled = on,
                 OnMapStyle = ChangeMapStyle,
-                FullOwned = FullVersion.Owned,
-                OnFullVersion = ShowUpsell,
+                FullOwned = true,   // 1.3.6: покупки нет — пункт «Полная версия» в меню не показываем
 #if MIRCURIUS_REVIEW_GUEST
                 OnGuestSignIn = FullVersion.SignInGuest,
 #endif
@@ -503,9 +502,7 @@ namespace Mircurius
         void StartGame(GameSettings settings)
         {
             // Пробная партия за видео расходуется только партией в платном режиме и открывает её целиком (и третье судно).
-            bool trial = !FullVersion.Owned && FullVersion.TrialPending && NeedsFull(settings);
-            if (trial) FullVersion.ConsumeTrial();
-            settings.FullVersion = FullVersion.Owned || trial;
+            settings.FullVersion = true;   // с 1.3.6 все режимы и третье судно бесплатны
             DeleteSave();
             _lastSettings = settings;
             Begin(new Game(settings));

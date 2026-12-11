@@ -923,3 +923,8 @@ ev.guarded.title	Bewaffnete Wachleute
 ev.guarded.text	Piratenboote kamen heran, sahen die bewaffneten Wachleute an Deck und drehten ab.
 tut.6.title	Werft und Besatzung
 tut.6.text	In einer Werft im Hafen kannst du ein Schiff modernisieren: dritter Laderaum, Motoren, verstärkter Rumpf, bewaffnete Wachleute, Eisklasse, Kühlanlage. Pünktliche Lieferungen bringen der Besatzung Erfahrung: Eine erfahrene Besatzung wird seltener von Gefahren getroffen, Veteranen erhalten +5 % auf jede Lieferung. Mit dem Modul „Verschleiß“ nutzen sich Schiffe auf See ab und können ausfallen – repariere sie im Hafen. Mit Spezialisierung hat jede Schiffsklasse ihre eigene Fähigkeit.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Werbung in Mircurius
+consent.text	Mircurius ist dank Werbung kostenlos. Personalisierte Werbung erlauben? Wenn du ablehnst, siehst du normale, nicht personalisierte Werbung. Du kannst das jederzeit im Menü ändern: „Datenschutz für Werbung“.
+consent.yes	Erlauben
+consent.no	Nur normale Werbung

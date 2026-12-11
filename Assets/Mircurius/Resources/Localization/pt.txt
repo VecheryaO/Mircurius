@@ -923,3 +923,8 @@ ev.guarded.title	Seguranças armados
 ev.guarded.text	Lanchas piratas se aproximaram, viram os seguranças armados no convés e deram meia-volta.
 tut.6.title	Estaleiro e tripulação
 tut.6.text	No estaleiro de um porto você pode melhorar um navio: terceiro porão, motores, casco reforçado, seguranças armados, classe gelo, sistema de refrigeração. Entregas no prazo dão experiência à tripulação: uma tripulação experiente sofre menos com os perigos, e os veteranos ganham +5% em cada entrega. Com o módulo “Desgaste”, os navios se desgastam no mar e podem ter panes — repare-os no porto. Com a especialização, cada classe de navio tem sua própria habilidade.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Anúncios no Mircurius
+consent.text	Mircurius é gratuito graças aos anúncios. Permitir anúncios personalizados? Se você recusar, verá anúncios comuns, não personalizados. Você pode mudar isso a qualquer momento no menu: “Privacidade dos anúncios”.
+consent.yes	Permitir
+consent.no	Só anúncios comuns

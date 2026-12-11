@@ -924,3 +924,8 @@ ev.guarded.title	武装护卫
 ev.guarded.text	海盗快艇逼近，看到甲板上的武装护卫后掉头离开了。
 tut.6.title	船厂与船员
 tut.6.text	在港口船厂可以改装船只：第三货舱、发动机、加固船体、武装护卫、冰级船体、冷藏设备。准时交付能让船员积累经验：熟练船员较少受危险影响，资深船员每次交付多得5%运费。开启“磨损”模块后，船只航行时会磨损，还可能故障——记得在港口维修。开启专用化后，每种船型都有专属能力。
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Mircurius中的广告
+consent.text	Mircurius依靠广告实现免费。是否允许个性化广告？如果拒绝，你将看到普通的非个性化广告。你可以随时在菜单中更改：“广告隐私设置”。
+consent.yes	允许
+consent.no	仅普通广告

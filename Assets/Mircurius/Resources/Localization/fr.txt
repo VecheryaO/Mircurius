@@ -923,3 +923,8 @@ ev.guarded.title	Gardes armés
 ev.guarded.text	Des embarcations pirates se sont approchées, ont vu les gardes armés sur le pont et ont fait demi-tour.
 tut.6.title	Chantier naval et équipage
 tut.6.text	Au chantier naval d'un port, vous pouvez moderniser un navire : troisième cale, moteurs, coque renforcée, gardes armés, classe glace, groupe frigorifique. Les livraisons à temps donnent de l'expérience à l'équipage : un équipage expérimenté subit moins souvent les dangers, et les vétérans touchent +5 % sur chaque livraison. Avec le module « Usure », les navires s'usent en mer et peuvent tomber en panne — réparez-les au port. Avec la spécialisation, chaque classe de navire a sa propre capacité.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Publicité dans Mircurius
+consent.text	Mircurius est gratuit grâce à la publicité. Autoriser les publicités personnalisées ? Si vous refusez, vous verrez des publicités classiques, non personnalisées. Vous pouvez changer ce choix à tout moment dans le menu : « Confidentialité des annonces ».
+consent.yes	Autoriser
+consent.no	Publicités classiques uniquement

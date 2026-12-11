@@ -1,0 +1,3 @@
+Nyní zcela zdarma: režim Sólo, hra dne, všechny scénáře, silná AI i třetí loď jsou dostupné všem. Hru podporují reklamy.
+Lodě: schopnosti tříd, zkušenosti posádky, 4 nová vylepšení (zesílený trup, ozbrojená ochrana, ledová třída, chladicí zařízení) a nový modul „Opotřebení a opravy“.
+Mapa: odstraněny zbytečné smyčky u Kapského Města a dalších přístavů — loď se už nevrací oklikou do přístavu, ze kterého vyplula.

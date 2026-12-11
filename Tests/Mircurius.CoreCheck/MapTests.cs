@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mircurius.Core;
@@ -141,6 +141,38 @@ namespace Mircurius.CoreCheck
                 Check.True(d <= MapGraph.StepDegrees * 1.5f, $"узел {i} переносится недалеко ({d:0.0}°)");
             }
             Check.Equal(-1, MapLegacy.RemapV5(map, old.Nodes.Count + 5), "чужой номер не переносится");
+        }
+
+        [Test]
+        public static void Legacy_V7NodesMoveToNearbySea()
+        {
+            var map = new MapGraph();
+            var old = MapLegacy.V7;
+            Check.Equal(map.FixedNodes, old.FixedNodes, "порты и ориентиры те же");
+            for (int i = 0; i < old.FixedNodes; i++) Check.Equal(i, MapLegacy.RemapV7(map, i), "порт/ориентир сохраняет номер");
+            for (int i = old.FixedNodes; i < old.Nodes.Count; i++)
+            {
+                int n = MapLegacy.RemapV7(map, i);
+                Check.True(n >= 0 && n < map.Nodes.Count && map.Nodes[n].Port < 0, "узел " + i + " переносится в море");
+                var a = old.Nodes[i]; var b = map.Nodes[n];
+                float d = MathF.Sqrt(MapGraph.WrapLon(a.Lon - b.Lon) * MapGraph.WrapLon(a.Lon - b.Lon) + (a.Lat - b.Lat) * (a.Lat - b.Lat));
+                Check.True(d <= MapGraph.StepDegrees * 1.5f, $"узел {i} переносится недалеко ({d:0.0}°)");
+            }
+        }
+
+        /// <summary>
+        /// Как карта выглядит: из одной точки две линии не уходят почти вплотную (на экране это петля),
+        /// линии не пересекаются и нет маленьких колец — даже если шагов в них много.
+        /// </summary>
+        [Test]
+        public static void Map_LooksWithoutLoops()
+        {
+            var sharp = MapAudit.SharpTurns(30f);
+            Check.True(sharp.Count == 0, "узкие развилки:\n" + string.Join("\n", sharp));
+            var cross = MapAudit.Crossings();
+            Check.True(cross.Count == 0, "пересечения линий:\n" + string.Join("\n", cross));
+            var rings = MapAudit.SmallRings(60f);
+            Check.True(rings.Count == 0, "маленькие кольца:\n" + string.Join("\n", rings.Select(r => r.text)));
         }
 
         [Test]

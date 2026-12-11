@@ -923,3 +923,8 @@ ev.guarded.title	Armadong guwardiya
 ev.guarded.text	Lumapit ang mga bangka ng pirata, nakita ang armadong guwardiya sa deck at umatras.
 tut.6.title	Shipyard at crew
 tut.6.text	Sa shipyard sa port, puwede mong i-upgrade ang barko: ikatlong bodega, makina, pinatibay na katawan, armadong guwardiya, ice class, reefer plant. Nagkakaroon ng karanasan ang crew sa bawat on-time na delivery: mas bihirang tamaan ng panganib ang bihasang crew, at +5% ang kita ng beteranong crew sa bawat delivery. Kapag naka-on ang module na “Pagkaluma”, naluluma ang barko sa biyahe at puwedeng masira — ipaayos ito sa port. Kapag may espesyalisasyon, may sariling kakayahan ang bawat klase ng barko.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Ads sa Mircurius
+consent.text	Libre ang Mircurius dahil sa ads. Payagan ang personalized ads? Kapag tumanggi ka, makakakita ka ng karaniwang ads na hindi personalized. Puwede mo itong baguhin anumang oras sa menu: “Mga opsiyon sa privacy ng ads”.
+consent.yes	Payagan
+consent.no	Karaniwang ads lang

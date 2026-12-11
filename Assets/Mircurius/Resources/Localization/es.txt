@@ -923,3 +923,8 @@ ev.guarded.title	Escolta armada
 ev.guarded.text	Unas lanchas piratas se acercaron, vieron la escolta armada en cubierta y se dieron la vuelta.
 tut.6.title	Astillero y tripulación
 tut.6.text	En el astillero de un puerto puedes mejorar un buque: tercera bodega, motores, casco reforzado, escolta armada, clase hielo, planta frigorífica. Las entregas a tiempo dan experiencia a la tripulación: una tripulación experimentada sufre menos los peligros y los veteranos cobran un +5 % en cada entrega. Con el módulo «Desgaste», los buques se desgastan en el mar y pueden averiarse: repáralos en puerto. Con la especialización, cada clase de buque tiene su propia habilidad.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Anuncios en Mircurius
+consent.text	Mircurius es gratis gracias a los anuncios. ¿Permites los anuncios personalizados? Si no los aceptas, verás anuncios normales, no personalizados. Puedes cambiarlo cuando quieras en el menú: «Privacidad de los anuncios».
+consent.yes	Permitir
+consent.no	Solo anuncios normales

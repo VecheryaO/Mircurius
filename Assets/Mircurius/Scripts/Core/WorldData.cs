@@ -135,7 +135,7 @@ namespace Mircurius.Core
             new WaypointDef("TASS", "Тасманово море",     153.00f, -37.00f),
             // Африка, Атлантика
             new WaypointDef("AGUL", "Мыс Игольный",        27.00f, -35.50f),
-            new WaypointDef("CAPE", "Мыс Доброй Надежды",  19.00f, -35.50f),
+            new WaypointDef("CAPE", "Мыс Доброй Надежды",  18.00f, -35.00f),
             new WaypointDef("NAMB", "Берег Намибии",       10.00f, -28.00f),
             new WaypointDef("ANGL", "Ангольская котловина", 3.00f, -12.00f),
             new WaypointDef("GUIN", "Гвинейский залив",     2.00f,   2.00f),
@@ -251,18 +251,18 @@ namespace Mircurius.Core
             new RouteDef(null, "SHA", "ECS2", "KYU", "KII", "YOKA", "YOK"),
             new RouteDef(null, "ECS2", "KOR", "PUS"),
             new RouteDef(null, "PUS", "SOJ", "SOJ2", "VVO"),
-            new RouteDef(null, "HKG", "LUZ", "WPAC", "WPC2", "HAW"),
+            new RouteDef(null, "GDNG", "LUZ", "WPAC", "WPC2", "HAW"),   // 1.3.6: из Гонконга не две линии почти вплотную
             new RouteDef(null, "YOKA", "JPE", "NPC1", "NPC2", "NPC3", "NPC4", "YVRA", "YVR"),
             new RouteDef(null, "NPC4", "CALN", "LAXA", "LAX"),
             new RouteDef(null, "JPE", "WPAC"),
             // Малакка, Индийский океан
             new RouteDef(null, "SIN", "MAL", "MALN", "BENG", "LKA", "CMB"),
             new RouteDef(null, "LKA", "COM", "ARB2", "BOM"),
-            new RouteDef(null, "ARB2", "ARB", "ADEN", "BAB", "RED1", "RED2", "RED3", "GSUZ", "SUEZ"),
+            new RouteDef(null, "ARB2", "ARB", "HORN", "ADEN", "BAB", "RED1", "RED2", "RED3", "GSUZ", "SUEZ"),
             new RouteDef(null, "RED2", "JED"),
             new RouteDef("suez", "SUEZ", "PSD"),
             new RouteDef(null, "ARB", "OMAN", "HRM", "PGLF", "DXB"),
-            new RouteDef(null, "ADEN", "HORN", "SOMA", "MOZ1", "MOZ2", "NATL", "DUR"),
+            new RouteDef(null, "HORN", "SOMA", "MOZ1", "MOZ2", "NATL", "DUR"),
             new RouteDef(null, "DUR", "SIO1", "SIO2", "SIO3", "GAB", "TAS", "TASS", "SYD"),
             new RouteDef(null, "SIO2", "SUM"),
             new RouteDef(null, "SIO3", "WAUS", "SUM", "SUND", "KARI", "SIN"),
@@ -270,7 +270,7 @@ namespace Mircurius.Core
             // Африка
             new RouteDef(null, "DUR", "AGUL", "CAPE", "NAMB", "ANGL", "GUIN", "LOS"),
             new RouteDef(null, "GUIN", "WAFR", "CVRD", "CANR", "MORC", "GIBW", "TNG"),
-            new RouteDef(null, "CAPE", "SROQ"),
+            new RouteDef(null, "NAMB", "SROQ"),   // 1.3.6: не от мыса рядом с линией на Намибию
             // Средиземное и Чёрное моря
             new RouteDef(null, "TNG", "ALBO", "MEDW", "SARD", "SICL", "MEDC", "CRET", "SARO", "PIR"),
             new RouteDef(null, "CRET", "MEDE", "PSD"),
@@ -283,7 +283,7 @@ namespace Mircurius.Core
             new RouteDef(null, "NSEN", "NORW", "NORW2", "LOFO", "NCAP", "KOLA", "MMK"),
             // Атлантика
             new RouteDef(null, "USHT", "ATL1", "ATL2", "ATL3", "NYA", "NYC"),
-            new RouteDef(null, "GIBW", "AZOR", "BERM", "NYA"),
+            new RouteDef(null, "CSV", "AZOR", "BERM", "NYA"),   // 1.3.6: не от Гибралтара рядом с линией на Сан-Висенти
             new RouteDef(null, "BERM", "SARG", "MONA", "CARB", "ONX"),
             new RouteDef(null, "MONA", "ANTL", "GUYA", "SROQ", "BAHI", "ABRO", "CFRI", "SSZ"),
             new RouteDef(null, "SROQ", "MATL", "CVRD"),
@@ -303,7 +303,7 @@ namespace Mircurius.Core
             new RouteDef(null, "CAPE", "CPT"),
             new RouteDef(null, "SOMA", "MBA"),
             new RouteDef(null, "SIO3", "FRE"),
-            new RouteDef(null, "KARI", "JKT"),
+            new RouteDef(null, "JAVA", "JKT"),   // 1.3.6: не от пролива Каримата рядом с линией на Зондский пролив
             new RouteDef(null, "SCS2", "MNL"),
             // Северный морской путь (только летом)
             new RouteDef("nsr", "KOLA", "BRNT", "KGAT", "KARA", "VILK", "LAPT", "SANN", "ESIB", "CHUK", "CHK2", "BERG", "BERS", "NPC2"),

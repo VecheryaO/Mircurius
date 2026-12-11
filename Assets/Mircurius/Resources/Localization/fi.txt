@@ -923,3 +923,8 @@ ev.guarded.title	Aseistetut vartijat
 ev.guarded.text	Merirosvojen veneet tulivat lähelle, näkivät kannella aseistetut vartijat ja kääntyivät pois.
 tut.6.title	Telakka ja miehistö
 tut.6.text	Sataman telakalla voit parantaa alusta: kolmas ruuma, moottorit, vahvistettu runko, aseistetut vartijat, jääluokka, kylmälaitteisto. Ajallaan tehdyt toimitukset kartuttavat miehistön kokemusta: kokenut miehistö joutuu vaaroihin harvemmin, ja veteraanit saavat jokaisesta toimituksesta +5 %. Kun Kuluminen-moduuli on käytössä, alukset kuluvat merellä ja voivat hajota – korjaa ne satamassa. Kun erikoistuminen on käytössä, jokaisella alusluokalla on oma kykynsä.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Mainokset pelissä Mircurius
+consent.text	Mircurius on ilmainen mainosten ansiosta. Sallitaanko personoidut mainokset? Jos kieltäydyt, näet tavallisia, ei-personoituja mainoksia. Voit muuttaa valintaa milloin tahansa valikossa: ”Mainosten tietosuoja-asetukset”.
+consent.yes	Salli
+consent.no	Vain tavalliset mainokset

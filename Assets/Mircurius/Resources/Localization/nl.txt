@@ -923,3 +923,8 @@ ev.guarded.title	Gewapende bewakers
 ev.guarded.text	Piratenskiffs kwamen dichtbij, zagen de gewapende bewakers aan dek en dropen af.
 tut.6.title	Werf en bemanning
 tut.6.text	Op een werf in de haven kun je een schip upgraden: een derde ruim, motoren, een versterkte romp, gewapende bewakers, ijsklasse, een koelinstallatie. Leveringen op tijd geven de bemanning ervaring: een ervaren bemanning wordt minder vaak door gevaren getroffen en veteranen verdienen +5% op elke levering. Met de module Slijtage slijten schepen op zee en kunnen ze pech krijgen — repareer ze in de haven. Met specialisatie heeft elke scheepsklasse een eigen vaardigheid.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Advertenties in Mircurius
+consent.text	Mircurius is gratis dankzij advertenties. Gepersonaliseerde advertenties toestaan? Als je weigert, zie je gewone, niet-gepersonaliseerde advertenties. Je kunt dit altijd wijzigen in het menu: “Privacyopties voor advertenties”.
+consent.yes	Toestaan
+consent.no	Alleen gewone advertenties

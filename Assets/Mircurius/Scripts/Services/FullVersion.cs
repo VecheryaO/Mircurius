@@ -8,8 +8,8 @@ namespace Mircurius.Services
 {
     /// <summary>
     /// «Полная версия» — разовая покупка (NonConsumable) через Google Play Billing (Unity IAP 5).
-    /// Открывает «Соло», партию дня, сценарии, сильный ИИ и третье судно.
-    /// Право на покупку хранится на устройстве и сверяется с магазином при каждом запуске.
+    /// С 1.3.6 игра целиком бесплатная, с рекламой: все режимы открыты всем, покупку больше не предлагаем.
+    /// Тем, кто купил раньше, покупка по-прежнему отключает рекламу (сверяется с магазином при каждом запуске).
     /// </summary>
     public static class FullVersion
     {
@@ -17,8 +17,8 @@ namespace Mircurius.Services
         public const string ProductId = "mircurius_full";
         const string Pref = "mircurius.fullVersion";
 
-        static bool _confirmedFree;
-        public static bool CanShowMenuBanner => _confirmedFree && !Busy;
+        /// <summary>Рекламу показываем всем, кроме купивших полную версию до 1.3.6.</summary>
+        public static bool CanShowMenuBanner => !Owned && !Busy;
 
         static bool StoreOwned => PlayerPrefs.GetInt(Pref, 0) == 1;
 
@@ -34,7 +34,6 @@ namespace Mircurius.Services
             var digest = sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(password));
             if (BitConverter.ToString(digest).Replace("-", "") != GuestPasswordDigest) return false;
             GuestSession = true;
-            _confirmedFree = false;
             Changed?.Invoke();
             return true;
         }
@@ -50,10 +49,10 @@ namespace Mircurius.Services
         // ── пробная партия за видео (бесплатная версия, с 1.3.4) ──
         const string TrialPref = "mircurius.trial";
 
-        /// <summary>За видео открыта одна партия в платном режиме; расходуется, когда такая партия начинается.</summary>
-        public static bool TrialPending => !Owned && PlayerPrefs.GetInt(TrialPref, 0) == 1;
-        /// <summary>Платные режимы доступны: куплено или есть пробная партия.</summary>
-        public static bool Unlocked => Owned || TrialPending;
+        /// <summary>Пробная партия за видео (1.3.4–1.3.5). С 1.3.6 все режимы бесплатны — пробник не нужен.</summary>
+        public static bool TrialPending => false;
+        /// <summary>С 1.3.6 все режимы открыты всем.</summary>
+        public static bool Unlocked => true;
 
         public static void GrantTrial()
         {
@@ -104,7 +103,7 @@ namespace Mircurius.Services
                 _store.OnPurchaseFailed += f => Fail(f.FailureReason.ToString(), f.Details);
                 _store.OnPurchaseDeferred += _ => { Busy = false; Failed?.Invoke("deferred"); Changed?.Invoke(); };
                 _store.OnStoreConnected += OnConnected;
-                _store.OnStoreDisconnected += d => { _confirmedFree = false; Debug.Log("[Mircurius] Store disconnected: " + d.Message); };
+                _store.OnStoreDisconnected += d => Debug.Log("[Mircurius] Store disconnected: " + d.Message);
                 _store.OnProductsFetched += p => { _product = p.FirstOrDefault(x => x.definition.id == ProductId); _store.FetchPurchases(); Changed?.Invoke(); };
                 _store.OnProductsFetchFailed += f => Debug.Log("[Mircurius] Products fetch failed: " + f.FailureReason);
                 _store.OnPurchasesFetched += OnPurchasesFetched;
@@ -127,7 +126,6 @@ namespace Mircurius.Services
         {
             bool has = orders.ConfirmedOrders.Any(Contains) || orders.PendingOrders.Any(Contains);
             if (has != StoreOwned) SetOwned(has);
-            _confirmedFree = _product != null && !Owned && !orders.DeferredOrders.Any(Contains);
         }
 
         static bool Contains(Order o) => o.CartOrdered.Items().Any(i => i.Product?.definition.id == ProductId);
@@ -147,7 +145,6 @@ namespace Mircurius.Services
             if (_store == null) { Failed?.Invoke("unavailable"); return; }
             Busy = true;
             Changed?.Invoke();
-            _confirmedFree = false;
             _store.RestoreTransactions((ok, error) =>
             {
                 Busy = false;
@@ -183,7 +180,6 @@ namespace Mircurius.Services
 
         static void SetOwned(bool v)
         {
-            if (v) _confirmedFree = false;
             PlayerPrefs.SetInt(Pref, v ? 1 : 0);
             PlayerPrefs.Save();
             Busy = false;

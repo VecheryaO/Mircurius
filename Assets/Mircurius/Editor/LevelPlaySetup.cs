@@ -11,13 +11,13 @@ namespace Mircurius.EditorTools
 {
     /// <summary>
     /// Пакетная установка нативной части LevelPlay — то же, что делает Network Manager в редакторе
-    /// (в пакетном режиме пакет Ads Mediation этот шаг пропускает): SDK LevelPlay, адаптеры Unity Ads и AdMob,
+    /// (в пакетном режиме пакет Ads Mediation этот шаг пропускает): SDK LevelPlay, адаптер Unity Ads (AdMob убран в 1.3.6),
     /// External Dependency Manager. Запуск без -quit: метод сам закрывает редактор, когда всё скачано.
     /// Unity.exe -batchmode -projectPath &lt;проект&gt; -executeMethod Mircurius.EditorTools.LevelPlaySetup.InstallNative
     /// </summary>
     public static class LevelPlaySetup
     {
-        static readonly string[] Adapters = { "UnityAds", "AdMob" };
+        static readonly string[] Adapters = { "UnityAds" };   // 1.3.6: сеть Google AdMob убрана
 
         public static void InstallNative()
         {

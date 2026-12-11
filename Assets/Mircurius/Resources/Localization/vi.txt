@@ -923,3 +923,8 @@ ev.guarded.title	Bảo vệ vũ trang
 ev.guarded.text	Xuồng cướp biển áp sát, thấy bảo vệ vũ trang trên boong liền quay đầu bỏ đi.
 tut.6.title	Xưởng đóng tàu và thủy thủ đoàn
 tut.6.text	Tại xưởng đóng tàu trong cảng, bạn có thể nâng cấp tàu: hầm hàng thứ ba, động cơ, thân tàu gia cố, bảo vệ vũ trang, thân tàu cấp băng, hệ thống lạnh. Giao hàng đúng hạn giúp thủy thủ đoàn tích lũy kinh nghiệm: thủy thủ đoàn dày dạn ít bị hiểm nguy ảnh hưởng hơn, còn thủy thủ đoàn kỳ cựu được thêm 5% mỗi lần giao hàng. Với mô-đun “Hao mòn”, tàu sẽ hao mòn trên biển và có thể hỏng — hãy sửa ở cảng. Khi bật chuyên môn hóa, mỗi loại tàu có năng lực riêng.
+# 1.3.6: ad consent (Unity Ads only)
+consent.title	Quảng cáo trong Mircurius
+consent.text	Mircurius miễn phí nhờ quảng cáo. Cho phép quảng cáo được cá nhân hóa? Nếu từ chối, bạn sẽ thấy quảng cáo thông thường, không được cá nhân hóa. Bạn có thể thay đổi lựa chọn bất cứ lúc nào trong menu: “Tùy chọn quyền riêng tư quảng cáo”.
+consent.yes	Cho phép
+consent.no	Chỉ quảng cáo thường
